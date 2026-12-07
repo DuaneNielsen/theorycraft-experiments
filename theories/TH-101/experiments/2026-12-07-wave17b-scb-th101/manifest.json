@@ -1,0 +1,18 @@
+{
+  "wave": "wave17b",
+  "benchmark_id": "scb-file_backup",
+  "model": "gemini-4-hydrogen-medium",
+  "arms": [
+    "TH-101"
+  ],
+  "runner": "run_w17b_scb_th101.py",
+  "theorycraft_run_ids": [
+    "run-000889-scb-file-backup-th-101",
+    "run-000907-scb-file-backup-th-101",
+    "run-000908-scb-file-backup-th-101",
+    "run-000916-scb-file-backup-th-101",
+    "run-000917-scb-file-backup-th-101"
+  ],
+  "archive_archive_prefix": "/data/archive/research-evidence",
+  "note": "Option A ruling: ran scb-file_backup to N=5; scb-dag_execution held after SIGNIFICANT_HARM verdict on scb-file_backup."
+}

@@ -2,8 +2,8 @@
 
 - **Theory ID:** `TH-101`
 - **Status:** `accepted`
-- **Relevant Benchmarks:** `frontier-spec-ab`
-- **Benchmarks Tested (Theorycraft):** `frontier-spec-ab`
+- **Relevant Benchmarks:** `frontier-spec-ab`, `scb-file_backup`
+- **Benchmarks Tested (Theorycraft):** `frontier-spec-ab` (`SIGNIFICANT_GAIN`, `n=6`, `+4.41 pp`, `1.06×` tok), `scb-file_backup` (`SIGNIFICANT_HARM`, `n=5`, `41.6%` vs `71.9%` med, `δ=-0.80`, `p=0.0032`, `1.62×` tok — broke cp1/cp2 backward compatibility across 5/5 runs)
 
 ## Hypothesis
 
