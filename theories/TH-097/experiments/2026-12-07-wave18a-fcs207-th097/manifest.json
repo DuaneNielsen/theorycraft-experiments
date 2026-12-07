@@ -1,0 +1,22 @@
+{
+  "wave": "wave18a",
+  "benchmark_id": "fcs-207",
+  "model": "gemini-4-hydrogen-medium",
+  "arms": [
+    "TH-097",
+    "TH-116"
+  ],
+  "runner": "run_w18a_fcs207_th097.py",
+  "theorycraft_run_ids": [
+    "run-000949-fcs-207-th-097",
+    "run-000951-fcs-207-th-097",
+    "run-000970-fcs-207-th-097",
+    "run-000979-fcs-207-th-097",
+    "run-000950-fcs-207-th-116",
+    "run-000952-fcs-207-th-116",
+    "run-000971-fcs-207-th-116",
+    "run-000982-fcs-207-th-116"
+  ],
+  "archive_archive_prefix": "/data/archive/research-evidence",
+  "note": "TH-097 achieved SIGNIFICANT_GAIN vs CONTROL (n=4, med 41.716 vs 40.760, d=+1.00, p=0.0159, R2 4/4 wins); TH-116 BoN-2 tied TH-097 head-to-head (med 41.859, d=+1.00 vs CONTROL, p=0.0159; d=-0.25 p=0.69 vs TH-097) at lower tokens."
+}
