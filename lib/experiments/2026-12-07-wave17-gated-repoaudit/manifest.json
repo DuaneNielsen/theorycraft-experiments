@@ -23,10 +23,21 @@
       "model": "claude-sonnet-5-5",
       "host": "devhost",
       "archive_path": "/data/archive/research-evidence/frontier-spec-ab/run-000896-frontier-spec-ab-th-121"
+    },
+    {
+      "run_id": "run-000906-scb-dag-execution-th-121",
+      "protocol_version": "TH-121-v1",
+      "benchmark_id": "scb-dag_execution",
+      "arm": "TH-121",
+      "runner": "agy",
+      "model": "gemini-4-hydrogen-medium",
+      "host": "ledger-host",
+      "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-000906-scb-dag-execution-th-121"
     }
   ],
   "theorycraft_run_ids": [
     "run-000895-scb-dag-execution-th-121",
-    "run-000896-frontier-spec-ab-th-121"
+    "run-000896-frontier-spec-ab-th-121",
+    "run-000906-scb-dag-execution-th-121"
   ]
 }

@@ -122,6 +122,7 @@ IGNORE_NAMES = {
     "_review_candidates.md",
     "_review_filtered.md",
     ".pipe-cache",
+    "artifacts",
 }
 
 REPRODUCER_FILENAMES = (
@@ -2292,6 +2293,11 @@ def execute_one_run(
             archive_root=archive_root,
         )
         rec["archive_path"] = str(dest)
+        if ledger is not None:
+            try:
+                ledger.set_evidence_path(run_id, str(dest))
+            except Exception as exc:
+                log(f"  [{run_id}] warning: set_evidence_path failed: {exc}")
         log(f"  [{run_id}] Archived -> {dest}")
 
     log(
