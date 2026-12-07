@@ -1,0 +1,25 @@
+{
+  "wave": "wave17a",
+  "benchmark_id": [
+    "algotune-burgers",
+    "algotune-vanderpol"
+  ],
+  "model": "gemini-4-hydrogen-medium",
+  "arms": [
+    "TH-120"
+  ],
+  "runner": "run_w17a_algotune_bon3.py",
+  "theorycraft_run_ids": [
+    "run-000887-algotune-burgers-th-120",
+    "run-000892-algotune-burgers-th-120",
+    "run-000897-algotune-burgers-th-120",
+    "run-000899-algotune-burgers-th-120",
+    "run-000902-algotune-burgers-th-120",
+    "run-000894-algotune-vanderpol-th-120",
+    "run-000893-algotune-vanderpol-th-120",
+    "run-000898-algotune-vanderpol-th-120",
+    "run-000901-algotune-vanderpol-th-120",
+    "run-000905-algotune-vanderpol-th-120"
+  ],
+  "archive_archive_prefix": "/data/archive/research-evidence"
+}

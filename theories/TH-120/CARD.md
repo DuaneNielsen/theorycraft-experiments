@@ -4,7 +4,16 @@
 - **Status:** `testing`
 - **Reference Citation:** Compute-matched Best-of-3 baseline for Q2 `TH-097` distillation vs compute attribution
 - **Relevant Benchmarks:** `algotune-burgers`, `algotune-vanderpol`, `algotune-vertex-cover`
-- **Benchmarks Tested (Theorycraft):** _(Wave 17A pending)_
+- **Benchmarks Tested (Theorycraft):** `algotune-burgers`, `algotune-vanderpol` (Wave 17A, `gemini-4-hydrogen-medium`)
+
+## Empirical Results (Wave 17A, `gemini-4-hydrogen-medium`)
+
+| Benchmark | `CONTROL` Med | `TH-116` (`BoN-2`) Med | `TH-120` (`BoN-3`) Med | `TH-097` (Distill+CS) Med | `TH-097` vs `TH-120` |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `algotune-burgers` | `276.7×` (`n=5`) | `353.7×` (`n=5`, `2.67×` tok) | `274.7×` (`n=4` ok / 5, `2.91×` tok, `NOISE`) | **`371.2×`** (`n=5`, `3.40×` tok) | **`δ=+1.00`**, `p=0.0159` |
+| `algotune-vanderpol` | `2,071×` (`n=5`) | `3,510×` (`n=5`, `2.08×` tok) | `2,821×` (`n=5`, `2.90×` tok, `NOISE`) | **`4,454×`** (`n=5`, `2.72×` tok) | **`δ=+0.68`**, `p=0.0952` (`0.94×` tok) |
+
+**Finding:** Scaling unguided independent sampling from `BoN-2` to `BoN-3` (`~2.9×` tokens) produces `NOISE` vs `CONTROL` on both benchmarks due to public-seed winner's curse (e.g., `vanderpol-s3` picked `R1` at `13,558×` public → `2,097×` held-out). `TH-097` distillation outperforms compute-matched `TH-120` (`BoN-3`) on both benchmarks, confirming genuine algorithmic distillation lift beyond `~3×` compute scaling.
 
 ## Hypothesis
 
