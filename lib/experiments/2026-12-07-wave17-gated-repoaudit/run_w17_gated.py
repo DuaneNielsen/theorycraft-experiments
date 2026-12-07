@@ -124,6 +124,12 @@ IGNORE_NAMES = {
     ".pipe-cache",
 }
 
+REPRODUCER_FILENAMES = (
+    "_th121_reproducer.py",
+    "_th121_reproducer.mjs",
+    "_th121_reproducer.sh",
+)
+
 LOCK = threading.Lock()
 
 
@@ -161,8 +167,62 @@ class PublicCheckResult:
 
 
 @dataclass(frozen=True)
+class SelfTestGateResult:
+    """Result of running Stage-1's unmodified self-tests against Stage 1 and Stage 2."""
+
+    test_files: list[str] = field(default_factory=list)
+    stage1_passed: frozenset[str] = frozenset()
+    stage2_passed: frozenset[str] = frozenset()
+    stage2_error: str | None = None
+
+    @property
+    def regressed_items(self) -> list[str]:
+        return sorted(self.stage1_passed - self.stage2_passed)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "test_files": list(self.test_files),
+            "stage1_passed_count": len(self.stage1_passed),
+            "stage2_passed_count": len(self.stage2_passed),
+            "regressed_items": self.regressed_items,
+            "stage2_error": self.stage2_error,
+        }
+
+
+@dataclass(frozen=True)
+class ReproducerCheckResult:
+    """Result of verifying Stage 2's executable failing reproducer against Stage 1 and Stage 2."""
+
+    code_modified: bool
+    modified_files: list[str] = field(default_factory=list)
+    reproducer_file: str | None = None
+    fails_on_stage1: bool = False
+    passes_on_stage2: bool = False
+    stage1_rc: int | None = None
+    stage2_rc: int | None = None
+    error: str | None = None
+
+    @property
+    def valid_reproducer(self) -> bool:
+        return bool(self.reproducer_file and self.fails_on_stage1 and self.passes_on_stage2)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "code_modified": self.code_modified,
+            "modified_files": list(self.modified_files),
+            "reproducer_file": self.reproducer_file,
+            "fails_on_stage1": self.fails_on_stage1,
+            "passes_on_stage2": self.passes_on_stage2,
+            "valid_reproducer": self.valid_reproducer,
+            "stage1_rc": self.stage1_rc,
+            "stage2_rc": self.stage2_rc,
+            "error": self.error,
+        }
+
+
+@dataclass(frozen=True)
 class GateDecision:
-    """Deterministic decision from the TH-121 Public Regression Gate."""
+    """Deterministic decision from the TH-121 Tightened Regression Gate."""
 
     decision: str  # "accepted_stage2" or "reverted_to_stage1"
     winner_stage: int  # 2 or 1
@@ -170,6 +230,9 @@ class GateDecision:
     regressed_items: list[str]
     improved_items: list[str]
     score_delta: float | None
+    self_test_regressed: list[str] = field(default_factory=list)
+    code_modified: bool | None = None
+    valid_reproducer: bool | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return dataclasses.asdict(self)
@@ -178,8 +241,10 @@ class GateDecision:
 def evaluate_regression_gate(
     stage1: PublicCheckResult,
     stage2: PublicCheckResult,
+    self_tests: SelfTestGateResult | None = None,
+    reproducer: ReproducerCheckResult | None = None,
 ) -> GateDecision:
-    """Public Regression Gate for TH-121 (ZERO held-out leakage).
+    """Tightened Regression Gate for TH-121 (ZERO held-out leakage).
 
     Rules:
       1. If stage2 is invalid (crash, missing artifact, distorted/invalid output, NaN/Inf score):
@@ -188,15 +253,28 @@ def evaluate_regression_gate(
          -> accept stage2 (`accepted_stage2`).
       3. Any public check passed by stage1 that fails in stage2 is a regression:
          -> revert cleanly to stage1 (`reverted_to_stage1`).
-      4. Score monotonicity:
+      4. Stage-1 self-test regression gate (if `self_tests` provided):
+         - Any Stage-1 generated unit test that passed on stage1 MUST pass on stage2.
+         - If `self_tests.regressed_items` is non-empty (or stage2 test runner crashed when
+           stage1 had passing self-tests) -> revert cleanly to stage1.
+      5. Score monotonicity:
          - For continuous minimization (`lower_is_better=True`, e.g. lossy-dna bpb):
-           accept stage2 iff `stage2.score <= stage1.score`.
+           must satisfy `stage2.score <= stage1.score`.
          - For discrete/maximization (`lower_is_better=False`):
-           accept stage2 iff `stage2.score >= stage1.score`.
-         Otherwise revert cleanly to stage1.
+           must satisfy `stage2.score >= stage1.score`.
+      6. Executable failing reproducer gate (if `reproducer` provided):
+         - If Stage 2 made NO code modifications (`not reproducer.code_modified`):
+           accept cleanly (`no_code_changes`, stage2 == stage1).
+         - If Stage 2 modified passing code (`reproducer.code_modified`) AND did NOT strictly
+           improve the public check score (`not strictly_improved`):
+           MUST provide an executable reproducer that FAILS on Stage 1 and PASSES on Stage 2
+           (`reproducer.valid_reproducer`). Otherwise -> revert cleanly to stage1!
     """
     regressed = sorted(stage1.passed_items - stage2.passed_items)
     improved = sorted(stage2.passed_items - stage1.passed_items)
+    self_regressed = list(self_tests.regressed_items) if self_tests is not None else []
+    code_mod = reproducer.code_modified if reproducer is not None else None
+    valid_repro = reproducer.valid_reproducer if reproducer is not None else None
 
     stage2_finite = isinstance(stage2.score, (int, float)) and math.isfinite(float(stage2.score))
     stage1_finite = isinstance(stage1.score, (int, float)) and math.isfinite(float(stage1.score))
@@ -215,6 +293,9 @@ def evaluate_regression_gate(
             regressed_items=regressed,
             improved_items=improved,
             score_delta=score_delta,
+            self_test_regressed=self_regressed,
+            code_modified=code_mod,
+            valid_reproducer=valid_repro,
         )
 
     if not stage1.valid or not stage1_finite:
@@ -225,6 +306,9 @@ def evaluate_regression_gate(
             regressed_items=[],
             improved_items=improved,
             score_delta=score_delta,
+            self_test_regressed=[],
+            code_modified=code_mod,
+            valid_reproducer=valid_repro,
         )
 
     if regressed:
@@ -235,44 +319,98 @@ def evaluate_regression_gate(
             regressed_items=regressed,
             improved_items=improved,
             score_delta=score_delta,
+            self_test_regressed=self_regressed,
+            code_modified=code_mod,
+            valid_reproducer=valid_repro,
+        )
+
+    if self_tests is not None and (self_regressed or (self_tests.stage1_passed and self_tests.stage2_error)):
+        err_note = f"; error={self_tests.stage2_error}" if self_tests.stage2_error else ""
+        return GateDecision(
+            decision="reverted_to_stage1",
+            winner_stage=1,
+            reason=(
+                f"stage1 self-test regression on {len(self_regressed)} item(s): "
+                f"{', '.join(self_regressed[:5])}{err_note}"
+            ),
+            regressed_items=[],
+            improved_items=improved,
+            score_delta=score_delta,
+            self_test_regressed=self_regressed,
+            code_modified=code_mod,
+            valid_reproducer=valid_repro,
         )
 
     lower_is_better = bool(stage1.lower_is_better or stage2.lower_is_better)
     if lower_is_better:
-        if float(stage2.score) <= float(stage1.score):
-            reason = "improved" if float(stage2.score) < float(stage1.score) else "tie_zero_regressions"
+        if float(stage2.score) > float(stage1.score):
             return GateDecision(
-                decision="accepted_stage2",
-                winner_stage=2,
-                reason=reason,
+                decision="reverted_to_stage1",
+                winner_stage=1,
+                reason=f"continuous public score worsened ({stage1.score} -> {stage2.score})",
                 regressed_items=[],
                 improved_items=improved,
                 score_delta=score_delta,
+                self_test_regressed=[],
+                code_modified=code_mod,
+                valid_reproducer=valid_repro,
             )
-        return GateDecision(
-            decision="reverted_to_stage1",
-            winner_stage=1,
-            reason=f"continuous public score worsened ({stage1.score} -> {stage2.score})",
-            regressed_items=[],
-            improved_items=improved,
-            score_delta=score_delta,
-        )
+        strictly_improved = float(stage2.score) < float(stage1.score)
+    else:
+        if float(stage2.score) < float(stage1.score):
+            return GateDecision(
+                decision="reverted_to_stage1",
+                winner_stage=1,
+                reason=f"public score decreased ({stage1.score} -> {stage2.score})",
+                regressed_items=[],
+                improved_items=improved,
+                score_delta=score_delta,
+                self_test_regressed=[],
+                code_modified=code_mod,
+                valid_reproducer=valid_repro,
+            )
+        strictly_improved = float(stage2.score) > float(stage1.score) or bool(improved)
 
-    if float(stage2.score) < float(stage1.score):
-        return GateDecision(
-            decision="reverted_to_stage1",
-            winner_stage=1,
-            reason=f"public score decreased ({stage1.score} -> {stage2.score})",
-            regressed_items=[],
-            improved_items=improved,
-            score_delta=score_delta,
-        )
+    if reproducer is not None:
+        if not reproducer.code_modified:
+            return GateDecision(
+                decision="accepted_stage2",
+                winner_stage=2,
+                reason="no_code_changes",
+                regressed_items=[],
+                improved_items=improved,
+                score_delta=score_delta,
+                self_test_regressed=[],
+                code_modified=False,
+                valid_reproducer=valid_repro,
+            )
+        if not strictly_improved and not reproducer.valid_reproducer:
+            detail = reproducer.error or (
+                "no _th121_reproducer file"
+                if not reproducer.reproducer_file
+                else (
+                    f"reproducer {reproducer.reproducer_file} failed verification "
+                    f"(stage1_rc={reproducer.stage1_rc}, stage2_rc={reproducer.stage2_rc})"
+                )
+            )
+            return GateDecision(
+                decision="reverted_to_stage1",
+                winner_stage=1,
+                reason=f"unproven edit to passing code: {detail}",
+                regressed_items=[],
+                improved_items=improved,
+                score_delta=score_delta,
+                self_test_regressed=[],
+                code_modified=True,
+                valid_reproducer=False,
+            )
 
-    reason = (
-        "improved"
-        if (float(stage2.score) > float(stage1.score) or bool(improved))
-        else "tie_zero_regressions"
-    )
+    if strictly_improved:
+        reason = "improved"
+    elif reproducer is not None and reproducer.valid_reproducer:
+        reason = "reproducer_verified_zero_regressions"
+    else:
+        reason = "tie_zero_regressions"
     return GateDecision(
         decision="accepted_stage2",
         winner_stage=2,
@@ -280,6 +418,9 @@ def evaluate_regression_gate(
         regressed_items=[],
         improved_items=improved,
         score_delta=score_delta,
+        self_test_regressed=[],
+        code_modified=code_mod,
+        valid_reproducer=valid_repro,
     )
 
 
@@ -561,14 +702,294 @@ def extract_json_from_output(text: str) -> dict[str, Any] | None:
 
 
 # ---------------------------------------------------------------------------
+# Tightened TH-121 Stage-1 Self-Test & Reproducer Gate Helpers
+# ---------------------------------------------------------------------------
+def _is_test_filename(name: str, benchmark_id: str) -> bool:
+    if name in REPRODUCER_FILENAMES:
+        return False
+    if benchmark_id in ("scb-dag_execution", "scb-file_backup"):
+        return name.endswith(".py") and (name.startswith("test_") or name.endswith("_test.py"))
+    if benchmark_id == "frontier-spec-ab":
+        if name == "frontier_slice.mjs":
+            return False
+        return (
+            name.endswith(".test.mjs")
+            or name.endswith(".test.js")
+            or (name.startswith("test_") and (name.endswith(".mjs") or name.endswith(".js")))
+        )
+    return False
+
+
+def _iter_clean_files(root: Path) -> dict[str, Path]:
+    """Return {relative_posix_path: abs_path} skipping ignored/hidden dirs and scratch files."""
+    out: dict[str, Path] = {}
+    if not root.is_dir():
+        return out
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [
+            d for d in dirnames
+            if d not in IGNORE_NAMES and not d.startswith(".")
+        ]
+        for fname in filenames:
+            if fname in IGNORE_NAMES or fname.startswith("."):
+                continue
+            if fname.startswith("PROMPT_") and fname.endswith(".md"):
+                continue
+            full = Path(dirpath) / fname
+            if not full.is_file():
+                continue
+            rel = full.relative_to(root).as_posix()
+            out[rel] = full
+    return out
+
+
+def discover_stage1_test_files(stage1_dir: Path, benchmark_id: str) -> list[str]:
+    files = _iter_clean_files(stage1_dir)
+    return sorted(rel for rel in files if _is_test_filename(Path(rel).name, benchmark_id))
+
+
+def find_modified_code_files(stage1_dir: Path, stage2_dir: Path, benchmark_id: str) -> list[str]:
+    """Compare implementation files between stage1 and stage2 (ignoring tests, reproducers, scratch)."""
+    def _impl_files(d: Path) -> dict[str, Path]:
+        return {
+            rel: p
+            for rel, p in _iter_clean_files(d).items()
+            if Path(rel).name not in REPRODUCER_FILENAMES
+            and not _is_test_filename(Path(rel).name, benchmark_id)
+        }
+
+    f1 = _impl_files(stage1_dir)
+    f2 = _impl_files(stage2_dir)
+    changed: list[str] = []
+    for rel in sorted(set(f1) | set(f2)):
+        if rel not in f1 or rel not in f2:
+            changed.append(rel)
+            continue
+        try:
+            if f1[rel].read_bytes() != f2[rel].read_bytes():
+                changed.append(rel)
+        except OSError:
+            changed.append(rel)
+    return changed
+
+
+def _run_pytest_on_tree(
+    cand_dir: Path,
+    test_files: list[str],
+    *,
+    overlay_src: Path | None = None,
+    timeout_s: int = 60,
+) -> tuple[frozenset[str], str | None]:
+    py = _pick_python(cand_dir)
+    with tempfile.TemporaryDirectory(prefix="th121_selftest_") as tmp:
+        work = Path(tmp) / "ws"
+        copy_clean_tree(cand_dir, work)
+        if overlay_src is not None:
+            for rel in test_files:
+                src_f = overlay_src / rel
+                dst_f = work / rel
+                if src_f.is_file():
+                    dst_f.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(src_f, dst_f)
+        try:
+            proc = subprocess.run(
+                [py, "-m", "pytest", "-v", "--tb=no", *test_files],
+                cwd=str(work),
+                capture_output=True,
+                text=True,
+                timeout=timeout_s,
+            )
+        except subprocess.TimeoutExpired:
+            return frozenset(), f"pytest timeout ({timeout_s}s)"
+        except Exception as exc:
+            return frozenset(), str(exc)
+
+        passed: set[str] = set()
+        for line in (proc.stdout or "").splitlines():
+            s = line.strip()
+            if " PASSED" in s:
+                node_id = s.split(" PASSED", 1)[0].strip()
+                if node_id:
+                    passed.add(node_id)
+        err = None
+        if proc.returncode not in (0, 1):
+            err = f"pytest exit {proc.returncode}: {((proc.stderr or proc.stdout) or '')[-200:].strip()}"
+        return frozenset(passed), err
+
+
+def _run_node_tests_on_tree(
+    cand_dir: Path,
+    test_files: list[str],
+    *,
+    overlay_src: Path | None = None,
+    timeout_s: int = 30,
+) -> tuple[frozenset[str], str | None]:
+    with tempfile.TemporaryDirectory(prefix="th121_nodetest_") as tmp:
+        work = Path(tmp) / "ws"
+        copy_clean_tree(cand_dir, work)
+        if overlay_src is not None:
+            for rel in test_files:
+                src_f = overlay_src / rel
+                dst_f = work / rel
+                if src_f.is_file():
+                    dst_f.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(src_f, dst_f)
+        passed: set[str] = set()
+        errors: list[str] = []
+        for rel in test_files:
+            try:
+                proc = subprocess.run(
+                    ["node", str(work / rel)],
+                    cwd=str(work),
+                    capture_output=True,
+                    text=True,
+                    timeout=timeout_s,
+                )
+                if proc.returncode == 0:
+                    passed.add(rel)
+            except subprocess.TimeoutExpired:
+                errors.append(f"{rel}: timeout")
+            except Exception as exc:
+                errors.append(f"{rel}: {exc}")
+        return frozenset(passed), ("; ".join(errors) if errors else None)
+
+
+def run_stage1_self_tests(
+    stage1_dir: Path,
+    stage2_dir: Path,
+    benchmark_id: str,
+) -> SelfTestGateResult:
+    """Run Stage-1's unmodified generated tests against Stage 1 and Stage 2."""
+    test_files = discover_stage1_test_files(stage1_dir, benchmark_id)
+    if not test_files:
+        return SelfTestGateResult()
+
+    if benchmark_id in ("scb-dag_execution", "scb-file_backup"):
+        s1_passed, _ = _run_pytest_on_tree(stage1_dir, test_files)
+        if not s1_passed:
+            return SelfTestGateResult(test_files=test_files)
+        s2_passed, s2_err = _run_pytest_on_tree(stage2_dir, test_files, overlay_src=stage1_dir)
+        return SelfTestGateResult(
+            test_files=test_files,
+            stage1_passed=s1_passed,
+            stage2_passed=s2_passed,
+            stage2_error=s2_err,
+        )
+
+    if benchmark_id == "frontier-spec-ab":
+        s1_passed, _ = _run_node_tests_on_tree(stage1_dir, test_files)
+        if not s1_passed:
+            return SelfTestGateResult(test_files=test_files)
+        s2_passed, s2_err = _run_node_tests_on_tree(stage2_dir, test_files, overlay_src=stage1_dir)
+        return SelfTestGateResult(
+            test_files=test_files,
+            stage1_passed=s1_passed,
+            stage2_passed=s2_passed,
+            stage2_error=s2_err,
+        )
+
+    return SelfTestGateResult()
+
+
+def _exec_reproducer_on_tree(
+    cand_dir: Path,
+    repro_src: Path,
+    timeout_s: int = 30,
+) -> tuple[int, str]:
+    with tempfile.TemporaryDirectory(prefix="th121_repro_") as tmp:
+        work = Path(tmp) / "ws"
+        copy_clean_tree(cand_dir, work)
+        dst = work / repro_src.name
+        shutil.copy2(repro_src, dst)
+        if repro_src.suffix == ".py":
+            py = _pick_python(cand_dir)
+            text = repro_src.read_text(encoding="utf-8", errors="replace")
+            if "def test_" in text and "__main__" not in text:
+                cmd = [py, "-m", "pytest", "-q", str(dst)]
+            else:
+                cmd = [py, str(dst)]
+        elif repro_src.suffix == ".mjs":
+            cmd = ["node", str(dst)]
+        else:
+            cmd = ["bash", str(dst)]
+        try:
+            proc = subprocess.run(
+                cmd,
+                cwd=str(work),
+                capture_output=True,
+                text=True,
+                timeout=timeout_s,
+            )
+            return proc.returncode, ((proc.stderr or proc.stdout) or "")[-300:]
+        except subprocess.TimeoutExpired:
+            return -9, f"reproducer timeout ({timeout_s}s)"
+        except Exception as exc:
+            return -1, str(exc)
+
+
+def verify_reproducer_and_diff(
+    stage1_dir: Path,
+    stage2_dir: Path,
+    benchmark_id: str,
+) -> ReproducerCheckResult:
+    """Check whether Stage 2 edited implementation code and verify `_th121_reproducer.*`."""
+    modified = find_modified_code_files(stage1_dir, stage2_dir, benchmark_id)
+    repro_path: Path | None = None
+    for name in REPRODUCER_FILENAMES:
+        cand = stage2_dir / name
+        if cand.is_file():
+            repro_path = cand
+            break
+
+    if not modified:
+        return ReproducerCheckResult(
+            code_modified=False,
+            modified_files=[],
+            reproducer_file=repro_path.name if repro_path else None,
+        )
+
+    if repro_path is None:
+        return ReproducerCheckResult(
+            code_modified=True,
+            modified_files=modified,
+            reproducer_file=None,
+            error="code modified without _th121_reproducer file",
+        )
+
+    rc1, out1 = _exec_reproducer_on_tree(stage1_dir, repro_path)
+    rc2, out2 = _exec_reproducer_on_tree(stage2_dir, repro_path)
+    fails_s1 = rc1 != 0 and rc1 != -9
+    passes_s2 = rc2 == 0
+    err = None
+    if not fails_s1:
+        err = f"reproducer did not fail on stage1 (rc={rc1}): {out1.strip()}"
+    elif not passes_s2:
+        err = f"reproducer did not pass on stage2 (rc={rc2}): {out2.strip()}"
+    return ReproducerCheckResult(
+        code_modified=True,
+        modified_files=modified,
+        reproducer_file=repro_path.name,
+        fails_on_stage1=fails_s1,
+        passes_on_stage2=passes_s2,
+        stage1_rc=rc1,
+        stage2_rc=rc2,
+        error=err,
+    )
+
+
+# ---------------------------------------------------------------------------
 # Proof-Gated TH-121 Addendum for Stage 2 RepoAudit
 # ---------------------------------------------------------------------------
 PROOF_GATED_ADDENDUM = (
-    "\n\n[TH-121 PROOF-GATED REGRESSION DISCIPLINE]\n"
+    "\n\n[TH-121 TIGHTENED PROOF-GATED REGRESSION DISCIPLINE]\n"
     "- ONLY apply a code edit when you have identified and reproduced a CONCRETE spec violation or dataflow defect.\n"
+    "- BEFORE editing any implementation file, write an executable reproducer script in the workspace root:\n"
+    "  * `_th121_reproducer.py` (for Python or C++ benchmarks) or `_th121_reproducer.mjs` (for Node/JS benchmarks).\n"
+    "  * The reproducer MUST exit non-zero (fail) on the unmodified Stage-1 code and exit 0 (pass) after your fix.\n"
+    "  * Keep `_th121_reproducer.*` in the workspace when you finish (the harness mechanically verifies it against the frozen Stage-1 snapshot and Stage-2, then cleans it up before grading).\n"
+    "- Do NOT delete or weaken Stage 1's existing unit tests (`test_*.py` / `*_test.py` / `*.test.mjs`): the harness will re-run Stage 1's unmodified test suite against your Stage-2 code and revert on ANY regression.\n"
     "- Do NOT perform speculative refactoring, cosmetic rewrites, or edits to already-compliant behavior.\n"
-    "- Before finishing, re-run your verification checks on all spec examples / public checks to confirm ZERO regressions.\n"
-    "- If your audit finds no concrete, reproducible defects, leave the implementation untouched.\n"
+    "- If your audit finds no concrete, reproducible defects, leave all implementation files untouched and do NOT create a reproducer.\n"
 )
 
 
@@ -1498,6 +1919,8 @@ def execute_one_run(
     all_passes: list[dict[str, Any]] = []
     stage1_pub: PublicCheckResult | None = None
     stage2_pub: PublicCheckResult | None = None
+    self_test_res: SelfTestGateResult | None = None
+    repro_res: ReproducerCheckResult | None = None
     gate_res: GateDecision | None = None
     winner_round: int | None = None
     timed_out = False
@@ -1673,8 +2096,37 @@ def execute_one_run(
             f"score={stage2_pub.score} ({len(stage2_pub.passed_items)}/{stage2_pub.total_items})"
         )
 
-        # Public Regression Gate (ZERO held-out leakage!)
-        gate_res = evaluate_regression_gate(stage1_pub, stage2_pub)
+        # Tightened TH-121 Gate: public checks + Stage-1 self-tests + executable reproducer (ZERO held-out leakage!)
+        self_test_res = run_stage1_self_tests(s1_dir, s2_dir, benchmark_id)
+        repro_res = verify_reproducer_and_diff(s1_dir, s2_dir, benchmark_id)
+        log(
+            f"  [{run_id}] Stage-1 self-tests: files={self_test_res.test_files} "
+            f"s1_passed={len(self_test_res.stage1_passed)} s2_passed={len(self_test_res.stage2_passed)} "
+            f"regressed={len(self_test_res.regressed_items)}"
+        )
+        log(
+            f"  [{run_id}] Reproducer check: code_modified={repro_res.code_modified} "
+            f"modified={repro_res.modified_files} repro={repro_res.reproducer_file} "
+            f"valid={repro_res.valid_reproducer} (s1_rc={repro_res.stage1_rc}, s2_rc={repro_res.stage2_rc})"
+        )
+
+        # Archive reproducer script to logs/stage2/ and clean it from stage2/ before held-out eval
+        for rname in REPRODUCER_FILENAMES:
+            rf = s2_dir / rname
+            if rf.is_file():
+                (log_dir / "stage2").mkdir(parents=True, exist_ok=True)
+                shutil.copy2(rf, log_dir / "stage2" / rname)
+                try:
+                    rf.unlink()
+                except OSError:
+                    pass
+
+        gate_res = evaluate_regression_gate(
+            stage1_pub,
+            stage2_pub,
+            self_tests=self_test_res,
+            reproducer=repro_res,
+        )
         eval_target = s2_dir if gate_res.winner_stage == 2 else s1_dir
         log(
             f"  [{run_id}] GATE: {gate_res.decision} (winner=stage{gate_res.winner_stage}, "
@@ -1821,6 +2273,8 @@ def execute_one_run(
         "total_agent_wall_s": total_agent_wall,
         "stage1_public": stage1_pub.to_dict() if stage1_pub else None,
         "stage2_public": stage2_pub.to_dict() if stage2_pub else None,
+        "self_tests": self_test_res.to_dict() if self_test_res else None,
+        "reproducer": repro_res.to_dict() if repro_res else None,
         "gate_decision": gate_res.to_dict() if gate_res else None,
         "winner_round": winner_round,
         "heldout": heldout_summary,

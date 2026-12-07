@@ -1,24 +1,33 @@
-# TH-121: Regression-Gated RepoAudit (Stage-1 Snapshot + Public-Check Gate)
+# TH-121: Regression-Gated RepoAudit (Stage-1 Snapshot + Self-Test & Reproducer Gate)
 
 - **Theory ID:** `TH-121`
 - **Status:** `testing`
 - **Reference Citation:** Regression-gated extension of Guo et al. (Purdue), "RepoAudit: An Autonomous LLM-Agent for Repository-Level Code Auditing" (arXiv:2501.18160)
 - **Reference URL:** https://arxiv.org/abs/2501.18160
 - **Relevant Benchmarks:** `frontier-spec-ab`, `ircv3`, `lossy-dna`, `scb-dag_execution`, `scb-file_backup`
-- **Benchmarks Tested (Theorycraft):** _(pending Wave 17)_
+- **Benchmarks Tested (Theorycraft):** `scb-dag_execution` (`TH-121-v0` smoke), `frontier-spec-ab` (`TH-121-v0` smoke); tightened gate re-smoke + Wave 17 pending
 
 ## Hypothesis
 
-Preserving the verified Stage-1 implementation in an isolated snapshot, running `TH-106` RepoAudit in Stage 2 requiring concrete proof-of-bug for edits, and accepting Stage 2 only if public/visible checks pass without regression eliminates `TH-106`'s over-editing harm on near-ceiling tasks (`scb-dag_execution`) while preserving its 4-benchmark wins (`lossy-dna`, `scb-file_backup`, `frontier-spec-ab`, `ircv3`).
+Preserving the verified Stage-1 implementation in an isolated snapshot, running `TH-106` RepoAudit in Stage 2 requiring an executable failing reproducer for any edit to passing code, and mechanically gating acceptance on (a) zero regressions on public checks, (b) zero regressions on Stage 1's own unmodified unit test suite, and (c) verified reproducer failure on Stage 1 + pass on Stage 2 eliminates `TH-106`'s over-editing harm on near-ceiling tasks (`scb-dag_execution`) while preserving its 4-benchmark wins (`lossy-dna`, `scb-file_backup`, `frontier-spec-ab`, `ircv3`).
 
-## Protocol / Prompt
+## Protocol / Prompt (Tightened Gate, v1)
 
-Implemented in `experiments/2026-12-07-wave17-gated-repoaudit/run_w17_gated.py`:
+Implemented in `experiments/2026-12-07-wave17-gated-repoaudit/run_w17_gated.py` (15/15 unit tests in `test_gate.py`):
 
 1. **Stage 1 (Build & Isolated Snapshot):** Run standard single-agent build from the benchmark spec in `stage1/`. Snapshot `stage1/` cleanly on disk (NEVER overwritten). Evaluate `stage1/` strictly on the **public/visible check suite** (zero held-out leakage) to record `stage1_public_score` and `stage1_passed_items`.
-2. **Stage 2 (Proof-Gated RepoAudit):** Copy `stage1/` → `stage2/`. Run `TH-106` RepoAudit (Initiator → Explorer → Validator → Fix) in `stage2/`, instructing the reviewer to ONLY apply a fix when it can identify a concrete spec violation or dataflow defect, and to verify against the public checks before finishing.
-3. **Public Regression Gate (ZERO held-out leakage):** Evaluate `stage2/` on the exact same **public/visible check suite**.
-   - For pass/fail public suites (`scb-dag_execution`, `scb-file_backup`, `frontier-spec-ab`): accept `stage2/` **ONLY if** `stage2` is valid (no crash/missing entrypoint), `stage1_passed_items ⊆ stage2_passed_items` (zero regressions on any previously passing public check), AND `stage2_public_score >= stage1_public_score`.
-   - For continuous minimization benchmarks (`lossy-dna`): accept `stage2/` **ONLY if** `stage2` is valid (`valid == true`, all distortion/runtime bounds satisfied) AND (`stage1` was invalid OR `stage2_public_bpb <= stage1_public_bpb`).
-   - Otherwise, revert cleanly to `stage1/` (`gate_decision = "reverted_to_stage1"` vs `"accepted_stage2"`).
-4. **Held-Out Official Eval:** Run the official held-out evaluator ONLY on the gate winner (`stage2/` if accepted, `stage1/` if reverted). Record `stage1_public`, `stage2_public`, `gate_decision`, and sum `Stage 1 + Stage 2` tokens and agent wall time.
+2. **Stage 2 (Proof-Gated RepoAudit with Executable Reproducer):** Copy `stage1/` → `stage2/`. Run `TH-106` RepoAudit (Initiator → Explorer → Validator → Fix) in `stage2/`, instructing the reviewer to ONLY apply a fix when it can identify a concrete spec violation or dataflow defect, and **before editing any implementation file**, write an executable reproducer script (`_th121_reproducer.py` / `_th121_reproducer.mjs`) that fails on unmodified Stage 1 and passes on Stage 2.
+3. **Tightened Regression Gate (ZERO held-out leakage):**
+   - **Public Check Gate:** Evaluate `stage2/` on the exact same public/visible check suite. Require `stage2` valid, zero regressions (`stage1_passed_items ⊆ stage2_passed_items`), and non-decreasing score (`stage2.score >= stage1.score`, or `<=` for `lossy-dna` bpb).
+   - **Stage-1 Self-Test Gate:** Discover Stage 1's own generated test files (`test_*.py`, `*_test.py`, `*.test.mjs`), run them unmodified against `stage1/`, then overlay those **unmodified** Stage-1 test files onto a temp copy of `stage2/` (preventing Stage 2 from deleting or weakening Stage 1's tests) and require zero regressions (`stage1_self_passed ⊆ stage2_self_passed`).
+   - **Executable Reproducer Gate:** Diff implementation files between `stage1/` and `stage2/`. If Stage 2 made no code changes, accept cleanly (`no_code_changes`). If Stage 2 modified passing code without strictly improving the public check score, mechanically execute `_th121_reproducer.*` in isolated temp copies of `stage1/` (must exit non-zero) and `stage2/` (must exit 0). Otherwise revert cleanly to `stage1/` (`reverted_to_stage1`).
+4. **Held-Out Official Eval:** Archive `_th121_reproducer.*` to `logs/stage2/`, remove it from `stage2/`, and run the official held-out evaluator ONLY on the gate winner (`stage2/` if accepted, `stage1/` if reverted). Sum `Stage 1 + Stage 2` tokens and agent wall time.
+
+## TH-121-v0 Smoke Evidence (Public-Only Gate, Preserved)
+
+Before tightening the gate with Stage-1 self-tests and executable reproducers, two `TH-121-v0` (public-only gate) smoke runs were executed and recorded in Theorycraft (preserved as `TH-121-v0` evidence):
+
+- `run-000895-scb-dag-execution-th-121` (`scb-dag_execution`, `agy` H2M, `ledger-host`): `stage1_public=11/11`, `stage2_public=11/11` (`tie_zero_regressions`, zero code diff between `stage1` and `stage2`), held-out `42/51` (`82.35%` vs `CONTROL` median `94.12%`, min `84.31%`), `605,980` tokens, `737.3s` wall. Archived at `/data/archive/research-evidence/scb-dag_execution/run-000895-scb-dag-execution-th-121`.
+- `run-000896-frontier-spec-ab-th-121` (`frontier-spec-ab` prose, `claude` Sonnet 5.5, `devhost`): `stage1_public=16/16`, `stage2_public=16/16` (`tie_zero_regressions`), held-out `s_test=0.7647` (`26/34` hidden, `42/50` overall), `725,909` tokens (cache-inclusive), `225.2s` wall. Archived at `/data/archive/research-evidence/frontier-spec-ab/run-000896-frontier-spec-ab-th-121`.
+
+These runs demonstrated that a public-only gate saturates (`11/11`, `16/16`) and cannot prevent unproved edits on saturated public checks, motivating the tightened v1 gate (Stage-1 self-tests + executable failing reproducer).

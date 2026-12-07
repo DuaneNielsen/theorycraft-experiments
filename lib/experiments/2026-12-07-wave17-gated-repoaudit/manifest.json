@@ -6,6 +6,7 @@
   "smoke_runs": [
     {
       "run_id": "run-000895-scb-dag-execution-th-121",
+      "protocol_version": "TH-121-v0",
       "benchmark_id": "scb-dag_execution",
       "arm": "TH-121",
       "runner": "agy",
@@ -15,6 +16,7 @@
     },
     {
       "run_id": "run-000896-frontier-spec-ab-th-121",
+      "protocol_version": "TH-121-v0",
       "benchmark_id": "frontier-spec-ab",
       "arm": "TH-121",
       "runner": "claude",
