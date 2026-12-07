@@ -37,8 +37,8 @@ _SCRIPT_DIR = Path(__file__).resolve().parent
 _REPO_LIB = _SCRIPT_DIR.parents[1] / "lib"
 if _REPO_LIB.is_dir() and str(_REPO_LIB) not in sys.path:
     sys.path.insert(0, str(_REPO_LIB))
-for _d in (_SCRIPT_DIR, Path("/tmp/emcp-w17b-scb-th101"), Path("/tmp/emcp-pilots")):
-    if _d.is_dir() and str(_d) not in sys.path:
+for _d in (Path("/tmp/emcp-pilots"), Path("/tmp/emcp-w17b-scb-th101"), _SCRIPT_DIR):
+    if _d.is_dir():
         sys.path.insert(0, str(_d))
 
 from emcp_ledger_client import LedgerClient  # noqa: E402
