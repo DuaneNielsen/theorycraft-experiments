@@ -154,6 +154,7 @@ class LedgerClient:
         theory_id: str | None = None,
         wave: str = "",
         benchmark_rev: str | None = None,
+        evidence_path: str | None = None,
         overwrite: bool = False,
     ) -> dict[str, Any] | None:
         payload: dict[str, Any] = {
