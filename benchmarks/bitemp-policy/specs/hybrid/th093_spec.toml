@@ -1,0 +1,208 @@
+# bitemp-policy typed spec (TOML arm). Source: benchmarks/bitemp-policy/spec.md only.
+# Every entry carries atoms = [...] naming the atom ids (atoms.json) it states.
+
+[meta]
+atoms = ["A001", "A002", "A003", "A004", "A005", "A006", "A007", "A008"]
+binary = "dist/bitemp-policy"
+kind = "single standalone Rust CLI; no runtime network or external database dependency (A001)"
+transport = "NDJSON over stdin/stdout"
+allowed_crates = "Rust std plus serde, serde_json only (A007)"
+forbidden = "external Datalog, logic-programming, policy-engine or embedded-database crates (e.g. ascent, crepe, datafrog, differential-dataflow, cedar-policy, regorus, casbin, oso, rusqlite, duckdb, sled) (A007); shelling out to external engines/interpreters (souffle, z3, python3, sqlite3) (A008)"
+implement_in_rust = "bitemporal storage, stratification, fixpoint evaluation, conflict resolution, diffing and minimal proof generation are implemented directly in Rust (A008)"
+
+[types]
+atoms = ["A009", "A010", "A011", "A018", "A023", "A024", "A034", "A040", "A041", "A043", "A044"]
+Timestamp = { atoms = ["A009"], def = "i64 valid-time timestamp (signed 64-bit integer, e.g. -100, 0, 42)" }
+ValidFrom = { atoms = ["A010"], def = "finite i64" }
+ValidTo = { atoms = ["A011"], def = "finite integer strictly greater than valid_from, or JSON null meaning +infinity" }
+Interval = { atoms = ["A010"], def = "half-open [valid_from, valid_to)" }
+Tx = { atoms = ["A014", "A018"], def = "non-negative integer clock; empty state is tx = 0" }
+Record = { atoms = ["A018"], def = "bitemporal rectangle [valid_from, valid_to) x [tx_from, tx_to); tx_from >= 1; tx_to is an integer > tx_from or null (currently live)" }
+Pred = { atoms = ["A023", "A044"], def = "string matching ^[a-z][a-z0-9_]*$ (base facts and body literals)" }
+FactArgs = { atoms = ["A024"], def = "array of zero or more string constants; none may start with '?'" }
+Variable = { atoms = ["A040"], def = "string matching ^\\?[a-zA-Z_][a-zA-Z0-9_]*$" }
+Constant = { atoms = ["A041"], def = "any string not starting with '?'" }
+Term = { atoms = ["A040", "A041"], def = "Variable | Constant" }
+RuleId = { atoms = ["A034"], def = "non-empty string" }
+BodyLiteral = { atoms = ["A043", "A044"], def = "{pred: Pred, args: Term[], neg?: bool}; neg optional, defaults to false" }
+DeriveHead = { atoms = ["A045"], def = "{pred: Pred, args: Term[]}" }
+PolicyHead = { atoms = ["A046"], def = "{subject: Term, action: Term, resource: Term}" }
+Effect = { atoms = ["A046"], def = "'ALLOW' | 'DENY'" }
+Priority = { atoms = ["A046"], def = "signed 64-bit integer; higher integer = higher priority" }
+Decision = { atoms = ["A067", "A071", "A073"], def = "'ALLOW' | 'DENY' | 'DEFAULT_DENY'" }
+Verdict = { atoms = ["A081"], def = "{decision: Decision, winning_rules: string[]}" }
+Segment = { atoms = ["A082"], def = "{valid_from, valid_to, decision, winning_rules}" }
+Change = { atoms = ["A087"], def = "{valid_from, valid_to, before: Verdict, after: Verdict}" }
+Error = { atoms = ["A075"], def = "{ok: false, error: <CODE>, message: <description>}" }
+
+[protocol]
+atoms = ["A002", "A003", "A004", "A005", "A006"]
+input = { atoms = ["A002"], rule = "each non-empty stdin line is one JSON object representing a command" }
+output = { atoms = ["A003"], rule = "for each command line write exactly one JSON object followed by \\n to stdout and flush immediately" }
+blank_lines = { atoms = ["A004"], rule = "blank / whitespace-only stdin lines are ignored and produce no output" }
+eof = { atoms = ["A005"], rule = "on stdin EOF the process exits with status code 0" }
+diagnostics = { atoms = ["A006"], rule = "diagnostics, if any, go to stderr, never stdout" }
+failed_response = { atoms = ["A075"], rule = "failed command responds {ok:false, error:<CODE>, message:<description>}" }
+
+[time]
+atoms = ["A009", "A010", "A011", "A012", "A013", "A014", "A015", "A016", "A017", "A018", "A019", "A020", "A021", "A022"]
+point_in_interval = { atoms = ["A012"], rule = "t lies in [valid_from, valid_to) iff valid_from <= t and (valid_to == null or t < valid_to)" }
+invalid_interval = { atoms = ["A013"], rule = "any interval with integer valid_to <= valid_from is rejected with INVALID_INTERVAL" }
+initial_tx = { atoms = ["A014"], rule = "initial empty state is at tx = 0" }
+tx_increment = { atoms = ["A015"], rule = "every successful ASSERT_FACT, RETRACT_FACT, ADD_RULE, REVOKE_RULE increments current_tx by 1 and returns \"tx\": new current_tx" }
+failed_no_change = { atoms = ["A016"], rule = "a failed command (ok:false) leaves all state unchanged and does not increment current_tx" }
+read_only = { atoms = ["A017"], rule = "QUERY_AT, EXPLAIN, DIFF never increment current_tx" }
+alive = { atoms = ["A019"], rule = "a record is alive at tx_t iff tx_from <= tx_t and (tx_to == null or tx_t < tx_to)" }
+tx_zero = { atoms = ["A020"], rule = "at tx_t = 0 no records are alive" }
+tx_beyond_current = { atoms = ["A021"], rule = "if tx_t > current_tx, all currently live records (tx_to == null) are alive: same view as tx_t = current_tx" }
+negative_tx = { atoms = ["A022"], rule = "negative tx_t, tx1 or tx2 is rejected with INVALID_INTERVAL" }
+
+[facts]
+atoms = ["A025", "A026", "A027", "A028", "A029", "A030", "A031", "A032"]
+valid_set = { atoms = ["A025"], rule = "at tx_t the valid-time set of (pred, args) is the union of [vf, vt) over all records of (pred, args) alive at tx_t" }
+assert = { atoms = ["A026", "A027"], rule = "ASSERT_FACT at tx makes (pred, args) true on [valid_from, valid_to) for all tx_t >= tx without altering any view at tx_t < tx. An implementation may append [valid_from, valid_to) x [tx, null) or coalesce overlapping/adjacent live records (close at tx_to = tx, insert merged interval with tx_from = tx); both give identical valid-time unions at every tx_t" }
+retract = { atoms = ["A028"], rule = "RETRACT_FACT at tx removes (pred, args) on [valid_from, valid_to) for all tx_t >= tx, preserving all historical tx_t < tx views" }
+retract_close = { atoms = ["A029"], rule = "for every currently live record [vf, vt) x [tf, null) of (pred, args) whose valid interval overlaps the window: close it by setting tx_to = tx" }
+retract_left = { atoms = ["A030"], rule = "if vf < valid_from insert left remainder [vf, valid_from) x [tx, null)" }
+retract_right = { atoms = ["A031"], rule = "if valid_to != null and (vt == null or valid_to < vt) insert right remainder [valid_to, vt) x [tx, null)" }
+retract_noop = { atoms = ["A032"], rule = "retracting a fact or window with no live overlap is a valid no-op that still succeeds and increments current_tx" }
+
+[rules]
+atoms = ["A033", "A034", "A035", "A036", "A037", "A038", "A039", "A045", "A046", "A047"]
+add_rule = { atoms = ["A033"], rule = "rules are bitemporal: ADD_RULE registers a rule with unique id on [valid_from, valid_to) x [tx, null)" }
+rule_id = { atoms = ["A034", "A035"], rule = "id must be a non-empty string and must NEVER have been used before, even if previously revoked; reuse returns DUPLICATE_RULE_ID" }
+revoke_unknown = { atoms = ["A036"], rule = "REVOKE_RULE on an id never added returns UNKNOWN_RULE_ID" }
+revoke_full = { atoms = ["A037"], rule = "valid_from and valid_to both omitted: close all currently live valid-time intervals of the rule by setting tx_to = tx" }
+revoke_partial = { atoms = ["A038"], rule = "valid_from provided (valid_to also provided, integer or null): retract [valid_from, valid_to) from the rule's live valid-time intervals at tx, with the exact same retroactive split as RETRACT_FACT" }
+revoke_half = { atoms = ["A039"], rule = "providing only one of valid_from / valid_to is INVALID_REQUEST" }
+derive_rule = { atoms = ["A045"], rule = "kind 'derive': head {pred, args:[term,...]}, body array of body literals; derives ground facts (pred, args) into relation pred" }
+policy_rule = { atoms = ["A046"], rule = "kind 'policy': effect 'ALLOW'|'DENY', priority i64 (higher wins), head {subject, action, resource} terms, body" }
+policy_candidate = { atoms = ["A047"], rule = "a policy rule produces candidate (effect, priority, specificity, rule_id) for any ground (subject, action, resource) matching head under a satisfying substitution of body" }
+invalid_term = { atoms = ["A042"], rule = "a string starting with '?' that does not match the variable regex is INVALID_REQUEST" }
+
+[safety]
+atoms = ["A048", "A049", "A050", "A051"]
+scope = { atoms = ["A051"], rule = "every rule, derive and policy, must be range-restricted; violation is rejected with UNSAFE_RULE" }
+head_vars = { atoms = ["A048"], rule = "every variable in head must appear in at least one positive (neg:false) body literal" }
+neg_vars = { atoms = ["A049"], rule = "every variable in any negative (neg:true) body literal must appear in at least one positive body literal" }
+empty_body = { atoms = ["A050"], rule = "a rule with empty body (or only negative ground literals) is safe iff head and all negative literals contain only constants" }
+
+[stratification]
+atoms = ["A052", "A053", "A054", "A055", "A056"]
+graph = { atoms = ["A052"], rule = "predicate dependency graph over all currently live derive rules (at least one live valid-time interval at current_tx) plus the candidate new derive rule" }
+edges = { atoms = ["A053"], rule = "for derive rule with head predicate H and body literal (P, neg): positive edge H -> P if neg == false; negative edge H -> P if neg == true" }
+stratifiable = { atoms = ["A054"], rule = "stratifiable iff no directed cycle contains at least one negative edge; positive cycles (e.g. inherits(?a,?c) :- inherits(?a,?b), inherits(?b,?c)) are allowed and have a unique finite least fixpoint" }
+reject = { atoms = ["A055"], rule = "ADD_RULE of kind derive that would introduce a cycle containing a negative edge, including self-loop p(?x) :- base(?x), NOT p(?x), is rejected with UNSTRATIFIABLE_RULE" }
+revoke_safe = { atoms = ["A056"], rule = "revoking a rule only removes edges, so checking at ADD_RULE guarantees stratifiability at every (valid_t, tx_t)" }
+
+[evaluation]
+atoms = ["A057", "A058", "A059", "A060", "A061", "A062", "A063", "A064", "A065", "A066"]
+fixed_view = { atoms = ["A057"], rule = "evaluate at a fixed tx_t and window [q_from, q_to); a point valid_t is equivalent to [valid_t, valid_t + 1)" }
+endpoints = { atoms = ["A058"], rule = "collect all finite endpoints (valid_from, and valid_to when non-null) of base fact records alive at tx_t and rule records alive at tx_t, plus q_from (and q_to if non-null)" }
+partition = { atoms = ["A059"], rule = "keep endpoints strictly inside (q_from, q_to), sort and deduplicate as e1 < ... < ek; partition is [q_from,e1), [e1,e2), ..., [ek,q_to); if k = 0 the single interval [q_from, q_to)" }
+uniform = { atoms = ["A060"], rule = "across every point inside an elementary interval the active base facts and active rules are identical" }
+strata = { atoms = ["A061"], rule = "partition predicates into strata S0..Sm; positive edge H -> P: stratum(P) <= stratum(H); negative edge: stratum(P) < stratum(H)" }
+start = { atoms = ["A062"], rule = "on each elementary interval start with facts = all base facts active on it at tx_t; then process strata s = 0, 1, ..., m in order" }
+fixpoint = { atoms = ["A063"], rule = "for stratum s repeatedly fire all active derive rules whose head predicate is in stratum s until no new ground facts are added" }
+satisfy = { atoms = ["A064"], rule = "substitution theta satisfies body iff every positive literal theta(L) is in facts and every negative literal theta(L) is NOT in facts; add theta(head) to facts" }
+interval_ops = { atoms = ["A065"], rule = "interval-intersection joins and NOT interval subtraction (a negative literal punching a hole in the middle of a positive interval, splitting 1 interval into 2) arise automatically from this semantics" }
+policy_fire = { atoms = ["A066"], rule = "on interval I a live policy rule r fires for (subject, action, resource) iff exists theta with theta(r.head) = (subject, action, resource) and theta satisfies r.body against facts" }
+
+[ordering]
+atoms = ["A058", "A059", "A061", "A062", "A068", "A069", "A070", "A071", "A074"]
+resolution_axes = "rank every firing rule by 3-axis precedence: 1 priority, 2 specificity, 3 deny-overrides"
+axis1_priority = { atoms = ["A068"], rule = "higher priority wins" }
+axis2_specificity = { atoms = ["A069", "A070"], rule = "higher (head_constants, body_literals) wins lexicographically; head_constants in {0,1,2,3} is the number of constant (non-variable) terms among [head.subject, head.action, head.resource]; body_literals = |body|, total literals positive plus negative" }
+axis3_deny_overrides = { atoms = ["A071"], rule = "among rules tied for the maximum (priority, head_constants, body_literals): if at least one tied rule has effect DENY the decision is DENY" }
+winning_sort = { atoms = ["A072", "A073"], rule = "winning_rules is the lexicographically (ASCII) sorted list of ids" }
+segment_order = { atoms = ["A074"], rule = "segments are in ascending time order" }
+strata_order = { atoms = ["A061", "A062"], rule = "strata processed 0..m in order" }
+endpoint_order = { atoms = ["A059"], rule = "interior endpoints sorted ascending and deduplicated" }
+
+[resolution]
+atoms = ["A067", "A071", "A072", "A073", "A074"]
+no_fire = { atoms = ["A067"], rule = "F empty: decision = 'DEFAULT_DENY', winning_rules = []" }
+deny_wins = { atoms = ["A071", "A072"], rule = "tie includes a DENY: decision = 'DENY', winning_rules = sorted ids of those tied DENY rules only" }
+allow_wins = { atoms = ["A073"], rule = "all tied top rules ALLOW: decision = 'ALLOW', winning_rules = sorted ids of those tied ALLOW rules" }
+coalesce = { atoms = ["A074"], rule = "for window QUERY_AT merge adjacent elementary intervals [a,b), [b,c) into [a,c) iff exactly the same (decision, winning_rules); segments are the unique partition of [valid_from, valid_to) into maximal uniform sub-intervals" }
+
+[commands.ASSERT_FACT]
+atoms = ["A076", "A023", "A024"]
+request = "{op:'ASSERT_FACT', pred, args, valid_from, valid_to}"
+response = "{ok:true, tx:N}"
+
+[commands.RETRACT_FACT]
+atoms = ["A077"]
+request = "{op:'RETRACT_FACT', pred, args, valid_from, valid_to}"
+response = "{ok:true, tx:N}"
+
+[commands.ADD_RULE]
+atoms = ["A078", "A079"]
+derive_request = { atoms = ["A078"], shape = "{op:'ADD_RULE', id, kind:'derive', valid_from, valid_to (null allowed), head:{pred,args}, body}" }
+policy_request = { atoms = ["A079"], shape = "{op:'ADD_RULE', id, kind:'policy', effect, priority, valid_from, valid_to, head:{subject,action,resource}, body}" }
+response = "{ok:true, tx:N}"
+
+[commands.REVOKE_RULE]
+atoms = ["A080"]
+full = "{op:'REVOKE_RULE', id}"
+partial = "{op:'REVOKE_RULE', id, valid_from, valid_to}"
+response = "{ok:true, tx:N}"
+
+[commands.QUERY_AT]
+atoms = ["A081", "A082", "A083", "A084"]
+point = { atoms = ["A081"], request = "{op:'QUERY_AT', subject, action, resource, valid_t, tx_t}; valid_from/valid_to omitted", response = "{ok:true, decision, winning_rules}" }
+window = { atoms = ["A082"], request = "{op:'QUERY_AT', subject, action, resource, valid_from, valid_to, tx_t}; valid_t omitted", response = "{ok:true, segments:[{valid_from, valid_to, decision, winning_rules}, ...]}" }
+mode_error = { atoms = ["A083"], rule = "both valid_t and valid_from/valid_to, or neither, returns INVALID_REQUEST" }
+example = { atoms = ["A084"], rule = "after a retract of [30,60) from an admin fact on [0,100): segments [0,30) ALLOW [p_admin_read], [30,60) DEFAULT_DENY [], [60,100) ALLOW [p_admin_read]" }
+
+[commands.DIFF]
+atoms = ["A085", "A086", "A087", "A088", "A089", "A090"]
+purpose = { atoms = ["A085"], rule = "compares the policy evaluation of (subject, action, resource) between tx1 and tx2" }
+point = { atoms = ["A086"], request = "{op:'DIFF', subject, action, resource, valid_t, tx1, tx2}", response = "{ok:true, changed, before:{decision,winning_rules}, after:{decision,winning_rules}}" }
+window = { atoms = ["A087"], request = "{op:'DIFF', subject, action, resource, valid_from, valid_to, tx1, tx2}", response = "{ok:true, changes:[{valid_from, valid_to, before, after}, ...]}" }
+filter = { atoms = ["A088"], rule = "only sub-intervals where before != after (comparing both decision and winning_rules) are included in changes" }
+coalesce = { atoms = ["A089"], rule = "adjacent sub-intervals with identical (before, after) are coalesced into a single maximal change interval" }
+empty = { atoms = ["A090"], rule = "if nothing changed across [valid_from, valid_to), changes = []" }
+
+[commands.EXPLAIN]
+atoms = ["A091"]
+request = "{op:'EXPLAIN', subject, action, resource, valid_t, tx_t}; always point-in-time"
+response = "{ok:true, decision, winning_rules, proof}"
+
+[proof]
+atoms = ["A092", "A093", "A094", "A095", "A096", "A097", "A098", "A099", "A100", "A101"]
+default_deny = { atoms = ["A092"], shape = "{kind:'default_deny'}" }
+policy_rule = { atoms = ["A093"], shape = "{kind:'policy_rule', rule_id, effect, priority, specificity, bindings, premises, overridden_rules}" }
+rule_id = { atoms = ["A094"], rule = "any rule in winning_rules; when multiple tie, any winning rule is accepted" }
+specificity = { atoms = ["A095"], rule = "2-element array [head_constants, body_literals]" }
+bindings = { atoms = ["A096"], rule = "JSON object mapping every variable appearing in the rule, and no other keys, to its bound constant string; {} if the rule has no variables" }
+premises = { atoms = ["A097"], rule = "array of exactly the same length as rule.body; premises[i] justifies rule.body[i] under bindings" }
+base_fact = { atoms = ["A098"], shape = "{kind:'base_fact', pred, args}" }
+derived_fact = { atoms = ["A099"], shape = "{kind:'derived_fact', pred, args, rule_id, bindings, premises}" }
+negated_fact = { atoms = ["A100"], shape = "{kind:'negated_fact', pred, args}; justifies a negative (neg:true) literal" }
+overridden_rules = { atoms = ["A101"], rule = "ASCII-sorted ids of all active policy rules that also fired for (subject, action, resource) at (valid_t, tx_t) with the opposite effect of decision" }
+
+[invariants]
+atoms = ["A102", "A103", "A104", "A105", "A106", "A107", "A108", "A109", "A110", "A012", "A016", "A017", "A026", "A027", "A028", "A056", "A060"]
+sound_alive = { atoms = ["A102"], rule = "every referenced policy_rule and derived_fact rule is alive at (valid_t, tx_t)" }
+sound_bindings = { atoms = ["A103"], rule = "every bindings map contains the exact set of variables present in that rule and instantiates head to the claimed target/fact" }
+sound_base = { atoms = ["A104"], rule = "every base_fact is active at (valid_t, tx_t)" }
+sound_negated = { atoms = ["A105"], rule = "every negated_fact is NOT derivable (neither base nor derived) at (valid_t, tx_t)" }
+sound_overridden = { atoms = ["A106"], rule = "overridden_rules matches the exact sorted list of firing opposing-effect policy rules" }
+acyclic = { atoms = ["A107"], rule = "no derived_fact (pred, args) appears as an ancestor of itself anywhere in the proof tree" }
+base_over_derived = { atoms = ["A108"], rule = "if a positive premise (pred, args) is directly active as a base fact at (valid_t, tx_t) it MUST be justified as base_fact, NOT derived_fact" }
+depth = { atoms = ["A109"], rule = "depth(base_fact) = 0; depth(negated_fact) = 0; depth(derived_fact) = 1 + max(depth of premises, default 0)" }
+min_depth = { atoms = ["A110"], rule = "every derived_fact node's depth equals the minimum possible derivation depth of its (pred, args) at (valid_t, tx_t); when several rules or bindings reach the minimum, any is accepted" }
+state_unchanged_on_failure = { atoms = ["A016"], rule = "failed commands change no state" }
+read_only_no_tx = { atoms = ["A017"], rule = "QUERY_AT, EXPLAIN, DIFF leave current_tx unchanged" }
+
+[errors]
+atoms = ["A013", "A022", "A035", "A036", "A039", "A042", "A048", "A049", "A055", "A083", "A111", "A112", "A113", "A114", "A115"]
+INVALID_JSON = { atoms = ["A111"], when = "input line is not valid JSON or not a JSON object" }
+UNKNOWN_OP = { atoms = ["A112"], when = "missing or unrecognized 'op' field" }
+INVALID_REQUEST = { atoms = ["A113", "A039", "A042", "A083"], when = "missing/wrong-type field, invalid predicate/variable name, invalid kind/effect, or invalid mode combination (valid_t vs valid_from/valid_to); also REVOKE_RULE with only one of valid_from/valid_to; also a '?'-string that is not a valid variable" }
+INVALID_INTERVAL = { atoms = ["A114", "A013", "A022"], when = "integer valid_to <= valid_from, or negative tx_t / tx1 / tx2" }
+DUPLICATE_RULE_ID = { atoms = ["A115", "A035"], when = "ADD_RULE with a rule id that was already registered (even if revoked)" }
+UNKNOWN_RULE_ID = { atoms = ["A115", "A036"], when = "REVOKE_RULE with a rule id that does not exist" }
+UNSAFE_RULE = { atoms = ["A115", "A048", "A049"], when = "rule violates range-restriction (variable in head or negative literal not bound by any positive literal)" }
+UNSTRATIFIABLE_RULE = { atoms = ["A115", "A055"], when = "ADD_RULE (derive) introduces a dependency cycle containing a negative edge among live derive rules" }
