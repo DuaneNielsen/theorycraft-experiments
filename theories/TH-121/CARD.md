@@ -5,7 +5,7 @@
 - **Reference Citation:** Regression-gated extension of Guo et al. (Purdue), "RepoAudit: An Autonomous LLM-Agent for Repository-Level Code Auditing" (arXiv:2501.18160)
 - **Reference URL:** https://arxiv.org/abs/2501.18160
 - **Relevant Benchmarks:** `frontier-spec-ab`, `ircv3`, `lossy-dna`, `scb-dag_execution`, `scb-file_backup`
-- **Benchmarks Tested (Theorycraft):** `scb-dag_execution` (`TH-121-v0` smoke), `frontier-spec-ab` (`TH-121-v0` smoke); tightened gate re-smoke + Wave 17 pending
+- **Benchmarks Tested (Theorycraft):** `scb-dag_execution` (`N=6`, `NOISE`, eliminated `TH-106` harm), `scb-file_backup` (`N=4`, `NOISE`), `lossy-dna` (`N=4`, `NOISE`), `frontier-spec-ab` (`N=1` `v0` smoke)
 
 ## Hypothesis
 
