@@ -101,3 +101,54 @@ def test_archive_run_rejects_traversal_and_existing_dest(tmp_path: Path) -> None
     dest.mkdir(parents=True)
     with pytest.raises(FileExistsError):
         archive_run("run-004", local_dir, benchmark_id="ircv3", archive_root=archive_root)
+
+
+def test_archive_run_record_patches_evidence_path(tmp_path: Path) -> None:
+    import json
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    seen: dict = {}
+
+    class H(BaseHTTPRequestHandler):
+        def do_PATCH(self):  # noqa: N802
+            n = int(self.headers.get("Content-Length", 0))
+            seen["path"] = self.path
+            seen["body"] = json.loads(self.rfile.read(n))
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(b"{}")
+
+        def log_message(self, *a):  # silence
+            pass
+
+    srv = HTTPServer(("127.0.0.1", 0), H)
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    try:
+        local_dir = tmp_path / "scratch" / "run-002"
+        local_dir.mkdir(parents=True)
+        (local_dir / "score.json").write_text("{}\n", encoding="utf-8")
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(LIB_DIR / "archive_run.py"),
+                "lossy-dna",
+                "run-002",
+                str(local_dir),
+                "--archive-root",
+                str(tmp_path / "archive-disk"),
+                "--record",
+                "--ledger-url",
+                f"http://127.0.0.1:{srv.server_port}",
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    finally:
+        srv.shutdown()
+    dest = proc.stdout.strip()
+    assert seen["path"] == "/api/v1/runs/run-002/evidence"
+    assert seen["body"] == {"evidence_path": dest}

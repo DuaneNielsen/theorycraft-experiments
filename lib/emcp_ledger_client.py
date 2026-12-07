@@ -102,6 +102,7 @@ class LedgerClient:
         reference_citation: str = "",
         relevant_benchmarks: list[str] | None = None,
         overwrite: bool = False,
+        evidence_path: str | None = None,
     ) -> dict[str, Any] | None:
         payload: dict[str, Any] = {
             "theory_id": theory_id,
@@ -168,6 +169,8 @@ class LedgerClient:
         }
         if benchmark_rev:
             payload["benchmark_rev"] = benchmark_rev
+        if evidence_path:
+            payload["evidence_path"] = evidence_path
         return self._req("POST", "/api/v1/runs", payload)
 
     def append_outcomes(
@@ -193,15 +196,24 @@ class LedgerClient:
         tokens: int = 0,
         agent_time_s: float = 0.0,
         failure_reason: str | None = None,
+        evidence_path: str | None = None,
     ) -> dict[str, Any] | None:
+        enc_id = urllib.parse.quote(run_id, safe="")
+        body: dict[str, Any] = {
+            "status": status,
+            "tokens": int(tokens),
+            "agent_time_s": float(agent_time_s),
+            "failure_reason": failure_reason,
+        }
+        if evidence_path:
+            body["evidence_path"] = evidence_path
+        return self._req("PATCH", f"/api/v1/runs/{enc_id}/complete", body)
+
+    def set_evidence_path(self, run_id: str, evidence_path: str) -> dict[str, Any] | None:
+        """Record where the run's raw evidence was archived (see archive_run.py)."""
         enc_id = urllib.parse.quote(run_id, safe="")
         return self._req(
             "PATCH",
-            f"/api/v1/runs/{enc_id}/complete",
-            {
-                "status": status,
-                "tokens": int(tokens),
-                "agent_time_s": float(agent_time_s),
-                "failure_reason": failure_reason,
-            },
+            f"/api/v1/runs/{enc_id}/evidence",
+            {"evidence_path": str(evidence_path)},
         )

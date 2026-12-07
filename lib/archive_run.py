@@ -9,7 +9,9 @@ Moves (or copies with --copy) a scored run's evidence directory from fast local
 scratch (devhost or ledger-host) to:
   /data/archive/research-evidence/<benchmark-id>/<run-id>/
 
-Prints the final archived path on stdout.
+Prints the final archived path on stdout. With --record, also PATCHes the path
+onto the run in the Theorycraft ledger (field: evidence_path; URL from
+--ledger-url, else $EMCP_LEDGER_URL, else http://127.0.0.1:4190; fail-open).
 """
 
 from __future__ import annotations
@@ -98,6 +100,16 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Copy instead of moving (leaves local-dir intact).",
     )
+    parser.add_argument(
+        "--record",
+        action="store_true",
+        help="After archiving, record the path on the run in the Theorycraft ledger (evidence_path).",
+    )
+    parser.add_argument(
+        "--ledger-url",
+        default=None,
+        help="Ledger base URL for --record (default: $EMCP_LEDGER_URL or http://127.0.0.1:4190).",
+    )
     args = parser.parse_args(argv)
     if len(args.positional) == 3:
         if args.benchmark_id is not None:
@@ -120,6 +132,12 @@ def main(argv: list[str] | None = None) -> int:
         copy_only=args.copy,
     )
     print(str(dest))
+    if args.record:
+        from emcp_ledger_client import LedgerClient
+
+        res = LedgerClient(args.ledger_url, fail_open=True).set_evidence_path(args.run_id, str(dest))
+        if res is None:
+            print(f"warning: could not record evidence_path for {args.run_id} in the ledger", file=sys.stderr)
     return 0
 
 
