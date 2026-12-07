@@ -1,0 +1,7 @@
+(set-logic QF_AUFLIA)
+(declare-const a (Array Int Int))
+(declare-const i Int) (declare-const j Int) (declare-const v Int)
+(assert (distinct i j))
+(assert (distinct (select (store a i v) j) (select a j)))
+(check-sat)
+(exit)

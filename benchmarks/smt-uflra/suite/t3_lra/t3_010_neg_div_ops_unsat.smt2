@@ -1,0 +1,6 @@
+(set-logic QF_UFLRA)
+(declare-const x Real) (declare-const y Real)
+(assert (= (- 10 3 2) x))
+(assert (distinct x 5))
+(check-sat)
+(exit)

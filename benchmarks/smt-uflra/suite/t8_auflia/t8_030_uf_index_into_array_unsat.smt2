@@ -1,0 +1,8 @@
+(set-logic QF_AUFLIA)
+(declare-const a (Array Int Int))
+(declare-const x Int) (declare-const y Int)
+(declare-fun idx (Int) Int)
+(assert (<= x y)) (assert (<= y x))
+(assert (distinct (select (store a (idx x) 7) (idx y)) 7))
+(check-sat)
+(exit)

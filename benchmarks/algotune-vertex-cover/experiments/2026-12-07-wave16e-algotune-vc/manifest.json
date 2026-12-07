@@ -1,0 +1,25 @@
+{
+  "wave": "wave16",
+  "benchmark_id": "algotune-vertex-cover",
+  "model": "gemini-4-hydrogen-medium",
+  "arms": [
+    "TH-065",
+    "TH-097",
+    "TH-116"
+  ],
+  "runner": "run_w16e_algotune_vc.py",
+  "theorycraft_run_ids": [
+    "w16e-th-065-algotune-vertex-cover-s1",
+    "w16e-th-065-algotune-vertex-cover-s2",
+    "w16e-th-065-algotune-vertex-cover-s3",
+    "w16e-th-065-algotune-vertex-cover-s4",
+    "w16e-th-097-algotune-vertex-cover-s1",
+    "w16e-th-097-algotune-vertex-cover-s2",
+    "w16e-th-097-algotune-vertex-cover-s3",
+    "w16e-th-097-algotune-vertex-cover-s4",
+    "w16e-th-116-algotune-vertex-cover-s1",
+    "w16e-th-116-algotune-vertex-cover-s2",
+    "w16e-th-116-algotune-vertex-cover-s3",
+    "w16e-th-116-algotune-vertex-cover-s4"
+  ]
+}

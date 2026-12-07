@@ -1,0 +1,10 @@
+(set-logic QF_UFLIA)
+(declare-const x Int) (declare-const y Int)
+(declare-fun f (Int) Int)
+; x>=0, y>=0, x+y=1 => (x=0,y=1) or (x=1,y=0) => either x=0 or y=0!
+(assert (>= x 0)) (assert (>= y 0))
+(assert (= (+ x y) 1))
+(assert (distinct (f x) (f 0)))
+(assert (distinct (f y) (f 0)))
+(check-sat)
+(exit)

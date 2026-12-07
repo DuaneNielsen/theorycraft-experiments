@@ -1,0 +1,7 @@
+(set-logic QF_UFLRA)
+(declare-const x Real) (declare-const y Real)
+(assert (= (+ (* 999999999999999999 x) y) 1))
+(assert (= (+ (* 1000000000000000000 x) y) 2))
+(check-sat)
+(get-model)
+(exit)

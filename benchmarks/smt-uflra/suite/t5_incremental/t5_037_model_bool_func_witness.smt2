@@ -1,0 +1,8 @@
+(set-logic QF_UFLRA)
+(declare-fun h (Bool Bool) Real)
+(assert (= (h true false) (/ 1 2)))
+(assert (= (h false true) (- (/ 3 4))))
+(assert (< (h true true) (h false false)))
+(check-sat)
+(get-model)
+(exit)

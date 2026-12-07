@@ -1,0 +1,30 @@
+{
+  "wave": "wave16",
+  "benchmark_id": "ircv3",
+  "model": "gemini-4-hydrogen-medium",
+  "arms": [
+    "TH-057",
+    "TH-065",
+    "TH-116",
+    "TH-119"
+  ],
+  "runner": "run_w16b_ircv3.py",
+  "theorycraft_run_ids": [
+    "ircv3-w16b-th-057-h2m-s1",
+    "ircv3-w16b-th-057-h2m-s2",
+    "ircv3-w16b-th-057-h2m-s3",
+    "ircv3-w16b-th-057-h2m-s4",
+    "ircv3-w16b-th-065-h2m-s1",
+    "ircv3-w16b-th-065-h2m-s2",
+    "ircv3-w16b-th-065-h2m-s3",
+    "ircv3-w16b-th-065-h2m-s4",
+    "ircv3-w16b-th-116-h2m-s1",
+    "ircv3-w16b-th-116-h2m-s2",
+    "ircv3-w16b-th-116-h2m-s3",
+    "ircv3-w16b-th-116-h2m-s4",
+    "ircv3-w16b-th-119-h2m-s1",
+    "ircv3-w16b-th-119-h2m-s2",
+    "ircv3-w16b-th-119-h2m-s3",
+    "ircv3-w16b-th-119-h2m-s4"
+  ]
+}

@@ -1,0 +1,6 @@
+(set-logic QF_UFLRA)
+(declare-const x Real)
+(assert (>= x (/ 100000000000000000001 100000000000000000000)))
+(assert (<= x 1))
+(check-sat)
+(exit)

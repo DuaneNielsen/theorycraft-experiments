@@ -1,0 +1,3156 @@
+{
+  "built_at": "2026-12-07T01:05:02Z",
+  "by_arxiv": {
+    "2402.03300": {
+      "arxiv_id": "2402.03300",
+      "openalex_id": "W4391631327",
+      "doi": "10.48550/arxiv.2402.03300",
+      "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+      "year": 2024,
+      "authors": [
+        "Zhihong Shao",
+        "Peiyi Wang",
+        "Qihao Zhu",
+        "Runxin Xu",
+        "Junxiao Song",
+        "Xiao Bi",
+        "Haowei Zhang",
+        "Mingchuan Zhang",
+        "Y. K. Li",
+        "Y. Wu",
+        "Daya Guo"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2503.20783": {
+      "arxiv_id": "2503.20783",
+      "openalex_id": "W4409049124",
+      "doi": "10.48550/arxiv.2503.20783",
+      "title": "Understanding R1-Zero-Like Training: A Critical Perspective",
+      "year": 2025,
+      "authors": [
+        "Zichen Liu",
+        "Changyu Chen",
+        "Wenjun Li",
+        "Penghui Qi",
+        "Tianyu Pang",
+        "Chao Du",
+        "Wee Sun Lee",
+        "Min Lin"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2505.15201": {
+      "arxiv_id": "2505.15201",
+      "openalex_id": "W4415328612",
+      "doi": "10.52202/085713-5096",
+      "title": "Pass@K Policy Optimization: Solving Harder Reinforcement Learning Problems",
+      "year": 2025,
+      "authors": [
+        "Christian Walder",
+        "Deep Karkhanis"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2610.37041": {
+      "arxiv_id": "2610.37041",
+      "openalex_id": "W7224102728",
+      "doi": "10.48550/arxiv.2610.37041",
+      "title": "Guided-RLVR: Guided Exploration in Reinforcement Learning with Verifiable Rewards",
+      "year": 2026,
+      "authors": [
+        "Bo Yang",
+        "Zishuai Zhang",
+        "Weihua Li",
+        "Qinnan Zhang",
+        "Sijia Wen",
+        "Hainan Zhang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2610.29281": {
+      "arxiv_id": "2610.29281",
+      "openalex_id": "W7223236452",
+      "doi": "10.48550/arxiv.2610.29281",
+      "title": "Flat-RLVR: Sharpness-Aware Reinforcement Learning with Verifiable Rewards for Reasoning Capacity in LLMs",
+      "year": 2026,
+      "authors": [
+        "Yeonbum Kim",
+        "Hyun Kyu Lee",
+        "Sung Whan Yoon"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2504.13837": {
+      "arxiv_id": "2504.13837",
+      "openalex_id": "W7196963086",
+      "doi": "10.52202/085713-1933",
+      "title": "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?",
+      "year": 2025,
+      "authors": [
+        "Yang Yue",
+        "Zhiqi Chen",
+        "Rui Lu",
+        "Andrew Zhao",
+        "Zhaokai Wang",
+        "Yang Yue",
+        "Shiji Song",
+        "Gao Huang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2510.02230": {
+      "arxiv_id": "2510.02230",
+      "openalex_id": "W4414927448",
+      "doi": "10.48550/arxiv.2510.02230",
+      "title": "The Reasoning Boundary Paradox: How Reinforcement Learning Constrains Language Models",
+      "year": 2025,
+      "authors": [
+        "Phuc Minh Nguyen",
+        "Chinh D. La",
+        "Duy M. H. Nguyen",
+        "Nitesh V. Chawla",
+        "Binh T. Nguyen",
+        "Khoa D. Doan"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2503.14476": {
+      "arxiv_id": "2503.14476",
+      "openalex_id": "W7196953391",
+      "doi": "10.52202/085713-3775",
+      "title": "DAPO: An Open-Source LLM Reinforcement Learning System at Scale",
+      "year": 2025,
+      "authors": [
+        "Qiying Yu",
+        "Zheng Zhang",
+        "Ruofei Zhu",
+        "Yufeng Yuan",
+        "Xiaochen Zuo",
+        "Yu Yue",
+        "Weinan Dai",
+        "Tiantian Fan",
+        "Gaohong Liu",
+        "Lingjun Liu",
+        "Xin Liu",
+        "Haibin Lin",
+        "Zhiqi Lin",
+        "Bole Ma",
+        "Guangming Sheng",
+        "Yuxuan Tong",
+        "Chi Zhang",
+        "Mofan Zhang",
+        "Wang Zhang",
+        "Hang Zhu",
+        "Jinhua Zhu",
+        "Jiaze Chen",
+        "Jiangjie Chen",
+        "Chengyi Wang",
+        "Hongli Yu",
+        "Yuxuan Song",
+        "Xiangpeng Wei",
+        "Hao Zhou",
+        "Jingjing Liu",
+        "Wei-Ying Ma",
+        "Ya-Qin Zhang",
+        "Lin Yan",
+        "Mu Qiao",
+        "Yonghui Wu",
+        "Mingxuan Wang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2507.12931": {
+      "arxiv_id": "2507.12931",
+      "openalex_id": "W4416280584",
+      "doi": "10.48550/arxiv.2507.12931",
+      "title": "Improving DAPO from a Mixed-Policy Perspective",
+      "year": 2025,
+      "authors": [
+        "Hongze Tan",
+        "Yuchen Li"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2605.17570": {
+      "arxiv_id": "2605.17570",
+      "openalex_id": "W7161682721",
+      "doi": "10.48550/arxiv.2605.17570",
+      "title": "How Off-Policy Can GRPO Be? Mu-GRPO for Efficient LLM Reinforcement Learning",
+      "year": 2026,
+      "authors": [
+        "Minghao Tian",
+        "Yunfei Xie",
+        "Chen Wei"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2609.33662": {
+      "arxiv_id": "2609.33662",
+      "openalex_id": "W7214708266",
+      "doi": "10.48550/arxiv.2609.33662",
+      "title": "Audit-First VAPO: Risk-Certified Selective Updates under Imperfect Verification",
+      "year": 2026,
+      "authors": [
+        "Miaobo Hu",
+        "Shuhao Hu",
+        "Xiaobo Guo",
+        "Xin Wang",
+        "Bokun Wang",
+        "Rui Chen",
+        "Daren Zha"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2509.24203": {
+      "arxiv_id": "2509.24203",
+      "openalex_id": null,
+      "doi": "10.48550/arxiv.2509.24203",
+      "title": "Group-Relative REINFORCE Is Secretly an Off-Policy Algorithm: Demystifying Some Myths About GRPO and Its Friends",
+      "year": 2025,
+      "authors": [
+        "Chaorui Yao",
+        "Yanxi Chen",
+        "Yuchang Sun",
+        "Yushuo Chen",
+        "Wenhao Zhang",
+        "Xuchen Pan",
+        "Yaliang Li",
+        "Bolin Ding"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv"
+      ]
+    },
+    "2607.01083": {
+      "arxiv_id": "2607.01083",
+      "openalex_id": "W7167054864",
+      "doi": "10.48550/arxiv.2607.01083",
+      "title": "Scaling Laws for Collapse in Asynchronous GRPO",
+      "year": 2026,
+      "authors": [
+        "Jingwei Song",
+        "Haofeng Xu",
+        "Jie Xiao",
+        "Chengke Bao",
+        "Jingwei Shi",
+        "Pengbin Feng",
+        "Yuhang Han",
+        "Weixun Wang",
+        "Eric Yang",
+        "Tianyu Shi"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2607.00152": {
+      "arxiv_id": "2607.00152",
+      "openalex_id": "W7167092804",
+      "doi": "10.48550/arxiv.2607.00152",
+      "title": "GRPO, Dr. GRPO, and DAPO Are Three Operations on One Number: The Group-Standard-Deviation Identity",
+      "year": 2026,
+      "authors": [
+        "Yong Yi Bay",
+        "Kathleen A. Yearick"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2305.20050": {
+      "arxiv_id": "2305.20050",
+      "openalex_id": "W4379089709",
+      "doi": "10.48550/arxiv.2305.20050",
+      "title": "Let's Verify Step by Step",
+      "year": 2023,
+      "authors": [
+        "Hunter Lightman",
+        "Vineet Kosaraju",
+        "Yura Burda",
+        "Harri Edwards",
+        "Bowen Baker",
+        "Teddy Lee",
+        "Jan Leike",
+        "John Schulman",
+        "Ilya Sutskever",
+        "Karl Cobbe"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2412.06559": {
+      "arxiv_id": "2412.06559",
+      "openalex_id": "W4412886965",
+      "doi": "10.18653/v1/2025.acl-long.50",
+      "title": "ProcessBench: Identifying Process Errors in Mathematical Reasoning",
+      "year": 2024,
+      "authors": [
+        "Chujie Zheng",
+        "Zhenru Zhang",
+        "Beichen Zhang",
+        "Runji Lin",
+        "Keming Lu",
+        "Bowen Yu",
+        "Dayiheng Liu",
+        "Jingren Zhou",
+        "Junyang Lin"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2503.21295": {
+      "arxiv_id": "2503.21295",
+      "openalex_id": "W4416036437",
+      "doi": "10.18653/v1/2025.emnlp-main.679",
+      "title": "R-PRM: Reasoning-Driven Process Reward Modeling",
+      "year": 2025,
+      "authors": [
+        "Shuaijie She",
+        "Junxiao Liu",
+        "Yifeng Liu",
+        "Jiajun Chen",
+        "Xin Huang",
+        "Shujian Huang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2505.02387": {
+      "arxiv_id": "2505.02387",
+      "openalex_id": "W4417299315",
+      "doi": "10.48550/arxiv.2505.02387",
+      "title": "RM-R1: Reward Modeling as Reasoning",
+      "year": 2025,
+      "authors": [
+        "Xiusi Chen",
+        "Gaotang Li",
+        "Ziqi Wang",
+        "Bowen Jin",
+        "Cheng Qian",
+        "Yu Wang",
+        "Hongru Wang",
+        "Yu Zhang",
+        "Denghui Zhang",
+        "Tong Zhang",
+        "Hanghang Tong",
+        "Heng Ji"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2506.18896": {
+      "arxiv_id": "2506.18896",
+      "openalex_id": "W7197034240",
+      "doi": "10.52202/085713-0901",
+      "title": "ReasonFlux-PRM: Trajectory-Aware PRMs for Long Chain-of-Thought Reasoning in LLMs",
+      "year": 2025,
+      "authors": [
+        "Jiaru Zou",
+        "Ling Yang",
+        "Jingwen Gu",
+        "Jiahao Qiu",
+        "Ke Shen",
+        "Jingrui He",
+        "Mengdi Wang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2410.01729": {
+      "arxiv_id": "2410.01729",
+      "openalex_id": "W4403852064",
+      "doi": "10.48550/arxiv.2410.01729",
+      "title": "Evaluating Robustness of Reward Models for Mathematical Reasoning",
+      "year": 2024,
+      "authors": [
+        "Sunghwan Kim",
+        "Dongjin Kang",
+        "Taeyoon Kwon",
+        "Hyungjoo Chae",
+        "Jungsoo Won",
+        "Dongha Lee",
+        "Jinyoung Yeo"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2505.18065": {
+      "arxiv_id": "2505.18065",
+      "openalex_id": null,
+      "doi": "10.48550/arxiv.2505.18065",
+      "title": "Reward Model Generalization for Compute-Aware Test-Time Reasoning",
+      "year": 2025,
+      "authors": [
+        "Zeen Song",
+        "Wenwen Qiang",
+        "Siyu Zhao",
+        "Changwen Zheng",
+        "Gang Hua"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv"
+      ]
+    },
+    "2402.19446": {
+      "arxiv_id": "2402.19446",
+      "openalex_id": "W4401103013",
+      "doi": "10.48550/arxiv.2402.19446",
+      "title": "ArCHer: Training Language Model Agents via Hierarchical Multi-Turn RL",
+      "year": 2024,
+      "authors": [
+        "Yifei Zhou",
+        "Andrea Zanette",
+        "Jiayi Pan",
+        "Sergey Levine",
+        "Aviral Kumar"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2503.09516": {
+      "arxiv_id": "2503.09516",
+      "openalex_id": "W4417422257",
+      "doi": "10.48550/arxiv.2503.09516",
+      "title": "Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning",
+      "year": 2025,
+      "authors": [
+        "Bowen Jin",
+        "Hansi Zeng",
+        "Zhenrui Yue",
+        "Jinsung Yoon",
+        "Sercan Arik",
+        "Dong Wang",
+        "Hamed Zamani",
+        "Jiawei Han"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2504.20073": {
+      "arxiv_id": "2504.20073",
+      "openalex_id": "W4417167303",
+      "doi": "10.48550/arxiv.2504.20073",
+      "title": "RAGEN: Understanding Self-Evolution in LLM Agents via Multi-Turn Reinforcement Learning",
+      "year": 2025,
+      "authors": [
+        "Zihan Wang",
+        "Kangrui Wang",
+        "Qineng Wang",
+        "Pingyue Zhang",
+        "Linjie Li",
+        "Zhengyuan Yang",
+        "Xing Jin",
+        "Kefan Yu",
+        "Minh Nhat Nguyen",
+        "Licheng Liu",
+        "Eli Gottlieb",
+        "Yiping Lu",
+        "Kyunghyun Cho",
+        "Jiajun Wu",
+        "Li Fei-Fei",
+        "Lijuan Wang",
+        "Yejin Choi",
+        "Manling Li"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2508.10548": {
+      "arxiv_id": "2508.10548",
+      "openalex_id": null,
+      "doi": "10.48550/arxiv.2508.10548",
+      "title": "Stabilizing Long-term Multi-turn Reinforcement Learning with Gated Rewards",
+      "year": 2025,
+      "authors": [
+        "Zetian Sun",
+        "Dongfang Li",
+        "Zhuoen Chen",
+        "Yuhuai Qin",
+        "Baotian Hu"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv"
+      ]
+    },
+    "2607.15610": {
+      "arxiv_id": "2607.15610",
+      "openalex_id": "W7169806788",
+      "doi": "10.48550/arxiv.2607.15610",
+      "title": "Process Reward Informed Tree Rollout for Effective Multi-Turn RL",
+      "year": 2026,
+      "authors": [
+        "Xintong Li",
+        "Sha Li",
+        "Yuwei Zhang",
+        "Changlong Yu",
+        "Rongmei Lin",
+        "Hongye Jin",
+        "Shuyi Guan",
+        "Xin Liu",
+        "Linwei Li",
+        "Qingyu Yin",
+        "Jingbo Shang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2510.01132": {
+      "arxiv_id": "2510.01132",
+      "openalex_id": "W4414810684",
+      "doi": "10.48550/arxiv.2510.01132",
+      "title": "A Practitioner's Guide to Multi-turn Agentic Reinforcement Learning",
+      "year": 2025,
+      "authors": [
+        "Ruiyi Wang",
+        "Prithviraj Ammanabrolu"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2508.19201": {
+      "arxiv_id": "2508.19201",
+      "openalex_id": null,
+      "doi": "10.48550/arxiv.2508.19201",
+      "title": "Understanding Tool-Integrated Reasoning",
+      "year": 2025,
+      "authors": [
+        "Heng Lin",
+        "Zhongwen Xu"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv"
+      ]
+    },
+    "2505.22617": {
+      "arxiv_id": "2505.22617",
+      "openalex_id": "W4416048648",
+      "doi": "10.48550/arxiv.2505.22617",
+      "title": "The Entropy Mechanism of Reinforcement Learning for Reasoning Language Models",
+      "year": 2025,
+      "authors": [
+        "Ganqu Cui",
+        "Yuchen Zhang",
+        "Jiacheng Chen",
+        "Lifan Yuan",
+        "Zhi Wang",
+        "Yuxin Zuo",
+        "Haozhan Li",
+        "Yuchen Fan",
+        "Huayu Chen",
+        "Weize Chen",
+        "Zhiyuan Liu",
+        "Hao Peng",
+        "Lei Bai",
+        "Wanli Ouyang",
+        "Yu Cheng",
+        "Bowen Zhou",
+        "Ning Ding"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2506.10947": {
+      "arxiv_id": "2506.10947",
+      "openalex_id": "W4417357116",
+      "doi": "10.48550/arxiv.2506.10947",
+      "title": "Spurious Rewards: Rethinking Training Signals in RLVR",
+      "year": 2025,
+      "authors": [
+        "Rulin Shao",
+        "Shuyue Stella Li",
+        "Rui Xin",
+        "Scott Geng",
+        "Yiping Wang",
+        "Sewoong Oh",
+        "Simon Shaolei Du",
+        "Nathan Lambert",
+        "Sewon Min",
+        "Ranjay Krishna",
+        "Yulia Tsvetkov",
+        "Hannaneh Hajishirzi",
+        "Pang Wei Koh",
+        "Luke Zettlemoyer"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2602.01705": {
+      "arxiv_id": "2602.01705",
+      "openalex_id": "W7127456130",
+      "doi": "10.48550/arxiv.2602.01705",
+      "title": "LaDi-RL: Latent Diffusion Reasoning Prevents Entropy Collapse in Reinforcement Learning",
+      "year": 2026,
+      "authors": [
+        "Haoqiang Kang",
+        "Yizhe Zhang",
+        "Nikki Lijing Kuang",
+        "Yi-An Ma",
+        "Lianhui Qin"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2608.11669": {
+      "arxiv_id": "2608.11669",
+      "openalex_id": "W7202353701",
+      "doi": "10.48550/arxiv.2608.11669",
+      "title": "Rubric Dropout: A Simple Way to Mitigate Reward Hacking in Rubric-Based RL",
+      "year": 2026,
+      "authors": [
+        "Minglai Yang",
+        "Xinyu Guo",
+        "Zhengliang Shi",
+        "Utkarsh Tyagi",
+        "Mian Zhang",
+        "Razvan Dumitru",
+        "Sunjie Hou",
+        "Yunzhong He",
+        "Daniel Yue Zhang",
+        "Dan Roth",
+        "Ying Liu"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2610.35716": {
+      "arxiv_id": "2610.35716",
+      "openalex_id": "W7223818543",
+      "doi": "10.48550/arxiv.2610.35716",
+      "title": "Audit Where Hacks Pay: Budgeted Strong-Verifier Audits Against Reward Hacking in GRPO",
+      "year": 2026,
+      "authors": [
+        "Shurun Li",
+        "Michael Hua Wang",
+        "Haibo Zeng",
+        "Long Wang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2506.19248": {
+      "arxiv_id": "2506.19248",
+      "openalex_id": "W4414683736",
+      "doi": "10.52202/085713-2064",
+      "title": "Inference-Time Reward Hacking in Large Language Models",
+      "year": 2025,
+      "authors": [
+        "Hadi Khalaf",
+        "Claudio Mayrink Verdun",
+        "Alex Oesterling",
+        "Himabindu Lakkaraju",
+        "Flavio du Pin Calmon"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2601.11061": {
+      "arxiv_id": "2601.11061",
+      "openalex_id": "W7124716614",
+      "doi": "10.48550/arxiv.2601.11061",
+      "title": "Spurious Rewards Paradox: Mechanistically Understanding How RLVR Activates Memorization Shortcuts in LLMs",
+      "year": 2026,
+      "authors": [
+        "Lecheng Yan",
+        "Ruizhe Li",
+        "Guanhua Chen",
+        "Qing Li",
+        "Jiahui Geng",
+        "Wenxi Li",
+        "Longyue Wang",
+        "Chenyang Lyu"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2505.03335": {
+      "arxiv_id": "2505.03335",
+      "openalex_id": "W4416010183",
+      "doi": "10.52202/085713-3534",
+      "title": "Absolute Zero: Reinforced Self-play Reasoning with Zero Data",
+      "year": 2025,
+      "authors": [
+        "Andrew Zhao",
+        "Yiran Wu",
+        "Yang Yue",
+        "Tong Wu",
+        "Quentin Xu",
+        "Yang Yue",
+        "Matthieu Lin",
+        "Shenzhi Wang",
+        "Qingyun Wu",
+        "Zilong Zheng",
+        "Gao Huang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2506.24119": {
+      "arxiv_id": "2506.24119",
+      "openalex_id": "W4416261883",
+      "doi": "10.48550/arxiv.2506.24119",
+      "title": "SPIRAL: Self-Play on Zero-Sum Games Incentivizes Reasoning via Multi-Agent Multi-Turn Reinforcement Learning",
+      "year": 2025,
+      "authors": [
+        "Bo Liu",
+        "Leon Guertler",
+        "Simon Yu",
+        "Zichen Liu",
+        "Penghui Qi",
+        "Daniel Balcells",
+        "Mickel Liu",
+        "Cheston Tan",
+        "Weiyan Shi",
+        "Min Lin",
+        "Wee Sun Lee",
+        "Natasha Jaques"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2508.05004": {
+      "arxiv_id": "2508.05004",
+      "openalex_id": null,
+      "doi": "10.48550/arxiv.2508.05004",
+      "title": "R-Zero: Self-Evolving Reasoning LLM from Zero Data",
+      "year": 2025,
+      "authors": [
+        "Chengsong Huang",
+        "Wenhao Yu",
+        "Xiaoyang Wang",
+        "Hongming Zhang",
+        "Zongxia Li",
+        "Ruosen Li",
+        "Jiaxin Huang",
+        "Haitao Mi",
+        "Dong Yu"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv"
+      ]
+    },
+    "2511.16043": {
+      "arxiv_id": "2511.16043",
+      "openalex_id": "W4416550284",
+      "doi": "10.48550/arxiv.2511.16043",
+      "title": "Agent0: Unleashing Self-Evolving Agents from Zero Data via Tool-Integrated Reasoning",
+      "year": 2025,
+      "authors": [
+        "Peng Xia",
+        "Kaide Zeng",
+        "Jiaqi Liu",
+        "Can Qin",
+        "Fang Wu",
+        "Yiyang Zhou",
+        "Caiming Xiong",
+        "Huaxiu Yao"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2605.22074": {
+      "arxiv_id": "2605.22074",
+      "openalex_id": "W7162095020",
+      "doi": "10.48550/arxiv.2605.22074",
+      "title": "From Reasoning Chains to Verifiable Subproblems: Curriculum Reinforcement Learning Enables Credit Assignment for LLM Reasoning",
+      "year": 2026,
+      "authors": [
+        "Xitai Jiang",
+        "Zihan Tang",
+        "Wenze Lin",
+        "Yang Yue",
+        "Shenzhi Wang",
+        "Gao Huang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2603.13309": {
+      "arxiv_id": "2603.13309",
+      "openalex_id": "W7137950653",
+      "doi": "10.48550/arxiv.2603.13309",
+      "title": "Preventing Curriculum Collapse in Self-Evolving Reasoning Systems",
+      "year": 2026,
+      "authors": [
+        "Vaibhav Mishra"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2408.03314": {
+      "arxiv_id": "2408.03314",
+      "openalex_id": "W4406492615",
+      "doi": "10.48550/arxiv.2408.03314",
+      "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+      "year": 2024,
+      "authors": [
+        "Charlie Snell",
+        "Jaehoon Lee",
+        "Kelvin Xu",
+        "Aviral Kumar"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2501.19393": {
+      "arxiv_id": "2501.19393",
+      "openalex_id": "W4416036482",
+      "doi": "10.18653/v1/2025.emnlp-main.1025",
+      "title": "s1: Simple test-time scaling",
+      "year": 2025,
+      "authors": [
+        "Niklas Muennighoff",
+        "Zitong Yang",
+        "Weijia Shi",
+        "Xiang Lisa Li",
+        "Li Fei-Fei",
+        "Hannaneh Hajishirzi",
+        "Luke Zettlemoyer",
+        "Percy Liang",
+        "Emmanuel Candès",
+        "Tatsunori Hashimoto"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2506.13585": {
+      "arxiv_id": "2506.13585",
+      "openalex_id": "W4415109214",
+      "doi": "10.48550/arxiv.2506.13585",
+      "title": "MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention",
+      "year": 2025,
+      "authors": [
+        "MiniMax",
+        ":",
+        "Aili Chen",
+        "Aonian Li",
+        "Bangwei Gong",
+        "Binyang Jiang",
+        "Bo Fei",
+        "Bo Yang",
+        "Boji Shan",
+        "Changqing Yu",
+        "Chao Wang",
+        "Cheng Zhu",
+        "Chengjun Xiao",
+        "Chengyu Du",
+        "Chi Zhang",
+        "Chu Qiao",
+        "Chunhao Zhang",
+        "Chunhui Du",
+        "Congchao Guo",
+        "Da Chen",
+        "Deming Ding",
+        "Dianjun Sun",
+        "Dong Li",
+        "Enwei Jiao",
+        "Haigang Zhou",
+        "Haimo Zhang",
+        "Han Ding",
+        "Haohai Sun",
+        "Haoyu Feng",
+        "Huaiguang Cai",
+        "Haichao Zhu",
+        "Jian Sun",
+        "Jiaqi Zhuang",
+        "Jiaren Cai",
+        "Jiayuan Song",
+        "Jin Zhu",
+        "Jingyang Li",
+        "Jinhao Tian",
+        "Jinli Liu",
+        "Junhao Xu",
+        "Junjie Yan",
+        "Junteng Liu",
+        "Junxian He",
+        "Kaiyi Feng",
+        "Ke Yang",
+        "Kecheng Xiao",
+        "Le Han",
+        "Leyang Wang",
+        "Lianfei Yu",
+        "Liheng Feng",
+        "Lin Li",
+        "Lin Zheng",
+        "Linge Du",
+        "Lingyu Yang",
+        "Lunbin Zeng",
+        "Minghui Yu",
+        "Mingliang Tao",
+        "Mingyuan Chi",
+        "Mozhi Zhang",
+        "Mujie Lin",
+        "Nan Hu",
+        "Nongyu Di",
+        "Peng Gao",
+        "Pengfei Li",
+        "Pengyu Zhao",
+        "Qibing Ren",
+        "Qidi Xu",
+        "Qile Li",
+        "Qin Wang",
+        "Rong Tian",
+        "Ruitao Leng",
+        "Shaoxiang Chen",
+        "Shaoyu Chen",
+        "Shengmin Shi",
+        "Shitong Weng",
+        "Shuchang Guan",
+        "Shuqi Yu",
+        "Sichen Li",
+        "Songquan Zhu",
+        "Tengfei Li",
+        "Tianchi Cai",
+        "Tianrun Liang",
+        "Weiyu Cheng",
+        "Weize Kong",
+        "Wenkai Li",
+        "Xiancai Chen",
+        "Xiangjun Song",
+        "Xiao Luo",
+        "Xiao Su",
+        "Xiaobo Li",
+        "Xiaodong Han",
+        "Xinzhu Hou",
+        "Xuan Lu",
+        "Xun Zou",
+        "Xuyang Shen",
+        "Yan Gong",
+        "Yan Ma",
+        "Yang Wang",
+        "Yiqi Shi",
+        "Yiran Zhong",
+        "Yonghong Duan",
+        "Yongxiang Fu",
+        "Yongyi Hu",
+        "Yu Gao",
+        "Yuanxiang Fan",
+        "Yufeng Yang",
+        "Yuhao Li",
+        "Yulin Hu",
+        "Yunan Huang",
+        "Yunji Li",
+        "Yunzhi Xu",
+        "Yuxin Mao",
+        "Yuxuan Shi",
+        "Yuze Wenren",
+        "Zehan Li",
+        "Zelin Li",
+        "Zhanxu Tian",
+        "Zhengmao Zhu",
+        "Zhenhua Fan",
+        "Zhenzhen Wu",
+        "Zhichao Xu",
+        "Zhihang Yu",
+        "Zhiheng Lyu",
+        "Zhuo Jiang",
+        "Zibo Gao",
+        "Zijia Wu",
+        "Zijian Song",
+        "Zijun Sun"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2506.22376": {
+      "arxiv_id": "2506.22376",
+      "openalex_id": "W7139093401",
+      "doi": "10.1609/aaai.v40i40.40661",
+      "title": "OptScale: Probabilistic Optimality for Inference-time Scaling",
+      "year": 2025,
+      "authors": [
+        "Youkang Wang",
+        "Jian Wang",
+        "Rubing Chen",
+        "Xiao-Yong Wei"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2604.16529": {
+      "arxiv_id": "2604.16529",
+      "openalex_id": "W7155052653",
+      "doi": "10.48550/arxiv.2604.16529",
+      "title": "Scaling Test-Time Compute for Agentic Coding",
+      "year": 2026,
+      "authors": [
+        "Joongwon Kim",
+        "Wannan Yang",
+        "Kelvin Niu",
+        "Hongming Zhang",
+        "Yun Zhu",
+        "Eryk Helenowski",
+        "Ruan Silva",
+        "Zhengxing Chen",
+        "Srinivasan Iyer",
+        "Manzil Zaheer",
+        "Daniel Fried",
+        "Hannaneh Hajishirzi",
+        "Sanjeev Arora",
+        "Gabriel Synnaeve",
+        "Ruslan Salakhutdinov",
+        "Anirudh Goyal"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2502.12118": {
+      "arxiv_id": "2502.12118",
+      "openalex_id": "W4407759093",
+      "doi": "10.48550/arxiv.2502.12118",
+      "title": "Scaling Test-Time Compute Without Verification or RL is Suboptimal",
+      "year": 2025,
+      "authors": [
+        "Amrith Setlur",
+        "Nived Rajaraman",
+        "Sergey Levine",
+        "Aviral Kumar"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2507.14417": {
+      "arxiv_id": "2507.14417",
+      "openalex_id": "W4417429064",
+      "doi": "10.48550/arxiv.2507.14417",
+      "title": "Inverse Scaling in Test-Time Compute",
+      "year": 2025,
+      "authors": [
+        "Aryo Pradipta Gema",
+        "Alexander Hägele",
+        "Runjin Chen",
+        "Andy Arditi",
+        "Jacob Goldman-Wetzler",
+        "Kit Fraser-Taliente",
+        "Henry Sleight",
+        "Linda Petrini",
+        "Julian Michael",
+        "Beatrice Alex",
+        "Pasquale Minervini",
+        "Yanda Chen",
+        "Joe Benton",
+        "Ethan Perez"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2412.21187": {
+      "arxiv_id": "2412.21187",
+      "openalex_id": "W4405957960",
+      "doi": "10.48550/arxiv.2412.21187",
+      "title": "Do NOT Think That Much for 2+3=? On the Overthinking of o1-Like LLMs",
+      "year": 2024,
+      "authors": [
+        "Xingyu Chen",
+        "Jiahao Xu",
+        "Tian Liang",
+        "Zhiwei He",
+        "Jianhui Pang",
+        "Dian Yu",
+        "Linfeng Song",
+        "Qiuzhi Liu",
+        "Mengfei Zhou",
+        "Zhuosheng Zhang",
+        "Rui Wang",
+        "Zhaopeng Tu",
+        "Haitao Mi",
+        "Dong Yu"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2501.18585": {
+      "arxiv_id": "2501.18585",
+      "openalex_id": "W4407012610",
+      "doi": "10.48550/arxiv.2501.18585",
+      "title": "Thoughts Are All Over the Place: On the Underthinking of o1-Like LLMs",
+      "year": 2025,
+      "authors": [
+        "Yue Wang",
+        "Qiuzhi Liu",
+        "Jiahao Xu",
+        "Tian Liang",
+        "Xingyu Chen",
+        "Zhiwei He",
+        "Linfeng Song",
+        "Dian Yu",
+        "Juntao Li",
+        "Zhuosheng Zhang",
+        "Rui Wang",
+        "Zhaopeng Tu",
+        "Haitao Mi",
+        "Dong Yu"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2504.05185": {
+      "arxiv_id": "2504.05185",
+      "openalex_id": "W4416663051",
+      "doi": "10.48550/arxiv.2504.05185",
+      "title": "Concise Reasoning via Reinforcement Learning",
+      "year": 2025,
+      "authors": [
+        "Mehdi Fatemi",
+        "Banafsheh Rafiee",
+        "Mingjie Tang",
+        "Kartik Talamadupula"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2508.09726": {
+      "arxiv_id": "2508.09726",
+      "openalex_id": null,
+      "doi": "10.48550/arxiv.2508.09726",
+      "title": "Sample More to Think Less: Group Filtered Policy Optimization for Concise Reasoning",
+      "year": 2025,
+      "authors": [
+        "Vaishnavi Shrivastava",
+        "Ahmed Awadallah",
+        "Vidhisha Balachandran",
+        "Shivam Garg",
+        "Harkirat Behl",
+        "Dimitris Papailiopoulos"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv"
+      ]
+    },
+    "2605.08441": {
+      "arxiv_id": "2605.08441",
+      "openalex_id": "W7160891526",
+      "doi": "10.48550/arxiv.2605.08441",
+      "title": "DUET: Optimize Token-Budget Allocation for Reinforcement Learning with Verifiable Rewards",
+      "year": 2026,
+      "authors": [
+        "Haoyu Hu",
+        "Xuandong Zhao",
+        "Xuhai \"Orson'' Xu",
+        "Nori Jacoby"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2505.00127": {
+      "arxiv_id": "2505.00127",
+      "openalex_id": null,
+      "doi": "10.48550/arxiv.2505.00127",
+      "title": "Between Underthinking and Overthinking: An Empirical Study of Reasoning Length and correctness in LLMs",
+      "year": 2025,
+      "authors": [
+        "Jinyan Su",
+        "Jennifer Healey",
+        "Preslav Nakov",
+        "Claire Cardie"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv"
+      ]
+    },
+    "2610.23246": {
+      "arxiv_id": "2610.23246",
+      "openalex_id": "W7222943627",
+      "doi": "10.48550/arxiv.2610.23246",
+      "title": "Think More or Read More? A Token-Budget Theory of Reasoning with Shared Context",
+      "year": 2026,
+      "authors": [
+        "Manh Nguyen",
+        "Sunil Gupta",
+        "Hung Le"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2502.11089": {
+      "arxiv_id": "2502.11089",
+      "openalex_id": "W4412944812",
+      "doi": "10.18653/v1/2025.acl-long.1126",
+      "title": "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention",
+      "year": 2025,
+      "authors": [
+        "Jingyang Yuan",
+        "Huazuo Gao",
+        "Damai Dai",
+        "Junyu Luo",
+        "Liang Zhao",
+        "Zhengyan Zhang",
+        "Zhenda Xie",
+        "Y. X. Wei",
+        "Lean Wang",
+        "Zhiping Xiao",
+        "Yuqing Wang",
+        "Chong Ruan",
+        "Ming Zhang",
+        "Wenfeng Liang",
+        "Wangding Zeng"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2502.14051": {
+      "arxiv_id": "2502.14051",
+      "openalex_id": "W4407806278",
+      "doi": "10.48550/arxiv.2502.14051",
+      "title": "RocketKV: Accelerating Long-Context LLM Inference via Two-Stage KV Cache Compression",
+      "year": 2025,
+      "authors": [
+        "Payman Behnam",
+        "Yaosheng Fu",
+        "Ritchie Zhao",
+        "Po-An Tsai",
+        "Zhiding Yu",
+        "Alexey Tumanov"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2508.18224": {
+      "arxiv_id": "2508.18224",
+      "openalex_id": null,
+      "doi": "10.48550/arxiv.2508.18224",
+      "title": "FSA: An Alternative Efficient Implementation of Native Sparse Attention Kernel",
+      "year": 2025,
+      "authors": [
+        "Ran Yan",
+        "Youhe Jiang",
+        "Zhuoming Chen",
+        "Haohui Mai",
+        "Beidi Chen",
+        "Binhang Yuan"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv"
+      ]
+    },
+    "2603.11504": {
+      "arxiv_id": "2603.11504",
+      "openalex_id": "W7135185364",
+      "doi": "10.18653/2026.emnlp-main.112",
+      "title": "LongFlow: Efficient KV Cache Compression for Reasoning Models",
+      "year": 2026,
+      "authors": [
+        "Yi Su",
+        "Zhenxu Tian",
+        "Dan Qiao",
+        "Yuechi Zhou",
+        "Juntao Li",
+        "Min Zhang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2609.38832": {
+      "arxiv_id": "2609.38832",
+      "openalex_id": "W7215069645",
+      "doi": "10.48550/arxiv.2609.38832",
+      "title": "Scaling Parameter and Context in Attention: Native Sparse Attention from Mixture-of-Head",
+      "year": 2026,
+      "authors": [
+        "Zizhuo Fu",
+        "Runsheng Wang",
+        "Meng Li"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2506.04108": {
+      "arxiv_id": "2506.04108",
+      "openalex_id": "W4416131192",
+      "doi": "10.48550/arxiv.2506.04108",
+      "title": "Rectified Sparse Attention",
+      "year": 2025,
+      "authors": [
+        "Yutao Sun",
+        "Tianzhu Ye",
+        "Li Dong",
+        "Yuqing Xia",
+        "Jian Chen",
+        "Yizhao Gao",
+        "Shijie Cao",
+        "Jianyong Wang",
+        "Furu Wei"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2606.26875": {
+      "arxiv_id": "2606.26875",
+      "openalex_id": "W7166133554",
+      "doi": "10.48550/arxiv.2606.26875",
+      "title": "Information-Aware KV Cache Compression for Long Reasoning",
+      "year": 2026,
+      "authors": [
+        "Jushi Kai",
+        "Zhuiri Xiao",
+        "Alexandra Birch",
+        "Zhouhan Lin"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2502.09992": {
+      "arxiv_id": "2502.09992",
+      "openalex_id": "W4407679583",
+      "doi": "10.52202/085713-1689",
+      "title": "Large Language Diffusion Models",
+      "year": 2025,
+      "authors": [
+        "Shen Nie",
+        "Fengqi Zhu",
+        "Zebin You",
+        "Xiaolu Zhang",
+        "Jingyang Ou",
+        "Jun Hu",
+        "Jun Zhou",
+        "Yankai Lin",
+        "Ji-Rong Wen",
+        "Chongxuan Li"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2509.21474": {
+      "arxiv_id": "2509.21474",
+      "openalex_id": "W4415330767",
+      "doi": "10.48550/arxiv.2509.21474",
+      "title": "d2: Improving Reasoning in Diffusion Language Models via Trajectory Likelihood Estimation",
+      "year": 2025,
+      "authors": [
+        "Guanghan Wang",
+        "Gilad Turok",
+        "Yair Schiff",
+        "Marianne Arriola",
+        "Volodymyr Kuleshov"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2510.09541": {
+      "arxiv_id": "2510.09541",
+      "openalex_id": "W4417100850",
+      "doi": "10.48550/arxiv.2510.09541",
+      "title": "SPG: Sandwiched Policy Gradient for Masked Diffusion Language Models",
+      "year": 2025,
+      "authors": [
+        "Chenyu Wang",
+        "Paria Rashidinejad",
+        "DiJia Su",
+        "Song Jiang",
+        "Sid Wang",
+        "Siyan Zhao",
+        "Cai Zhou",
+        "Shannon Zejiang Shen",
+        "Feiyu Chen",
+        "Tommi Jaakkola",
+        "Yuandong Tian",
+        "Bo Liu"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2603.12554": {
+      "arxiv_id": "2603.12554",
+      "openalex_id": "W7136150933",
+      "doi": "10.48550/arxiv.2603.12554",
+      "title": "Reinforcement Learning for Diffusion LLMs with Entropy-Guided Step Selection and Stepwise Advantages",
+      "year": 2026,
+      "authors": [
+        "Vishnu Teja Kunde",
+        "Fatemeh Doudi",
+        "Mahdi Farahbakhsh",
+        "Dileep Kalathil",
+        "Krishna Narayanan",
+        "Jean-Francois Chamberland"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2608.03457": {
+      "arxiv_id": "2608.03457",
+      "openalex_id": "W7172490432",
+      "doi": "10.48550/arxiv.2608.03457",
+      "title": "LLaDA MoE v2: Scaling Mixture-of-Experts Diffusion Language Models",
+      "year": 2026,
+      "authors": [
+        "Fengqi Zhu",
+        "Shaoxuan Xu",
+        "Jingyang Ou",
+        "Zebin You",
+        "Yipeng Xing",
+        "Huabin Liu",
+        "Xiaolu Zhang",
+        "Jun Zhou",
+        "Zhenzhong Lan",
+        "Yankai Lin",
+        "Wayne Xin Zhao",
+        "Jianguo Li",
+        "Chongxuan Li",
+        "Ji-Rong Wen"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2510.13117": {
+      "arxiv_id": "2510.13117",
+      "openalex_id": "W4415274595",
+      "doi": "10.48550/arxiv.2510.13117",
+      "title": "On the Reasoning Abilities of Masked Diffusion Language Models",
+      "year": 2025,
+      "authors": [
+        "Anej Svete",
+        "Ashish Sabharwal"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2609.36452": {
+      "arxiv_id": "2609.36452",
+      "openalex_id": "W7214976080",
+      "doi": "10.48550/arxiv.2609.36452",
+      "title": "Reliable Parallel Decoding in Masked Diffusion Language Models",
+      "year": 2026,
+      "authors": [
+        "Zhenghao He",
+        "Bohan Liu",
+        "Guangzhi Xiong",
+        "Aidong Zhang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2412.06769": {
+      "arxiv_id": "2412.06769",
+      "openalex_id": "W4405254469",
+      "doi": "10.48550/arxiv.2412.06769",
+      "title": "Training Large Language Models to Reason in a Continuous Latent Space",
+      "year": 2024,
+      "authors": [
+        "Shibo Hao",
+        "Sainbayar Sukhbaatar",
+        "DiJia Su",
+        "Xian Li",
+        "Zhiting Hu",
+        "Jason Weston",
+        "Yuandong Tian"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2502.05171": {
+      "arxiv_id": "2502.05171",
+      "openalex_id": "W4407310640",
+      "doi": "10.52202/085713-1380",
+      "title": "Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach",
+      "year": 2025,
+      "authors": [
+        "Jonas Geiping",
+        "Sean McLeish",
+        "Neel Jain",
+        "John Kirchenbauer",
+        "Siddharth Singh",
+        "Brian R. Bartoldson",
+        "Bhavya Kailkhura",
+        "Abhinav Bhatele",
+        "Tom Goldstein"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2602.11451": {
+      "arxiv_id": "2602.11451",
+      "openalex_id": "W7128793353",
+      "doi": "10.48550/arxiv.2602.11451",
+      "title": "LoopFormer: Elastic-Depth Looped Transformers for Latent Reasoning via Shortcut Modulation",
+      "year": 2026,
+      "authors": [
+        "Ahmadreza Jeddi",
+        "Marco Ciccone",
+        "Babak Taati"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2610.11472": {
+      "arxiv_id": "2610.11472",
+      "openalex_id": "W7221184438",
+      "doi": "10.48550/arxiv.2610.11472",
+      "title": "From Chain-of-Thought to Loops: Non-Autoregressive Latent Reasoning via Looped Transformers",
+      "year": 2026,
+      "authors": [
+        "Gerard Grau García",
+        "Arnau Padrés Masdemont",
+        "Niccolò Grillo",
+        "Jordi Ros-Giralt",
+        "Arash Behboodi",
+        "Victor Conchello Vendrell"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2610.35556": {
+      "arxiv_id": "2610.35556",
+      "openalex_id": "W7223896114",
+      "doi": "10.48550/arxiv.2610.35556",
+      "title": "LoopFold: Parallelizing Recurrent Depth in Looped Transformers",
+      "year": 2026,
+      "authors": [
+        "Feichen Song",
+        "Boyi Zeng",
+        "Yiqin Hao",
+        "Shixiang Song",
+        "He Li",
+        "Yizhou Yang",
+        "Zitong Wang",
+        "Yifan Liu",
+        "Ziwei He",
+        "Zhouhan Lin"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2604.15726": {
+      "arxiv_id": "2604.15726",
+      "openalex_id": "W7155006604",
+      "doi": "10.48550/arxiv.2604.15726",
+      "title": "LLM Reasoning Is Latent, Not the Chain of Thought",
+      "year": 2026,
+      "authors": [
+        "Wenshuo Wang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2606.31779": {
+      "arxiv_id": "2606.31779",
+      "openalex_id": "W7166811361",
+      "doi": "10.48550/arxiv.2606.31779",
+      "title": "Bridging the Gap Between Latent and Explicit Reasoning with Looped Transformers",
+      "year": 2026,
+      "authors": [
+        "Ying Fan",
+        "Anej Svete",
+        "Kangwook Lee"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2501.17161": {
+      "arxiv_id": "2501.17161",
+      "openalex_id": "W4406961529",
+      "doi": "10.48550/arxiv.2501.17161",
+      "title": "SFT Memorizes, RL Generalizes: A Comparative Study of Foundation Model Post-training",
+      "year": 2025,
+      "authors": [
+        "Tianzhe Chu",
+        "Yuexiang Zhai",
+        "Jihan Yang",
+        "Shengbang Tong",
+        "Saining Xie",
+        "Dale Schuurmans",
+        "Quoc V. Le",
+        "Sergey Levine",
+        "Yi Ma"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2502.03387": {
+      "arxiv_id": "2502.03387",
+      "openalex_id": "W4407231762",
+      "doi": "10.48550/arxiv.2502.03387",
+      "title": "LIMO: Less is More for Reasoning",
+      "year": 2025,
+      "authors": [
+        "Yixin Ye",
+        "Zhen Huang",
+        "Yang Xiao",
+        "Ethan Chern",
+        "Shijie Xia",
+        "Pengfei Liu"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2509.06948": {
+      "arxiv_id": "2509.06948",
+      "openalex_id": "W4415057821",
+      "doi": "10.48550/arxiv.2509.06948",
+      "title": "Beyond Two-Stage Training: Cooperative SFT and RL for LLM Reasoning",
+      "year": 2025,
+      "authors": [
+        "Liang Chen",
+        "Xueting Han",
+        "Li Shen",
+        "Jing Bai",
+        "Kam-Fai Wong"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2604.23747": {
+      "arxiv_id": "2604.23747",
+      "openalex_id": "W7157147938",
+      "doi": "10.48550/arxiv.2604.23747",
+      "title": "SFT-then-RL Outperforms Mixed-Policy Methods for LLM Reasoning",
+      "year": 2026,
+      "authors": [
+        "Alexis Limozin",
+        "Eduard Durech",
+        "Torsten Hoefler",
+        "Imanol Schlag",
+        "Valentina Pyatkin"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2509.21128": {
+      "arxiv_id": "2509.21128",
+      "openalex_id": "W4414790562",
+      "doi": "10.48550/arxiv.2509.21128",
+      "title": "RL Squeezes, SFT Expands: A Comparative Study of Reasoning LLMs",
+      "year": 2025,
+      "authors": [
+        "Kohsei Matsutani",
+        "Shota Takashiro",
+        "Gouki Minegishi",
+        "Takeshi Kojima",
+        "Yusuke Iwasawa",
+        "Yutaka Matsuo"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2606.09932": {
+      "arxiv_id": "2606.09932",
+      "openalex_id": "W7164201778",
+      "doi": "10.48550/arxiv.2606.09932",
+      "title": "When RL Fails after SFT: Rejuvenating Model Plasticity for Robust SFT-to-RL Handoff",
+      "year": 2026,
+      "authors": [
+        "Runze Liu",
+        "Jiashun Liu",
+        "Xu Wan",
+        "Yuqian Fu",
+        "Ling Pan"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2611.14912": {
+      "arxiv_id": "2611.14912",
+      "openalex_id": "W7225995880",
+      "doi": "10.48550/arxiv.2611.14912",
+      "title": "Rethinking \"RL Generalizes, SFT Memorizes\": The Role of SFT Data",
+      "year": 2026,
+      "authors": [
+        "Yunlong Hou",
+        "Fengzhuo Zhang",
+        "Yuan Cheng",
+        "Jiachun Pan",
+        "Xingyao Li",
+        "Zhuoran Yang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2310.06770": {
+      "arxiv_id": "2310.06770",
+      "openalex_id": "W4387561453",
+      "doi": "10.48550/arxiv.2310.06770",
+      "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+      "year": 2023,
+      "authors": [
+        "Carlos E. Jimenez",
+        "John Yang",
+        "Alexander Wettig",
+        "Shunyu Yao",
+        "Kexin Pei",
+        "Ofir Press",
+        "Karthik Narasimhan"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2509.16941": {
+      "arxiv_id": "2509.16941",
+      "openalex_id": "W4415252687",
+      "doi": "10.48550/arxiv.2509.16941",
+      "title": "SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?",
+      "year": 2025,
+      "authors": [
+        "Xiang Deng",
+        "Jeff Da",
+        "Edwin Pan",
+        "Yannis Yiming He",
+        "Charles Ide",
+        "Kanak Garg",
+        "Niklas Lauffer",
+        "Andrew Park",
+        "Nitin Pasari",
+        "Chetan Rane",
+        "Karmini Sampath",
+        "Maya Krishnan",
+        "Srivatsa Kundurthy",
+        "Sean Hendryx",
+        "Zifan Wang",
+        "Vijay Bharadwaj",
+        "Jeff Holm",
+        "Raja Aluri",
+        "Chen Bo Calvin Zhang",
+        "Noah Jacobson",
+        "Bing Liu",
+        "Brad Kenstler"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2512.21919": {
+      "arxiv_id": "2512.21919",
+      "openalex_id": "W7117543588",
+      "doi": "10.48550/arxiv.2512.21919",
+      "title": "SWE-RM: Execution-free Feedback For Software Engineering Agents",
+      "year": 2025,
+      "authors": [
+        "KaShun Shum",
+        "Binyuan Hui",
+        "Jiawei Chen",
+        "Lei Zhang",
+        "X. W.",
+        "Jiaxi Yang",
+        "Yuzhen Huang",
+        "Junyang Lin",
+        "Junxian He"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2602.23866": {
+      "arxiv_id": "2602.23866",
+      "openalex_id": "W7133192316",
+      "doi": "10.48550/arxiv.2602.23866",
+      "title": "SWE-rebench V2: Language-Agnostic SWE Task Collection at Scale",
+      "year": 2026,
+      "authors": [
+        "Ibragim Badertdinov",
+        "Maksim Nekrashevich",
+        "Anton Shevtsov",
+        "Alexander Golubev"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2503.15223": {
+      "arxiv_id": "2503.15223",
+      "openalex_id": "W4414903096",
+      "doi": "10.1145/3744916.3764576",
+      "title": "Are \"Solved Issues\" in SWE-bench Really Solved Correctly? An Empirical Study",
+      "year": 2025,
+      "authors": [
+        "You Wang",
+        "Michael Pradel",
+        "Zhongxin Liu"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2511.16858": {
+      "arxiv_id": "2511.16858",
+      "openalex_id": "W4416665753",
+      "doi": "10.1145/3803437.3805574",
+      "title": "Investigating Test Overfitting on SWE-bench",
+      "year": 2025,
+      "authors": [
+        "Toufique Ahmed",
+        "Jatin Ganhotra",
+        "Avraham Shinnar",
+        "Martin Hirzel"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2609.27891": {
+      "arxiv_id": "2609.27891",
+      "openalex_id": "W7214195747",
+      "doi": "10.48550/arxiv.2609.27891",
+      "title": "Schrödinger's Code Repository: Have LLMs Learned SWE-bench or Memorized It?",
+      "year": 2026,
+      "authors": [
+        "Silin Chen",
+        "Yufei Yang",
+        "Xiaodong Gu",
+        "Yuling Shi",
+        "Chengcheng Wan",
+        "Haibing Guan"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2407.01489": {
+      "arxiv_id": "2407.01489",
+      "openalex_id": "W4411449940",
+      "doi": "10.1145/3715754",
+      "title": "Agentless: Demystifying LLM-based Software Engineering Agents",
+      "year": 2024,
+      "authors": [
+        "Chunqiu Steven Xia",
+        "Yinlin Deng",
+        "Soren Dunn",
+        "Lingming Zhang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2409.13642": {
+      "arxiv_id": "2409.13642",
+      "openalex_id": "W4403780002",
+      "doi": "10.1145/3871043",
+      "title": "A Multi-Agent Approach to Fault Localization via Graph-Based Retrieval and Reflexion",
+      "year": 2024,
+      "authors": [
+        "Md Nakhla Rafi",
+        "Dong Jae Kim",
+        "Tse-Hsun Chen",
+        "Shaowei Wang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2509.23045": {
+      "arxiv_id": "2509.23045",
+      "openalex_id": "W4415332089",
+      "doi": "10.48550/arxiv.2509.23045",
+      "title": "Kimi-Dev: Agentless Training as Skill Prior for SWE-Agents",
+      "year": 2025,
+      "authors": [
+        "Zonghan Yang",
+        "Shengjie Wang",
+        "Kelin Fu",
+        "Wenyang He",
+        "Weimin Xiong",
+        "Yibo Liu",
+        "Yibo Miao",
+        "Bofei Gao",
+        "Yejie Wang",
+        "Yingwei Ma",
+        "Yanhao Li",
+        "Yue Liu",
+        "Zhenxing Hu",
+        "Kaitai Zhang",
+        "Shuyi Wang",
+        "Huarong Chen",
+        "Flood Sung",
+        "Yang Liu",
+        "Yang Gao",
+        "Zhilin Yang",
+        "Tianyu Liu"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2512.07022": {
+      "arxiv_id": "2512.07022",
+      "openalex_id": "W7161647256",
+      "doi": "10.1145/3786161.3788460",
+      "title": "Reformulate, Retrieve, Localize: Agents for Repository-Level Bug Localization",
+      "year": 2025,
+      "authors": [
+        "Genevieve Caumartin",
+        "Glaucia Melo"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2605.03117": {
+      "arxiv_id": "2605.03117",
+      "openalex_id": "W7160393605",
+      "doi": "10.48550/arxiv.2605.03117",
+      "title": "ARISE: A Repository-level Graph Representation and Toolset for Agentic Program Repair and Fault Localization",
+      "year": 2026,
+      "authors": [
+        "Shahd Seddik",
+        "Fahd Seddik",
+        "Amirrezza Esmaeili",
+        "Mahdieh Sadatbenis",
+        "Fatemeh Fard"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2604.05481": {
+      "arxiv_id": "2604.05481",
+      "openalex_id": "W7151869330",
+      "doi": "10.48550/arxiv.2604.05481",
+      "title": "On the Role of Fault Localization Context for LLM-Based Program Repair",
+      "year": 2026,
+      "authors": [
+        "Melika Sepidband",
+        "Hung Viet Pham",
+        "Hadi Hemmati"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2609.32459": {
+      "arxiv_id": "2609.32459",
+      "openalex_id": "W7214751062",
+      "doi": "10.48550/arxiv.2609.32459",
+      "title": "Beyond the Model: Demystifying Harness Effects in Software Engineering Agents",
+      "year": 2026,
+      "authors": [
+        "Haichuan Hu",
+        "Quanjun Zhang",
+        "Shengcheng Yu",
+        "Zhifei Chen",
+        "Tianyu Luo",
+        "Chunrong Fang",
+        "Zhenyu Chen",
+        "Liang Xiao"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2503.23278": {
+      "arxiv_id": "2503.23278",
+      "openalex_id": "W7129030749",
+      "doi": "10.1145/3796519",
+      "title": "Model Context Protocol (MCP): Landscape, Security Threats, and Future Research Directions",
+      "year": 2025,
+      "authors": [
+        "Xinyi Hou",
+        "Yanjie Zhao",
+        "Shenao Wang",
+        "Haoyu Wang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2505.01441": {
+      "arxiv_id": "2505.01441",
+      "openalex_id": "W4415025988",
+      "doi": "10.48550/arxiv.2505.01441",
+      "title": "Agentic Reasoning and Tool Integration for LLMs via Reinforcement Learning",
+      "year": 2025,
+      "authors": [
+        "Joykirat Singh",
+        "Raghav Magazine",
+        "Yash Pandya",
+        "Akshay Nambi"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2508.13220": {
+      "arxiv_id": "2508.13220",
+      "openalex_id": "W4414991283",
+      "doi": "10.48550/arxiv.2508.13220",
+      "title": "MCPSecBench: A Systematic Security Benchmark and Playground for Testing Model Context Protocols",
+      "year": 2025,
+      "authors": [
+        "Yixuan Yang",
+        "Cuifeng Gao",
+        "Daoyuan Wu",
+        "Yufan Chen",
+        "Yingjiu Li",
+        "Shuai Wang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2510.15994": {
+      "arxiv_id": "2510.15994",
+      "openalex_id": "W4415948577",
+      "doi": "10.48550/arxiv.2510.15994",
+      "title": "MCP Security Bench (MSB): Benchmarking Attacks Against Model Context Protocol in LLM Agents",
+      "year": 2025,
+      "authors": [
+        "Dongsen Zhang",
+        "Zekun Li",
+        "Xu Luo",
+        "Xuannan Liu",
+        "Peipei Li",
+        "Wenjun Xu"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2512.17052": {
+      "arxiv_id": "2512.17052",
+      "openalex_id": "W7116967331",
+      "doi": "10.48550/arxiv.2512.17052",
+      "title": "Dynamic Tool Dependency Retrieval for Lightweight Function Calling",
+      "year": 2025,
+      "authors": [
+        "Bhrij Patel",
+        "Davide Belli",
+        "Amir Jalalirad",
+        "Maximilian Arnold",
+        "Aleksandr Ermolov",
+        "Bence Major"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2506.13538": {
+      "arxiv_id": "2506.13538",
+      "openalex_id": "W4415109628",
+      "doi": "10.1145/3814959",
+      "title": "Model Context Protocol (MCP) at First Glance: Studying the Security and Maintainability of MCP Servers",
+      "year": 2025,
+      "authors": [
+        "Mohammed Mehedi Hasan",
+        "Hao Li",
+        "Emad Fallahzadeh",
+        "Gopi Krishnan Rajbahadur",
+        "Bram Adams",
+        "Ahmed E. Hassan"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2601.17549": {
+      "arxiv_id": "2601.17549",
+      "openalex_id": "W7125778864",
+      "doi": "10.70777/si.v3i4.18910",
+      "title": "Breaking the Protocol: Security Analysis of the Model Context Protocol Specification and Prompt Injection Vulnerabilities in Tool-Integrated LLM Agents",
+      "year": 2026,
+      "authors": [
+        "Narek Maloyan",
+        "Dmitry Namiot"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2408.00989": {
+      "arxiv_id": "2408.00989",
+      "openalex_id": "W4403808675",
+      "doi": "10.48550/arxiv.2408.00989",
+      "title": "On the Resilience of LLM-Based Multi-Agent Collaboration with Faulty Agents",
+      "year": 2024,
+      "authors": [
+        "Jen-tse Huang",
+        "Jiaxu Zhou",
+        "Tailin Jin",
+        "Xuhui Zhou",
+        "Zixi Chen",
+        "Wenxuan Wang",
+        "Youliang Yuan",
+        "Michael R. Lyu",
+        "Maarten Sap"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2509.03312": {
+      "arxiv_id": "2509.03312",
+      "openalex_id": "W4416716969",
+      "doi": "10.48550/arxiv.2509.03312",
+      "title": "AgenTracer: Who Is Inducing Failure in the LLM Agentic Systems?",
+      "year": 2025,
+      "authors": [
+        "Guibin Zhang",
+        "Junhao Wang",
+        "Junjie Chen",
+        "Wangchunshu Zhou",
+        "Kun Wang",
+        "Shuicheng Yan"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2602.16873": {
+      "arxiv_id": "2602.16873",
+      "openalex_id": "W7130736555",
+      "doi": "10.48550/arxiv.2602.16873",
+      "title": "AdaptOrch: Task-Adaptive Multi-Agent Orchestration in the Era of LLM Performance Convergence",
+      "year": 2026,
+      "authors": [
+        "Geunbin Yu"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2605.02801": {
+      "arxiv_id": "2605.02801",
+      "openalex_id": "W7160287660",
+      "doi": "10.48550/arxiv.2605.02801",
+      "title": "Reinforcement Learning for LLM-based Multi-Agent Systems through Orchestration Traces",
+      "year": 2026,
+      "authors": [
+        "Chenchen Zhang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2511.07784": {
+      "arxiv_id": "2511.07784",
+      "openalex_id": "W4416189552",
+      "doi": "10.48550/arxiv.2511.07784",
+      "title": "Can LLM Agents Really Debate? A Controlled Study of Multi-Agent Debate in Logical Reasoning",
+      "year": 2025,
+      "authors": [
+        "Haolun Wu",
+        "Zhenkun Li",
+        "Lingyao Li"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2602.03955": {
+      "arxiv_id": "2602.03955",
+      "openalex_id": "W7127918043",
+      "doi": "10.48550/arxiv.2602.03955",
+      "title": "AgentArk: Distilling Multi-Agent Intelligence into a Single LLM Agent",
+      "year": 2026,
+      "authors": [
+        "Yinyi Luo",
+        "Yiqiao Jin",
+        "Weichen Yu",
+        "Mengqi Zhang",
+        "Srijan Kumar",
+        "Xiaoxiao Li",
+        "Weijie Xu",
+        "Xin Chen",
+        "Jindong Wang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2602.19843": {
+      "arxiv_id": "2602.19843",
+      "openalex_id": "W7131436133",
+      "doi": "10.48550/arxiv.2602.19843",
+      "title": "MAS-FIRE: Fault Injection and Reliability Evaluation for LLM-Based Multi-Agent Systems",
+      "year": 2026,
+      "authors": [
+        "Jin Jia",
+        "Zhiling Deng",
+        "Zhuangbin Chen",
+        "Yingqi Wang",
+        "Zibin Zheng"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2408.06292": {
+      "arxiv_id": "2408.06292",
+      "openalex_id": "W4402952666",
+      "doi": "10.48550/arxiv.2408.06292",
+      "title": "The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery",
+      "year": 2024,
+      "authors": [
+        "Chris Lu",
+        "Cong Lu",
+        "Robert Tjarko Lange",
+        "Jakob Foerster",
+        "Jeff Clune",
+        "David Ha"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2502.18864": {
+      "arxiv_id": "2502.18864",
+      "openalex_id": "W4416043407",
+      "doi": "10.1038/s41586-026-10644-y",
+      "title": "Accelerating scientific discovery with Co-Scientist",
+      "year": 2025,
+      "authors": [
+        "Juraj Gottweis",
+        "Wei-Hung Weng",
+        "Alexander Daryin",
+        "Tao Tu",
+        "Petar Sirkovic",
+        "Artiom Myaskovsky",
+        "Grzegorz Glowaty",
+        "Felix Weissenberger",
+        "Alessio Orlandi",
+        "Dan Popovici",
+        "Anil Palepu",
+        "Keran Rong",
+        "Ryutaro Tanno",
+        "Khaled Saab",
+        "Fan Zhang",
+        "Jacob Blum",
+        "Andrew Carroll",
+        "Kavita Kulkarni",
+        "Nenad Tomasev",
+        "Dina Zverinski",
+        "Ivor Rendulic",
+        "Elahe Vedadi",
+        "Florian Hasler",
+        "Luka Rimanic",
+        "Marina Boia",
+        "Ivan Budiselic",
+        "Ben Feinstein",
+        "Mathias Bellaiche",
+        "Tom Sheffer",
+        "Jan Freyberg",
+        "Jeremy Ratcliff",
+        "Ottavia Bertolli",
+        "Katherine Chou",
+        "Avinatan Hassidim",
+        "Burak Gokturk",
+        "Amin Vahdat",
+        "Yuan Guan",
+        "Vikram Dhillon",
+        "Eeshit Dhaval Vaishnav",
+        "Byron Lee",
+        "Tiago R D Costa",
+        "José R Penadés",
+        "Gary Peltz",
+        "Yossi Matias",
+        "James Manyika",
+        "Demis Hassabis",
+        "Yunhan Xu",
+        "Pushmeet Kohli",
+        "Annalisa Pawlosky",
+        "Alan Karthikesalingam",
+        "Vivek Natarajan"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2602.15112": {
+      "arxiv_id": "2602.15112",
+      "openalex_id": "W7130324807",
+      "doi": "10.48550/arxiv.2602.15112",
+      "title": "ResearchGym: Evaluating Language Model Agents on Real-World AI Research",
+      "year": 2026,
+      "authors": [
+        "Aniketh Garikaparthi",
+        "Manasi Patwardhan",
+        "Arman Cohan"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2607.12301": {
+      "arxiv_id": "2607.12301",
+      "openalex_id": "W7168374730",
+      "doi": "10.66977/xsci.2609.0003",
+      "title": "XScientist: A Git-Like Research Protocol for Long-Running Autonomous Scientific Discovery",
+      "year": 2026,
+      "authors": [
+        "Jixiang Luo"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2609.26457": {
+      "arxiv_id": "2609.26457",
+      "openalex_id": "W7214127912",
+      "doi": "10.48550/arxiv.2609.26457",
+      "title": "Recursive self-improvement of AI research agents",
+      "year": 2026,
+      "authors": [
+        "Dhruv Srikanth",
+        "Bingchen Zhao",
+        "Dixing Xu",
+        "Yuxiang Wu",
+        "Zhengyao Jiang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2510.07172": {
+      "arxiv_id": "2510.07172",
+      "openalex_id": "W4415318097",
+      "doi": "10.48550/arxiv.2510.07172",
+      "title": "NewtonBench: Benchmarking Generalizable Scientific Law Discovery in LLM Agents",
+      "year": 2025,
+      "authors": [
+        "Tianshi Zheng",
+        "Kelvin Kiu-Wai Tam",
+        "Newt Hue-Nam K. Nguyen",
+        "Baixuan Xu",
+        "Zhaowei Wang",
+        "Jiayang Cheng",
+        "Hong Ting Tsang",
+        "Weiqi Wang",
+        "Jiaxin Bai",
+        "Tianqing Fang",
+        "Yangqiu Song",
+        "Ginny Y. Wong",
+        "Simon See"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2611.21541": {
+      "arxiv_id": "2611.21541",
+      "openalex_id": "W7234890414",
+      "doi": "10.48550/arxiv.2611.21541",
+      "title": "SciResearch-Eval: Evaluating Scientific Judgment in Autonomous Experimental Agents",
+      "year": 2026,
+      "authors": [
+        "Brian T. Weston",
+        "Alondra Torres Contreras",
+        "Aldair E. Gongora"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2310.08560": {
+      "arxiv_id": "2310.08560",
+      "openalex_id": "W4387636003",
+      "doi": "10.48550/arxiv.2310.08560",
+      "title": "MemGPT: Towards LLMs as Operating Systems",
+      "year": 2023,
+      "authors": [
+        "Charles Packer",
+        "Sarah Wooders",
+        "Kevin Lin",
+        "Vivian Fang",
+        "Shishir G. Patil",
+        "Ion Stoica",
+        "Joseph E. Gonzalez"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2502.12110": {
+      "arxiv_id": "2502.12110",
+      "openalex_id": "W4407759090",
+      "doi": "10.52202/085713-0593",
+      "title": "A-MEM: Agentic Memory for LLM Agents",
+      "year": 2025,
+      "authors": [
+        "Wujiang Xu",
+        "Zujie Liang",
+        "Kai Mei",
+        "Hang Gao",
+        "Juntao Tan",
+        "Yongfeng Zhang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2510.11967": {
+      "arxiv_id": "2510.11967",
+      "openalex_id": "W4415257590",
+      "doi": "10.48550/arxiv.2510.11967",
+      "title": "Scaling Long-Horizon LLM Agent via Context-Folding",
+      "year": 2025,
+      "authors": [
+        "Weiwei Sun",
+        "Miao Lu",
+        "Zhan Ling",
+        "Kang Liu",
+        "Xuesong Yao",
+        "Yiming Yang",
+        "Jiecao Chen"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2601.02553": {
+      "arxiv_id": "2601.02553",
+      "openalex_id": "W7118586615",
+      "doi": "10.48550/arxiv.2601.02553",
+      "title": "SimpleMem: Efficient Lifelong Memory for LLM Agents",
+      "year": 2026,
+      "authors": [
+        "Jiaqi Liu",
+        "Yaofeng Su",
+        "Peng Xia",
+        "Siwei Han",
+        "Zeyu Zheng",
+        "Cihang Xie",
+        "Mingyu Ding",
+        "Huaxiu Yao"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2611.31258": {
+      "arxiv_id": "2611.31258",
+      "openalex_id": "W7239793211",
+      "doi": "10.48550/arxiv.2611.31258",
+      "title": "RECAP: Training Long-horizon LLM Agents with Context Compaction",
+      "year": 2026,
+      "authors": [
+        "Yulun Jiang",
+        "Maria Brbic",
+        "Michael Moor"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2606.10209": {
+      "arxiv_id": "2606.10209",
+      "openalex_id": "W7164155799",
+      "doi": "10.48550/arxiv.2606.10209",
+      "title": "Less Context, Better Agents: Efficient Context Engineering for Long-Horizon Tool-Using LLM Agents",
+      "year": 2026,
+      "authors": [
+        "Abhilasha Lodha",
+        "Mahsa Pahlavikhah Varnosfaderani",
+        "Abir Chakraborty",
+        "Abhinav Mithal"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    },
+    "2610.14431": {
+      "arxiv_id": "2610.14431",
+      "openalex_id": "W7221777130",
+      "doi": "10.48550/arxiv.2610.14431",
+      "title": "MemForm: Benchmarking Memory Formation Poisoning in LLM Agents",
+      "year": 2026,
+      "authors": [
+        "Haowen Pan",
+        "Pengyang Shao",
+        "Yunshan Ma",
+        "Yanzheng Jin",
+        "Naixin Zhai",
+        "Xiang Wang",
+        "Xun Yang"
+      ],
+      "verified": true,
+      "verified_sources": [
+        "arxiv",
+        "openalex"
+      ]
+    }
+  },
+  "by_openalex": {
+    "W4391631327": "2402.03300",
+    "W4409049124": "2503.20783",
+    "W4415328612": "2505.15201",
+    "W7224102728": "2610.37041",
+    "W7223236452": "2610.29281",
+    "W7196963086": "2504.13837",
+    "W4414927448": "2510.02230",
+    "W7196953391": "2503.14476",
+    "W4416280584": "2507.12931",
+    "W7161682721": "2605.17570",
+    "W7214708266": "2609.33662",
+    "W7167054864": "2607.01083",
+    "W7167092804": "2607.00152",
+    "W4379089709": "2305.20050",
+    "W4412886965": "2412.06559",
+    "W4416036437": "2503.21295",
+    "W4417299315": "2505.02387",
+    "W7197034240": "2506.18896",
+    "W4403852064": "2410.01729",
+    "W4401103013": "2402.19446",
+    "W4417422257": "2503.09516",
+    "W4417167303": "2504.20073",
+    "W7169806788": "2607.15610",
+    "W4414810684": "2510.01132",
+    "W4416048648": "2505.22617",
+    "W4417357116": "2506.10947",
+    "W7127456130": "2602.01705",
+    "W7202353701": "2608.11669",
+    "W7223818543": "2610.35716",
+    "W4414683736": "2506.19248",
+    "W7124716614": "2601.11061",
+    "W4416010183": "2505.03335",
+    "W4416261883": "2506.24119",
+    "W4416550284": "2511.16043",
+    "W7162095020": "2605.22074",
+    "W7137950653": "2603.13309",
+    "W4406492615": "2408.03314",
+    "W4416036482": "2501.19393",
+    "W4415109214": "2506.13585",
+    "W7139093401": "2506.22376",
+    "W7155052653": "2604.16529",
+    "W4407759093": "2502.12118",
+    "W4417429064": "2507.14417",
+    "W4405957960": "2412.21187",
+    "W4407012610": "2501.18585",
+    "W4416663051": "2504.05185",
+    "W7160891526": "2605.08441",
+    "W7222943627": "2610.23246",
+    "W4412944812": "2502.11089",
+    "W4407806278": "2502.14051",
+    "W7135185364": "2603.11504",
+    "W7215069645": "2609.38832",
+    "W4416131192": "2506.04108",
+    "W7166133554": "2606.26875",
+    "W4407679583": "2502.09992",
+    "W4415330767": "2509.21474",
+    "W4417100850": "2510.09541",
+    "W7136150933": "2603.12554",
+    "W7172490432": "2608.03457",
+    "W4415274595": "2510.13117",
+    "W7214976080": "2609.36452",
+    "W4405254469": "2412.06769",
+    "W4407310640": "2502.05171",
+    "W7128793353": "2602.11451",
+    "W7221184438": "2610.11472",
+    "W7223896114": "2610.35556",
+    "W7155006604": "2604.15726",
+    "W7166811361": "2606.31779",
+    "W4406961529": "2501.17161",
+    "W4407231762": "2502.03387",
+    "W4415057821": "2509.06948",
+    "W7157147938": "2604.23747",
+    "W4414790562": "2509.21128",
+    "W7164201778": "2606.09932",
+    "W7225995880": "2611.14912",
+    "W4387561453": "2310.06770",
+    "W4415252687": "2509.16941",
+    "W7117543588": "2512.21919",
+    "W7133192316": "2602.23866",
+    "W4414903096": "2503.15223",
+    "W4416665753": "2511.16858",
+    "W7214195747": "2609.27891",
+    "W4411449940": "2407.01489",
+    "W4403780002": "2409.13642",
+    "W4415332089": "2509.23045",
+    "W7161647256": "2512.07022",
+    "W7160393605": "2605.03117",
+    "W7151869330": "2604.05481",
+    "W7214751062": "2609.32459",
+    "W7129030749": "2503.23278",
+    "W4415025988": "2505.01441",
+    "W4414991283": "2508.13220",
+    "W4415948577": "2510.15994",
+    "W7116967331": "2512.17052",
+    "W4415109628": "2506.13538",
+    "W7125778864": "2601.17549",
+    "W4403808675": "2408.00989",
+    "W4416716969": "2509.03312",
+    "W7130736555": "2602.16873",
+    "W7160287660": "2605.02801",
+    "W4416189552": "2511.07784",
+    "W7127918043": "2602.03955",
+    "W7131436133": "2602.19843",
+    "W4402952666": "2408.06292",
+    "W4416043407": "2502.18864",
+    "W7130324807": "2602.15112",
+    "W7168374730": "2607.12301",
+    "W7214127912": "2609.26457",
+    "W4415318097": "2510.07172",
+    "W7234890414": "2611.21541",
+    "W4387636003": "2310.08560",
+    "W4407759090": "2502.12110",
+    "W4415257590": "2510.11967",
+    "W7118586615": "2601.02553",
+    "W7239793211": "2611.31258",
+    "W7164155799": "2606.10209",
+    "W7221777130": "2610.14431"
+  },
+  "by_doi": {
+    "10.48550/arxiv.2402.03300": "2402.03300",
+    "10.48550/arxiv.2503.20783": "2503.20783",
+    "10.52202/085713-5096": "2505.15201",
+    "10.48550/arxiv.2610.37041": "2610.37041",
+    "10.48550/arxiv.2610.29281": "2610.29281",
+    "10.52202/085713-1933": "2504.13837",
+    "10.48550/arxiv.2510.02230": "2510.02230",
+    "10.52202/085713-3775": "2503.14476",
+    "10.48550/arxiv.2507.12931": "2507.12931",
+    "10.48550/arxiv.2605.17570": "2605.17570",
+    "10.48550/arxiv.2609.33662": "2609.33662",
+    "10.48550/arxiv.2509.24203": "2509.24203",
+    "10.48550/arxiv.2607.01083": "2607.01083",
+    "10.48550/arxiv.2607.00152": "2607.00152",
+    "10.48550/arxiv.2305.20050": "2305.20050",
+    "10.18653/v1/2025.acl-long.50": "2412.06559",
+    "10.18653/v1/2025.emnlp-main.679": "2503.21295",
+    "10.48550/arxiv.2505.02387": "2505.02387",
+    "10.52202/085713-0901": "2506.18896",
+    "10.48550/arxiv.2410.01729": "2410.01729",
+    "10.48550/arxiv.2505.18065": "2505.18065",
+    "10.48550/arxiv.2402.19446": "2402.19446",
+    "10.48550/arxiv.2503.09516": "2503.09516",
+    "10.48550/arxiv.2504.20073": "2504.20073",
+    "10.48550/arxiv.2508.10548": "2508.10548",
+    "10.48550/arxiv.2607.15610": "2607.15610",
+    "10.48550/arxiv.2510.01132": "2510.01132",
+    "10.48550/arxiv.2508.19201": "2508.19201",
+    "10.48550/arxiv.2505.22617": "2505.22617",
+    "10.48550/arxiv.2506.10947": "2506.10947",
+    "10.48550/arxiv.2602.01705": "2602.01705",
+    "10.48550/arxiv.2608.11669": "2608.11669",
+    "10.48550/arxiv.2610.35716": "2610.35716",
+    "10.52202/085713-2064": "2506.19248",
+    "10.48550/arxiv.2601.11061": "2601.11061",
+    "10.52202/085713-3534": "2505.03335",
+    "10.48550/arxiv.2506.24119": "2506.24119",
+    "10.48550/arxiv.2508.05004": "2508.05004",
+    "10.48550/arxiv.2511.16043": "2511.16043",
+    "10.48550/arxiv.2605.22074": "2605.22074",
+    "10.48550/arxiv.2603.13309": "2603.13309",
+    "10.48550/arxiv.2408.03314": "2408.03314",
+    "10.18653/v1/2025.emnlp-main.1025": "2501.19393",
+    "10.48550/arxiv.2506.13585": "2506.13585",
+    "10.1609/aaai.v40i40.40661": "2506.22376",
+    "10.48550/arxiv.2604.16529": "2604.16529",
+    "10.48550/arxiv.2502.12118": "2502.12118",
+    "10.48550/arxiv.2507.14417": "2507.14417",
+    "10.48550/arxiv.2412.21187": "2412.21187",
+    "10.48550/arxiv.2501.18585": "2501.18585",
+    "10.48550/arxiv.2504.05185": "2504.05185",
+    "10.48550/arxiv.2508.09726": "2508.09726",
+    "10.48550/arxiv.2605.08441": "2605.08441",
+    "10.48550/arxiv.2505.00127": "2505.00127",
+    "10.48550/arxiv.2610.23246": "2610.23246",
+    "10.18653/v1/2025.acl-long.1126": "2502.11089",
+    "10.48550/arxiv.2502.14051": "2502.14051",
+    "10.48550/arxiv.2508.18224": "2508.18224",
+    "10.18653/2026.emnlp-main.112": "2603.11504",
+    "10.48550/arxiv.2609.38832": "2609.38832",
+    "10.48550/arxiv.2506.04108": "2506.04108",
+    "10.48550/arxiv.2606.26875": "2606.26875",
+    "10.52202/085713-1689": "2502.09992",
+    "10.48550/arxiv.2509.21474": "2509.21474",
+    "10.48550/arxiv.2510.09541": "2510.09541",
+    "10.48550/arxiv.2603.12554": "2603.12554",
+    "10.48550/arxiv.2608.03457": "2608.03457",
+    "10.48550/arxiv.2510.13117": "2510.13117",
+    "10.48550/arxiv.2609.36452": "2609.36452",
+    "10.48550/arxiv.2412.06769": "2412.06769",
+    "10.52202/085713-1380": "2502.05171",
+    "10.48550/arxiv.2602.11451": "2602.11451",
+    "10.48550/arxiv.2610.11472": "2610.11472",
+    "10.48550/arxiv.2610.35556": "2610.35556",
+    "10.48550/arxiv.2604.15726": "2604.15726",
+    "10.48550/arxiv.2606.31779": "2606.31779",
+    "10.48550/arxiv.2501.17161": "2501.17161",
+    "10.48550/arxiv.2502.03387": "2502.03387",
+    "10.48550/arxiv.2509.06948": "2509.06948",
+    "10.48550/arxiv.2604.23747": "2604.23747",
+    "10.48550/arxiv.2509.21128": "2509.21128",
+    "10.48550/arxiv.2606.09932": "2606.09932",
+    "10.48550/arxiv.2611.14912": "2611.14912",
+    "10.48550/arxiv.2310.06770": "2310.06770",
+    "10.48550/arxiv.2509.16941": "2509.16941",
+    "10.48550/arxiv.2512.21919": "2512.21919",
+    "10.48550/arxiv.2602.23866": "2602.23866",
+    "10.1145/3744916.3764576": "2503.15223",
+    "10.1145/3803437.3805574": "2511.16858",
+    "10.48550/arxiv.2609.27891": "2609.27891",
+    "10.1145/3715754": "2407.01489",
+    "10.1145/3871043": "2409.13642",
+    "10.48550/arxiv.2509.23045": "2509.23045",
+    "10.1145/3786161.3788460": "2512.07022",
+    "10.48550/arxiv.2605.03117": "2605.03117",
+    "10.48550/arxiv.2604.05481": "2604.05481",
+    "10.48550/arxiv.2609.32459": "2609.32459",
+    "10.1145/3796519": "2503.23278",
+    "10.48550/arxiv.2505.01441": "2505.01441",
+    "10.48550/arxiv.2508.13220": "2508.13220",
+    "10.48550/arxiv.2510.15994": "2510.15994",
+    "10.48550/arxiv.2512.17052": "2512.17052",
+    "10.1145/3814959": "2506.13538",
+    "10.70777/si.v3i4.18910": "2601.17549",
+    "10.48550/arxiv.2408.00989": "2408.00989",
+    "10.48550/arxiv.2509.03312": "2509.03312",
+    "10.48550/arxiv.2602.16873": "2602.16873",
+    "10.48550/arxiv.2605.02801": "2605.02801",
+    "10.48550/arxiv.2511.07784": "2511.07784",
+    "10.48550/arxiv.2602.03955": "2602.03955",
+    "10.48550/arxiv.2602.19843": "2602.19843",
+    "10.48550/arxiv.2408.06292": "2408.06292",
+    "10.1038/s41586-026-10644-y": "2502.18864",
+    "10.48550/arxiv.2602.15112": "2602.15112",
+    "10.66977/xsci.2609.0003": "2607.12301",
+    "10.48550/arxiv.2609.26457": "2609.26457",
+    "10.48550/arxiv.2510.07172": "2510.07172",
+    "10.48550/arxiv.2611.21541": "2611.21541",
+    "10.48550/arxiv.2310.08560": "2310.08560",
+    "10.52202/085713-0593": "2502.12110",
+    "10.48550/arxiv.2510.11967": "2510.11967",
+    "10.48550/arxiv.2601.02553": "2601.02553",
+    "10.48550/arxiv.2611.31258": "2611.31258",
+    "10.48550/arxiv.2606.10209": "2606.10209",
+    "10.48550/arxiv.2610.14431": "2610.14431"
+  },
+  "by_title": {
+    "deepseekmath pushing the limits of mathematical reasoning in open language models": "2402.03300",
+    "understanding r1 zero like training a critical perspective": "2503.20783",
+    "pass k policy optimization solving harder reinforcement learning problems": "2505.15201",
+    "guided rlvr guided exploration in reinforcement learning with verifiable rewards": "2610.37041",
+    "flat rlvr sharpness aware reinforcement learning with verifiable rewards for reasoning capacity in llms": "2610.29281",
+    "does reinforcement learning really incentivize reasoning capacity in llms beyond the base model": "2504.13837",
+    "the reasoning boundary paradox how reinforcement learning constrains language models": "2510.02230",
+    "dapo an open source llm reinforcement learning system at scale": "2503.14476",
+    "improving dapo from a mixed policy perspective": "2507.12931",
+    "how off policy can grpo be mu grpo for efficient llm reinforcement learning": "2605.17570",
+    "audit first vapo risk certified selective updates under imperfect verification": "2609.33662",
+    "group relative reinforce is secretly an off policy algorithm demystifying some myths about grpo and its friends": "2509.24203",
+    "scaling laws for collapse in asynchronous grpo": "2607.01083",
+    "grpo dr grpo and dapo are three operations on one number the group standard deviation identity": "2607.00152",
+    "let s verify step by step": "2305.20050",
+    "processbench identifying process errors in mathematical reasoning": "2412.06559",
+    "r prm reasoning driven process reward modeling": "2503.21295",
+    "rm r1 reward modeling as reasoning": "2505.02387",
+    "reasonflux prm trajectory aware prms for long chain of thought reasoning in llms": "2506.18896",
+    "evaluating robustness of reward models for mathematical reasoning": "2410.01729",
+    "reward model generalization for compute aware test time reasoning": "2505.18065",
+    "archer training language model agents via hierarchical multi turn rl": "2402.19446",
+    "search r1 training llms to reason and leverage search engines with reinforcement learning": "2503.09516",
+    "ragen understanding self evolution in llm agents via multi turn reinforcement learning": "2504.20073",
+    "stabilizing long term multi turn reinforcement learning with gated rewards": "2508.10548",
+    "process reward informed tree rollout for effective multi turn rl": "2607.15610",
+    "a practitioner s guide to multi turn agentic reinforcement learning": "2510.01132",
+    "understanding tool integrated reasoning": "2508.19201",
+    "the entropy mechanism of reinforcement learning for reasoning language models": "2505.22617",
+    "spurious rewards rethinking training signals in rlvr": "2506.10947",
+    "ladi rl latent diffusion reasoning prevents entropy collapse in reinforcement learning": "2602.01705",
+    "rubric dropout a simple way to mitigate reward hacking in rubric based rl": "2608.11669",
+    "audit where hacks pay budgeted strong verifier audits against reward hacking in grpo": "2610.35716",
+    "inference time reward hacking in large language models": "2506.19248",
+    "spurious rewards paradox mechanistically understanding how rlvr activates memorization shortcuts in llms": "2601.11061",
+    "absolute zero reinforced self play reasoning with zero data": "2505.03335",
+    "spiral self play on zero sum games incentivizes reasoning via multi agent multi turn reinforcement learning": "2506.24119",
+    "r zero self evolving reasoning llm from zero data": "2508.05004",
+    "agent0 unleashing self evolving agents from zero data via tool integrated reasoning": "2511.16043",
+    "from reasoning chains to verifiable subproblems curriculum reinforcement learning enables credit assignment for llm reasoning": "2605.22074",
+    "preventing curriculum collapse in self evolving reasoning systems": "2603.13309",
+    "scaling llm test time compute optimally can be more effective than scaling model parameters": "2408.03314",
+    "s1 simple test time scaling": "2501.19393",
+    "minimax m1 scaling test time compute efficiently with lightning attention": "2506.13585",
+    "optscale probabilistic optimality for inference time scaling": "2506.22376",
+    "scaling test time compute for agentic coding": "2604.16529",
+    "scaling test time compute without verification or rl is suboptimal": "2502.12118",
+    "inverse scaling in test time compute": "2507.14417",
+    "do not think that much for 2 3 on the overthinking of o1 like llms": "2412.21187",
+    "thoughts are all over the place on the underthinking of o1 like llms": "2501.18585",
+    "concise reasoning via reinforcement learning": "2504.05185",
+    "sample more to think less group filtered policy optimization for concise reasoning": "2508.09726",
+    "duet optimize token budget allocation for reinforcement learning with verifiable rewards": "2605.08441",
+    "between underthinking and overthinking an empirical study of reasoning length and correctness in llms": "2505.00127",
+    "think more or read more a token budget theory of reasoning with shared context": "2610.23246",
+    "native sparse attention hardware aligned and natively trainable sparse attention": "2502.11089",
+    "rocketkv accelerating long context llm inference via two stage kv cache compression": "2502.14051",
+    "fsa an alternative efficient implementation of native sparse attention kernel": "2508.18224",
+    "longflow efficient kv cache compression for reasoning models": "2603.11504",
+    "scaling parameter and context in attention native sparse attention from mixture of head": "2609.38832",
+    "rectified sparse attention": "2506.04108",
+    "information aware kv cache compression for long reasoning": "2606.26875",
+    "large language diffusion models": "2502.09992",
+    "d2 improving reasoning in diffusion language models via trajectory likelihood estimation": "2509.21474",
+    "spg sandwiched policy gradient for masked diffusion language models": "2510.09541",
+    "reinforcement learning for diffusion llms with entropy guided step selection and stepwise advantages": "2603.12554",
+    "llada moe v2 scaling mixture of experts diffusion language models": "2608.03457",
+    "on the reasoning abilities of masked diffusion language models": "2510.13117",
+    "reliable parallel decoding in masked diffusion language models": "2609.36452",
+    "training large language models to reason in a continuous latent space": "2412.06769",
+    "scaling up test time compute with latent reasoning a recurrent depth approach": "2502.05171",
+    "loopformer elastic depth looped transformers for latent reasoning via shortcut modulation": "2602.11451",
+    "from chain of thought to loops non autoregressive latent reasoning via looped transformers": "2610.11472",
+    "loopfold parallelizing recurrent depth in looped transformers": "2610.35556",
+    "llm reasoning is latent not the chain of thought": "2604.15726",
+    "bridging the gap between latent and explicit reasoning with looped transformers": "2606.31779",
+    "sft memorizes rl generalizes a comparative study of foundation model post training": "2501.17161",
+    "limo less is more for reasoning": "2502.03387",
+    "beyond two stage training cooperative sft and rl for llm reasoning": "2509.06948",
+    "sft then rl outperforms mixed policy methods for llm reasoning": "2604.23747",
+    "rl squeezes sft expands a comparative study of reasoning llms": "2509.21128",
+    "when rl fails after sft rejuvenating model plasticity for robust sft to rl handoff": "2606.09932",
+    "rethinking rl generalizes sft memorizes the role of sft data": "2611.14912",
+    "swe bench can language models resolve real world github issues": "2310.06770",
+    "swe bench pro can ai agents solve long horizon software engineering tasks": "2509.16941",
+    "swe rm execution free feedback for software engineering agents": "2512.21919",
+    "swe rebench v2 language agnostic swe task collection at scale": "2602.23866",
+    "are solved issues in swe bench really solved correctly an empirical study": "2503.15223",
+    "investigating test overfitting on swe bench": "2511.16858",
+    "schr dinger s code repository have llms learned swe bench or memorized it": "2609.27891",
+    "agentless demystifying llm based software engineering agents": "2407.01489",
+    "a multi agent approach to fault localization via graph based retrieval and reflexion": "2409.13642",
+    "kimi dev agentless training as skill prior for swe agents": "2509.23045",
+    "reformulate retrieve localize agents for repository level bug localization": "2512.07022",
+    "arise a repository level graph representation and toolset for agentic program repair and fault localization": "2605.03117",
+    "on the role of fault localization context for llm based program repair": "2604.05481",
+    "beyond the model demystifying harness effects in software engineering agents": "2609.32459",
+    "model context protocol mcp landscape security threats and future research directions": "2503.23278",
+    "agentic reasoning and tool integration for llms via reinforcement learning": "2505.01441",
+    "mcpsecbench a systematic security benchmark and playground for testing model context protocols": "2508.13220",
+    "mcp security bench msb benchmarking attacks against model context protocol in llm agents": "2510.15994",
+    "dynamic tool dependency retrieval for lightweight function calling": "2512.17052",
+    "model context protocol mcp at first glance studying the security and maintainability of mcp servers": "2506.13538",
+    "breaking the protocol security analysis of the model context protocol specification and prompt injection vulnerabilities in tool integrated llm agents": "2601.17549",
+    "on the resilience of llm based multi agent collaboration with faulty agents": "2408.00989",
+    "agentracer who is inducing failure in the llm agentic systems": "2509.03312",
+    "adaptorch task adaptive multi agent orchestration in the era of llm performance convergence": "2602.16873",
+    "reinforcement learning for llm based multi agent systems through orchestration traces": "2605.02801",
+    "can llm agents really debate a controlled study of multi agent debate in logical reasoning": "2511.07784",
+    "agentark distilling multi agent intelligence into a single llm agent": "2602.03955",
+    "mas fire fault injection and reliability evaluation for llm based multi agent systems": "2602.19843",
+    "the ai scientist towards fully automated open ended scientific discovery": "2408.06292",
+    "accelerating scientific discovery with co scientist": "2502.18864",
+    "researchgym evaluating language model agents on real world ai research": "2602.15112",
+    "xscientist a git like research protocol for long running autonomous scientific discovery": "2607.12301",
+    "recursive self improvement of ai research agents": "2609.26457",
+    "newtonbench benchmarking generalizable scientific law discovery in llm agents": "2510.07172",
+    "sciresearch eval evaluating scientific judgment in autonomous experimental agents": "2611.21541",
+    "memgpt towards llms as operating systems": "2310.08560",
+    "a mem agentic memory for llm agents": "2502.12110",
+    "scaling long horizon llm agent via context folding": "2510.11967",
+    "simplemem efficient lifelong memory for llm agents": "2601.02553",
+    "recap training long horizon llm agents with context compaction": "2611.31258",
+    "less context better agents efficient context engineering for long horizon tool using llm agents": "2606.10209",
+    "memform benchmarking memory formation poisoning in llm agents": "2610.14431"
+  },
+  "negative_cache": {}
+}

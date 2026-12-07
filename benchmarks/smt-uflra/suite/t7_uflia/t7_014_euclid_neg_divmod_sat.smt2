@@ -1,0 +1,11 @@
+(set-logic QF_UFLIA)
+(declare-const x Int) (declare-const q Int) (declare-const r Int)
+; SMT-LIB2 Euclidean division: -7 = 3 * (-3) + 2, with 0 <= r < 3
+(assert (= x (- 7)))
+(assert (= q (div x 3)))
+(assert (= r (mod x 3)))
+(assert (= q (- 3)))
+(assert (= r 2))
+(check-sat)
+(get-model)
+(exit)

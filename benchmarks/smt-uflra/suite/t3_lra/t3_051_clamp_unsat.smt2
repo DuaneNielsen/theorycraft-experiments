@@ -1,0 +1,6 @@
+(set-logic QF_UFLRA)
+(declare-const x Real) (declare-const y Real)
+(assert (= y (ite (< x 0) 0 (ite (> x 10) 10 x))))
+(assert (or (< y 0) (> y 10)))
+(check-sat)
+(exit)

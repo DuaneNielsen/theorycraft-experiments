@@ -1,0 +1,10 @@
+(set-logic QF_UFLIA)
+(declare-const x Int)
+(declare-fun f (Int) Int)
+; Classic non-convexity trap: sat in Real (x=1.5), unsat in Int!
+(assert (<= 1 x))
+(assert (<= x 2))
+(assert (distinct (f x) (f 1)))
+(assert (distinct (f x) (f 2)))
+(check-sat)
+(exit)

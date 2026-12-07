@@ -1,0 +1,8 @@
+(set-logic QF_UFLIA)
+(declare-const x Int) (declare-const y Int)
+(assert (= (div x 4) y))
+(assert (= (mod x 4) 3))
+(assert (= (+ x y) 28))
+(check-sat)
+(get-model)
+(exit)

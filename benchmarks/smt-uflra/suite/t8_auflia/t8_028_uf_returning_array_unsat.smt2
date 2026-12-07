@@ -1,0 +1,7 @@
+(set-logic QF_AUFLIA)
+(declare-const x Int) (declare-const k Int)
+(declare-fun mem (Int) (Array Int Int))
+(assert (< 0 x)) (assert (< x 2))
+(assert (distinct (select (mem x) k) (select (mem 1) k)))
+(check-sat)
+(exit)

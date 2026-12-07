@@ -1,0 +1,7 @@
+(set-logic QF_UFLRA)
+(declare-const x Real)
+(assert (= (ite (>= x 0) x (- x)) (/ 7 2)))
+(assert (< x 0))
+(check-sat)
+(get-model)
+(exit)

@@ -1,0 +1,8 @@
+(set-logic QF_UFLRA)
+(declare-const x Real) (declare-const y Real)
+(assert (let ((ax (ite (>= x 0) x (- x)))
+              (ay (ite (>= y 0) y (- y)))
+              (axy (ite (>= (+ x y) 0) (+ x y) (- (+ x y)))))
+          (> axy (+ ax ay))))
+(check-sat)
+(exit)

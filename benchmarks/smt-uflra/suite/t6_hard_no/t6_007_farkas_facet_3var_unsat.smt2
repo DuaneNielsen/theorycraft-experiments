@@ -1,0 +1,13 @@
+(set-logic QF_UFLRA)
+(declare-const x Real) (declare-const y Real) (declare-const z Real)
+(declare-fun f (Real) Real)
+(declare-fun g (Real Real) Real)
+; x + z <= 5, y - z <= 1 => x + y <= 6; combined with x + y >= 6 and x >= y => x=y=3, z=2
+(assert (<= (+ x z) 5))
+(assert (<= (- y z) 1))
+(assert (>= (+ x y) 6))
+(assert (>= x y))
+(assert (<= x 3))
+(assert (distinct (g (f x) z) (g (f y) 2)))
+(check-sat)
+(exit)

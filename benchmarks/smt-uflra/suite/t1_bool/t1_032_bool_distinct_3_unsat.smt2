@@ -1,0 +1,7 @@
+(set-logic QF_UFLRA)
+(declare-const a Bool)
+(declare-const b Bool)
+(declare-const c Bool)
+(assert (distinct a b c))
+(check-sat)
+(exit)

@@ -1,0 +1,144 @@
+{
+  "benchmark": "swe-refactor-compound-pilot",
+  "source": {
+    "name": "SWE-Refactor",
+    "paper": "arXiv:2602.03712",
+    "zenodo_doi": "10.5281/zenodo.23194601",
+    "zenodo_url": "https://zenodo.org/api/records/23194601/files/SWE-Refactor.zip/content",
+    "dataset_file": "/tmp/emcp-swe-refactor/SWE-Refactor/pure_refactoring_data.json",
+    "refactoring_miner_bin": "/tmp/emcp-swe-refactor/SWE-Refactor/code/data/tools/RefactoringMiner-3.0.10/bin/RefactoringMiner",
+    "repos_dir": "/tmp/emcp-swe-refactor/repos"
+  },
+  "toolchain": {
+    "host": "ledger-host",
+    "java": "OpenJDK 21",
+    "maven": "3.8.7"
+  },
+  "tasks": [
+    {
+      "id": "sr-01-cio-append",
+      "swe_refactor_uid": "7566f557c2fa172d7677fcde06514e8a68356f81_189_209_101_108_189_202",
+      "project": "commons-io",
+      "repo_url": "https://github.com/apache/commons-io.git",
+      "refactoring_type": "Extract And Move Method",
+      "base_commit": "7ecddab7b73b932efc7c30bdc44ff7c432ebac17",
+      "ground_truth_commit": "7566f557c2fa172d7677fcde06514e8a68356f81",
+      "origin_file": "src/main/java/org/apache/commons/io/filefilter/OrFileFilter.java",
+      "target_file": "src/main/java/org/apache/commons/io/filefilter/AbstractFileFilter.java",
+      "origin_class": "org.apache.commons.io.filefilter.OrFileFilter",
+      "target_class": "org.apache.commons.io.filefilter.AbstractFileFilter",
+      "origin_method": "toString",
+      "extracted_method_name": "append",
+      "extracted_method_signature": "void append(final List<?> list, final StringBuilder buffer)",
+      "maven_test_pattern": "org/apache/commons/io/filefilter/*Test",
+      "baseline_junit": {
+        "total": 79,
+        "passed": 78,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 1
+      },
+      "prompt": "Perform a behavior-preserving Extract And Move Method refactoring in Apache Commons IO:\n\n1. In `src/main/java/org/apache/commons/io/filefilter/OrFileFilter.java`, locate `public String toString()`.\n2. Extract the loop that appends elements of `fileFilters` separated by `\",\"` into the `StringBuilder` buffer into a package-private helper method `void append(final List<?> list, final StringBuilder buffer)`.\n3. Move this extracted `append(final List<?> list, final StringBuilder buffer)` method to the superclass `src/main/java/org/apache/commons/io/filefilter/AbstractFileFilter.java` (adding the `java.util.List` import if needed).\n4. Update `OrFileFilter#toString()` (and any sibling `AbstractFileFilter` subclasses in the same package with the same `List` loop, such as `AndFileFilter`) to delegate to `append(fileFilters, buffer)`.\n5. Preserve all existing behavior and public APIs. Do not modify test files under `src/test/`."
+    },
+    {
+      "id": "sr-02-cio-get-supplier",
+      "swe_refactor_uid": "0d84f279d6dd6486b581acf2ea2ad212530e16fc_126_145_120_126_126_141",
+      "project": "commons-io",
+      "repo_url": "https://github.com/apache/commons-io.git",
+      "refactoring_type": "Extract And Move Method",
+      "base_commit": "ad875c4f23baa813aff91c22cd5b670993e10a73",
+      "ground_truth_commit": "0d84f279d6dd6486b581acf2ea2ad212530e16fc",
+      "origin_file": "src/main/java/org/apache/commons/io/filefilter/SizeFileFilter.java",
+      "target_file": "src/main/java/org/apache/commons/io/filefilter/AbstractFileFilter.java",
+      "origin_class": "org.apache.commons.io.filefilter.SizeFileFilter",
+      "target_class": "org.apache.commons.io.filefilter.AbstractFileFilter",
+      "origin_method": "accept",
+      "extracted_method_name": "get",
+      "extracted_method_signature": "FileVisitResult get(final IOSupplier<FileVisitResult> supplier)",
+      "maven_test_pattern": "org/apache/commons/io/filefilter/*Test",
+      "baseline_junit": {
+        "total": 79,
+        "passed": 78,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 1
+      },
+      "prompt": "Perform a behavior-preserving Extract And Move Method refactoring in Apache Commons IO:\n\n1. In `src/main/java/org/apache/commons/io/filefilter/SizeFileFilter.java`, locate `public FileVisitResult accept(final Path file, final BasicFileAttributes attributes)`.\n2. Extract the `try { return supplier.get(); } catch (final IOException e) { return handle(e); }` exception-handling wrapper into a package-private helper method `FileVisitResult get(final IOSupplier<FileVisitResult> supplier)`.\n3. Move this extracted `get(final IOSupplier<FileVisitResult> supplier)` method to the superclass `src/main/java/org/apache/commons/io/filefilter/AbstractFileFilter.java` (importing `org.apache.commons.io.function.IOSupplier`).\n4. Update `SizeFileFilter#accept(Path, BasicFileAttributes)` to call `return get(() -> toFileVisitResult(accept(Files.size(file))));` (and optionally simplify sibling `AbstractFileFilter` subclasses using the same pattern).\n5. Preserve all existing behavior and public APIs. Do not modify test files under `src/test/`."
+    },
+    {
+      "id": "sr-03-cio-get-filename",
+      "swe_refactor_uid": "a8ee7b9defba5ed7c83c1fa06b4020930ea5f00e_185_196_870_883_186_196",
+      "project": "commons-io",
+      "repo_url": "https://github.com/apache/commons-io.git",
+      "refactoring_type": "Extract And Move Method",
+      "base_commit": "40af9d674997f20cfb5f1820b3a77d46266aadba",
+      "ground_truth_commit": "a8ee7b9defba5ed7c83c1fa06b4020930ea5f00e",
+      "origin_file": "src/main/java/org/apache/commons/io/filefilter/PrefixFileFilter.java",
+      "target_file": "src/main/java/org/apache/commons/io/file/PathUtils.java",
+      "origin_class": "org.apache.commons.io.filefilter.PrefixFileFilter",
+      "target_class": "org.apache.commons.io.file.PathUtils",
+      "origin_method": "accept",
+      "extracted_method_name": "getFileName",
+      "extracted_method_signature": "public static <R> R getFileName(final Path path, final Function<Path, R> function)",
+      "maven_test_pattern": "org/apache/commons/io/filefilter/*Test,org/apache/commons/io/file/PathUtilsTest",
+      "baseline_junit": {
+        "total": 129,
+        "passed": 127,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 2
+      },
+      "prompt": "Perform a behavior-preserving Extract And Move Method refactoring in Apache Commons IO:\n\n1. In `src/main/java/org/apache/commons/io/filefilter/PrefixFileFilter.java`, locate `public FileVisitResult accept(final Path file, final BasicFileAttributes attributes)`.\n2. Extract the null-safe file-name lookup and mapping logic (`final Path fileName = path.getFileName(); return fileName != null ? function.apply(fileName) : null;`) into a public static generic method `public static <R> R getFileName(final Path path, final Function<Path, R> function)`.\n3. Move this extracted `getFileName` method to `src/main/java/org/apache/commons/io/file/PathUtils.java` (adding `java.util.function.Function` import if needed).\n4. Update `PrefixFileFilter#accept(Path, BasicFileAttributes)` to call `PathUtils.getFileName(file, Path::toFile)`.\n5. Preserve all existing behavior and public APIs. Do not modify test files under `src/test/`."
+    },
+    {
+      "id": "sr-04-clang-starts-with-any",
+      "swe_refactor_uid": "479532b83db2d7b228e4128f2db02233f91e6e91_7804_7836_1414_1448_7804_7830",
+      "project": "commons-lang",
+      "repo_url": "https://github.com/apache/commons-lang.git",
+      "refactoring_type": "Extract And Move Method",
+      "base_commit": "6e78b38f055516bfef2b7b1e2b83e96a7a67f2ec",
+      "ground_truth_commit": "479532b83db2d7b228e4128f2db02233f91e6e91",
+      "origin_file": "src/main/java/org/apache/commons/lang3/StringUtils.java",
+      "target_file": "src/main/java/org/apache/commons/lang3/Strings.java",
+      "origin_class": "org.apache.commons.lang3.StringUtils",
+      "target_class": "org.apache.commons.lang3.Strings",
+      "origin_method": "startsWithAny",
+      "extracted_method_name": "startsWithAny",
+      "extracted_method_signature": "public boolean startsWithAny(final CharSequence sequence, final CharSequence... searchStrings)",
+      "maven_test_pattern": "org/apache/commons/lang3/StringUtils*Test,org/apache/commons/lang3/StringsTest",
+      "baseline_junit": {
+        "total": 297,
+        "passed": 295,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 2
+      },
+      "prompt": "Perform a behavior-preserving Extract And Move Method refactoring in Apache Commons Lang:\n\n1. In `src/main/java/org/apache/commons/lang3/StringUtils.java`, locate `public static boolean startsWithAny(final CharSequence sequence, final CharSequence... searchStrings)`.\n2. Extract its implementation into a public instance method `public boolean startsWithAny(final CharSequence sequence, final CharSequence... searchStrings)` on `src/main/java/org/apache/commons/lang3/Strings.java` (using `this.startsWith(sequence, searchString)` inside the loop so it respects the `Strings` instance's case sensitivity).\n3. Update `StringUtils.startsWithAny(final CharSequence sequence, final CharSequence... searchStrings)` to delegate to `return Strings.CS.startsWithAny(sequence, searchStrings);`.\n4. Preserve all existing behavior and public APIs. Do not modify test files under `src/test/`."
+    },
+    {
+      "id": "sr-05-clang-ends-with-any",
+      "swe_refactor_uid": "e4c03c5e38b3e2550da7a1f9084d93dad32386ef_1694_1725_600_634_1694_1719",
+      "project": "commons-lang",
+      "repo_url": "https://github.com/apache/commons-lang.git",
+      "refactoring_type": "Extract And Move Method",
+      "base_commit": "317b364347b0e5bf746526f365f797aac069d433",
+      "ground_truth_commit": "e4c03c5e38b3e2550da7a1f9084d93dad32386ef",
+      "origin_file": "src/main/java/org/apache/commons/lang3/StringUtils.java",
+      "target_file": "src/main/java/org/apache/commons/lang3/Strings.java",
+      "origin_class": "org.apache.commons.lang3.StringUtils",
+      "target_class": "org.apache.commons.lang3.Strings",
+      "origin_method": "endsWithAny",
+      "extracted_method_name": "endsWithAny",
+      "extracted_method_signature": "public boolean endsWithAny(final CharSequence sequence, final CharSequence... searchStrings)",
+      "maven_test_pattern": "org/apache/commons/lang3/StringUtils*Test,org/apache/commons/lang3/StringsTest",
+      "baseline_junit": {
+        "total": 293,
+        "passed": 291,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 2
+      },
+      "prompt": "Perform a behavior-preserving Extract And Move Method refactoring in Apache Commons Lang:\n\n1. In `src/main/java/org/apache/commons/lang3/StringUtils.java`, locate `public static boolean endsWithAny(final CharSequence sequence, final CharSequence... searchStrings)`.\n2. Extract its implementation into a public instance method `public boolean endsWithAny(final CharSequence sequence, final CharSequence... searchStrings)` on `src/main/java/org/apache/commons/lang3/Strings.java` (using `this.endsWith(sequence, searchString)` inside the loop so it respects the `Strings` instance's case sensitivity).\n3. Update `StringUtils.endsWithAny(final CharSequence sequence, final CharSequence... searchStrings)` to delegate to `return Strings.CS.endsWithAny(sequence, searchStrings);`.\n4. Preserve all existing behavior and public APIs. Do not modify test files under `src/test/`."
+    }
+  ]
+}

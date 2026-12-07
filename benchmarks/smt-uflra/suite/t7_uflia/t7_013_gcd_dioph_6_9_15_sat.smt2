@@ -1,0 +1,7 @@
+(set-logic QF_UFLIA)
+(declare-const x Int) (declare-const y Int) (declare-const z Int)
+(assert (= (+ (* 6 x) (* 9 y) (* 15 z)) 3))
+(assert (>= x 0)) (assert (<= x 5))
+(check-sat)
+(get-model)
+(exit)

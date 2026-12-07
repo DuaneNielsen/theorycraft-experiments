@@ -1,0 +1,7 @@
+(set-logic QF_AUFLIA)
+(declare-const a (Array Int Int)) (declare-const b (Array Int Int))
+(declare-const x Int)
+(assert (= b (store (store a 0 5) 1 7)))
+(assert (< (select b (mod x 2)) 5))
+(check-sat)
+(exit)

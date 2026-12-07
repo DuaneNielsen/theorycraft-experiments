@@ -1,0 +1,7 @@
+(set-logic QF_UFLRA)
+(declare-sort U 0)
+(declare-const a U) (declare-const b U) (declare-const c U) (declare-const d U) (declare-const e U)
+(assert (distinct a b c d e))
+(assert (or (= a c) (= b d)))
+(check-sat)
+(exit)

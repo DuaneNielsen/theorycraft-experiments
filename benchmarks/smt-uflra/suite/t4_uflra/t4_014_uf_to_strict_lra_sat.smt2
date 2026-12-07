@@ -1,0 +1,8 @@
+(set-logic QF_UFLRA)
+(declare-sort U 0)
+(declare-const a U) (declare-const b U)
+(declare-fun f (U) Real)
+(assert (< (f a) (f b)))
+(check-sat)
+(get-model)
+(exit)

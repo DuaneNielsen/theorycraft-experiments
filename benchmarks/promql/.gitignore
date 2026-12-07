@@ -1,0 +1,6 @@
+bin/
+vendor/
+.cache/
+__pycache__/
+oracle-bin/
+*.pyc

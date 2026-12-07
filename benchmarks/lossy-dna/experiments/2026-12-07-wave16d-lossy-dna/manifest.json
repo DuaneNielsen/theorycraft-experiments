@@ -1,0 +1,30 @@
+{
+  "wave": "wave16",
+  "benchmark_id": "lossy-dna",
+  "model": "gemini-4-hydrogen-medium",
+  "arms": [
+    "TH-065",
+    "TH-106",
+    "TH-116",
+    "TH-119"
+  ],
+  "runner": "run_w16d_lossy_dna.py",
+  "theorycraft_run_ids": [
+    "w16d-th065-lossy-dna-s1",
+    "w16d-th065-lossy-dna-s2",
+    "w16d-th065-lossy-dna-s3",
+    "w16d-th065-lossy-dna-s4",
+    "w16d-th106-lossy-dna-s1",
+    "w16d-th106-lossy-dna-s2",
+    "w16d-th106-lossy-dna-s3",
+    "w16d-th106-lossy-dna-s4",
+    "w16d-th116-lossy-dna-s1",
+    "w16d-th116-lossy-dna-s2",
+    "w16d-th116-lossy-dna-s3",
+    "w16d-th116-lossy-dna-s4",
+    "w16d-th119-lossy-dna-s1",
+    "w16d-th119-lossy-dna-s2",
+    "w16d-th119-lossy-dna-s3",
+    "w16d-th119-lossy-dna-s4"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "wave": "wave16",
+  "benchmark_id": "fcs-189",
+  "model": "gemini-4-hydrogen-medium",
+  "arms": [
+    "TH-065",
+    "TH-097",
+    "TH-106",
+    "TH-116"
+  ],
+  "runner": "run_w16f_fcs189.py",
+  "theorycraft_run_ids": [
+    "w16f-th-065-fcs-189-s1",
+    "w16f-th-065-fcs-189-s2",
+    "w16f-th-065-fcs-189-s3",
+    "w16f-th-065-fcs-189-s4",
+    "w16f-th-097-fcs-189-s1",
+    "w16f-th-097-fcs-189-s2",
+    "w16f-th-097-fcs-189-s3",
+    "w16f-th-097-fcs-189-s4",
+    "w16f-th-106-fcs-189-s1",
+    "w16f-th-106-fcs-189-s2",
+    "w16f-th-106-fcs-189-s3",
+    "w16f-th-106-fcs-189-s4",
+    "w16f-th-116-fcs-189-s1",
+    "w16f-th-116-fcs-189-s2",
+    "w16f-th-116-fcs-189-s3",
+    "w16f-th-116-fcs-189-s4"
+  ]
+}

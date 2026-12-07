@@ -1,0 +1,11 @@
+(set-logic QF_UFLRA)
+(declare-const a Real) (declare-const b Real) (declare-const c Real) (declare-const d Real)
+(declare-fun f (Real) Real)
+; Every pair in {a,b,c,d} is squeezed into {0, 1, 2} via disjunctions, yet 4 distinct f-values!
+(assert (or (= a 0) (= a 1) (= a 2)))
+(assert (or (= b 0) (= b 1) (= b 2)))
+(assert (or (= c 0) (= c 1) (= c 2)))
+(assert (or (= d 0) (= d 1) (= d 2)))
+(assert (distinct (f a) (f b) (f c) (f d)))
+(check-sat)
+(exit)

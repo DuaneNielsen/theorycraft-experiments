@@ -1,0 +1,5 @@
+(set-logic QF_UFLIA)
+(declare-const x Int)
+(assert (= (* 2 x) 1))
+(check-sat)
+(exit)

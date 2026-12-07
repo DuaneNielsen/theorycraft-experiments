@@ -1,0 +1,11 @@
+(set-logic QF_UFLRA)
+(declare-const x1 Real) (declare-const x2 Real) (declare-const x3 Real) (declare-const x4 Real)
+(declare-fun f (Real) Real)
+; Unique rational solution: x1=1/3, x2=2/3, x3=1/3, x4=2/3
+(assert (= (+ (* 3 x1) (* 3 x2)) 3))
+(assert (= (+ (* 3 x2) (* 3 x3)) 3))
+(assert (= (+ (* 3 x3) (* 3 x4)) 3))
+(assert (= (+ (* 6 x1) (* 3 x4)) 4))
+(assert (or (distinct (f x1) (f x3)) (distinct (f x2) (f x4))))
+(check-sat)
+(exit)

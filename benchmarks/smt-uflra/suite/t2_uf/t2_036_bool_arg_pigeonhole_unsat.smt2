@@ -1,0 +1,7 @@
+(set-logic QF_UFLRA)
+(declare-sort U 0)
+(declare-fun f (Bool) U)
+(declare-const a Bool) (declare-const b Bool) (declare-const c Bool)
+(assert (distinct (f a) (f b) (f c)))
+(check-sat)
+(exit)

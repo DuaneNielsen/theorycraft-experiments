@@ -1,0 +1,7 @@
+(set-logic QF_UFLRA)
+(declare-const p Bool)
+(declare-const q Bool)
+(assert (let ((v0 (xor p q))) (let ((v1 (ite v0 (not v0) (or v0 p)))) (let ((v2 (ite v1 (not v1) (or v1 p)))) (let ((v3 (ite v2 (not v2) (or v2 p)))) (let ((v4 (ite v3 (not v3) (or v3 p)))) (let ((v5 (ite v4 (not v4) (or v4 p)))) (let ((v6 (ite v5 (not v5) (or v5 p)))) (let ((v7 (ite v6 (not v6) (or v6 p)))) (let ((v8 (ite v7 (not v7) (or v7 p)))) (let ((v9 (ite v8 (not v8) (or v8 p)))) (let ((v10 (ite v9 (not v9) (or v9 p)))) (let ((v11 (ite v10 (not v10) (or v10 p)))) v11)))))))))))))
+(check-sat)
+(get-model)
+(exit)

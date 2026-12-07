@@ -1,0 +1,6 @@
+(set-logic QF_UFLRA)
+(declare-const p Bool)
+(declare-const q Bool)
+(assert (let ((v0 (xor p q))) (let ((v1 (ite v0 (not v0) (or v0 p)))) (let ((v2 (ite v1 (not v1) (or v1 p)))) (let ((v3 (ite v2 (not v2) (or v2 p)))) (let ((v4 (ite v3 (not v3) (or v3 p)))) (let ((v5 (ite v4 (not v4) (or v4 p)))) (let ((v6 (ite v5 (not v5) (or v5 p)))) (let ((v7 (ite v6 (not v6) (or v6 p)))) (let ((v8 (ite v7 (not v7) (or v7 p)))) (let ((v9 (ite v8 (not v8) (or v8 p)))) (let ((v10 (ite v9 (not v9) (or v9 p)))) (let ((v11 (ite v10 (not v10) (or v10 p)))) (let ((v12 (ite v11 (not v11) (or v11 p)))) (let ((v13 (ite v12 (not v12) (or v12 p)))) (let ((v14 (ite v13 (not v13) (or v13 p)))) (let ((v15 (ite v14 (not v14) (or v14 p)))) (let ((v16 (ite v15 (not v15) (or v15 p)))) (let ((v17 (ite v16 (not v16) (or v16 p)))) (let ((v18 (ite v17 (not v17) (or v17 p)))) (let ((v19 (ite v18 (not v18) (or v18 p)))) (let ((v20 (ite v19 (not v19) (or v19 p)))) (let ((v21 (ite v20 (not v20) (or v20 p)))) (let ((v22 (ite v21 (not v21) (or v21 p)))) (let ((v23 (ite v22 (not v22) (or v22 p)))) (= v23 (not v23)))))))))))))))))))))))))))
+(check-sat)
+(exit)

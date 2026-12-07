@@ -1,0 +1,7 @@
+(set-logic QF_UFLRA)
+(declare-const x Real) (declare-const y Real)
+(assert (= (* 7 x) (- 3)))
+(assert (= (* 5 y) (- 11)))
+(check-sat)
+(get-model)
+(exit)

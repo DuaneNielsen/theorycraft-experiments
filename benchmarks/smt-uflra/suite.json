@@ -1,0 +1,4875 @@
+{
+  "benchmark": "smt-uflra",
+  "version": "2.0",
+  "oracle": "Z3 version 5.5.0 - 64 bit",
+  "total_problems": 390,
+  "tier_summary": {
+    "T1_BOOL": {
+      "total": 45,
+      "sat": 22,
+      "unsat": 23,
+      "multi": 0,
+      "with_model": 18
+    },
+    "T2_UF": {
+      "total": 55,
+      "sat": 29,
+      "unsat": 26,
+      "multi": 0,
+      "with_model": 25
+    },
+    "T3_LRA": {
+      "total": 60,
+      "sat": 34,
+      "unsat": 26,
+      "multi": 0,
+      "with_model": 31
+    },
+    "T4_UFLRA": {
+      "total": 60,
+      "sat": 27,
+      "unsat": 33,
+      "multi": 0,
+      "with_model": 27
+    },
+    "T5_INCREMENTAL": {
+      "total": 40,
+      "sat": 11,
+      "unsat": 0,
+      "multi": 29,
+      "with_model": 40
+    },
+    "T6_HARD_NO": {
+      "total": 30,
+      "sat": 15,
+      "unsat": 15,
+      "multi": 0,
+      "with_model": 15
+    },
+    "T7_UFLIA": {
+      "total": 40,
+      "sat": 17,
+      "unsat": 23,
+      "multi": 0,
+      "with_model": 17
+    },
+    "T8_AUFLIA": {
+      "total": 35,
+      "sat": 13,
+      "unsat": 22,
+      "multi": 0,
+      "with_model": 13
+    },
+    "T9_HARD_INC": {
+      "total": 25,
+      "sat": 0,
+      "unsat": 0,
+      "multi": 25,
+      "with_model": 25
+    }
+  },
+  "problems": [
+    {
+      "id": "t1_001_php_3_2",
+      "tier": "T1_BOOL",
+      "category": "pigeonhole",
+      "file": "suite/t1_bool/t1_001_php_3_2.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 24.81,
+      "description": "Pigeonhole principle 3 pigeons, 2 holes"
+    },
+    {
+      "id": "t1_002_php_4_3",
+      "tier": "T1_BOOL",
+      "category": "pigeonhole",
+      "file": "suite/t1_bool/t1_002_php_4_3.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.86,
+      "description": "Pigeonhole principle 4 pigeons, 3 holes"
+    },
+    {
+      "id": "t1_003_php_5_4",
+      "tier": "T1_BOOL",
+      "category": "pigeonhole",
+      "file": "suite/t1_bool/t1_003_php_5_4.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 28.48,
+      "description": "Pigeonhole principle 5 pigeons, 4 holes"
+    },
+    {
+      "id": "t1_004_php_3_3",
+      "tier": "T1_BOOL",
+      "category": "pigeonhole",
+      "file": "suite/t1_bool/t1_004_php_3_3.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 24.84,
+      "description": "Pigeonhole principle 3 pigeons, 3 holes"
+    },
+    {
+      "id": "t1_005_php_4_4",
+      "tier": "T1_BOOL",
+      "category": "pigeonhole",
+      "file": "suite/t1_bool/t1_005_php_4_4.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 24.05,
+      "description": "Pigeonhole principle 4 pigeons, 4 holes"
+    },
+    {
+      "id": "t1_006_3sat_01",
+      "tier": "T1_BOOL",
+      "category": "random_3sat",
+      "file": "suite/t1_bool/t1_006_3sat_01.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 29.12,
+      "description": "Random 3-SAT n=12 m=46"
+    },
+    {
+      "id": "t1_007_3sat_02",
+      "tier": "T1_BOOL",
+      "category": "random_3sat",
+      "file": "suite/t1_bool/t1_007_3sat_02.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 24.68,
+      "description": "Random 3-SAT n=12 m=54"
+    },
+    {
+      "id": "t1_008_3sat_03",
+      "tier": "T1_BOOL",
+      "category": "random_3sat",
+      "file": "suite/t1_bool/t1_008_3sat_03.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 24.91,
+      "description": "Random 3-SAT n=14 m=54"
+    },
+    {
+      "id": "t1_009_3sat_04",
+      "tier": "T1_BOOL",
+      "category": "random_3sat",
+      "file": "suite/t1_bool/t1_009_3sat_04.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 26.3,
+      "description": "Random 3-SAT n=14 m=62"
+    },
+    {
+      "id": "t1_010_3sat_05",
+      "tier": "T1_BOOL",
+      "category": "random_3sat",
+      "file": "suite/t1_bool/t1_010_3sat_05.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 24.48,
+      "description": "Random 3-SAT n=16 m=62"
+    },
+    {
+      "id": "t1_011_3sat_06",
+      "tier": "T1_BOOL",
+      "category": "random_3sat",
+      "file": "suite/t1_bool/t1_011_3sat_06.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 24.47,
+      "description": "Random 3-SAT n=16 m=72"
+    },
+    {
+      "id": "t1_012_3sat_07",
+      "tier": "T1_BOOL",
+      "category": "random_3sat",
+      "file": "suite/t1_bool/t1_012_3sat_07.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 18.76,
+      "description": "Random 3-SAT n=18 m=70"
+    },
+    {
+      "id": "t1_013_3sat_08",
+      "tier": "T1_BOOL",
+      "category": "random_3sat",
+      "file": "suite/t1_bool/t1_013_3sat_08.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 21.17,
+      "description": "Random 3-SAT n=18 m=82"
+    },
+    {
+      "id": "t1_014_3sat_09",
+      "tier": "T1_BOOL",
+      "category": "random_3sat",
+      "file": "suite/t1_bool/t1_014_3sat_09.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 27.17,
+      "description": "Random 3-SAT n=20 m=78"
+    },
+    {
+      "id": "t1_015_3sat_10",
+      "tier": "T1_BOOL",
+      "category": "random_3sat",
+      "file": "suite/t1_bool/t1_015_3sat_10.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 29.0,
+      "description": "Random 3-SAT n=20 m=92"
+    },
+    {
+      "id": "t1_016_3sat_11",
+      "tier": "T1_BOOL",
+      "category": "random_3sat",
+      "file": "suite/t1_bool/t1_016_3sat_11.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 27.86,
+      "description": "Random 3-SAT n=22 m=86"
+    },
+    {
+      "id": "t1_017_3sat_12",
+      "tier": "T1_BOOL",
+      "category": "random_3sat",
+      "file": "suite/t1_bool/t1_017_3sat_12.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 28.53,
+      "description": "Random 3-SAT n=22 m=100"
+    },
+    {
+      "id": "t1_018_3sat_13",
+      "tier": "T1_BOOL",
+      "category": "random_3sat",
+      "file": "suite/t1_bool/t1_018_3sat_13.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 27.05,
+      "description": "Random 3-SAT n=15 m=64"
+    },
+    {
+      "id": "t1_019_3sat_14",
+      "tier": "T1_BOOL",
+      "category": "random_3sat",
+      "file": "suite/t1_bool/t1_019_3sat_14.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.27,
+      "description": "Random 3-SAT n=15 m=60"
+    },
+    {
+      "id": "t1_020_3sat_15",
+      "tier": "T1_BOOL",
+      "category": "random_3sat",
+      "file": "suite/t1_bool/t1_020_3sat_15.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.1,
+      "description": "Random 3-SAT n=17 m=74"
+    },
+    {
+      "id": "t1_021_3sat_16",
+      "tier": "T1_BOOL",
+      "category": "random_3sat",
+      "file": "suite/t1_bool/t1_021_3sat_16.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.15,
+      "description": "Random 3-SAT n=19 m=80"
+    },
+    {
+      "id": "t1_022_xor_chain_4_sat",
+      "tier": "T1_BOOL",
+      "category": "xor_parity",
+      "file": "suite/t1_bool/t1_022_xor_chain_4_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.51,
+      "description": "XOR parity cycle len=4 (sat)"
+    },
+    {
+      "id": "t1_023_xor_chain_4_unsat",
+      "tier": "T1_BOOL",
+      "category": "xor_parity",
+      "file": "suite/t1_bool/t1_023_xor_chain_4_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 23.93,
+      "description": "XOR parity cycle len=4 (unsat)"
+    },
+    {
+      "id": "t1_024_xor_chain_6_sat",
+      "tier": "T1_BOOL",
+      "category": "xor_parity",
+      "file": "suite/t1_bool/t1_024_xor_chain_6_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.4,
+      "description": "XOR parity cycle len=6 (sat)"
+    },
+    {
+      "id": "t1_025_xor_chain_6_unsat",
+      "tier": "T1_BOOL",
+      "category": "xor_parity",
+      "file": "suite/t1_bool/t1_025_xor_chain_6_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 28.13,
+      "description": "XOR parity cycle len=6 (unsat)"
+    },
+    {
+      "id": "t1_026_xor_chain_8_sat",
+      "tier": "T1_BOOL",
+      "category": "xor_parity",
+      "file": "suite/t1_bool/t1_026_xor_chain_8_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 20.82,
+      "description": "XOR parity cycle len=8 (sat)"
+    },
+    {
+      "id": "t1_027_xor_chain_8_unsat",
+      "tier": "T1_BOOL",
+      "category": "xor_parity",
+      "file": "suite/t1_bool/t1_027_xor_chain_8_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 26.96,
+      "description": "XOR parity cycle len=8 (unsat)"
+    },
+    {
+      "id": "t1_028_xor_chain_10_sat",
+      "tier": "T1_BOOL",
+      "category": "xor_parity",
+      "file": "suite/t1_bool/t1_028_xor_chain_10_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.11,
+      "description": "XOR parity cycle len=10 (sat)"
+    },
+    {
+      "id": "t1_029_xor_chain_10_unsat",
+      "tier": "T1_BOOL",
+      "category": "xor_parity",
+      "file": "suite/t1_bool/t1_029_xor_chain_10_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.04,
+      "description": "XOR parity cycle len=10 (unsat)"
+    },
+    {
+      "id": "t1_030_impl_rassoc_sat",
+      "tier": "T1_BOOL",
+      "category": "operator_semantics",
+      "file": "suite/t1_bool/t1_030_impl_rassoc_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 21.41,
+      "description": "Right-associativity of =>"
+    },
+    {
+      "id": "t1_031_impl_rassoc_unsat",
+      "tier": "T1_BOOL",
+      "category": "operator_semantics",
+      "file": "suite/t1_bool/t1_031_impl_rassoc_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 20.36,
+      "description": "Right-associativity of => negation unsat"
+    },
+    {
+      "id": "t1_032_bool_distinct_3_unsat",
+      "tier": "T1_BOOL",
+      "category": "operator_semantics",
+      "file": "suite/t1_bool/t1_032_bool_distinct_3_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.55,
+      "description": "3-way distinct on Bool is unsat"
+    },
+    {
+      "id": "t1_033_bool_distinct_2_sat",
+      "tier": "T1_BOOL",
+      "category": "operator_semantics",
+      "file": "suite/t1_bool/t1_033_bool_distinct_2_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.73,
+      "description": "2-way distinct on Bool is sat"
+    },
+    {
+      "id": "t1_034_bool_chain_eq",
+      "tier": "T1_BOOL",
+      "category": "operator_semantics",
+      "file": "suite/t1_bool/t1_034_bool_chain_eq.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 27.27,
+      "description": "Chainable = on Bool"
+    },
+    {
+      "id": "t1_035_bool_ite_nested_sat",
+      "tier": "T1_BOOL",
+      "category": "operator_semantics",
+      "file": "suite/t1_bool/t1_035_bool_ite_nested_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 21.68,
+      "description": "Nested ite on Bool (sat)"
+    },
+    {
+      "id": "t1_036_bool_ite_nested_unsat",
+      "tier": "T1_BOOL",
+      "category": "operator_semantics",
+      "file": "suite/t1_bool/t1_036_bool_ite_nested_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 26.39,
+      "description": "Contradictory ite on Bool"
+    },
+    {
+      "id": "t1_037_bool_nary_xor_sat",
+      "tier": "T1_BOOL",
+      "category": "operator_semantics",
+      "file": "suite/t1_bool/t1_037_bool_nary_xor_sat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.19,
+      "description": "N-ary xor parity contradiction"
+    },
+    {
+      "id": "t1_038_let_dag_12_sat",
+      "tier": "T1_BOOL",
+      "category": "let_dag",
+      "file": "suite/t1_bool/t1_038_let_dag_12_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 24.53,
+      "description": "Shared let-DAG depth=12 (sat)"
+    },
+    {
+      "id": "t1_039_let_dag_12_unsat",
+      "tier": "T1_BOOL",
+      "category": "let_dag",
+      "file": "suite/t1_bool/t1_039_let_dag_12_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 20.76,
+      "description": "Shared let-DAG depth=12 (unsat)"
+    },
+    {
+      "id": "t1_040_let_dag_18_sat",
+      "tier": "T1_BOOL",
+      "category": "let_dag",
+      "file": "suite/t1_bool/t1_040_let_dag_18_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 28.43,
+      "description": "Shared let-DAG depth=18 (sat)"
+    },
+    {
+      "id": "t1_041_let_dag_18_unsat",
+      "tier": "T1_BOOL",
+      "category": "let_dag",
+      "file": "suite/t1_bool/t1_041_let_dag_18_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 26.39,
+      "description": "Shared let-DAG depth=18 (unsat)"
+    },
+    {
+      "id": "t1_042_let_dag_24_sat",
+      "tier": "T1_BOOL",
+      "category": "let_dag",
+      "file": "suite/t1_bool/t1_042_let_dag_24_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.57,
+      "description": "Shared let-DAG depth=24 (sat)"
+    },
+    {
+      "id": "t1_043_let_dag_24_unsat",
+      "tier": "T1_BOOL",
+      "category": "let_dag",
+      "file": "suite/t1_bool/t1_043_let_dag_24_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 21.95,
+      "description": "Shared let-DAG depth=24 (unsat)"
+    },
+    {
+      "id": "t1_044_let_parallel_sat",
+      "tier": "T1_BOOL",
+      "category": "let_dag",
+      "file": "suite/t1_bool/t1_044_let_parallel_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 25.39,
+      "description": "Parallel let binding semantics (sat)"
+    },
+    {
+      "id": "t1_045_let_parallel_unsat",
+      "tier": "T1_BOOL",
+      "category": "let_dag",
+      "file": "suite/t1_bool/t1_045_let_parallel_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 24.57,
+      "description": "Parallel let binding semantics (unsat)"
+    },
+    {
+      "id": "t2_001_cong_chain_3_unsat",
+      "tier": "T2_UF",
+      "category": "congruence_chain",
+      "file": "suite/t2_uf/t2_001_cong_chain_3_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.38,
+      "description": "Congruence chain depth=3 (unsat)"
+    },
+    {
+      "id": "t2_002_cong_chain_3_sat",
+      "tier": "T2_UF",
+      "category": "congruence_chain",
+      "file": "suite/t2_uf/t2_002_cong_chain_3_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.18,
+      "description": "Congruence chain depth=3 (sat)"
+    },
+    {
+      "id": "t2_003_cong_chain_5_unsat",
+      "tier": "T2_UF",
+      "category": "congruence_chain",
+      "file": "suite/t2_uf/t2_003_cong_chain_5_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 20.34,
+      "description": "Congruence chain depth=5 (unsat)"
+    },
+    {
+      "id": "t2_004_cong_chain_5_sat",
+      "tier": "T2_UF",
+      "category": "congruence_chain",
+      "file": "suite/t2_uf/t2_004_cong_chain_5_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 29.2,
+      "description": "Congruence chain depth=5 (sat)"
+    },
+    {
+      "id": "t2_005_cong_chain_7_unsat",
+      "tier": "T2_UF",
+      "category": "congruence_chain",
+      "file": "suite/t2_uf/t2_005_cong_chain_7_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 20.88,
+      "description": "Congruence chain depth=7 (unsat)"
+    },
+    {
+      "id": "t2_006_cong_chain_7_sat",
+      "tier": "T2_UF",
+      "category": "congruence_chain",
+      "file": "suite/t2_uf/t2_006_cong_chain_7_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 29.14,
+      "description": "Congruence chain depth=7 (sat)"
+    },
+    {
+      "id": "t2_007_cong_chain_10_unsat",
+      "tier": "T2_UF",
+      "category": "congruence_chain",
+      "file": "suite/t2_uf/t2_007_cong_chain_10_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.57,
+      "description": "Congruence chain depth=10 (unsat)"
+    },
+    {
+      "id": "t2_008_cong_chain_10_sat",
+      "tier": "T2_UF",
+      "category": "congruence_chain",
+      "file": "suite/t2_uf/t2_008_cong_chain_10_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 28.84,
+      "description": "Congruence chain depth=10 (sat)"
+    },
+    {
+      "id": "t2_009_cong_chain_14_unsat",
+      "tier": "T2_UF",
+      "category": "congruence_chain",
+      "file": "suite/t2_uf/t2_009_cong_chain_14_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 29.06,
+      "description": "Congruence chain depth=14 (unsat)"
+    },
+    {
+      "id": "t2_010_cong_chain_14_sat",
+      "tier": "T2_UF",
+      "category": "congruence_chain",
+      "file": "suite/t2_uf/t2_010_cong_chain_14_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 30.41,
+      "description": "Congruence chain depth=14 (sat)"
+    },
+    {
+      "id": "t2_011_f3_eq_unsat",
+      "tier": "T2_UF",
+      "category": "multi_arg_uf",
+      "file": "suite/t2_uf/t2_011_f3_eq_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 28.25,
+      "description": "gcd(3,5)=1 cycle forces f(a)=a (unsat)"
+    },
+    {
+      "id": "t2_012_f4_f6_sat",
+      "tier": "T2_UF",
+      "category": "multi_arg_uf",
+      "file": "suite/t2_uf/t2_012_f4_f6_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 28.67,
+      "description": "gcd(4,6)=2 cycle allows f(a)!=a (sat)"
+    },
+    {
+      "id": "t2_013_f4_f6_f2_unsat",
+      "tier": "T2_UF",
+      "category": "multi_arg_uf",
+      "file": "suite/t2_uf/t2_013_f4_f6_f2_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.05,
+      "description": "gcd(4,6)=2 forces f(f(a))=a (unsat)"
+    },
+    {
+      "id": "t2_014_binary_cong_unsat",
+      "tier": "T2_UF",
+      "category": "multi_arg_uf",
+      "file": "suite/t2_uf/t2_014_binary_cong_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 33.47,
+      "description": "Binary function congruence (unsat)"
+    },
+    {
+      "id": "t2_015_ternary_nested_unsat",
+      "tier": "T2_UF",
+      "category": "multi_arg_uf",
+      "file": "suite/t2_uf/t2_015_ternary_nested_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 28.59,
+      "description": "Ternary nested congruence (unsat)"
+    },
+    {
+      "id": "t2_016_ternary_nested_sat",
+      "tier": "T2_UF",
+      "category": "multi_arg_uf",
+      "file": "suite/t2_uf/t2_016_ternary_nested_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.53,
+      "description": "Ternary nested without a=b (sat)"
+    },
+    {
+      "id": "t2_017_diamond_chain_unsat",
+      "tier": "T2_UF",
+      "category": "multi_arg_uf",
+      "file": "suite/t2_uf/t2_017_diamond_chain_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 32.17,
+      "description": "Diamond congruence chain (unsat)"
+    },
+    {
+      "id": "t2_018_trans_sym_chain_unsat",
+      "tier": "T2_UF",
+      "category": "multi_arg_uf",
+      "file": "suite/t2_uf/t2_018_trans_sym_chain_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 23.04,
+      "description": "Equality transitivity & symmetry (unsat)"
+    },
+    {
+      "id": "t2_019_comm_non_assumed_sat",
+      "tier": "T2_UF",
+      "category": "multi_arg_uf",
+      "file": "suite/t2_uf/t2_019_comm_non_assumed_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 25.75,
+      "description": "Uninterpreted binary function is not commutative (sat)"
+    },
+    {
+      "id": "t2_020_comm_forced_unsat",
+      "tier": "T2_UF",
+      "category": "multi_arg_uf",
+      "file": "suite/t2_uf/t2_020_comm_forced_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 28.96,
+      "description": "Binary function with equal args (unsat)"
+    },
+    {
+      "id": "t2_021_disj_uf_01",
+      "tier": "T2_UF",
+      "category": "disjunctive_uf",
+      "file": "suite/t2_uf/t2_021_disj_uf_01.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.78,
+      "description": "Disjunctive congruence diamond n=5 (unsat)"
+    },
+    {
+      "id": "t2_022_disj_uf_02",
+      "tier": "T2_UF",
+      "category": "disjunctive_uf",
+      "file": "suite/t2_uf/t2_022_disj_uf_02.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 26.41,
+      "description": "Disjunctive UF with distinct n=6 (sat)"
+    },
+    {
+      "id": "t2_023_disj_uf_03",
+      "tier": "T2_UF",
+      "category": "disjunctive_uf",
+      "file": "suite/t2_uf/t2_023_disj_uf_03.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.55,
+      "description": "Disjunctive congruence diamond n=7 (unsat)"
+    },
+    {
+      "id": "t2_024_disj_uf_04",
+      "tier": "T2_UF",
+      "category": "disjunctive_uf",
+      "file": "suite/t2_uf/t2_024_disj_uf_04.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 40.03,
+      "description": "Disjunctive UF with distinct n=8 (sat)"
+    },
+    {
+      "id": "t2_025_disj_uf_05",
+      "tier": "T2_UF",
+      "category": "disjunctive_uf",
+      "file": "suite/t2_uf/t2_025_disj_uf_05.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 86.12,
+      "description": "Disjunctive congruence diamond n=5 (unsat)"
+    },
+    {
+      "id": "t2_026_disj_uf_06",
+      "tier": "T2_UF",
+      "category": "disjunctive_uf",
+      "file": "suite/t2_uf/t2_026_disj_uf_06.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 27.87,
+      "description": "Disjunctive UF with distinct n=6 (sat)"
+    },
+    {
+      "id": "t2_027_disj_uf_07",
+      "tier": "T2_UF",
+      "category": "disjunctive_uf",
+      "file": "suite/t2_uf/t2_027_disj_uf_07.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 34.25,
+      "description": "Disjunctive congruence diamond n=7 (unsat)"
+    },
+    {
+      "id": "t2_028_disj_uf_08",
+      "tier": "T2_UF",
+      "category": "disjunctive_uf",
+      "file": "suite/t2_uf/t2_028_disj_uf_08.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 35.41,
+      "description": "Disjunctive UF with distinct n=8 (sat)"
+    },
+    {
+      "id": "t2_029_disj_uf_09",
+      "tier": "T2_UF",
+      "category": "disjunctive_uf",
+      "file": "suite/t2_uf/t2_029_disj_uf_09.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 31.6,
+      "description": "Disjunctive congruence diamond n=5 (unsat)"
+    },
+    {
+      "id": "t2_030_disj_uf_10",
+      "tier": "T2_UF",
+      "category": "disjunctive_uf",
+      "file": "suite/t2_uf/t2_030_disj_uf_10.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 32.53,
+      "description": "Disjunctive UF with distinct n=6 (sat)"
+    },
+    {
+      "id": "t2_031_disj_uf_11",
+      "tier": "T2_UF",
+      "category": "disjunctive_uf",
+      "file": "suite/t2_uf/t2_031_disj_uf_11.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 27.56,
+      "description": "Disjunctive congruence diamond n=7 (unsat)"
+    },
+    {
+      "id": "t2_032_disj_uf_12",
+      "tier": "T2_UF",
+      "category": "disjunctive_uf",
+      "file": "suite/t2_uf/t2_032_disj_uf_12.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 30.25,
+      "description": "Disjunctive UF with distinct n=8 (sat)"
+    },
+    {
+      "id": "t2_033_disj_uf_13",
+      "tier": "T2_UF",
+      "category": "disjunctive_uf",
+      "file": "suite/t2_uf/t2_033_disj_uf_13.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.03,
+      "description": "Disjunctive congruence diamond n=5 (unsat)"
+    },
+    {
+      "id": "t2_034_disj_uf_14",
+      "tier": "T2_UF",
+      "category": "disjunctive_uf",
+      "file": "suite/t2_uf/t2_034_disj_uf_14.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.4,
+      "description": "Disjunctive UF with distinct n=6 (sat)"
+    },
+    {
+      "id": "t2_035_disj_uf_15",
+      "tier": "T2_UF",
+      "category": "disjunctive_uf",
+      "file": "suite/t2_uf/t2_035_disj_uf_15.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 24.84,
+      "description": "Disjunctive congruence diamond n=7 (unsat)"
+    },
+    {
+      "id": "t2_036_bool_arg_pigeonhole_unsat",
+      "tier": "T2_UF",
+      "category": "mixed_sort_uf",
+      "file": "suite/t2_uf/t2_036_bool_arg_pigeonhole_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.82,
+      "description": "Bool domain has cardinality 2 => 3 distinct f(Bool) is unsat"
+    },
+    {
+      "id": "t2_037_bool_arg_2_sat",
+      "tier": "T2_UF",
+      "category": "mixed_sort_uf",
+      "file": "suite/t2_uf/t2_037_bool_arg_2_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 28.67,
+      "description": "2 distinct f(Bool) values is sat"
+    },
+    {
+      "id": "t2_038_pred_congruence_unsat",
+      "tier": "T2_UF",
+      "category": "mixed_sort_uf",
+      "file": "suite/t2_uf/t2_038_pred_congruence_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 23.67,
+      "description": "Predicate congruence (unsat)"
+    },
+    {
+      "id": "t2_039_pred_congruence_sat",
+      "tier": "T2_UF",
+      "category": "mixed_sort_uf",
+      "file": "suite/t2_uf/t2_039_pred_congruence_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 24.24,
+      "description": "Predicate forces a != b (sat)"
+    },
+    {
+      "id": "t2_040_ite_u_unsat",
+      "tier": "T2_UF",
+      "category": "mixed_sort_uf",
+      "file": "suite/t2_uf/t2_040_ite_u_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 24.25,
+      "description": "ite over U with equal f-images (unsat)"
+    },
+    {
+      "id": "t2_041_ite_u_sat",
+      "tier": "T2_UF",
+      "category": "mixed_sort_uf",
+      "file": "suite/t2_uf/t2_041_ite_u_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 26.04,
+      "description": "ite over U selects b when c=false (sat)"
+    },
+    {
+      "id": "t2_042_two_sorts_unsat",
+      "tier": "T2_UF",
+      "category": "mixed_sort_uf",
+      "file": "suite/t2_uf/t2_042_two_sorts_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 20.1,
+      "description": "Cross-sort congruence U -> V -> U (unsat)"
+    },
+    {
+      "id": "t2_043_two_sorts_sat",
+      "tier": "T2_UF",
+      "category": "mixed_sort_uf",
+      "file": "suite/t2_uf/t2_043_two_sorts_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.95,
+      "description": "Cross-sort U <-> V (sat)"
+    },
+    {
+      "id": "t2_044_quoted_syms_sat",
+      "tier": "T2_UF",
+      "category": "mixed_sort_uf",
+      "file": "suite/t2_uf/t2_044_quoted_syms_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 28.4,
+      "description": "Quoted symbols in UF"
+    },
+    {
+      "id": "t2_045_quoted_syms_unsat",
+      "tier": "T2_UF",
+      "category": "mixed_sort_uf",
+      "file": "suite/t2_uf/t2_045_quoted_syms_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 26.69,
+      "description": "Quoted symbols congruence (unsat)"
+    },
+    {
+      "id": "t2_046_distinct_5_sat",
+      "tier": "T2_UF",
+      "category": "mixed_sort_uf",
+      "file": "suite/t2_uf/t2_046_distinct_5_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 24.88,
+      "description": "5-way distinct on U (sat)"
+    },
+    {
+      "id": "t2_047_distinct_5_unsat",
+      "tier": "T2_UF",
+      "category": "mixed_sort_uf",
+      "file": "suite/t2_uf/t2_047_distinct_5_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 24.07,
+      "description": "5-way distinct contradicted by disjunction (unsat)"
+    },
+    {
+      "id": "t2_048_rand_uf_01",
+      "tier": "T2_UF",
+      "category": "random_uf",
+      "file": "suite/t2_uf/t2_048_rand_uf_01.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 26.6,
+      "description": "Random disjunctive UF #1"
+    },
+    {
+      "id": "t2_049_rand_uf_02",
+      "tier": "T2_UF",
+      "category": "random_uf",
+      "file": "suite/t2_uf/t2_049_rand_uf_02.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 24.3,
+      "description": "Random disjunctive UF #2"
+    },
+    {
+      "id": "t2_050_rand_uf_03",
+      "tier": "T2_UF",
+      "category": "random_uf",
+      "file": "suite/t2_uf/t2_050_rand_uf_03.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.46,
+      "description": "Random disjunctive UF #3"
+    },
+    {
+      "id": "t2_051_rand_uf_04",
+      "tier": "T2_UF",
+      "category": "random_uf",
+      "file": "suite/t2_uf/t2_051_rand_uf_04.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 30.02,
+      "description": "Random disjunctive UF #4"
+    },
+    {
+      "id": "t2_052_rand_uf_05",
+      "tier": "T2_UF",
+      "category": "random_uf",
+      "file": "suite/t2_uf/t2_052_rand_uf_05.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.9,
+      "description": "Random disjunctive UF #5"
+    },
+    {
+      "id": "t2_053_rand_uf_06",
+      "tier": "T2_UF",
+      "category": "random_uf",
+      "file": "suite/t2_uf/t2_053_rand_uf_06.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 21.18,
+      "description": "Random disjunctive UF #6"
+    },
+    {
+      "id": "t2_054_rand_uf_07",
+      "tier": "T2_UF",
+      "category": "random_uf",
+      "file": "suite/t2_uf/t2_054_rand_uf_07.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 26.84,
+      "description": "Random disjunctive UF #7"
+    },
+    {
+      "id": "t2_055_rand_uf_08",
+      "tier": "T2_UF",
+      "category": "random_uf",
+      "file": "suite/t2_uf/t2_055_rand_uf_08.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 25.67,
+      "description": "Random disjunctive UF #8"
+    },
+    {
+      "id": "t3_001_dec_01_02_03_unsat",
+      "tier": "T3_LRA",
+      "category": "exact_rational",
+      "file": "suite/t3_lra/t3_001_dec_01_02_03_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 19.74,
+      "description": "Exact decimal 0.1 + 0.2 = 0.3 (unsat if distinct)"
+    },
+    {
+      "id": "t3_002_dec_01_02_03_sat",
+      "tier": "T3_LRA",
+      "category": "exact_rational",
+      "file": "suite/t3_lra/t3_002_dec_01_02_03_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.96,
+      "description": "Exact decimal 0.1 + 0.2 = 0.3 (sat)"
+    },
+    {
+      "id": "t3_003_tiny_gap_sat",
+      "tier": "T3_LRA",
+      "category": "exact_rational",
+      "file": "suite/t3_lra/t3_003_tiny_gap_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 29.04,
+      "description": "Open interval of width 1e-20 (breaks f64, sat in Q)"
+    },
+    {
+      "id": "t3_004_tiny_gap_unsat",
+      "tier": "T3_LRA",
+      "category": "exact_rational",
+      "file": "suite/t3_lra/t3_004_tiny_gap_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 23.41,
+      "description": "1 + 1e-20 <= x <= 1 (breaks f64, unsat in Q)"
+    },
+    {
+      "id": "t3_005_big_denom_system_sat",
+      "tier": "T3_LRA",
+      "category": "exact_rational",
+      "file": "suite/t3_lra/t3_005_big_denom_system_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 29.7,
+      "description": "Ill-conditioned 2x2 system (exact x=1, y=2-1e18)"
+    },
+    {
+      "id": "t3_006_big_denom_system_unsat",
+      "tier": "T3_LRA",
+      "category": "exact_rational",
+      "file": "suite/t3_lra/t3_006_big_denom_system_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.59,
+      "description": "Ill-conditioned 2x2 system forces x=1 (unsat)"
+    },
+    {
+      "id": "t3_007_exact_third_sat",
+      "tier": "T3_LRA",
+      "category": "exact_rational",
+      "file": "suite/t3_lra/t3_007_exact_third_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 21.17,
+      "description": "Exact 1/3 equality (sat)"
+    },
+    {
+      "id": "t3_008_exact_third_unsat",
+      "tier": "T3_LRA",
+      "category": "exact_rational",
+      "file": "suite/t3_lra/t3_008_exact_third_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 23.66,
+      "description": "3x = 1 and x < 1/3 (unsat)"
+    },
+    {
+      "id": "t3_009_neg_div_ops_sat",
+      "tier": "T3_LRA",
+      "category": "exact_rational",
+      "file": "suite/t3_lra/t3_009_neg_div_ops_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.04,
+      "description": "Left-assoc subtraction and negative scalar division (sat)"
+    },
+    {
+      "id": "t3_010_neg_div_ops_unsat",
+      "tier": "T3_LRA",
+      "category": "exact_rational",
+      "file": "suite/t3_lra/t3_010_neg_div_ops_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 23.16,
+      "description": "Left-assoc (- 10 3 2) = 5, not 9 (unsat)"
+    },
+    {
+      "id": "t3_011_strict_squeeze_unsat",
+      "tier": "T3_LRA",
+      "category": "strict_delta",
+      "file": "suite/t3_lra/t3_011_strict_squeeze_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 24.23,
+      "description": "x < y and y <= x (unsat)"
+    },
+    {
+      "id": "t3_012_strict_cycle_3_unsat",
+      "tier": "T3_LRA",
+      "category": "strict_delta",
+      "file": "suite/t3_lra/t3_012_strict_cycle_3_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.83,
+      "description": "3-var strict cycle (unsat)"
+    },
+    {
+      "id": "t3_013_strict_open_triangle_sat",
+      "tier": "T3_LRA",
+      "category": "strict_delta",
+      "file": "suite/t3_lra/t3_013_strict_open_triangle_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 25.88,
+      "description": "Open triangle x>0, y>0, x+y<1 (sat)"
+    },
+    {
+      "id": "t3_014_strict_boundary_unsat",
+      "tier": "T3_LRA",
+      "category": "strict_delta",
+      "file": "suite/t3_lra/t3_014_strict_boundary_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 24.13,
+      "description": "x>=1/2, y>=1/2, x+y<1 (unsat)"
+    },
+    {
+      "id": "t3_015_strict_boundary_sat",
+      "tier": "T3_LRA",
+      "category": "strict_delta",
+      "file": "suite/t3_lra/t3_015_strict_boundary_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 26.51,
+      "description": "x>=1/2, y>=1/2, x+y<=1 (sat at 1/2, 1/2)"
+    },
+    {
+      "id": "t3_016_strict_dense_chain_sat",
+      "tier": "T3_LRA",
+      "category": "strict_delta",
+      "file": "suite/t3_lra/t3_016_strict_dense_chain_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 28.46,
+      "description": "Chainable strict 0 < a < b < c < d < 1/1000 (sat)"
+    },
+    {
+      "id": "t3_017_strict_chain_unsat",
+      "tier": "T3_LRA",
+      "category": "strict_delta",
+      "file": "suite/t3_lra/t3_017_strict_chain_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 26.01,
+      "description": "Chainable strict a < b < c < a (unsat)"
+    },
+    {
+      "id": "t3_018_strict_not_le_sat",
+      "tier": "T3_LRA",
+      "category": "strict_delta",
+      "file": "suite/t3_lra/t3_018_strict_not_le_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 27.03,
+      "description": "Negated <= becomes strict > (sat)"
+    },
+    {
+      "id": "t3_019_strict_not_le_unsat",
+      "tier": "T3_LRA",
+      "category": "strict_delta",
+      "file": "suite/t3_lra/t3_019_strict_not_le_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.56,
+      "description": "not(x<y) and not(x>=y) (unsat)"
+    },
+    {
+      "id": "t3_020_strict_farkas_unsat",
+      "tier": "T3_LRA",
+      "category": "strict_delta",
+      "file": "suite/t3_lra/t3_020_strict_farkas_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.43,
+      "description": "Farkas strict linear combination contradiction (unsat)"
+    },
+    {
+      "id": "t3_021_strict_farkas_sat",
+      "tier": "T3_LRA",
+      "category": "strict_delta",
+      "file": "suite/t3_lra/t3_021_strict_farkas_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 28.86,
+      "description": "Feasible strict linear combination (sat)"
+    },
+    {
+      "id": "t3_022_strict_diseq_split_sat",
+      "tier": "T3_LRA",
+      "category": "strict_delta",
+      "file": "suite/t3_lra/t3_022_strict_diseq_split_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.22,
+      "description": "x <= y and x != y forces strict x < y (sat)"
+    },
+    {
+      "id": "t3_023_strict_diseq_split_unsat",
+      "tier": "T3_LRA",
+      "category": "strict_delta",
+      "file": "suite/t3_lra/t3_023_strict_diseq_split_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.34,
+      "description": "x <= y, y <= x, x != y (unsat)"
+    },
+    {
+      "id": "t3_024_strict_3var_simplex_sat",
+      "tier": "T3_LRA",
+      "category": "strict_delta",
+      "file": "suite/t3_lra/t3_024_strict_3var_simplex_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 20.94,
+      "description": "3-var strict inequalities (sat)"
+    },
+    {
+      "id": "t3_025_beale_feasible",
+      "tier": "T3_LRA",
+      "category": "simplex_polytope",
+      "file": "suite/t3_lra/t3_025_beale_feasible.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 25.7,
+      "description": "Beale degenerate LP cycling test (sat)"
+    },
+    {
+      "id": "t3_026_beale_infeasible",
+      "tier": "T3_LRA",
+      "category": "simplex_polytope",
+      "file": "suite/t3_lra/t3_026_beale_infeasible.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 27.94,
+      "description": "Beale degenerate LP above optimum 5/4 (unsat)"
+    },
+    {
+      "id": "t3_027_polytope_01_sat",
+      "tier": "T3_LRA",
+      "category": "simplex_polytope",
+      "file": "suite/t3_lra/t3_027_polytope_01_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.36,
+      "description": "Random 4-var linear polytope (sat)"
+    },
+    {
+      "id": "t3_028_polytope_02_unsat",
+      "tier": "T3_LRA",
+      "category": "simplex_polytope",
+      "file": "suite/t3_lra/t3_028_polytope_02_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 18.81,
+      "description": "Random 5-var linear polytope (unsat)"
+    },
+    {
+      "id": "t3_029_polytope_03_sat",
+      "tier": "T3_LRA",
+      "category": "simplex_polytope",
+      "file": "suite/t3_lra/t3_029_polytope_03_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.58,
+      "description": "Random 6-var linear polytope (sat)"
+    },
+    {
+      "id": "t3_030_polytope_04_unsat",
+      "tier": "T3_LRA",
+      "category": "simplex_polytope",
+      "file": "suite/t3_lra/t3_030_polytope_04_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.72,
+      "description": "Random 7-var linear polytope (unsat)"
+    },
+    {
+      "id": "t3_031_polytope_05_sat",
+      "tier": "T3_LRA",
+      "category": "simplex_polytope",
+      "file": "suite/t3_lra/t3_031_polytope_05_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 24.54,
+      "description": "Random 4-var linear polytope (sat)"
+    },
+    {
+      "id": "t3_032_polytope_06_unsat",
+      "tier": "T3_LRA",
+      "category": "simplex_polytope",
+      "file": "suite/t3_lra/t3_032_polytope_06_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 23.54,
+      "description": "Random 5-var linear polytope (unsat)"
+    },
+    {
+      "id": "t3_033_polytope_07_sat",
+      "tier": "T3_LRA",
+      "category": "simplex_polytope",
+      "file": "suite/t3_lra/t3_033_polytope_07_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.61,
+      "description": "Random 6-var linear polytope (sat)"
+    },
+    {
+      "id": "t3_034_polytope_08_unsat",
+      "tier": "T3_LRA",
+      "category": "simplex_polytope",
+      "file": "suite/t3_lra/t3_034_polytope_08_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.77,
+      "description": "Random 7-var linear polytope (unsat)"
+    },
+    {
+      "id": "t3_035_polytope_09_sat",
+      "tier": "T3_LRA",
+      "category": "simplex_polytope",
+      "file": "suite/t3_lra/t3_035_polytope_09_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.7,
+      "description": "Random 4-var linear polytope (sat)"
+    },
+    {
+      "id": "t3_036_polytope_10_unsat",
+      "tier": "T3_LRA",
+      "category": "simplex_polytope",
+      "file": "suite/t3_lra/t3_036_polytope_10_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 21.04,
+      "description": "Random 5-var linear polytope (unsat)"
+    },
+    {
+      "id": "t3_037_polytope_11_sat",
+      "tier": "T3_LRA",
+      "category": "simplex_polytope",
+      "file": "suite/t3_lra/t3_037_polytope_11_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.63,
+      "description": "Random 6-var linear polytope (sat)"
+    },
+    {
+      "id": "t3_038_polytope_12_unsat",
+      "tier": "T3_LRA",
+      "category": "simplex_polytope",
+      "file": "suite/t3_lra/t3_038_polytope_12_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.62,
+      "description": "Random 7-var linear polytope (unsat)"
+    },
+    {
+      "id": "t3_039_polytope_13_sat",
+      "tier": "T3_LRA",
+      "category": "simplex_polytope",
+      "file": "suite/t3_lra/t3_039_polytope_13_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 20.52,
+      "description": "Random 4-var linear polytope (sat)"
+    },
+    {
+      "id": "t3_040_polytope_14_unsat",
+      "tier": "T3_LRA",
+      "category": "simplex_polytope",
+      "file": "suite/t3_lra/t3_040_polytope_14_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 21.02,
+      "description": "Random 5-var linear polytope (unsat)"
+    },
+    {
+      "id": "t3_041_sched_3_10_sat",
+      "tier": "T3_LRA",
+      "category": "disjunctive_lra",
+      "file": "suite/t3_lra/t3_041_sched_3_10_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 28.07,
+      "description": "Disjunctive scheduling 3 jobs in horizon 10"
+    },
+    {
+      "id": "t3_042_sched_3_5_unsat",
+      "tier": "T3_LRA",
+      "category": "disjunctive_lra",
+      "file": "suite/t3_lra/t3_042_sched_3_5_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 20.22,
+      "description": "Disjunctive scheduling 3 jobs in horizon 5"
+    },
+    {
+      "id": "t3_043_sched_4_15_sat",
+      "tier": "T3_LRA",
+      "category": "disjunctive_lra",
+      "file": "suite/t3_lra/t3_043_sched_4_15_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 29.35,
+      "description": "Disjunctive scheduling 4 jobs in horizon 15"
+    },
+    {
+      "id": "t3_044_sched_4_9_unsat",
+      "tier": "T3_LRA",
+      "category": "disjunctive_lra",
+      "file": "suite/t3_lra/t3_044_sched_4_9_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 23.07,
+      "description": "Disjunctive scheduling 4 jobs in horizon 9"
+    },
+    {
+      "id": "t3_045_sched_5_20_sat",
+      "tier": "T3_LRA",
+      "category": "disjunctive_lra",
+      "file": "suite/t3_lra/t3_045_sched_5_20_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 27.51,
+      "description": "Disjunctive scheduling 5 jobs in horizon 20"
+    },
+    {
+      "id": "t3_046_sched_5_14_unsat",
+      "tier": "T3_LRA",
+      "category": "disjunctive_lra",
+      "file": "suite/t3_lra/t3_046_sched_5_14_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 24.67,
+      "description": "Disjunctive scheduling 5 jobs in horizon 14"
+    },
+    {
+      "id": "t3_047_abs_triangle_unsat",
+      "tier": "T3_LRA",
+      "category": "ite_lra",
+      "file": "suite/t3_lra/t3_047_abs_triangle_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 23.18,
+      "description": "Triangle inequality |x+y| > |x|+|y| is unsat"
+    },
+    {
+      "id": "t3_048_abs_eq_sat",
+      "tier": "T3_LRA",
+      "category": "ite_lra",
+      "file": "suite/t3_lra/t3_048_abs_eq_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 21.94,
+      "description": "|x| = 7/2 and x < 0 => x = -7/2 (sat)"
+    },
+    {
+      "id": "t3_049_max_min_unsat",
+      "tier": "T3_LRA",
+      "category": "ite_lra",
+      "file": "suite/t3_lra/t3_049_max_min_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 21.19,
+      "description": "max(x,y) < min(x,y) is unsat"
+    },
+    {
+      "id": "t3_050_clamp_sat",
+      "tier": "T3_LRA",
+      "category": "ite_lra",
+      "file": "suite/t3_lra/t3_050_clamp_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 21.46,
+      "description": "Piecewise clamp to [0,10] (sat)"
+    },
+    {
+      "id": "t3_051_clamp_unsat",
+      "tier": "T3_LRA",
+      "category": "ite_lra",
+      "file": "suite/t3_lra/t3_051_clamp_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 28.77,
+      "description": "Clamped value outside [0,10] is unsat"
+    },
+    {
+      "id": "t3_052_nested_ite_real_sat",
+      "tier": "T3_LRA",
+      "category": "ite_lra",
+      "file": "suite/t3_lra/t3_052_nested_ite_real_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 25.94,
+      "description": "Nested ite coefficients on Real (sat)"
+    },
+    {
+      "id": "t3_053_dpll_lra_01",
+      "tier": "T3_LRA",
+      "category": "disjunctive_lra",
+      "file": "suite/t3_lra/t3_053_dpll_lra_01.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.29,
+      "description": "Random disjunctive difference-logic LRA #1"
+    },
+    {
+      "id": "t3_054_dpll_lra_02",
+      "tier": "T3_LRA",
+      "category": "disjunctive_lra",
+      "file": "suite/t3_lra/t3_054_dpll_lra_02.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 27.07,
+      "description": "Random disjunctive difference-logic LRA #2"
+    },
+    {
+      "id": "t3_055_dpll_lra_03",
+      "tier": "T3_LRA",
+      "category": "disjunctive_lra",
+      "file": "suite/t3_lra/t3_055_dpll_lra_03.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 26.41,
+      "description": "Random disjunctive difference-logic LRA #3"
+    },
+    {
+      "id": "t3_056_dpll_lra_04",
+      "tier": "T3_LRA",
+      "category": "disjunctive_lra",
+      "file": "suite/t3_lra/t3_056_dpll_lra_04.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 28.91,
+      "description": "Random disjunctive difference-logic LRA #4"
+    },
+    {
+      "id": "t3_057_dpll_lra_05",
+      "tier": "T3_LRA",
+      "category": "disjunctive_lra",
+      "file": "suite/t3_lra/t3_057_dpll_lra_05.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.09,
+      "description": "Random disjunctive difference-logic LRA #5"
+    },
+    {
+      "id": "t3_058_dpll_lra_06",
+      "tier": "T3_LRA",
+      "category": "disjunctive_lra",
+      "file": "suite/t3_lra/t3_058_dpll_lra_06.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 28.75,
+      "description": "Random disjunctive difference-logic LRA #6"
+    },
+    {
+      "id": "t3_059_dpll_lra_07",
+      "tier": "T3_LRA",
+      "category": "disjunctive_lra",
+      "file": "suite/t3_lra/t3_059_dpll_lra_07.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 24.13,
+      "description": "Random disjunctive difference-logic LRA #7"
+    },
+    {
+      "id": "t3_060_dpll_lra_08",
+      "tier": "T3_LRA",
+      "category": "disjunctive_lra",
+      "file": "suite/t3_lra/t3_060_dpll_lra_08.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 20.86,
+      "description": "Random disjunctive difference-logic LRA #8"
+    },
+    {
+      "id": "t4_001_classic_le_ge_unsat",
+      "tier": "T4_UFLRA",
+      "category": "lra_to_uf",
+      "file": "suite/t4_uflra/t4_001_classic_le_ge_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 21.08,
+      "description": "x<=y & y<=x => x=y => f(x)=f(y) (unsat)"
+    },
+    {
+      "id": "t4_002_classic_le_ge_sat",
+      "tier": "T4_UFLRA",
+      "category": "lra_to_uf",
+      "file": "suite/t4_uflra/t4_002_classic_le_ge_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 21.6,
+      "description": "x<=y & f(x)!=f(y) forces x<y in model (sat)"
+    },
+    {
+      "id": "t4_003_shifted_le_ge_unsat",
+      "tier": "T4_UFLRA",
+      "category": "lra_to_uf",
+      "file": "suite/t4_uflra/t4_003_shifted_le_ge_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 20.55,
+      "description": "Shifted bounds entail x=y (unsat)"
+    },
+    {
+      "id": "t4_004_linsys_2x2_to_uf_unsat",
+      "tier": "T4_UFLRA",
+      "category": "lra_to_uf",
+      "file": "suite/t4_uflra/t4_004_linsys_2x2_to_uf_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 23.94,
+      "description": "2x2 linear system entails x=3=z => f(x)=f(z) (unsat)"
+    },
+    {
+      "id": "t4_005_linsys_2x2_to_uf_sat",
+      "tier": "T4_UFLRA",
+      "category": "lra_to_uf",
+      "file": "suite/t4_uflra/t4_005_linsys_2x2_to_uf_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 26.73,
+      "description": "2x2 linear system gives x=3, z=2, f(x)!=f(z) (sat)"
+    },
+    {
+      "id": "t4_006_linsys_3x3_to_uf_unsat",
+      "tier": "T4_UFLRA",
+      "category": "lra_to_uf",
+      "file": "suite/t4_uflra/t4_006_linsys_3x3_to_uf_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 28.63,
+      "description": "3x3 linear system entails x=1, y=2, z=3 => f(y)=f(2) (unsat)"
+    },
+    {
+      "id": "t4_007_rat_entail_uf_unsat",
+      "tier": "T4_UFLRA",
+      "category": "lra_to_uf",
+      "file": "suite/t4_uflra/t4_007_rat_entail_uf_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 18.89,
+      "description": "Rational bounds entail x = 1/3 = y (unsat)"
+    },
+    {
+      "id": "t4_008_cycle_le_to_uf_unsat",
+      "tier": "T4_UFLRA",
+      "category": "lra_to_uf",
+      "file": "suite/t4_uflra/t4_008_cycle_le_to_uf_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 18.51,
+      "description": "4-var <= cycle entails a=b=c=d => f(a)=f(c) (unsat)"
+    },
+    {
+      "id": "t4_009_cycle_le_to_uf_sat",
+      "tier": "T4_UFLRA",
+      "category": "lra_to_uf",
+      "file": "suite/t4_uflra/t4_009_cycle_le_to_uf_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 26.12,
+      "description": "Open <= chain with f(a)!=f(c) forces a<c (sat)"
+    },
+    {
+      "id": "t4_010_binary_uf_lra_unsat",
+      "tier": "T4_UFLRA",
+      "category": "lra_to_uf",
+      "file": "suite/t4_uflra/t4_010_binary_uf_lra_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.93,
+      "description": "Binary UF with both args entailed equal by LRA (unsat)"
+    },
+    {
+      "id": "t4_011_f_of_sum_entail_unsat",
+      "tier": "T4_UFLRA",
+      "category": "lra_to_uf",
+      "file": "suite/t4_uflra/t4_011_f_of_sum_entail_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 20.37,
+      "description": "f(x+y) = f(5) when x=2, y=3 (unsat)"
+    },
+    {
+      "id": "t4_012_f_of_sum_entail_sat",
+      "tier": "T4_UFLRA",
+      "category": "lra_to_uf",
+      "file": "suite/t4_uflra/t4_012_f_of_sum_entail_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.01,
+      "description": "f(x+y) != f(5) forces x+y < 5 (sat)"
+    },
+    {
+      "id": "t4_013_uf_to_strict_lra_unsat",
+      "tier": "T4_UFLRA",
+      "category": "ping_pong",
+      "file": "suite/t4_uflra/t4_013_uf_to_strict_lra_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 20.79,
+      "description": "UF a=b => f(a)=f(b) contradicts f(a)<f(b) (unsat)"
+    },
+    {
+      "id": "t4_014_uf_to_strict_lra_sat",
+      "tier": "T4_UFLRA",
+      "category": "ping_pong",
+      "file": "suite/t4_uflra/t4_014_uf_to_strict_lra_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 20.72,
+      "description": "f(a)<f(b) forces a!=b in U (sat)"
+    },
+    {
+      "id": "t4_015_pingpong_2round_unsat",
+      "tier": "T4_UFLRA",
+      "category": "ping_pong",
+      "file": "suite/t4_uflra/t4_015_pingpong_2round_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 24.25,
+      "description": "2-round ping-pong: LRA->UF->LRA->UF->LRA (unsat)"
+    },
+    {
+      "id": "t4_016_pingpong_3round_unsat",
+      "tier": "T4_UFLRA",
+      "category": "ping_pong",
+      "file": "suite/t4_uflra/t4_016_pingpong_3round_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 38.85,
+      "description": "3-round ping-pong with +1 offset (unsat)"
+    },
+    {
+      "id": "t4_017_pingpong_3round_sat",
+      "tier": "T4_UFLRA",
+      "category": "ping_pong",
+      "file": "suite/t4_uflra/t4_017_pingpong_3round_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 26.92,
+      "description": "3-round ping-pong without y<=x forces x<y and f(x)!=f(y) (sat)"
+    },
+    {
+      "id": "t4_018_nested_f_lra_unsat",
+      "tier": "T4_UFLRA",
+      "category": "ping_pong",
+      "file": "suite/t4_uflra/t4_018_nested_f_lra_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 27.77,
+      "description": "Nested f(f(x)) < f(y) contradiction (unsat)"
+    },
+    {
+      "id": "t4_019_uf_sum_lra_unsat",
+      "tier": "T4_UFLRA",
+      "category": "ping_pong",
+      "file": "suite/t4_uflra/t4_019_uf_sum_lra_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 23.22,
+      "description": "x=y => f(x)+f(y)=2*f(x)=10 => f(x)=5, contradicts f(x)>5 (unsat)"
+    },
+    {
+      "id": "t4_020_uf_sum_lra_sat",
+      "tier": "T4_UFLRA",
+      "category": "ping_pong",
+      "file": "suite/t4_uflra/t4_020_uf_sum_lra_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.42,
+      "description": "f(x)+f(y)=10 and f(x)>5 forces x!=y (sat)"
+    },
+    {
+      "id": "t4_021_uf_farkas_unsat",
+      "tier": "T4_UFLRA",
+      "category": "ping_pong",
+      "file": "suite/t4_uflra/t4_021_uf_farkas_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 21.71,
+      "description": "a=b=c => w(a)+w(b)=2*w(c)>4 contradicts w(c)<=2 (unsat)"
+    },
+    {
+      "id": "t4_022_uf_farkas_sat",
+      "tier": "T4_UFLRA",
+      "category": "ping_pong",
+      "file": "suite/t4_uflra/t4_022_uf_farkas_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 24.16,
+      "description": "a=b, w(a)>2, w(c)<=2 forces c!=a (sat)"
+    },
+    {
+      "id": "t4_023_pred_real_lra_unsat",
+      "tier": "T4_UFLRA",
+      "category": "ping_pong",
+      "file": "suite/t4_uflra/t4_023_pred_real_lra_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 36.98,
+      "description": "LRA x=y into Bool predicate p(Real)->Bool (unsat)"
+    },
+    {
+      "id": "t4_024_pred_real_lra_sat",
+      "tier": "T4_UFLRA",
+      "category": "ping_pong",
+      "file": "suite/t4_uflra/t4_024_pred_real_lra_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 24.46,
+      "description": "p(x) and not p(y) with x<=y forces x<y (sat)"
+    },
+    {
+      "id": "t4_025_ackermann_3_unsat",
+      "tier": "T4_UFLRA",
+      "category": "ping_pong",
+      "file": "suite/t4_uflra/t4_025_ackermann_3_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 24.02,
+      "description": "3-var cycle into f(x)+f(y) < 2*f(z) (unsat)"
+    },
+    {
+      "id": "t4_026_ackermann_3_sat",
+      "tier": "T4_UFLRA",
+      "category": "ping_pong",
+      "file": "suite/t4_uflra/t4_026_ackermann_3_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 30.99,
+      "description": "3-var open chain with f(x)+f(y) < 2*f(z) (sat)"
+    },
+    {
+      "id": "t4_027_disj_val_split_unsat",
+      "tier": "T4_UFLRA",
+      "category": "disjunctive_no",
+      "file": "suite/t4_uflra/t4_027_disj_val_split_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 23.73,
+      "description": "Disjunctive x in {1,2} with f(x)!=f(1) and f(x)!=f(2) (unsat)"
+    },
+    {
+      "id": "t4_028_disj_val_split_sat",
+      "tier": "T4_UFLRA",
+      "category": "disjunctive_no",
+      "file": "suite/t4_uflra/t4_028_disj_val_split_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 24.36,
+      "description": "Disjunctive x in {1,2,3} forces x=3 (sat)"
+    },
+    {
+      "id": "t4_029_disj_le_split_unsat",
+      "tier": "T4_UFLRA",
+      "category": "disjunctive_no",
+      "file": "suite/t4_uflra/t4_029_disj_le_split_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.47,
+      "description": "Both disjuncts entail x=y, contradicting f(x)<f(y) (unsat)"
+    },
+    {
+      "id": "t4_030_ite_uf_lra_unsat",
+      "tier": "T4_UFLRA",
+      "category": "disjunctive_no",
+      "file": "suite/t4_uflra/t4_030_ite_uf_lra_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 23.75,
+      "description": "x=y => not(x<y) => ite evaluates to 2 => f(2)=f(2) (unsat)"
+    },
+    {
+      "id": "t4_031_ite_uf_lra_sat",
+      "tier": "T4_UFLRA",
+      "category": "disjunctive_no",
+      "file": "suite/t4_uflra/t4_031_ite_uf_lra_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 25.25,
+      "description": "ite must take then-branch => x < y (sat)"
+    },
+    {
+      "id": "t4_032_mixed_u_real_ite_unsat",
+      "tier": "T4_UFLRA",
+      "category": "disjunctive_no",
+      "file": "suite/t4_uflra/t4_032_mixed_u_real_ite_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 20.7,
+      "description": "U -> Real -> U congruence (unsat)"
+    },
+    {
+      "id": "t4_033_mixed_u_real_ite_sat",
+      "tier": "T4_UFLRA",
+      "category": "disjunctive_no",
+      "file": "suite/t4_uflra/t4_033_mixed_u_real_ite_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.39,
+      "description": "U -> Real -> U forces w(a) < w(b) and a != b (sat)"
+    },
+    {
+      "id": "t4_034_model_collision_trap_sat",
+      "tier": "T4_UFLRA",
+      "category": "disjunctive_no",
+      "file": "suite/t4_uflra/t4_034_model_collision_trap_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.96,
+      "description": "Simplex defaults x=y=z=0 collide! Must separate x,y,z for f(x),f(y),f(z) distinct (sat)"
+    },
+    {
+      "id": "t4_035_model_collision_trap2_sat",
+      "tier": "T4_UFLRA",
+      "category": "disjunctive_no",
+      "file": "suite/t4_uflra/t4_035_model_collision_trap2_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.95,
+      "description": "f(x)=10, f(y)=20 forces x!=y in [0,1] (sat)"
+    },
+    {
+      "id": "t4_036_model_collision_trap3_unsat",
+      "tier": "T4_UFLRA",
+      "category": "disjunctive_no",
+      "file": "suite/t4_uflra/t4_036_model_collision_trap3_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 28.36,
+      "description": "x=1, y=1 with f(x)=10, f(y)=20 (unsat)"
+    },
+    {
+      "id": "t4_037_interface_4_pigeon_unsat",
+      "tier": "T4_UFLRA",
+      "category": "disjunctive_no",
+      "file": "suite/t4_uflra/t4_037_interface_4_pigeon_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 26.36,
+      "description": "x,y in {0,1} both != 0 => x=y=1 => f(x)=f(y) (unsat)"
+    },
+    {
+      "id": "t4_038_interface_4_pigeon_sat",
+      "tier": "T4_UFLRA",
+      "category": "disjunctive_no",
+      "file": "suite/t4_uflra/t4_038_interface_4_pigeon_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 24.61,
+      "description": "x,y in {0,1,2} both !=0 and distinct => {1,2} (sat)"
+    },
+    {
+      "id": "t4_039_scaled_arg_congruence_unsat",
+      "tier": "T4_UFLRA",
+      "category": "disjunctive_no",
+      "file": "suite/t4_uflra/t4_039_scaled_arg_congruence_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.71,
+      "description": "2x = y+4 & y=2 => x=3 => f(x)=f(3) (unsat)"
+    },
+    {
+      "id": "t4_040_scaled_arg_congruence_sat",
+      "tier": "T4_UFLRA",
+      "category": "disjunctive_no",
+      "file": "suite/t4_uflra/t4_040_scaled_arg_congruence_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 24.81,
+      "description": "2x >= 6 & f(x) != f(3) forces x > 3 (sat)"
+    },
+    {
+      "id": "t4_041_func_of_func_linear_unsat",
+      "tier": "T4_UFLRA",
+      "category": "disjunctive_no",
+      "file": "suite/t4_uflra/t4_041_func_of_func_linear_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.92,
+      "description": "f(x)=x+1 & f(x+1)=x+2 => f(f(x))=x+2 (unsat)"
+    },
+    {
+      "id": "t4_042_func_of_func_linear_sat",
+      "tier": "T4_UFLRA",
+      "category": "disjunctive_no",
+      "file": "suite/t4_uflra/t4_042_func_of_func_linear_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 25.5,
+      "description": "f(x)=x+1, f(f(x))=x+2, x>0 (sat)"
+    },
+    {
+      "id": "t4_043_no_chain_01",
+      "tier": "T4_UFLRA",
+      "category": "nelson_oppen_chain",
+      "file": "suite/t4_uflra/t4_043_no_chain_01.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 26.92,
+      "description": "Nelson-Oppen 4-var tight cycle + binary UF (unsat)"
+    },
+    {
+      "id": "t4_044_no_chain_02",
+      "tier": "T4_UFLRA",
+      "category": "nelson_oppen_chain",
+      "file": "suite/t4_uflra/t4_044_no_chain_02.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 30.05,
+      "description": "Nelson-Oppen 5-var open chain + UF separation (sat)"
+    },
+    {
+      "id": "t4_045_no_chain_03",
+      "tier": "T4_UFLRA",
+      "category": "nelson_oppen_chain",
+      "file": "suite/t4_uflra/t4_045_no_chain_03.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 37.33,
+      "description": "Nelson-Oppen 6-var tight cycle + binary UF (unsat)"
+    },
+    {
+      "id": "t4_046_no_chain_04",
+      "tier": "T4_UFLRA",
+      "category": "nelson_oppen_chain",
+      "file": "suite/t4_uflra/t4_046_no_chain_04.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 31.85,
+      "description": "Nelson-Oppen 4-var open chain + UF separation (sat)"
+    },
+    {
+      "id": "t4_047_no_chain_05",
+      "tier": "T4_UFLRA",
+      "category": "nelson_oppen_chain",
+      "file": "suite/t4_uflra/t4_047_no_chain_05.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 26.68,
+      "description": "Nelson-Oppen 5-var tight cycle + binary UF (unsat)"
+    },
+    {
+      "id": "t4_048_no_chain_06",
+      "tier": "T4_UFLRA",
+      "category": "nelson_oppen_chain",
+      "file": "suite/t4_uflra/t4_048_no_chain_06.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 27.83,
+      "description": "Nelson-Oppen 6-var open chain + UF separation (sat)"
+    },
+    {
+      "id": "t4_049_no_chain_07",
+      "tier": "T4_UFLRA",
+      "category": "nelson_oppen_chain",
+      "file": "suite/t4_uflra/t4_049_no_chain_07.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 19.29,
+      "description": "Nelson-Oppen 4-var tight cycle + binary UF (unsat)"
+    },
+    {
+      "id": "t4_050_no_chain_08",
+      "tier": "T4_UFLRA",
+      "category": "nelson_oppen_chain",
+      "file": "suite/t4_uflra/t4_050_no_chain_08.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.06,
+      "description": "Nelson-Oppen 5-var open chain + UF separation (sat)"
+    },
+    {
+      "id": "t4_051_no_chain_09",
+      "tier": "T4_UFLRA",
+      "category": "nelson_oppen_chain",
+      "file": "suite/t4_uflra/t4_051_no_chain_09.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 27.11,
+      "description": "Nelson-Oppen 6-var tight cycle + binary UF (unsat)"
+    },
+    {
+      "id": "t4_052_no_chain_10",
+      "tier": "T4_UFLRA",
+      "category": "nelson_oppen_chain",
+      "file": "suite/t4_uflra/t4_052_no_chain_10.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.23,
+      "description": "Nelson-Oppen 4-var open chain + UF separation (sat)"
+    },
+    {
+      "id": "t4_053_no_chain_11",
+      "tier": "T4_UFLRA",
+      "category": "nelson_oppen_chain",
+      "file": "suite/t4_uflra/t4_053_no_chain_11.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 24.35,
+      "description": "Nelson-Oppen 5-var tight cycle + binary UF (unsat)"
+    },
+    {
+      "id": "t4_054_no_chain_12",
+      "tier": "T4_UFLRA",
+      "category": "nelson_oppen_chain",
+      "file": "suite/t4_uflra/t4_054_no_chain_12.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 21.06,
+      "description": "Nelson-Oppen 6-var open chain + UF separation (sat)"
+    },
+    {
+      "id": "t4_055_no_chain_13",
+      "tier": "T4_UFLRA",
+      "category": "nelson_oppen_chain",
+      "file": "suite/t4_uflra/t4_055_no_chain_13.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 26.46,
+      "description": "Nelson-Oppen 4-var tight cycle + binary UF (unsat)"
+    },
+    {
+      "id": "t4_056_no_chain_14",
+      "tier": "T4_UFLRA",
+      "category": "nelson_oppen_chain",
+      "file": "suite/t4_uflra/t4_056_no_chain_14.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.45,
+      "description": "Nelson-Oppen 5-var open chain + UF separation (sat)"
+    },
+    {
+      "id": "t4_057_no_chain_15",
+      "tier": "T4_UFLRA",
+      "category": "nelson_oppen_chain",
+      "file": "suite/t4_uflra/t4_057_no_chain_15.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.17,
+      "description": "Nelson-Oppen 6-var tight cycle + binary UF (unsat)"
+    },
+    {
+      "id": "t4_058_no_chain_16",
+      "tier": "T4_UFLRA",
+      "category": "nelson_oppen_chain",
+      "file": "suite/t4_uflra/t4_058_no_chain_16.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.16,
+      "description": "Nelson-Oppen 4-var open chain + UF separation (sat)"
+    },
+    {
+      "id": "t4_059_no_chain_17",
+      "tier": "T4_UFLRA",
+      "category": "nelson_oppen_chain",
+      "file": "suite/t4_uflra/t4_059_no_chain_17.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.65,
+      "description": "Nelson-Oppen 5-var tight cycle + binary UF (unsat)"
+    },
+    {
+      "id": "t4_060_no_chain_18",
+      "tier": "T4_UFLRA",
+      "category": "nelson_oppen_chain",
+      "file": "suite/t4_uflra/t4_060_no_chain_18.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 21.74,
+      "description": "Nelson-Oppen 6-var open chain + UF separation (sat)"
+    },
+    {
+      "id": "t5_001_bool_push_pop_leak",
+      "tier": "T5_INCREMENTAL",
+      "category": "push_pop_basic",
+      "file": "suite/t5_incremental/t5_001_bool_push_pop_leak.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 27.66,
+      "description": "Bool sat -> push unsat -> pop sat"
+    },
+    {
+      "id": "t5_002_uf_push_pop_leak",
+      "tier": "T5_INCREMENTAL",
+      "category": "push_pop_basic",
+      "file": "suite/t5_incremental/t5_002_uf_push_pop_leak.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.28,
+      "description": "UF sat -> push merge unsat -> pop sat (tests e-graph undo)"
+    },
+    {
+      "id": "t5_003_lra_push_pop_leak",
+      "tier": "T5_INCREMENTAL",
+      "category": "push_pop_basic",
+      "file": "suite/t5_incremental/t5_003_lra_push_pop_leak.smt2",
+      "expected": [
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 27.58,
+      "description": "LRA push unsat bound -> pop sat (tests simplex bound undo)"
+    },
+    {
+      "id": "t5_004_lra_strict_push_pop",
+      "tier": "T5_INCREMENTAL",
+      "category": "push_pop_basic",
+      "file": "suite/t5_incremental/t5_004_lra_strict_push_pop.smt2",
+      "expected": [
+        "unsat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.91,
+      "description": "LRA strict bounds push/pop"
+    },
+    {
+      "id": "t5_005_uflra_push_pop_leak",
+      "tier": "T5_INCREMENTAL",
+      "category": "push_pop_basic",
+      "file": "suite/t5_incremental/t5_005_uflra_push_pop_leak.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 18.86,
+      "description": "UFLRA Nelson-Oppen push unsat -> pop sat"
+    },
+    {
+      "id": "t5_006_nested_push_2_pop_2",
+      "tier": "T5_INCREMENTAL",
+      "category": "push_pop_basic",
+      "file": "suite/t5_incremental/t5_006_nested_push_2_pop_2.smt2",
+      "expected": [
+        "unsat",
+        "sat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 20.81,
+      "description": "Nested push 2 / push 1 / pop 1 / pop 2"
+    },
+    {
+      "id": "t5_007_push_0_pop_0_noop",
+      "tier": "T5_INCREMENTAL",
+      "category": "push_pop_basic",
+      "file": "suite/t5_incremental/t5_007_push_0_pop_0_noop.smt2",
+      "expected": [
+        "sat",
+        "unsat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 19.89,
+      "description": "push 0 / pop 0 are no-ops"
+    },
+    {
+      "id": "t5_008_redeclare_after_pop",
+      "tier": "T5_INCREMENTAL",
+      "category": "push_pop_basic",
+      "file": "suite/t5_incremental/t5_008_redeclare_after_pop.smt2",
+      "expected": [
+        "sat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 25.14,
+      "description": "Re-declare x with different sort after pop"
+    },
+    {
+      "id": "t5_009_redeclare_uf_after_pop",
+      "tier": "T5_INCREMENTAL",
+      "category": "push_pop_basic",
+      "file": "suite/t5_incremental/t5_009_redeclare_uf_after_pop.smt2",
+      "expected": [
+        "sat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 21.19,
+      "description": "Re-declare function f with different signature after pop"
+    },
+    {
+      "id": "t5_010_reset_clean_state",
+      "tier": "T5_INCREMENTAL",
+      "category": "push_pop_basic",
+      "file": "suite/t5_incremental/t5_010_reset_clean_state.smt2",
+      "expected": [
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 36.6,
+      "description": "reset clears unsat state cleanly"
+    },
+    {
+      "id": "t5_011_reset_change_sort",
+      "tier": "T5_INCREMENTAL",
+      "category": "push_pop_basic",
+      "file": "suite/t5_incremental/t5_011_reset_change_sort.smt2",
+      "expected": [
+        "sat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 42.52,
+      "description": "reset allows changing symbol sorts"
+    },
+    {
+      "id": "t5_012_exit_ignores_trailing",
+      "tier": "T5_INCREMENTAL",
+      "category": "push_pop_basic",
+      "file": "suite/t5_incremental/t5_012_exit_ignores_trailing.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 31.03,
+      "description": "(exit) terminates immediately and ignores trailing commands"
+    },
+    {
+      "id": "t5_013_lra_probes_01",
+      "tier": "T5_INCREMENTAL",
+      "category": "incremental_probes",
+      "file": "suite/t5_incremental/t5_013_lra_probes_01.smt2",
+      "expected": [
+        "unsat",
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.29,
+      "description": "LRA 4-probe incremental sequence #1"
+    },
+    {
+      "id": "t5_014_uf_probes_02",
+      "tier": "T5_INCREMENTAL",
+      "category": "incremental_probes",
+      "file": "suite/t5_incremental/t5_014_uf_probes_02.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.57,
+      "description": "UF nested push/pop congruence probes #2"
+    },
+    {
+      "id": "t5_015_uflra_probes_03",
+      "tier": "T5_INCREMENTAL",
+      "category": "incremental_probes",
+      "file": "suite/t5_incremental/t5_015_uflra_probes_03.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat",
+        "unsat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 25.01,
+      "description": "UFLRA 4-probe Nelson-Oppen sequence #3"
+    },
+    {
+      "id": "t5_016_comb_probes_04",
+      "tier": "T5_INCREMENTAL",
+      "category": "incremental_probes",
+      "file": "suite/t5_incremental/t5_016_comb_probes_04.smt2",
+      "expected": [
+        "unsat",
+        "sat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 26.05,
+      "description": "Combined Bool+UF+LRA incremental probes #4"
+    },
+    {
+      "id": "t5_017_lra_probes_05",
+      "tier": "T5_INCREMENTAL",
+      "category": "incremental_probes",
+      "file": "suite/t5_incremental/t5_017_lra_probes_05.smt2",
+      "expected": [
+        "unsat",
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 27.72,
+      "description": "LRA 4-probe incremental sequence #5"
+    },
+    {
+      "id": "t5_018_uf_probes_06",
+      "tier": "T5_INCREMENTAL",
+      "category": "incremental_probes",
+      "file": "suite/t5_incremental/t5_018_uf_probes_06.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 28.5,
+      "description": "UF nested push/pop congruence probes #6"
+    },
+    {
+      "id": "t5_019_uflra_probes_07",
+      "tier": "T5_INCREMENTAL",
+      "category": "incremental_probes",
+      "file": "suite/t5_incremental/t5_019_uflra_probes_07.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat",
+        "unsat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 28.3,
+      "description": "UFLRA 4-probe Nelson-Oppen sequence #7"
+    },
+    {
+      "id": "t5_020_comb_probes_08",
+      "tier": "T5_INCREMENTAL",
+      "category": "incremental_probes",
+      "file": "suite/t5_incremental/t5_020_comb_probes_08.smt2",
+      "expected": [
+        "unsat",
+        "sat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.54,
+      "description": "Combined Bool+UF+LRA incremental probes #8"
+    },
+    {
+      "id": "t5_021_lra_probes_09",
+      "tier": "T5_INCREMENTAL",
+      "category": "incremental_probes",
+      "file": "suite/t5_incremental/t5_021_lra_probes_09.smt2",
+      "expected": [
+        "unsat",
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.1,
+      "description": "LRA 4-probe incremental sequence #9"
+    },
+    {
+      "id": "t5_022_uf_probes_10",
+      "tier": "T5_INCREMENTAL",
+      "category": "incremental_probes",
+      "file": "suite/t5_incremental/t5_022_uf_probes_10.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 19.17,
+      "description": "UF nested push/pop congruence probes #10"
+    },
+    {
+      "id": "t5_023_uflra_probes_11",
+      "tier": "T5_INCREMENTAL",
+      "category": "incremental_probes",
+      "file": "suite/t5_incremental/t5_023_uflra_probes_11.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat",
+        "unsat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 25.0,
+      "description": "UFLRA 4-probe Nelson-Oppen sequence #11"
+    },
+    {
+      "id": "t5_024_comb_probes_12",
+      "tier": "T5_INCREMENTAL",
+      "category": "incremental_probes",
+      "file": "suite/t5_incremental/t5_024_comb_probes_12.smt2",
+      "expected": [
+        "unsat",
+        "sat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 34.94,
+      "description": "Combined Bool+UF+LRA incremental probes #12"
+    },
+    {
+      "id": "t5_025_lra_probes_13",
+      "tier": "T5_INCREMENTAL",
+      "category": "incremental_probes",
+      "file": "suite/t5_incremental/t5_025_lra_probes_13.smt2",
+      "expected": [
+        "unsat",
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 34.07,
+      "description": "LRA 4-probe incremental sequence #13"
+    },
+    {
+      "id": "t5_026_uf_probes_14",
+      "tier": "T5_INCREMENTAL",
+      "category": "incremental_probes",
+      "file": "suite/t5_incremental/t5_026_uf_probes_14.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 34.79,
+      "description": "UF nested push/pop congruence probes #14"
+    },
+    {
+      "id": "t5_027_uflra_probes_15",
+      "tier": "T5_INCREMENTAL",
+      "category": "incremental_probes",
+      "file": "suite/t5_incremental/t5_027_uflra_probes_15.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat",
+        "unsat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 47.34,
+      "description": "UFLRA 4-probe Nelson-Oppen sequence #15"
+    },
+    {
+      "id": "t5_028_comb_probes_16",
+      "tier": "T5_INCREMENTAL",
+      "category": "incremental_probes",
+      "file": "suite/t5_incremental/t5_028_comb_probes_16.smt2",
+      "expected": [
+        "unsat",
+        "sat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 31.66,
+      "description": "Combined Bool+UF+LRA incremental probes #16"
+    },
+    {
+      "id": "t5_029_model_neg_rationals",
+      "tier": "T5_INCREMENTAL",
+      "category": "model_witness",
+      "file": "suite/t5_incremental/t5_029_model_neg_rationals.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 36.1,
+      "description": "Exact negative rational model witness"
+    },
+    {
+      "id": "t5_030_model_open_tiny",
+      "tier": "T5_INCREMENTAL",
+      "category": "model_witness",
+      "file": "suite/t5_incremental/t5_030_model_open_tiny.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 38.69,
+      "description": "Strict rational ordering witness in (1/3, 1/2)"
+    },
+    {
+      "id": "t5_031_model_multi_arg_uf",
+      "tier": "T5_INCREMENTAL",
+      "category": "model_witness",
+      "file": "suite/t5_incremental/t5_031_model_multi_arg_uf.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 35.29,
+      "description": "Multi-argument UF table witness"
+    },
+    {
+      "id": "t5_032_model_bool_pred_uf",
+      "tier": "T5_INCREMENTAL",
+      "category": "model_witness",
+      "file": "suite/t5_incremental/t5_032_model_bool_pred_uf.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 40.37,
+      "description": "Bool-returning predicate over Real witness"
+    },
+    {
+      "id": "t5_033_model_nested_uf_real",
+      "tier": "T5_INCREMENTAL",
+      "category": "model_witness",
+      "file": "suite/t5_incremental/t5_033_model_nested_uf_real.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 32.19,
+      "description": "Nested f(f(f(x))) witness"
+    },
+    {
+      "id": "t5_034_model_uninterp_and_real",
+      "tier": "T5_INCREMENTAL",
+      "category": "model_witness",
+      "file": "suite/t5_incremental/t5_034_model_uninterp_and_real.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 25.18,
+      "description": "Graph nodes with Real costs witness"
+    },
+    {
+      "id": "t5_035_model_ite_combined",
+      "tier": "T5_INCREMENTAL",
+      "category": "model_witness",
+      "file": "suite/t5_incremental/t5_035_model_ite_combined.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 35.05,
+      "description": "ite + UF + LRA model witness"
+    },
+    {
+      "id": "t5_036_model_let_witness",
+      "tier": "T5_INCREMENTAL",
+      "category": "model_witness",
+      "file": "suite/t5_incremental/t5_036_model_let_witness.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 26.68,
+      "description": "let-bound linear system witness (a=9/2, b=5/2)"
+    },
+    {
+      "id": "t5_037_model_bool_func_witness",
+      "tier": "T5_INCREMENTAL",
+      "category": "model_witness",
+      "file": "suite/t5_incremental/t5_037_model_bool_func_witness.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 36.2,
+      "description": "Function from (Bool, Bool) -> Real witness"
+    },
+    {
+      "id": "t5_038_model_push_pop_multi",
+      "tier": "T5_INCREMENTAL",
+      "category": "model_witness",
+      "file": "suite/t5_incremental/t5_038_model_push_pop_multi.smt2",
+      "expected": [
+        "sat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 27.66,
+      "description": "Two independent models across push/pop"
+    },
+    {
+      "id": "t5_039_model_reset_twice",
+      "tier": "T5_INCREMENTAL",
+      "category": "model_witness",
+      "file": "suite/t5_incremental/t5_039_model_reset_twice.smt2",
+      "expected": [
+        "sat",
+        "sat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 39.93,
+      "description": "Three models across two resets"
+    },
+    {
+      "id": "t5_040_model_all_connectives",
+      "tier": "T5_INCREMENTAL",
+      "category": "model_witness",
+      "file": "suite/t5_incremental/t5_040_model_all_connectives.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 36.22,
+      "description": "All connectives + LRA distinct witness"
+    },
+    {
+      "id": "t6_001_pingpong_4r_unsat",
+      "tier": "T6_HARD_NO",
+      "category": "deep_ping_pong",
+      "file": "suite/t6_hard_no/t6_001_pingpong_4r_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 51.75,
+      "description": "4-round LRA<->UF ping-pong chain (unsat)"
+    },
+    {
+      "id": "t6_002_pingpong_4r_sat",
+      "tier": "T6_HARD_NO",
+      "category": "deep_ping_pong",
+      "file": "suite/t6_hard_no/t6_002_pingpong_4r_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 40.21,
+      "description": "4-round LRA<->UF ping-pong chain (sat)"
+    },
+    {
+      "id": "t6_003_pingpong_6r_unsat",
+      "tier": "T6_HARD_NO",
+      "category": "deep_ping_pong",
+      "file": "suite/t6_hard_no/t6_003_pingpong_6r_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 29.2,
+      "description": "6-round LRA<->UF ping-pong chain (unsat)"
+    },
+    {
+      "id": "t6_004_pingpong_6r_sat",
+      "tier": "T6_HARD_NO",
+      "category": "deep_ping_pong",
+      "file": "suite/t6_hard_no/t6_004_pingpong_6r_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 34.12,
+      "description": "6-round LRA<->UF ping-pong chain (sat)"
+    },
+    {
+      "id": "t6_005_pingpong_8r_unsat",
+      "tier": "T6_HARD_NO",
+      "category": "deep_ping_pong",
+      "file": "suite/t6_hard_no/t6_005_pingpong_8r_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 29.73,
+      "description": "8-round LRA<->UF ping-pong chain (unsat)"
+    },
+    {
+      "id": "t6_006_pingpong_8r_sat",
+      "tier": "T6_HARD_NO",
+      "category": "deep_ping_pong",
+      "file": "suite/t6_hard_no/t6_006_pingpong_8r_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 29.88,
+      "description": "8-round LRA<->UF ping-pong chain (sat)"
+    },
+    {
+      "id": "t6_007_farkas_facet_3var_unsat",
+      "tier": "T6_HARD_NO",
+      "category": "farkas_entailed_no",
+      "file": "suite/t6_hard_no/t6_007_farkas_facet_3var_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.68,
+      "description": "Farkas facet forces x=y=3, z=2 -> binary UF congruence (unsat)"
+    },
+    {
+      "id": "t6_008_farkas_facet_3var_sat",
+      "tier": "T6_HARD_NO",
+      "category": "farkas_entailed_no",
+      "file": "suite/t6_hard_no/t6_008_farkas_facet_3var_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 24.75,
+      "description": "Farkas facet without upper cap allows x > y (sat)"
+    },
+    {
+      "id": "t6_009_farkas_4var_simplex_unsat",
+      "tier": "T6_HARD_NO",
+      "category": "farkas_entailed_no",
+      "file": "suite/t6_hard_no/t6_009_farkas_4var_simplex_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 23.01,
+      "description": "4-var cyclic simplex tight face forces a=b=c=d=1 -> UF (unsat)"
+    },
+    {
+      "id": "t6_010_farkas_4var_simplex_sat",
+      "tier": "T6_HARD_NO",
+      "category": "farkas_entailed_no",
+      "file": "suite/t6_hard_no/t6_010_farkas_4var_simplex_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 25.58,
+      "description": "4-var cyclic simplex slightly slack (39/10) allows separation (sat)"
+    },
+    {
+      "id": "t6_011_rat_linsys_4x4_uf_unsat",
+      "tier": "T6_HARD_NO",
+      "category": "farkas_entailed_no",
+      "file": "suite/t6_hard_no/t6_011_rat_linsys_4x4_uf_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.96,
+      "description": "4x4 rational system entails x1=x3=1/3 and x2=x4=2/3 -> UF (unsat)"
+    },
+    {
+      "id": "t6_012_rat_linsys_4x4_uf_sat",
+      "tier": "T6_HARD_NO",
+      "category": "farkas_entailed_no",
+      "file": "suite/t6_hard_no/t6_012_rat_linsys_4x4_uf_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 28.21,
+      "description": "Relaxed 4x4 rational system allows x1!=x3, x2!=x4 (sat)"
+    },
+    {
+      "id": "t6_013_mbtc_pigeon_3in2_unsat",
+      "tier": "T6_HARD_NO",
+      "category": "mbtc_diseq_split",
+      "file": "suite/t6_hard_no/t6_013_mbtc_pigeon_3in2_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 24.78,
+      "description": "3 Real vars in {1,2} via inequalities with 3 distinct f-values (unsat)"
+    },
+    {
+      "id": "t6_014_mbtc_pigeon_3in3_sat",
+      "tier": "T6_HARD_NO",
+      "category": "mbtc_diseq_split",
+      "file": "suite/t6_hard_no/t6_014_mbtc_pigeon_3in3_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 25.77,
+      "description": "3 Real vars in {1,2,3} via inequalities with ordered f-values (sat)"
+    },
+    {
+      "id": "t6_015_mbtc_collision_cascade_sat",
+      "tier": "T6_HARD_NO",
+      "category": "mbtc_diseq_split",
+      "file": "suite/t6_hard_no/t6_015_mbtc_collision_cascade_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 34.03,
+      "description": "4 coupled non-negative vars with 4-way UF distinct (sat, MBTC separation)"
+    },
+    {
+      "id": "t6_016_mbtc_collision_cascade_unsat",
+      "tier": "T6_HARD_NO",
+      "category": "mbtc_diseq_split",
+      "file": "suite/t6_hard_no/t6_016_mbtc_collision_cascade_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 34.14,
+      "description": "Non-negative vars summing to 0 forces all = 0 -> f(x0)=f(y1) (unsat)"
+    },
+    {
+      "id": "t6_017_mbtc_ite_guard_cycle_sat",
+      "tier": "T6_HARD_NO",
+      "category": "mbtc_diseq_split",
+      "file": "suite/t6_hard_no/t6_017_mbtc_ite_guard_cycle_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 30.28,
+      "description": "Nested ite guard coupling LRA+UF forces x<y and f(x)>f(y) (sat)"
+    },
+    {
+      "id": "t6_018_mbtc_ite_guard_tight_unsat",
+      "tier": "T6_HARD_NO",
+      "category": "mbtc_diseq_split",
+      "file": "suite/t6_hard_no/t6_018_mbtc_ite_guard_tight_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.46,
+      "description": "ite + implication forces z=f(y) in both branches (unsat)"
+    },
+    {
+      "id": "t6_019_mbtc_disj_diff_4_unsat",
+      "tier": "T6_HARD_NO",
+      "category": "mbtc_diseq_split",
+      "file": "suite/t6_hard_no/t6_019_mbtc_disj_diff_4_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 23.51,
+      "description": "4 vars in {0,1,2} with 4-way distinct f-values (unsat)"
+    },
+    {
+      "id": "t6_020_mbtc_5var_tight_sep_sat",
+      "tier": "T6_HARD_NO",
+      "category": "mbtc_diseq_split",
+      "file": "suite/t6_hard_no/t6_020_mbtc_5var_tight_sep_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.66,
+      "description": "5 vars in [0, 1/100] with 5-way distinct f-values + linear relation (sat)"
+    },
+    {
+      "id": "t6_021_cross_u_real_bool_unsat",
+      "tier": "T6_HARD_NO",
+      "category": "cross_sort_no",
+      "file": "suite/t6_hard_no/t6_021_cross_u_real_bool_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 26.46,
+      "description": "Cross-sort U->Real->LRA->Real->U->Bool cycle (unsat)"
+    },
+    {
+      "id": "t6_022_cross_u_real_bool_sat",
+      "tier": "T6_HARD_NO",
+      "category": "cross_sort_no",
+      "file": "suite/t6_hard_no/t6_022_cross_u_real_bool_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 36.17,
+      "description": "Cross-sort U->Real->U->Bool without u2r(b)<=u2r(c) forces u2r(a)<u2r(c)<u2r(b) (sat)"
+    },
+    {
+      "id": "t6_023_cross_bool_card_lra_unsat",
+      "tier": "T6_HARD_NO",
+      "category": "cross_sort_no",
+      "file": "suite/t6_hard_no/t6_023_cross_bool_card_lra_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 27.36,
+      "description": "Bool cardinality 2 through Real->Bool->Real->LRA strict order (unsat)"
+    },
+    {
+      "id": "t6_024_cross_bool_card_lra_sat",
+      "tier": "T6_HARD_NO",
+      "category": "cross_sort_no",
+      "file": "suite/t6_hard_no/t6_024_cross_bool_card_lra_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.42,
+      "description": "Real->Bool->Real strict order forces x<y and b(x)!=b(y) (sat)"
+    },
+    {
+      "id": "t6_025_cross_two_sorts_lra_unsat",
+      "tier": "T6_HARD_NO",
+      "category": "cross_sort_no",
+      "file": "suite/t6_hard_no/t6_025_cross_two_sorts_lra_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.83,
+      "description": "A -> Real -> LRA -> Real -> B -> Real strict contradiction (unsat)"
+    },
+    {
+      "id": "t6_026_cross_two_sorts_lra_sat",
+      "tier": "T6_HARD_NO",
+      "category": "cross_sort_no",
+      "file": "suite/t6_hard_no/t6_026_cross_two_sorts_lra_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 17.93,
+      "description": "A -> Real -> B -> Real strict separation (sat)"
+    },
+    {
+      "id": "t6_027_ackermann_rec_6_unsat",
+      "tier": "T6_HARD_NO",
+      "category": "ackermann_chain",
+      "file": "suite/t6_hard_no/t6_027_ackermann_rec_6_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 26.78,
+      "description": "Coupled recurrence UF+LRA chain len=6 (unsat)"
+    },
+    {
+      "id": "t6_028_ackermann_rec_6_sat",
+      "tier": "T6_HARD_NO",
+      "category": "ackermann_chain",
+      "file": "suite/t6_hard_no/t6_028_ackermann_rec_6_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 21.59,
+      "description": "Coupled recurrence UF+LRA chain len=6 (sat)"
+    },
+    {
+      "id": "t6_029_ackermann_rec_8_unsat",
+      "tier": "T6_HARD_NO",
+      "category": "ackermann_chain",
+      "file": "suite/t6_hard_no/t6_029_ackermann_rec_8_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 35.23,
+      "description": "Coupled recurrence UF+LRA chain len=8 (unsat)"
+    },
+    {
+      "id": "t6_030_ackermann_rec_8_sat",
+      "tier": "T6_HARD_NO",
+      "category": "ackermann_chain",
+      "file": "suite/t6_hard_no/t6_030_ackermann_rec_8_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 30.54,
+      "description": "Coupled recurrence UF+LRA chain len=8 (sat)"
+    },
+    {
+      "id": "t7_001_int_unit_gap_unsat",
+      "tier": "T7_UFLIA",
+      "category": "ip_cuts_bb",
+      "file": "suite/t7_uflia/t7_001_int_unit_gap_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.68,
+      "description": "0 < x < 1 is sat in Real, unsat in Int"
+    },
+    {
+      "id": "t7_002_int_2x_eq_1_unsat",
+      "tier": "T7_UFLIA",
+      "category": "ip_cuts_bb",
+      "file": "suite/t7_uflia/t7_002_int_2x_eq_1_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 20.28,
+      "description": "2x = 1 is unsat in Int"
+    },
+    {
+      "id": "t7_003_gomory_diamond_2d_unsat",
+      "tier": "T7_UFLIA",
+      "category": "ip_cuts_bb",
+      "file": "suite/t7_uflia/t7_003_gomory_diamond_2d_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 24.4,
+      "description": "2D Gomory diamond: unique Real solution (1/2,1/2), unsat in Int"
+    },
+    {
+      "id": "t7_004_gomory_odd_cycle_3d_unsat",
+      "tier": "T7_UFLIA",
+      "category": "ip_cuts_bb",
+      "file": "suite/t7_uflia/t7_004_gomory_odd_cycle_3d_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.39,
+      "description": "3D Chvatal-Gomory odd-cycle cut (LP-sat, IP-unsat)"
+    },
+    {
+      "id": "t7_005_gomory_odd_cycle_3d_sat",
+      "tier": "T7_UFLIA",
+      "category": "ip_cuts_bb",
+      "file": "suite/t7_uflia/t7_005_gomory_odd_cycle_3d_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 28.69,
+      "description": "3D odd-cycle tight IP-feasible at sum=1 (sat)"
+    },
+    {
+      "id": "t7_006_gomory_shifted_triangle_unsat",
+      "tier": "T7_UFLIA",
+      "category": "ip_cuts_bb",
+      "file": "suite/t7_uflia/t7_006_gomory_shifted_triangle_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 23.67,
+      "description": "Tight 2D Gomory cut (LP feasible at (1/2,1/2), unsat in Int)"
+    },
+    {
+      "id": "t7_007_frobenius_7_11_59_unsat",
+      "tier": "T7_UFLIA",
+      "category": "ip_cuts_bb",
+      "file": "suite/t7_uflia/t7_007_frobenius_7_11_59_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 23.28,
+      "description": "Frobenius coin problem 7x + 11y = 59, x,y>=0 (unsat, needs B&B)"
+    },
+    {
+      "id": "t7_008_frobenius_7_11_60_sat",
+      "tier": "T7_UFLIA",
+      "category": "ip_cuts_bb",
+      "file": "suite/t7_uflia/t7_008_frobenius_7_11_60_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 38.35,
+      "description": "Frobenius coin problem 7x + 11y = 60, x,y>=0 (sat, unique x=7, y=1? 49+11=60!)"
+    },
+    {
+      "id": "t7_009_frobenius_6_10_15_29_unsat",
+      "tier": "T7_UFLIA",
+      "category": "ip_cuts_bb",
+      "file": "suite/t7_uflia/t7_009_frobenius_6_10_15_29_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 91.36,
+      "description": "3-var Frobenius 6x + 10y + 15z = 29, x,y,z>=0 (unsat)"
+    },
+    {
+      "id": "t7_010_frobenius_6_10_15_31_sat",
+      "tier": "T7_UFLIA",
+      "category": "ip_cuts_bb",
+      "file": "suite/t7_uflia/t7_010_frobenius_6_10_15_31_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 29.06,
+      "description": "3-var Frobenius 6x + 10y + 15z = 31, x,y,z>=0 (sat: x=1,y=1,z=1)"
+    },
+    {
+      "id": "t7_011_gcd_dioph_6_9_15_unsat",
+      "tier": "T7_UFLIA",
+      "category": "div_mod_gcd",
+      "file": "suite/t7_uflia/t7_011_gcd_dioph_6_9_15_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 26.6,
+      "description": "GCD(6,9,15)=3 does not divide 1 (unsat)"
+    },
+    {
+      "id": "t7_012_gcd_dioph_4_6_10_unsat",
+      "tier": "T7_UFLIA",
+      "category": "div_mod_gcd",
+      "file": "suite/t7_uflia/t7_012_gcd_dioph_4_6_10_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.04,
+      "description": "Even linear combination = odd 3 (unsat)"
+    },
+    {
+      "id": "t7_013_gcd_dioph_6_9_15_sat",
+      "tier": "T7_UFLIA",
+      "category": "div_mod_gcd",
+      "file": "suite/t7_uflia/t7_013_gcd_dioph_6_9_15_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 24.92,
+      "description": "6x + 9y + 15z = 3 has integer solutions (sat)"
+    },
+    {
+      "id": "t7_014_euclid_neg_divmod_sat",
+      "tier": "T7_UFLIA",
+      "category": "div_mod_gcd",
+      "file": "suite/t7_uflia/t7_014_euclid_neg_divmod_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 17.72,
+      "description": "Euclidean div/mod on negative dividend: (-7) div 3 = -3, mod = 2 (sat)"
+    },
+    {
+      "id": "t7_015_euclid_neg_mod_trap_unsat",
+      "tier": "T7_UFLIA",
+      "category": "div_mod_gcd",
+      "file": "suite/t7_uflia/t7_015_euclid_neg_mod_trap_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 21.58,
+      "description": "Euclidean mod cannot be negative (unsat)"
+    },
+    {
+      "id": "t7_016_euclid_identity_unsat",
+      "tier": "T7_UFLIA",
+      "category": "div_mod_gcd",
+      "file": "suite/t7_uflia/t7_016_euclid_identity_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.56,
+      "description": "Euclidean division identity x = 5*(x div 5) + (x mod 5) negated (unsat)"
+    },
+    {
+      "id": "t7_017_crt_3_5_7_sat",
+      "tier": "T7_UFLIA",
+      "category": "div_mod_gcd",
+      "file": "suite/t7_uflia/t7_017_crt_3_5_7_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 27.72,
+      "description": "Chinese Remainder Theorem: x=23 mod 105 (sat)"
+    },
+    {
+      "id": "t7_018_crt_3_5_7_unique_unsat",
+      "tier": "T7_UFLIA",
+      "category": "div_mod_gcd",
+      "file": "suite/t7_uflia/t7_018_crt_3_5_7_unique_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 28.92,
+      "description": "Chinese Remainder Theorem uniqueness in [0,105) (unsat)"
+    },
+    {
+      "id": "t7_019_crt_inconsistent_4_6_unsat",
+      "tier": "T7_UFLIA",
+      "category": "div_mod_gcd",
+      "file": "suite/t7_uflia/t7_019_crt_inconsistent_4_6_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.54,
+      "description": "Inconsistent congruences x=1(mod 4) [odd] and x=2(mod 6) [even] (unsat)"
+    },
+    {
+      "id": "t7_020_divmod_linear_coupled_sat",
+      "tier": "T7_UFLIA",
+      "category": "div_mod_gcd",
+      "file": "suite/t7_uflia/t7_020_divmod_linear_coupled_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 21.43,
+      "description": "x = 4y + 3 and x + y = 28 => 5y = 25 => y=5, x=23 (sat)"
+    },
+    {
+      "id": "t7_021_nonconvex_1_2_uf_unsat",
+      "tier": "T7_UFLIA",
+      "category": "uflia_nonconvex",
+      "file": "suite/t7_uflia/t7_021_nonconvex_1_2_uf_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 24.71,
+      "description": "Non-convex LIA+UF: 1<=x<=2 with f(x)!=f(1), f(x)!=f(2) (unsat in Int)"
+    },
+    {
+      "id": "t7_022_nonconvex_1_3_uf_sat",
+      "tier": "T7_UFLIA",
+      "category": "uflia_nonconvex",
+      "file": "suite/t7_uflia/t7_022_nonconvex_1_3_uf_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 26.26,
+      "description": "1<=x<=3 with f(x)!=f(1), f(x)!=f(2) forces x=3 (sat)"
+    },
+    {
+      "id": "t7_023_nonconvex_pigeon_3_unsat",
+      "tier": "T7_UFLIA",
+      "category": "uflia_nonconvex",
+      "file": "suite/t7_uflia/t7_023_nonconvex_pigeon_3_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.99,
+      "description": "3 Ints in {0,1,2} cannot produce 4 distinct f-values with f(0) (unsat)"
+    },
+    {
+      "id": "t7_024_nonconvex_pigeon_2_sat",
+      "tier": "T7_UFLIA",
+      "category": "uflia_nonconvex",
+      "file": "suite/t7_uflia/t7_024_nonconvex_pigeon_2_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 24.96,
+      "description": "x,y in {0,1,2} with distinct f(x),f(y),f(0) forces {x,y}={1,2} (sat)"
+    },
+    {
+      "id": "t7_025_int_squeeze_uf_unsat",
+      "tier": "T7_UFLIA",
+      "category": "uflia_nonconvex",
+      "file": "suite/t7_uflia/t7_025_int_squeeze_uf_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 26.37,
+      "description": "Integer squeeze x < y < x+2 => y=x+1 => f(y)=f(x+1) (unsat)"
+    },
+    {
+      "id": "t7_026_int_squeeze_uf_sat",
+      "tier": "T7_UFLIA",
+      "category": "uflia_nonconvex",
+      "file": "suite/t7_uflia/t7_026_int_squeeze_uf_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.88,
+      "description": "x < y <= x+2 with f(y)!=f(x+1) forces y=x+2 (sat)"
+    },
+    {
+      "id": "t7_027_int_strict_0_2_uf_unsat",
+      "tier": "T7_UFLIA",
+      "category": "uflia_nonconvex",
+      "file": "suite/t7_uflia/t7_027_int_strict_0_2_uf_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.93,
+      "description": "0 < x < 2 forces x=1 => f(x)=f(1) contradicts f(x)<f(1) (unsat)"
+    },
+    {
+      "id": "t7_028_int_sum_nonconvex_uf_unsat",
+      "tier": "T7_UFLIA",
+      "category": "uflia_nonconvex",
+      "file": "suite/t7_uflia/t7_028_int_sum_nonconvex_uf_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 23.07,
+      "description": "x+y=1, x,y>=0 => x=0 or y=0, contradicting f(x)!=f(0) & f(y)!=f(0) (unsat)"
+    },
+    {
+      "id": "t7_029_int_sum_nonconvex_uf_sat",
+      "tier": "T7_UFLIA",
+      "category": "uflia_nonconvex",
+      "file": "suite/t7_uflia/t7_029_int_sum_nonconvex_uf_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.53,
+      "description": "x+y=2, x,y>=0 with f(x)!=f(0), f(y)!=f(0) forces x=1, y=1 (sat)"
+    },
+    {
+      "id": "t7_030_divmod_uf_nonconvex_unsat",
+      "tier": "T7_UFLIA",
+      "category": "uflia_nonconvex",
+      "file": "suite/t7_uflia/t7_030_divmod_uf_nonconvex_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 29.37,
+      "description": "Even x in [0,4) must be 0 or 2 -> UF contradiction (unsat)"
+    },
+    {
+      "id": "t7_031_divmod_uf_nonconvex_sat",
+      "tier": "T7_UFLIA",
+      "category": "uflia_nonconvex",
+      "file": "suite/t7_uflia/t7_031_divmod_uf_nonconvex_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 19.02,
+      "description": "Even x in [0,6) with f(x)!=f(0),f(2) forces x=4 (sat)"
+    },
+    {
+      "id": "t7_032_uflia_pingpong_sat",
+      "tier": "T7_UFLIA",
+      "category": "uflia_nonconvex",
+      "file": "suite/t7_uflia/t7_032_uflia_pingpong_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 24.68,
+      "description": "Multi-step UFLIA: x,y in {1,2}, f(x)!=f(y), z=f(x)+1 (sat)"
+    },
+    {
+      "id": "t7_033_k4_3color_unsat",
+      "tier": "T7_UFLIA",
+      "category": "comb_lia",
+      "file": "suite/t7_uflia/t7_033_k4_3color_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 26.14,
+      "description": "3-coloring of K4 (unsat)"
+    },
+    {
+      "id": "t7_034_c5_3color_sat",
+      "tier": "T7_UFLIA",
+      "category": "comb_lia",
+      "file": "suite/t7_uflia/t7_034_c5_3color_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 31.99,
+      "description": "3-coloring of odd cycle C5 (sat)"
+    },
+    {
+      "id": "t7_035_nqueens_3_unsat",
+      "tier": "T7_UFLIA",
+      "category": "comb_lia",
+      "file": "suite/t7_uflia/t7_035_nqueens_3_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 32.91,
+      "description": "3-Queens in QF_UFLIA (unsat)"
+    },
+    {
+      "id": "t7_036_nqueens_4_sat",
+      "tier": "T7_UFLIA",
+      "category": "comb_lia",
+      "file": "suite/t7_uflia/t7_036_nqueens_4_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 34.28,
+      "description": "4-Queens in QF_UFLIA (sat)"
+    },
+    {
+      "id": "t7_037_int_sched_tight_unsat",
+      "tier": "T7_UFLIA",
+      "category": "comb_lia",
+      "file": "suite/t7_uflia/t7_037_int_sched_tight_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 27.87,
+      "description": "Integer disjunctive scheduling 4x2 in horizon 7 (unsat)"
+    },
+    {
+      "id": "t7_038_int_sched_tight_sat",
+      "tier": "T7_UFLIA",
+      "category": "comb_lia",
+      "file": "suite/t7_uflia/t7_038_int_sched_tight_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 31.84,
+      "description": "Integer disjunctive scheduling 4x2 in horizon 8 (sat)"
+    },
+    {
+      "id": "t7_039_bigint_system_sat",
+      "tier": "T7_UFLIA",
+      "category": "comb_lia",
+      "file": "suite/t7_uflia/t7_039_bigint_system_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 28.5,
+      "description": "Arbitrary-precision BigInt (>2^64) exact system (sat)"
+    },
+    {
+      "id": "t7_040_bigint_parity_unsat",
+      "tier": "T7_UFLIA",
+      "category": "comb_lia",
+      "file": "suite/t7_uflia/t7_040_bigint_parity_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.37,
+      "description": "Arbitrary-precision BigInt (>2^64) even=odd parity (unsat)"
+    },
+    {
+      "id": "t8_001_row1_basic_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "array_row",
+      "file": "suite/t8_auflia/t8_001_row1_basic_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 20.8,
+      "description": "ROW1: select(store(a,i,v), i) != v (unsat)"
+    },
+    {
+      "id": "t8_002_row2_basic_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "array_row",
+      "file": "suite/t8_auflia/t8_002_row2_basic_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 25.12,
+      "description": "ROW2: i!=j => select(store(a,i,v), j) = select(a, j) (unsat)"
+    },
+    {
+      "id": "t8_003_row_disj_split_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "array_row",
+      "file": "suite/t8_auflia/t8_003_row_disj_split_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 27.79,
+      "description": "Disjunctive ROW split without knowing i=j vs i!=j (unsat)"
+    },
+    {
+      "id": "t8_004_row_disj_split_sat",
+      "tier": "T8_AUFLIA",
+      "category": "array_row",
+      "file": "suite/t8_auflia/t8_004_row_disj_split_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 21.02,
+      "description": "Disjunctive ROW forces i!=j and a[j]=10 (sat)"
+    },
+    {
+      "id": "t8_005_row_overwrite_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "array_row",
+      "file": "suite/t8_auflia/t8_005_row_overwrite_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 24.57,
+      "description": "Double store at same index overwrites first value (unsat)"
+    },
+    {
+      "id": "t8_006_row_overwrite_sat",
+      "tier": "T8_AUFLIA",
+      "category": "array_row",
+      "file": "suite/t8_auflia/t8_006_row_overwrite_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 25.41,
+      "description": "Double store preserves 1 at i iff i!=j (sat)"
+    },
+    {
+      "id": "t8_007_row_chain4_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "array_row",
+      "file": "suite/t8_auflia/t8_007_row_chain4_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 23.75,
+      "description": "4-deep chained store with arithmetic indices (unsat)"
+    },
+    {
+      "id": "t8_008_row_chain4_sat",
+      "tier": "T8_AUFLIA",
+      "category": "array_row",
+      "file": "suite/t8_auflia/t8_008_row_chain4_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.95,
+      "description": "4-deep chained store forces k = i+2 (sat)"
+    },
+    {
+      "id": "t8_009_ext_redundant_store_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "array_extensionality",
+      "file": "suite/t8_auflia/t8_009_ext_redundant_store_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 21.25,
+      "description": "Extensionality: store(a, i, select(a, i)) = a (unsat)"
+    },
+    {
+      "id": "t8_010_ext_commute_distinct_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "array_extensionality",
+      "file": "suite/t8_auflia/t8_010_ext_commute_distinct_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 28.14,
+      "description": "Extensionality: stores at distinct indices commute (unsat)"
+    },
+    {
+      "id": "t8_011_ext_commute_forces_neq_sat",
+      "tier": "T8_AUFLIA",
+      "category": "array_extensionality",
+      "file": "suite/t8_auflia/t8_011_ext_commute_forces_neq_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 20.33,
+      "description": "Commuting stores with distinct values 1!=2 forces i!=j (sat)"
+    },
+    {
+      "id": "t8_012_ext_overwrite_absorb_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "array_extensionality",
+      "file": "suite/t8_auflia/t8_012_ext_overwrite_absorb_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 19.97,
+      "description": "Extensionality: store(store(a,i,u),i,v) = store(a,i,v) (unsat)"
+    },
+    {
+      "id": "t8_013_ext_witness_diff_index_sat",
+      "tier": "T8_AUFLIA",
+      "category": "array_extensionality",
+      "file": "suite/t8_auflia/t8_013_ext_witness_diff_index_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 27.4,
+      "description": "Extensionality witness: a != b while agreeing on 0,1,2 (sat)"
+    },
+    {
+      "id": "t8_014_ext_bool_index_2_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "array_extensionality",
+      "file": "suite/t8_auflia/t8_014_ext_bool_index_2_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 28.63,
+      "description": "Extensionality over finite Bool index sort: agree on true/false => a=b (unsat)"
+    },
+    {
+      "id": "t8_015_ext_ite_array_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "array_extensionality",
+      "file": "suite/t8_auflia/t8_015_ext_ite_array_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 29.07,
+      "description": "ite over Array stores 1 or 2, cannot read 3 (unsat)"
+    },
+    {
+      "id": "t8_016_ext_ite_array_sat",
+      "tier": "T8_AUFLIA",
+      "category": "array_extensionality",
+      "file": "suite/t8_auflia/t8_016_ext_ite_array_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 29.4,
+      "description": "ite over Array selects else branch (c=false) (sat)"
+    },
+    {
+      "id": "t8_017_arr_sorted_break_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "array_lia",
+      "file": "suite/t8_auflia/t8_017_arr_sorted_break_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.2,
+      "description": "Storing a[0]-1 at index 1 breaks b[0]<=b[1] (unsat)"
+    },
+    {
+      "id": "t8_018_arr_swap_sum_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "array_lia",
+      "file": "suite/t8_auflia/t8_018_arr_swap_sum_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 29.67,
+      "description": "Array swap preserves a[i]+a[j] for all i,j including i=j (unsat)"
+    },
+    {
+      "id": "t8_019_arr_swap_order_sat",
+      "tier": "T8_AUFLIA",
+      "category": "array_lia",
+      "file": "suite/t8_auflia/t8_019_arr_swap_order_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 30.46,
+      "description": "Swapping out-of-order pair restores b[i] < b[j] (sat)"
+    },
+    {
+      "id": "t8_020_arr_nonconvex_range_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "array_lia",
+      "file": "suite/t8_auflia/t8_020_arr_nonconvex_range_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 24.26,
+      "description": "Non-convex Int k in {0,1} reading from stored array (unsat)"
+    },
+    {
+      "id": "t8_021_arr_int_gap_row1_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "array_lia",
+      "file": "suite/t8_auflia/t8_021_arr_int_gap_row1_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 18.79,
+      "description": "Int gap 0 < i < 2 forces i=1 -> ROW1 b[i]=99 (unsat)"
+    },
+    {
+      "id": "t8_022_arr_mod_index_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "array_lia",
+      "file": "suite/t8_auflia/t8_022_arr_mod_index_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 23.8,
+      "description": "Array indexed by (mod x 2) in {0,1} must read >= 5 (unsat)"
+    },
+    {
+      "id": "t8_023_arr_mod_index_sat",
+      "tier": "T8_AUFLIA",
+      "category": "array_lia",
+      "file": "suite/t8_auflia/t8_023_arr_mod_index_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 19.84,
+      "description": "Array indexed by (mod x 2) reading 7 forces odd x > 10 (sat)"
+    },
+    {
+      "id": "t8_024_arr_2d_nested_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "array_lia",
+      "file": "suite/t8_auflia/t8_024_arr_2d_nested_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.76,
+      "description": "2D nested array (Array Int (Array Int Int)) ROW1 (unsat)"
+    },
+    {
+      "id": "t8_025_arr_2d_nested_sat",
+      "tier": "T8_AUFLIA",
+      "category": "array_lia",
+      "file": "suite/t8_auflia/t8_025_arr_2d_nested_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.05,
+      "description": "2D nested array with distinct column k != j (sat)"
+    },
+    {
+      "id": "t8_026_ext_to_uf_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "auflia_combined",
+      "file": "suite/t8_auflia/t8_026_ext_to_uf_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 52.82,
+      "description": "Extensionality a=b triggers UF h(a)=h(b) (unsat)"
+    },
+    {
+      "id": "t8_027_ext_to_uf_sat",
+      "tier": "T8_AUFLIA",
+      "category": "auflia_combined",
+      "file": "suite/t8_auflia/t8_027_ext_to_uf_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 49.36,
+      "description": "h(a)!=h(store(a,i,v)) forces a!=b hence v!=select(a,i) (sat)"
+    },
+    {
+      "id": "t8_028_uf_returning_array_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "auflia_combined",
+      "file": "suite/t8_auflia/t8_028_uf_returning_array_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 38.18,
+      "description": "Int gap x=1 -> UF returning Array mem(x)=mem(1) -> equal select (unsat)"
+    },
+    {
+      "id": "t8_029_uf_returning_array_sat",
+      "tier": "T8_AUFLIA",
+      "category": "auflia_combined",
+      "file": "suite/t8_auflia/t8_029_uf_returning_array_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 26.97,
+      "description": "UF returning Array forces x!=y in {0,1} (sat)"
+    },
+    {
+      "id": "t8_030_uf_index_into_array_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "auflia_combined",
+      "file": "suite/t8_auflia/t8_030_uf_index_into_array_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 19.94,
+      "description": "LIA x=y -> UF idx(x)=idx(y) -> Array ROW1 = 7 (unsat)"
+    },
+    {
+      "id": "t8_031_array_val_to_uf_to_lia_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "auflia_combined",
+      "file": "suite/t8_auflia/t8_031_array_val_to_uf_to_lia_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 23.18,
+      "description": "LIA z=x -> Array b[z]=y -> UF f(b[z])=f(y) -> LIA < contradiction (unsat)"
+    },
+    {
+      "id": "t8_032_array_uf_pingpong_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "auflia_combined",
+      "file": "suite/t8_auflia/t8_032_array_uf_pingpong_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 27.14,
+      "description": "ROW2 b[j]=a[j]=10, ROW1 b[i]=10 => b[j]=b[i] => f(b[j])=f(b[i]) (unsat)"
+    },
+    {
+      "id": "t8_033_array_uf_pingpong_sat",
+      "tier": "T8_AUFLIA",
+      "category": "auflia_combined",
+      "file": "suite/t8_auflia/t8_033_array_uf_pingpong_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.15,
+      "description": "f(b[j]) < f(b[i]) with i!=j forces a[j] != 10 (sat)"
+    },
+    {
+      "id": "t8_034_array_uninterp_sort_unsat",
+      "tier": "T8_AUFLIA",
+      "category": "auflia_combined",
+      "file": "suite/t8_auflia/t8_034_array_uninterp_sort_unsat.smt2",
+      "expected": [
+        "unsat"
+      ],
+      "has_get_model": false,
+      "z3_ms": 22.78,
+      "description": "Array indexed by uninterpreted sort Addr + UF next (unsat)"
+    },
+    {
+      "id": "t8_035_array_uninterp_sort_sat",
+      "tier": "T8_AUFLIA",
+      "category": "auflia_combined",
+      "file": "suite/t8_auflia/t8_035_array_uninterp_sort_sat.smt2",
+      "expected": [
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.79,
+      "description": "Array indexed by uninterpreted sort Addr forces next(p)!=next(q) hence p!=q (sat)"
+    },
+    {
+      "id": "t9_001_inc_lia_gomory_pop",
+      "tier": "T9_HARD_INC",
+      "category": "inc_uflia",
+      "file": "suite/t9_hard_inc/t9_001_inc_lia_gomory_pop.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 32.03,
+      "description": "Incremental Gomory cut push (unsat) -> pop -> recover integer model (sat)"
+    },
+    {
+      "id": "t9_002_inc_lia_odd_cycle_pop",
+      "tier": "T9_HARD_INC",
+      "category": "inc_uflia",
+      "file": "suite/t9_hard_inc/t9_002_inc_lia_odd_cycle_pop.smt2",
+      "expected": [
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 20.56,
+      "description": "Incremental 3D odd-cycle cut push/pop"
+    },
+    {
+      "id": "t9_003_inc_lia_frobenius_probes",
+      "tier": "T9_HARD_INC",
+      "category": "inc_uflia",
+      "file": "suite/t9_hard_inc/t9_003_inc_lia_frobenius_probes.smt2",
+      "expected": [
+        "unsat",
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 31.33,
+      "description": "Incremental Frobenius 3x+5y = 7(unsat), 8(sat), 4(unsat), 11(sat)"
+    },
+    {
+      "id": "t9_004_inc_lia_divmod_crt",
+      "tier": "T9_HARD_INC",
+      "category": "inc_uflia",
+      "file": "suite/t9_hard_inc/t9_004_inc_lia_divmod_crt.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 26.8,
+      "description": "Incremental CRT probing with mod constraints"
+    },
+    {
+      "id": "t9_005_inc_uflia_nonconvex_pop",
+      "tier": "T9_HARD_INC",
+      "category": "inc_uflia",
+      "file": "suite/t9_hard_inc/t9_005_inc_uflia_nonconvex_pop.smt2",
+      "expected": [
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.86,
+      "description": "Incremental non-convexity: push x<=2 (unsat) -> pop -> push x<=3 (sat at x=3)"
+    },
+    {
+      "id": "t9_006_inc_uflia_squeeze_nested",
+      "tier": "T9_HARD_INC",
+      "category": "inc_uflia",
+      "file": "suite/t9_hard_inc/t9_006_inc_uflia_squeeze_nested.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 25.77,
+      "description": "Nested push/pop with integer squeeze into UF"
+    },
+    {
+      "id": "t9_007_inc_lia_gcd_redeclare",
+      "tier": "T9_HARD_INC",
+      "category": "inc_uflia",
+      "file": "suite/t9_hard_inc/t9_007_inc_lia_gcd_redeclare.smt2",
+      "expected": [
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 19.09,
+      "description": "GCD unsat inside push -> pop -> redeclare sat"
+    },
+    {
+      "id": "t9_008_inc_lia_coloring_relax",
+      "tier": "T9_HARD_INC",
+      "category": "inc_uflia",
+      "file": "suite/t9_hard_inc/t9_008_inc_lia_coloring_relax.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 37.01,
+      "description": "3-coloring K4 minus edge (sat) -> push final edge (unsat) -> pop (sat)"
+    },
+    {
+      "id": "t9_009_inc_arr_row_pop",
+      "tier": "T9_HARD_INC",
+      "category": "inc_auflia",
+      "file": "suite/t9_hard_inc/t9_009_inc_arr_row_pop.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 35.6,
+      "description": "Array ROW2 sat -> push i=j (unsat) -> pop (sat)"
+    },
+    {
+      "id": "t9_010_inc_arr_ext_pop",
+      "tier": "T9_HARD_INC",
+      "category": "inc_auflia",
+      "file": "suite/t9_hard_inc/t9_010_inc_arr_ext_pop.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.69,
+      "description": "Array extensionality: push v=a[i] (unsat) -> pop -> v=a[i]+1 (sat)"
+    },
+    {
+      "id": "t9_011_inc_arr_nested_stores",
+      "tier": "T9_HARD_INC",
+      "category": "inc_auflia",
+      "file": "suite/t9_hard_inc/t9_011_inc_arr_nested_stores.smt2",
+      "expected": [
+        "unsat",
+        "sat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 27.58,
+      "description": "2-level nested push/pop with scoped array declaration"
+    },
+    {
+      "id": "t9_012_inc_arr_uf_ext_pop",
+      "tier": "T9_HARD_INC",
+      "category": "inc_auflia",
+      "file": "suite/t9_hard_inc/t9_012_inc_arr_uf_ext_pop.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 22.32,
+      "description": "Incremental Array extensionality + UF h(a)!=h(b)"
+    },
+    {
+      "id": "t9_013_inc_arr_redeclare_sort",
+      "tier": "T9_HARD_INC",
+      "category": "inc_auflia",
+      "file": "suite/t9_hard_inc/t9_013_inc_arr_redeclare_sort.smt2",
+      "expected": [
+        "sat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 25.99,
+      "description": "Redeclare array with different index sort after pop"
+    },
+    {
+      "id": "t9_014_inc_arr_2d_pop",
+      "tier": "T9_HARD_INC",
+      "category": "inc_auflia",
+      "file": "suite/t9_hard_inc/t9_014_inc_arr_2d_pop.smt2",
+      "expected": [
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.8,
+      "description": "Incremental 2D nested array push j=k (unsat) -> pop (sat)"
+    },
+    {
+      "id": "t9_015_inc_arr_swap_probes",
+      "tier": "T9_HARD_INC",
+      "category": "inc_auflia",
+      "file": "suite/t9_hard_inc/t9_015_inc_arr_swap_probes.smt2",
+      "expected": [
+        "unsat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 26.69,
+      "description": "Incremental array swap probes: sum invariant (unsat), i=j (unsat), a!=b (sat)"
+    },
+    {
+      "id": "t9_016_inc_arr_nonconvex_pop",
+      "tier": "T9_HARD_INC",
+      "category": "inc_auflia",
+      "file": "suite/t9_hard_inc/t9_016_inc_arr_nonconvex_pop.smt2",
+      "expected": [
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 19.46,
+      "description": "Incremental array + Int non-convexity: k<=1 (unsat) -> pop -> k<=2 (sat at k=2)"
+    },
+    {
+      "id": "t9_017_inc_no_farkas_pop",
+      "tier": "T9_HARD_INC",
+      "category": "inc_hard_no",
+      "file": "suite/t9_hard_inc/t9_017_inc_no_farkas_pop.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.85,
+      "description": "Incremental Farkas-entailed NO equality push x<=3 (unsat) -> pop (sat)"
+    },
+    {
+      "id": "t9_018_inc_no_4round_pop",
+      "tier": "T9_HARD_INC",
+      "category": "inc_hard_no",
+      "file": "suite/t9_hard_inc/t9_018_inc_no_4round_pop.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.65,
+      "description": "Incremental 4-round NO chain push y0<=x0 (unsat) -> pop (sat)"
+    },
+    {
+      "id": "t9_019_inc_no_mbtc_pigeon_pop",
+      "tier": "T9_HARD_INC",
+      "category": "inc_hard_no",
+      "file": "suite/t9_hard_inc/t9_019_inc_no_mbtc_pigeon_pop.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 23.65,
+      "description": "Incremental MBTC pigeonhole: push exclude 3 (unsat) -> pop (sat)"
+    },
+    {
+      "id": "t9_020_inc_reset_all_3_logics",
+      "tier": "T9_HARD_INC",
+      "category": "inc_hard_no",
+      "file": "suite/t9_hard_inc/t9_020_inc_reset_all_3_logics.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 45.02,
+      "description": "Cross-logic (reset): QF_UFLRA (sat) -> QF_UFLIA (unsat) -> QF_AUFLIA (sat)"
+    },
+    {
+      "id": "t9_021_inc_reset_sort_reuse",
+      "tier": "T9_HARD_INC",
+      "category": "inc_hard_no",
+      "file": "suite/t9_hard_inc/t9_021_inc_reset_sort_reuse.smt2",
+      "expected": [
+        "unsat",
+        "sat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 45.33,
+      "description": "Cross-logic (reset) reusing symbol 'a' as Array -> Real -> Int"
+    },
+    {
+      "id": "t9_022_stress_uflia_6probe_01",
+      "tier": "T9_HARD_INC",
+      "category": "inc_stress",
+      "file": "suite/t9_hard_inc/t9_022_stress_uflia_6probe_01.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "unsat",
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 37.31,
+      "description": "6-probe QF_UFLIA incremental stress sequence #1"
+    },
+    {
+      "id": "t9_023_stress_uflia_6probe_02",
+      "tier": "T9_HARD_INC",
+      "category": "inc_stress",
+      "file": "suite/t9_hard_inc/t9_023_stress_uflia_6probe_02.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "unsat",
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 36.88,
+      "description": "6-probe QF_UFLIA incremental stress sequence #2"
+    },
+    {
+      "id": "t9_024_stress_auflia_6probe_01",
+      "tier": "T9_HARD_INC",
+      "category": "inc_stress",
+      "file": "suite/t9_hard_inc/t9_024_stress_auflia_6probe_01.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "unsat",
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 25.03,
+      "description": "6-probe QF_AUFLIA incremental stress sequence #1"
+    },
+    {
+      "id": "t9_025_stress_auflia_6probe_02",
+      "tier": "T9_HARD_INC",
+      "category": "inc_stress",
+      "file": "suite/t9_hard_inc/t9_025_stress_auflia_6probe_02.smt2",
+      "expected": [
+        "sat",
+        "unsat",
+        "unsat",
+        "sat",
+        "unsat",
+        "sat"
+      ],
+      "has_get_model": true,
+      "z3_ms": 30.34,
+      "description": "6-probe QF_AUFLIA incremental stress sequence #2"
+    }
+  ]
+}

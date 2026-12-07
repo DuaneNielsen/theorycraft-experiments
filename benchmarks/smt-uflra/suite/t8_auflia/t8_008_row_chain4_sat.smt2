@@ -1,0 +1,8 @@
+(set-logic QF_AUFLIA)
+(declare-const a (Array Int Int))
+(declare-const i Int) (declare-const k Int)
+(assert (let ((b (store (store (store (store a i 10) (+ i 1) 20) (+ i 2) 30) (+ i 3) 40)))
+          (and (= (select b k) 30) (distinct (select a k) 30))))
+(check-sat)
+(get-model)
+(exit)

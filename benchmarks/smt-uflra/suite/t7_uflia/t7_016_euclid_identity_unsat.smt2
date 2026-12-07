@@ -1,0 +1,5 @@
+(set-logic QF_UFLIA)
+(declare-const x Int)
+(assert (distinct x (+ (* 5 (div x 5)) (mod x 5))))
+(check-sat)
+(exit)

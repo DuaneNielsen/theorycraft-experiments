@@ -1,0 +1,8 @@
+(set-logic QF_UFLRA)
+(declare-const x Real) (declare-const y Real)
+(declare-fun f (Real) Real)
+(assert (<= (+ x 1) (+ y 1)))
+(assert (>= (- x 2) (- y 2)))
+(assert (distinct (f x) (f y)))
+(check-sat)
+(exit)

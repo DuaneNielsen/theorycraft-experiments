@@ -1,0 +1,8 @@
+(set-logic QF_UFLRA)
+(declare-const a Bool)
+(declare-const b Bool)
+(assert (distinct a b))
+(assert a)
+(check-sat)
+(get-model)
+(exit)

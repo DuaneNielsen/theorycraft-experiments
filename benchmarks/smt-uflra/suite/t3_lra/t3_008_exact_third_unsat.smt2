@@ -1,0 +1,6 @@
+(set-logic QF_UFLRA)
+(declare-const x Real)
+(assert (= (* 3 x) 1))
+(assert (< x (/ 1 3)))
+(check-sat)
+(exit)

@@ -1,0 +1,30 @@
+{
+  "wave": "wave16",
+  "benchmark_id": "scb-file_backup",
+  "model": "gemini-4-hydrogen-medium",
+  "arms": [
+    "TH-056",
+    "TH-057",
+    "TH-077",
+    "TH-119"
+  ],
+  "runner": "run_w16c_scb_file_backup.py",
+  "theorycraft_run_ids": [
+    "w16c-th-056-scb-file_backup-s1",
+    "w16c-th-056-scb-file_backup-s2",
+    "w16c-th-056-scb-file_backup-s3",
+    "w16c-th-056-scb-file_backup-s4",
+    "w16c-th-057-scb-file_backup-s1",
+    "w16c-th-057-scb-file_backup-s2",
+    "w16c-th-057-scb-file_backup-s3",
+    "w16c-th-057-scb-file_backup-s4",
+    "w16c-th-077-scb-file_backup-s1",
+    "w16c-th-077-scb-file_backup-s2",
+    "w16c-th-077-scb-file_backup-s3",
+    "w16c-th-077-scb-file_backup-s4",
+    "w16c-th-119-scb-file_backup-s1",
+    "w16c-th-119-scb-file_backup-s2",
+    "w16c-th-119-scb-file_backup-s3",
+    "w16c-th-119-scb-file_backup-s4"
+  ]
+}

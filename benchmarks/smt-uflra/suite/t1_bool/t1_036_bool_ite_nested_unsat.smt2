@@ -1,0 +1,8 @@
+(set-logic QF_UFLRA)
+(declare-const c1 Bool)
+(declare-const c2 Bool)
+(declare-const a Bool)
+(declare-const b Bool)
+(assert (= (ite c1 a b) (not (ite c1 a b))))
+(check-sat)
+(exit)

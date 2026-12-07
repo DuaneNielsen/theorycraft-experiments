@@ -1,0 +1,6 @@
+(set-logic QF_AUFLIA)
+(declare-const a (Array Int Int))
+(declare-const i Int)
+(assert (= (select (store (store a i 1) i 2) i) 1))
+(check-sat)
+(exit)

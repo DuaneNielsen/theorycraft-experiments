@@ -1,0 +1,13 @@
+(set-logic QF_UFLRA)
+(declare-const x0 Real) (declare-const x1 Real) (declare-const y0 Real) (declare-const y1 Real)
+(declare-fun f (Real) Real)
+(declare-fun g (Real Real) Real)
+; Naive simplex puts all >=0 vars at 0 -> massive UF collisions!
+(assert (>= x0 0)) (assert (>= x1 0)) (assert (>= y0 0)) (assert (>= y1 0))
+(assert (= (+ x0 x1) (+ y0 y1)))
+(assert (<= (+ x0 x1) 1))
+(assert (distinct (f x0) (f x1) (f y0) (f y1)))
+(assert (< (g x0 x1) (g y0 y1)))
+(check-sat)
+(get-model)
+(exit)

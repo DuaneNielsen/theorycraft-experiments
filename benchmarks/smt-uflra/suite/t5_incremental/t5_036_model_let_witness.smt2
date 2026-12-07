@@ -1,0 +1,7 @@
+(set-logic QF_UFLRA)
+(declare-const a Real) (declare-const b Real)
+(assert (let ((s (+ a b)) (d (- a b)))
+          (and (= s 7) (= d 2))))
+(check-sat)
+(get-model)
+(exit)

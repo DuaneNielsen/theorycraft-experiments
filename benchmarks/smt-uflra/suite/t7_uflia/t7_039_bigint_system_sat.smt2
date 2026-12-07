@@ -1,0 +1,7 @@
+(set-logic QF_UFLIA)
+(declare-const x Int) (declare-const y Int)
+(assert (= (+ x y) 100000000000000000000000000001))
+(assert (= (- x y) 1))
+(check-sat)
+(get-model)
+(exit)

@@ -1,0 +1,30 @@
+{
+  "wave": "wave16",
+  "benchmark_id": "scb-dag_execution",
+  "model": "gemini-4-hydrogen-medium",
+  "arms": [
+    "TH-065",
+    "TH-106",
+    "TH-116",
+    "TH-119"
+  ],
+  "runner": "run_w16a_scb_dag_execution.py",
+  "theorycraft_run_ids": [
+    "w16a-th-065-scb-dag_execution-s1",
+    "w16a-th-065-scb-dag_execution-s2",
+    "w16a-th-065-scb-dag_execution-s3",
+    "w16a-th-065-scb-dag_execution-s4",
+    "w16a-th-106-scb-dag_execution-s1",
+    "w16a-th-106-scb-dag_execution-s2",
+    "w16a-th-106-scb-dag_execution-s3",
+    "w16a-th-106-scb-dag_execution-s4",
+    "w16a-th-116-scb-dag_execution-s1",
+    "w16a-th-116-scb-dag_execution-s2",
+    "w16a-th-116-scb-dag_execution-s3",
+    "w16a-th-116-scb-dag_execution-s4",
+    "w16a-th-119-scb-dag_execution-s1",
+    "w16a-th-119-scb-dag_execution-s2",
+    "w16a-th-119-scb-dag_execution-s3",
+    "w16a-th-119-scb-dag_execution-s4"
+  ]
+}

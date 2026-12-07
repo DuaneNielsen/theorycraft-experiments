@@ -1,0 +1,40 @@
+{
+  "wave": "wave13",
+  "benchmark_id": "ircv3",
+  "model": "gemini-4-hydrogen-medium",
+  "arms": [
+    "TH-105",
+    "TH-106",
+    "TH-107",
+    "TH-108",
+    "TH-109",
+    "TH-110"
+  ],
+  "runner": "run_w13_code_review.py",
+  "theorycraft_run_ids": [
+    "ircv3-w13-th-105-h2m-s1",
+    "ircv3-w13-th-105-h2m-s2",
+    "ircv3-w13-th-105-h2m-s3",
+    "ircv3-w13-th-105-h2m-s4",
+    "ircv3-w13-th-106-h2m-s1",
+    "ircv3-w13-th-106-h2m-s2",
+    "ircv3-w13-th-106-h2m-s3",
+    "ircv3-w13-th-106-h2m-s4",
+    "ircv3-w13-th-107-h2m-s1",
+    "ircv3-w13-th-107-h2m-s2",
+    "ircv3-w13-th-107-h2m-s3",
+    "ircv3-w13-th-107-h2m-s4",
+    "ircv3-w13-th-108-h2m-s1",
+    "ircv3-w13-th-108-h2m-s2",
+    "ircv3-w13-th-108-h2m-s3",
+    "ircv3-w13-th-108-h2m-s4",
+    "ircv3-w13-th-109-h2m-s1",
+    "ircv3-w13-th-109-h2m-s2",
+    "ircv3-w13-th-109-h2m-s3",
+    "ircv3-w13-th-109-h2m-s4",
+    "ircv3-w13-th-110-h2m-s1",
+    "ircv3-w13-th-110-h2m-s2",
+    "ircv3-w13-th-110-h2m-s3",
+    "ircv3-w13-th-110-h2m-s4"
+  ]
+}

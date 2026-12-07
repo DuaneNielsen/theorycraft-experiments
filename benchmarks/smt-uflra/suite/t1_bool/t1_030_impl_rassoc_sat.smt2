@@ -1,0 +1,13 @@
+(set-logic QF_UFLRA)
+(declare-const a Bool)
+(declare-const b Bool)
+(declare-const c Bool)
+; (=> a b c) is right-associative: (=> a (=> b c))
+; When a=false, b=true, c=false: right-assoc is TRUE, left-assoc ((a=>b)=>c) is FALSE!
+(assert (not a))
+(assert b)
+(assert (not c))
+(assert (=> a b c))
+(check-sat)
+(get-model)
+(exit)
