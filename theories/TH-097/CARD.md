@@ -7,11 +7,12 @@
 - **Relevant Benchmarks:** `algotune-burgers`, `algotune-vanderpol`, `algotune-vertex-cover`, `fb-fastapi`, `fcs-189`, `fcs-207`, `lossy-dna`, `scb-file_backup`
 - **Benchmarks Tested (Theorycraft):** `algotune-burgers` (`SIGNIFICANT_GAIN`, `n=5`), `algotune-vanderpol` (`SIGNIFICANT_GAIN`, `n=5`), `fcs-207` (`SIGNIFICANT_GAIN`, `n=4`), `algotune-vertex-cover` (`2.2×` med, `δ=+0.50`, `n=4`), `lossy-dna` (`NOISE`, `n=4`), `fcs-189` (`NOISE`, `n=4`), `scb-file_backup` (`NOISE`, `n=4`)
 
-## Transfer Boundary (updated Wave 18A)
+## Distillation vs. Compute Boundary (updated Wave 18A)
 
-- **Wins:** AlgoTune ×3 (`algotune-burgers` `371.2×` vs `276.7×`, `algotune-vanderpol` `4,454×` vs `2,071×`, `algotune-vertex-cover` `1,181×` vs `529×`) **and `fcs-207`** (`SIGNIFICANT_GAIN`: `41.716` vs `40.760` med, `CI90=[+0.31, +1.98]`, `δ=+1.00`, `p=0.0159`, `R2` 4/4 wins at `3.24×` tok; tied head-to-head with compute-matched `TH-116` `BoN-2` `41.859` med, `δ=-0.25`, `p=0.69`). On `burgers` and `vanderpol`, `TH-097` also outperformed compute-matched `TH-120` (`BoN-3`) (`δ=+1.00`, `p=0.0159`; `δ=+0.68`, `p=0.0952` at `0.94×` tokens).
+- **Beats compute-matched baselines (`TH-120` `BoN-3`):** `algotune-burgers` (`371.2×` vs `274.7×` BoN-3, `δ=+1.00`, `p=0.0159`) and `algotune-vanderpol` (`4,454×` vs `2,821×` BoN-3 at `0.94×` tokens, `δ=+0.68`, `p=0.0952`).
+- **Beats `CONTROL` but ties `TH-116` (`BoN-2`) — gain attributable to compute, not distillation:** `fcs-207` (`41.716` vs `40.760` CONTROL, `δ=+1.00`, `p=0.0159`, `R2` 4/4 wins at `3.24×` tok; ties `BoN-2` `41.859` med, `δ=-0.25`, `p=0.69`, with `BoN-2` at `0.87×` tokens) and `algotune-vertex-cover` (`1,181×` vs `529×` CONTROL; ties `BoN-2` `1,068×`, `δ=0.00`, with `BoN-2` at `0.62×` tokens).
 - **`NOISE`:** `lossy-dna` (`1.4200` vs `1.4199` bpb), `fcs-189` (`53.7` vs `53.5` med, `2.41×` tok), `scb-file_backup` (`70.2%` vs `71.9%` med, `2.41×` tok).
-- **Confirmed boundary:** `TH-097` transfers beyond AlgoTune to continuous optimization with a clean, discriminative public scoring signal (`fcs-207`), but not to conformance benchmarks or noisy/high-cost search landscapes.
+- **Record:** `TH-097` beats compute-matched baselines on `algotune-burgers` and `algotune-vanderpol` (vs `BoN-3`); on `fcs-207` and `algotune-vertex-cover`, it helps only as much as `BoN-2` does.
 
 ## Hypothesis
 
