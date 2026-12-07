@@ -7,6 +7,8 @@ Runs spec-format arms on claude-sonnet-5-5 (claude CLI, stream-json) against BIT
   th104_sim       specs/th104_bitemp.sim.js (+ rehearsal CLI)
   hybrid_toml_sim both of the above
   th101_self_toml TH-101 two-stage (compile spec.md -> SPEC.toml, then build) from lib/theories_catalog.py
+  control_degraded / th093_toml_degraded / th101_degraded: same as control_prose / th093_toml / th101_self_toml but
+                  from specs/control_degraded.md and specs/th093_degraded.toml (opt-in, ledger arms *-DEGRADED, no theory_id)
   th116_bon2      two independent control builds (round1/, round2/), selected by PUBLIC argmax
 
 Scoring uses benchmarks/bitemp-policy/score.py --suite filtered per split.json. The official score is the
@@ -63,6 +65,10 @@ ALL_ARMS = [
     "th101_self_toml",
     "th116_bon2",
 ]
+# Q1W1 2x2 degraded-prose arms (information-vs-format control). Opt-in via --arms; not in the default set.
+DEGRADED_ARMS = ["control_degraded", "th093_toml_degraded", "th101_degraded"]
+VALID_ARMS = ALL_ARMS + DEGRADED_ARMS
+TH101_ARMS = ("th101_self_toml", "th101_degraded")
 
 # arm -> (ledger arm, ledger theory id or None)
 ARM_TO_LEDGER: dict[str, tuple[str, str | None]] = {
@@ -72,6 +78,10 @@ ARM_TO_LEDGER: dict[str, tuple[str, str | None]] = {
     "hybrid_toml_sim": ("HYBRID-093-104", None),
     "th101_self_toml": ("TH-101", "TH-101"),
     "th116_bon2": ("TH-116", "TH-116"),
+    # degraded arms: no theory_id so they never mix into the full-prose TH-093 / TH-101 aggregates
+    "control_degraded": ("PROSE-DEGRADED", None),
+    "th093_toml_degraded": ("TH-093-DEGRADED", None),
+    "th101_degraded": ("TH-101-DEGRADED", None),
 }
 
 # arm -> [(source file under benchmarks/bitemp-policy, name in workspace)]
@@ -82,6 +92,9 @@ ARM_FILES: dict[str, list[tuple[str, str]]] = {
     "hybrid_toml_sim": [("specs/th093_spec.toml", "SPEC.toml"), ("specs/th104_bitemp.sim.js", "SPEC.sim.js")],
     "th101_self_toml": [("spec.md", "SPEC.md")],
     "th116_bon2": [("spec.md", "SPEC.md")],
+    "control_degraded": [("specs/control_degraded.md", "SPEC.md")],
+    "th093_toml_degraded": [("specs/th093_degraded.toml", "SPEC.toml")],
+    "th101_degraded": [("specs/control_degraded.md", "SPEC.md")],
 }
 
 TASK_LINE = (
@@ -105,6 +118,9 @@ READ_LINE = {
     ),
     "th101_self_toml": "Your specification is `SPEC.md` (prose).",
     "th116_bon2": "Your specification is `SPEC.md` (prose).",
+    "control_degraded": "Your specification is `SPEC.md` (prose).",
+    "th093_toml_degraded": "Your specification is `SPEC.toml` (typed TOML schema + invariants contract).",
+    "th101_degraded": "Your specification is `SPEC.md` (prose).",
 }
 
 CLAUDE_PROMPT = "Read and follow all instructions in PROMPT.md in the current directory."
@@ -292,7 +308,7 @@ def setup_workspace(arm: str, ws: Path) -> str:
         shutil.copy2(sp, ws / dst)
     read = READ_LINE[arm].format(rehearsal=REHEARSAL_BIN)
     prompt = f"{TASK_LINE}\n\n{read}\n"
-    if arm == "th101_self_toml":
+    if arm in TH101_ARMS:
         from theories_catalog import apply_build_prompt
         prompt = apply_build_prompt(prompt, "TH-101")
     (ws / "PROMPT.md").write_text(prompt, encoding="utf-8")
@@ -313,7 +329,7 @@ def th101_stage1_prompt() -> str:
 def build_arm(arm: str, ws: Path, model: str, timeout_s: int) -> tuple[dict, bool, str | None]:
     """Run the agent(s) for one workspace. Returns (usage, timed_out, note)."""
     setup_workspace(arm, ws)
-    if arm != "th101_self_toml":
+    if arm not in TH101_ARMS:
         u, to = run_claude(ws, model, timeout_s, f"{ws.name}.stream.jsonl")
         return u, to, None
     # TH-101 stage 1: compile prose -> SPEC.toml (own session); stage 2: clean-slate session builds from prose + SPEC.toml
@@ -532,7 +548,7 @@ def parse_samples(spec: str) -> list[int]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Q1W1 bitemp-policy transfer runner.")
-    ap.add_argument("--arms", nargs="+", default=ALL_ARMS, help=f"Arms (space/comma separated): {', '.join(ALL_ARMS)}")
+    ap.add_argument("--arms", nargs="+", default=ALL_ARMS, help=f"Arms (space/comma separated): {', '.join(VALID_ARMS)}")
     ap.add_argument("--samples", default="1", help="count (3 -> 1..3) or list/range (4,5 / 1-3)")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--model", default=DEFAULT_MODEL)
@@ -558,8 +574,8 @@ def main() -> int:
     for item in args.arms:
         for a in (x.strip() for x in item.split(",")):
             if a and a not in arms:
-                if a not in ALL_ARMS:
-                    raise SystemExit(f"Unknown arm '{a}'. Valid arms: {', '.join(ALL_ARMS)}")
+                if a not in VALID_ARMS:
+                    raise SystemExit(f"Unknown arm '{a}'. Valid arms: {', '.join(VALID_ARMS)}")
                 arms.append(a)
     sample_ids = parse_samples(args.samples)
     suites = write_filtered_suites(args.work_dir / "_suites")

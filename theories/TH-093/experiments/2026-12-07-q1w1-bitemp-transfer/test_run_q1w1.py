@@ -47,12 +47,14 @@ def test_oracle_through_scoring_path(tmp_path):
 def test_workspaces_hold_only_specs_and_prompt(tmp_path, monkeypatch):
     fake = tmp_path / "bench"
     (fake / "specs").mkdir(parents=True)
-    for f in ("spec.md", "specs/th093_spec.toml", "specs/th104_bitemp.sim.js"):
+    for f in ("spec.md", "specs/th093_spec.toml", "specs/th104_bitemp.sim.js",
+              "specs/control_degraded.md", "specs/th093_degraded.toml"):
         (fake / f).write_text("x")
     monkeypatch.setattr(r, "BENCH", fake)
     expect = {
         "control_prose": {"SPEC.md"}, "th093_toml": {"SPEC.toml"}, "th104_sim": {"SPEC.sim.js"},
         "hybrid_toml_sim": {"SPEC.toml", "SPEC.sim.js"}, "th101_self_toml": {"SPEC.md"}, "th116_bon2": {"SPEC.md"},
+        "control_degraded": {"SPEC.md"}, "th093_toml_degraded": {"SPEC.toml"}, "th101_degraded": {"SPEC.md"},
     }
     for arm, files in expect.items():
         ws = tmp_path / arm
@@ -86,6 +88,48 @@ def test_parse_usage():
     ])
     u = r.parse_claude_usage(out)
     assert (u["input_tokens"], u["output_tokens"], u["tokens"], u["cost_usd"]) == (100, 5, 105, 1.5)
+
+
+def test_degraded_arms_wiring(tmp_path, monkeypatch):
+    assert r.ARM_TO_LEDGER["control_degraded"] == ("PROSE-DEGRADED", None)
+    assert r.ARM_TO_LEDGER["th093_toml_degraded"] == ("TH-093-DEGRADED", None)
+    assert r.ARM_TO_LEDGER["th101_degraded"] == ("TH-101-DEGRADED", None)
+    assert set(r.DEGRADED_ARMS) <= set(r.VALID_ARMS) and not set(r.DEGRADED_ARMS) & set(r.ALL_ARMS)
+    assert r.ARM_FILES["control_degraded"] == [("specs/control_degraded.md", "SPEC.md")]
+    assert r.ARM_FILES["th093_toml_degraded"] == [("specs/th093_degraded.toml", "SPEC.toml")]
+    assert r.ARM_FILES["th101_degraded"] == [("specs/control_degraded.md", "SPEC.md")]
+    for a in r.DEGRADED_ARMS:
+        assert r.result_skeleton("x", a, 1, "m", "q1w1")["theory_id"] is None
+
+
+def test_degraded_prompts_match_full_prose_arms(tmp_path, monkeypatch):
+    fake = tmp_path / "bench"
+    (fake / "specs").mkdir(parents=True)
+    for f in ("spec.md", "specs/th093_spec.toml", "specs/control_degraded.md", "specs/th093_degraded.toml"):
+        (fake / f).write_text("x")
+    monkeypatch.setattr(r, "BENCH", fake)
+    for deg, full in (("control_degraded", "control_prose"), ("th093_toml_degraded", "th093_toml"),
+                      ("th101_degraded", "th101_self_toml")):
+        assert r.setup_workspace(deg, tmp_path / deg) == r.setup_workspace(full, tmp_path / full)
+
+
+def test_th101_degraded_is_two_stage(tmp_path, monkeypatch):
+    fake = tmp_path / "bench"
+    (fake / "specs").mkdir(parents=True)
+    (fake / "specs" / "control_degraded.md").write_text("degraded prose")
+    monkeypatch.setattr(r, "BENCH", fake)
+    calls = []
+
+    def fake_claude(ws, model, timeout_s, log_name):
+        calls.append((log_name, (ws / "PROMPT.md").read_text(), (ws / "SPEC.md").read_text()))
+        if len(calls) == 1:
+            (ws / "SPEC.toml").write_text("t")
+        return dict(r.ZERO_USAGE), False
+
+    monkeypatch.setattr(r, "run_claude", fake_claude)
+    r.build_arm("th101_degraded", tmp_path / "w", "m", 1)
+    assert len(calls) == 2 and "TH-101 STAGE 1" in calls[0][1] and "dist/bitemp-policy" in calls[1][1]
+    assert calls[0][2] == "degraded prose"
 
 
 def test_arm_ledger_mapping():
