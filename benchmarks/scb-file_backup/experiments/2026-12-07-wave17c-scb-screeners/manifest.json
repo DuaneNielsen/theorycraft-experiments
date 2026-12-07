@@ -1,0 +1,22 @@
+{
+  "wave": "wave17c",
+  "benchmark_id": "scb-file_backup",
+  "model": "gemini-4-hydrogen-medium",
+  "arms": [
+    "TH-066",
+    "TH-072"
+  ],
+  "runner": "run_w17c_scb_screeners.py",
+  "theorycraft_run_ids": [
+    "run-000939-scb-file-backup-th-066",
+    "run-000941-scb-file-backup-th-066",
+    "run-000943-scb-file-backup-th-066",
+    "run-000945-scb-file-backup-th-066",
+    "run-000940-scb-file-backup-th-072",
+    "run-000942-scb-file-backup-th-072",
+    "run-000944-scb-file-backup-th-072",
+    "run-000946-scb-file-backup-th-072"
+  ],
+  "archive_archive_prefix": "/data/archive/research-evidence",
+  "note": "Powered TH-066 and TH-072 from N=1 to N=5 (+4 runs each). Both resolved as NOISE vs CONTROL (n=20) and TH-116 BoN-2 (n=4)."
+}
