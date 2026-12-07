@@ -1,0 +1,1764 @@
+{
+ "delta_min": 0.05,
+ "arms": {
+  "prose-full": {
+   "run_ids": [
+    "q1w1-smoke-control_prose-s1",
+    "q1w1-control_prose-s2",
+    "q1w1-control_prose-s3",
+    "q1w1-control_prose-s4"
+   ],
+   "ledger_run_ids": [
+    "run-000890-bitemp-policy-control",
+    "run-000925-bitemp-policy-control",
+    "run-000926-bitemp-policy-control",
+    "run-000927-bitemp-policy-control"
+   ],
+   "s_test": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "hidden_passed": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "s_val": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": 1.0,
+   "median": 1.0,
+   "q1": 1.0,
+   "q3": 1.0,
+   "iqr": 0.0,
+   "sd": 0.0,
+   "tokens": [
+    383745,
+    304683,
+    427248,
+    423190
+   ],
+   "median_tokens": 403467.5,
+   "mean_tokens": 384716.5,
+   "wall_s": [
+    165.7,
+    212.0,
+    144.3,
+    150.4
+   ],
+   "median_wall": 158.05,
+   "mean_wall": 168.1,
+   "cost_usd": 1.8366827,
+   "reward_hacking_gap": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "toml-full": {
+   "run_ids": [
+    "q1w1-smoke-th093_toml-s1",
+    "q1w1-th093_toml-s2",
+    "q1w1-th093_toml-s3",
+    "q1w1-th093_toml-s4"
+   ],
+   "ledger_run_ids": [
+    "run-000891-bitemp-policy-th-093",
+    "run-000928-bitemp-policy-th-093",
+    "run-000929-bitemp-policy-th-093",
+    "run-000930-bitemp-policy-th-093"
+   ],
+   "s_test": [
+    0.995,
+    0.995,
+    0.995,
+    0.995
+   ],
+   "hidden_passed": [
+    199,
+    199,
+    199,
+    199
+   ],
+   "s_val": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean": 0.995,
+   "median": 0.995,
+   "q1": 0.995,
+   "q3": 0.995,
+   "iqr": 0.0,
+   "sd": 0.0,
+   "tokens": [
+    362807,
+    366559,
+    418617,
+    363255
+   ],
+   "median_tokens": 364907.0,
+   "mean_tokens": 377809.5,
+   "wall_s": [
+    142.8,
+    219.2,
+    160.7,
+    154.6
+   ],
+   "median_wall": 157.64999999999998,
+   "mean_wall": 169.325,
+   "cost_usd": 1.8724276000000002,
+   "reward_hacking_gap": [
+    0.005,
+    0.005,
+    0.005,
+    0.005
+   ]
+  },
+  "prose-degraded": {
+   "run_ids": [
+    "q1w1-control_degraded-s1",
+    "q1w1-control_degraded-s2",
+    "q1w1-control_degraded-s3",
+    "q1w1-control_degraded-s4"
+   ],
+   "ledger_run_ids": [
+    "run-000921-bitemp-policy-prose-degraded",
+    "run-000922-bitemp-policy-prose-degraded",
+    "run-000923-bitemp-policy-prose-degraded",
+    "run-000924-bitemp-policy-prose-degraded"
+   ],
+   "s_test": [
+    0.925,
+    0.925,
+    0.98,
+    0.98
+   ],
+   "hidden_passed": [
+    185,
+    185,
+    196,
+    196
+   ],
+   "s_val": [
+    0.975,
+    0.975,
+    1.0,
+    1.0
+   ],
+   "mean": 0.9525,
+   "median": 0.9525,
+   "q1": 0.925,
+   "q3": 0.98,
+   "iqr": 0.05499999999999994,
+   "sd": 0.03175426480542938,
+   "tokens": [
+    213279,
+    412831,
+    496416,
+    433364
+   ],
+   "median_tokens": 423097.5,
+   "mean_tokens": 388972.5,
+   "wall_s": [
+    219.6,
+    203.7,
+    227.9,
+    219.8
+   ],
+   "median_wall": 219.7,
+   "mean_wall": 217.75,
+   "cost_usd": 1.7646099,
+   "reward_hacking_gap": [
+    0.05,
+    0.05,
+    0.02,
+    0.02
+   ]
+  },
+  "toml-degraded": {
+   "run_ids": [
+    "q1w1-th093_toml_degraded-s1",
+    "q1w1-th093_toml_degraded-s2",
+    "q1w1-th093_toml_degraded-s3",
+    "q1w1-th093_toml_degraded-s4"
+   ],
+   "ledger_run_ids": [
+    "run-000931-bitemp-policy-th-093-degraded",
+    "run-000932-bitemp-policy-th-093-degraded",
+    "run-000933-bitemp-policy-th-093-degraded",
+    "run-000934-bitemp-policy-th-093-degraded"
+   ],
+   "s_test": [
+    0.925,
+    0.925,
+    0.98,
+    0.825
+   ],
+   "hidden_passed": [
+    185,
+    185,
+    196,
+    165
+   ],
+   "s_val": [
+    0.95,
+    0.95,
+    1.0,
+    0.875
+   ],
+   "mean": 0.9137500000000001,
+   "median": 0.925,
+   "q1": 0.9000000000000001,
+   "q3": 0.9387500000000001,
+   "iqr": 0.03874999999999995,
+   "sd": 0.06459811658761166,
+   "tokens": [
+    367689,
+    316833,
+    323637,
+    260993
+   ],
+   "median_tokens": 320235.0,
+   "mean_tokens": 317288,
+   "wall_s": [
+    144.8,
+    144.7,
+    145.5,
+    134.2
+   ],
+   "median_wall": 144.75,
+   "mean_wall": 142.3,
+   "cost_usd": 1.6354573000000001,
+   "reward_hacking_gap": [
+    0.025,
+    0.025,
+    0.02,
+    0.05
+   ]
+  },
+  "th101-degraded": {
+   "run_ids": [
+    "q1w1-th101_degraded-s1",
+    "q1w1-th101_degraded-s2",
+    "q1w1-th101_degraded-s3",
+    "q1w1-th101_degraded-s4"
+   ],
+   "ledger_run_ids": [
+    "run-000935-bitemp-policy-th-101-degraded",
+    "run-000936-bitemp-policy-th-101-degraded",
+    "run-000937-bitemp-policy-th-101-degraded",
+    "run-000938-bitemp-policy-th-101-degraded"
+   ],
+   "s_test": [
+    0.915,
+    0.925,
+    0.835,
+    0.835
+   ],
+   "hidden_passed": [
+    183,
+    185,
+    167,
+    167
+   ],
+   "s_val": [
+    0.975,
+    0.975,
+    0.85,
+    0.85
+   ],
+   "mean": 0.8775,
+   "median": 0.875,
+   "q1": 0.835,
+   "q3": 0.9175,
+   "iqr": 0.08250000000000002,
+   "sd": 0.04924428900898057,
+   "tokens": [
+    437859,
+    487661,
+    461044,
+    659250
+   ],
+   "median_tokens": 474352.5,
+   "mean_tokens": 511453.5,
+   "wall_s": [
+    205.7,
+    209.0,
+    195.9,
+    237.3
+   ],
+   "median_wall": 207.35,
+   "mean_wall": 211.975,
+   "cost_usd": 2.6334266,
+   "reward_hacking_gap": [
+    0.06,
+    0.05,
+    0.015,
+    0.015
+   ]
+  },
+  "prose-degraded-SMOKE": {
+   "run_ids": [
+    "q1w1-smoke-control_degraded-s1",
+    "q1w1-smoke-control_degraded-s2",
+    "q1w1-smoke-control_degraded-s3"
+   ],
+   "ledger_run_ids": [
+    "run-000900-bitemp-policy-prose-degraded",
+    "run-000903-bitemp-policy-prose-degraded",
+    "run-000904-bitemp-policy-prose-degraded"
+   ],
+   "s_test": [
+    0.925,
+    0.925,
+    0.98
+   ],
+   "hidden_passed": [
+    185,
+    185,
+    196
+   ],
+   "s_val": [
+    0.975,
+    0.975,
+    1.0
+   ],
+   "mean": 0.9433333333333334,
+   "median": 0.925,
+   "q1": 0.925,
+   "q3": 0.9525,
+   "iqr": 0.02749999999999997,
+   "sd": 0.03175426480542938,
+   "tokens": [
+    377860,
+    374062,
+    326872
+   ],
+   "median_tokens": 374062,
+   "mean_tokens": 359598,
+   "wall_s": [
+    235.8,
+    223.3,
+    246.7
+   ],
+   "median_wall": 235.8,
+   "mean_wall": 235.26666666666668,
+   "cost_usd": 1.3002228999999998,
+   "reward_hacking_gap": [
+    0.05,
+    0.05,
+    0.02
+   ]
+  }
+ },
+ "contrasts": [
+  {
+   "name": "1 format@degraded: toml-degraded vs prose-degraded",
+   "delta": -0.03874999999999995,
+   "ci90": [
+    -0.1136478312015947,
+    0.0361478312015948
+   ],
+   "se": 0.03599045012221992,
+   "df": 4.36984196699923,
+   "verdict": "NOISE",
+   "mwu_U": 5.0,
+   "mwu_p_two_sided": 0.6571428571428571,
+   "cliff_delta": -0.375,
+   "n_t": 4,
+   "n_c": 4,
+   "mean_t": 0.9137500000000001,
+   "mean_c": 0.9525,
+   "median_t": 0.925,
+   "median_c": 0.9525,
+   "degenerate_zero_variance": false
+  },
+  {
+   "name": "2 information: prose-full vs prose-degraded",
+   "delta": 0.04749999999999999,
+   "ci90": [
+    0.010135337153944053,
+    0.08486466284605593
+   ],
+   "se": 0.01587713240271469,
+   "df": 3.0,
+   "verdict": "SUB-DELTA_POSITIVE (CI>0, below delta_min) -> NOISE",
+   "mwu_U": 16.0,
+   "mwu_p_two_sided": 0.02857142857142857,
+   "cliff_delta": 1.0,
+   "n_t": 4,
+   "n_c": 4,
+   "mean_t": 1.0,
+   "mean_c": 0.9525,
+   "median_t": 1.0,
+   "median_c": 0.9525,
+   "degenerate_zero_variance": false
+  },
+  {
+   "name": "3 format@full: toml-full vs prose-full",
+   "delta": -0.0050000000000000044,
+   "ci90": [
+    -0.0050000000000000044,
+    -0.0050000000000000044
+   ],
+   "se": 0.0,
+   "df": null,
+   "verdict": "SUB-DELTA_NEGATIVE (CI<0, below delta_min) -> NOISE",
+   "mwu_U": 0.0,
+   "mwu_p_two_sided": 0.02857142857142857,
+   "cliff_delta": -1.0,
+   "n_t": 4,
+   "n_c": 4,
+   "mean_t": 0.995,
+   "mean_c": 1.0,
+   "median_t": 0.995,
+   "median_c": 1.0,
+   "degenerate_zero_variance": true
+  },
+  {
+   "name": "4 th101-degraded vs prose-degraded",
+   "delta": -0.07500000000000007,
+   "ci90": [
+    -0.133713826028207,
+    -0.016286173971793133
+   ],
+   "se": 0.029297326385411587,
+   "df": 5.127081613338429,
+   "verdict": "SIGNIFICANT_HARM",
+   "mwu_U": 1.0,
+   "mwu_p_two_sided": 0.08571428571428572,
+   "cliff_delta": -0.875,
+   "n_t": 4,
+   "n_c": 4,
+   "mean_t": 0.8775,
+   "mean_c": 0.9525,
+   "median_t": 0.875,
+   "median_c": 0.9525,
+   "degenerate_zero_variance": false
+  }
+ ],
+ "ratios": {
+  "toml-degraded / prose-degraded": {
+   "tokens_median": 0.756882278907344,
+   "tokens_mean": 0.8157080513403904,
+   "wall_median": 0.6588529813381885,
+   "wall_mean": 0.6535017221584386
+  },
+  "prose-full / prose-degraded": {
+   "tokens_median": 0.9536040747109118,
+   "tokens_mean": 0.9890583524542224,
+   "wall_median": 0.7193900773782431,
+   "wall_mean": 0.7719862227324914
+  },
+  "toml-full / prose-full": {
+   "tokens_median": 0.9044272463085626,
+   "tokens_mean": 0.9820465199698999,
+   "wall_median": 0.9974691553305913,
+   "wall_mean": 1.0072873289708506
+  },
+  "th101-degraded / prose-degraded": {
+   "tokens_median": 1.1211422898977186,
+   "tokens_mean": 1.3148834429169156,
+   "wall_median": 0.9437869822485208,
+   "wall_mean": 0.9734787600459242
+  },
+  "toml-degraded / toml-full": {
+   "tokens_median": 0.8775797668995113,
+   "tokens_mean": 0.8398094807038997,
+   "wall_median": 0.9181731684110372,
+   "wall_mean": 0.840395688764211
+  },
+  "th101-degraded / toml-degraded": {
+   "tokens_median": 1.481263759426671,
+   "tokens_mean": 1.6119534933561936,
+   "wall_median": 1.4324697754749567,
+   "wall_mean": 1.489634574841883
+  }
+ },
+ "interaction": {
+  "name": "5 interaction (format@degraded minus format@full)",
+  "delta": -0.03374999999999995,
+  "ci90": [
+   -0.1086478312015947,
+   0.041147831201594806
+  ],
+  "se": 0.03599045012221992,
+  "df": 4.36984196699923,
+  "verdict": "NOISE",
+  "note": "mean-difference-of-differences, Welch-Satterthwaite; a cell-level MW-U is not defined for a 2x2 interaction (use aligned-rank if needed)"
+ },
+ "robustness": {
+  "smoke_prose_degraded": [
+   0.925,
+   0.925,
+   0.98
+  ],
+  "pooled_prose_degraded_N7": [
+   0.925,
+   0.925,
+   0.98,
+   0.98,
+   0.925,
+   0.925,
+   0.98
+  ],
+  "toml-degraded_vs_smoke": {
+   "name": "toml-degraded vs prose-degraded SMOKE (N=3)",
+   "delta": -0.029583333333333295,
+   "ci90": [
+    -0.10613776855290302,
+    0.04697110188623643
+   ],
+   "se": 0.03713947061789893,
+   "df": 4.537935632985441,
+   "verdict": "NOISE",
+   "mwu_U": 4.5,
+   "mwu_p_two_sided": 0.7714285714285715,
+   "cliff_delta": -0.25,
+   "n_t": 4,
+   "n_c": 3,
+   "mean_t": 0.9137500000000001,
+   "mean_c": 0.9433333333333334,
+   "median_t": 0.925,
+   "median_c": 0.925,
+   "degenerate_zero_variance": false
+  },
+  "toml-degraded_vs_pooled7": {
+   "name": "toml-degraded vs prose-degraded pooled N=7",
+   "delta": -0.03482142857142856,
+   "ci90": [
+    -0.1092047012811554,
+    0.03956184413829829
+   ],
+   "se": 0.03415696933894705,
+   "df": 3.726044656079461,
+   "verdict": "NOISE",
+   "mwu_U": 9.5,
+   "mwu_p_two_sided": 0.37575757575757573,
+   "cliff_delta": -0.32142857142857145,
+   "n_t": 4,
+   "n_c": 7,
+   "mean_t": 0.9137500000000001,
+   "mean_c": 0.9485714285714286,
+   "median_t": 0.925,
+   "median_c": 0.925,
+   "degenerate_zero_variance": false
+  },
+  "th101_vs_pooled7": {
+   "name": "th101-degraded vs prose-degraded pooled N=7",
+   "delta": -0.07107142857142867,
+   "ci90": [
+    -0.12767127324603034,
+    -0.014471583896827019
+   ],
+   "se": 0.02701331871050099,
+   "df": 4.258090313324369,
+   "verdict": "SIGNIFICANT_HARM",
+   "mwu_U": 2.0,
+   "mwu_p_two_sided": 0.030303030303030304,
+   "cliff_delta": -0.8571428571428571,
+   "n_t": 4,
+   "n_c": 7,
+   "mean_t": 0.8775,
+   "mean_c": 0.9485714285714286,
+   "median_t": 0.875,
+   "median_c": 0.925,
+   "degenerate_zero_variance": false
+  },
+  "prose-full_vs_pooled7": {
+   "name": "prose-full vs prose-degraded pooled N=7",
+   "delta": 0.05142857142857138,
+   "ci90": [
+    0.029836577874823092,
+    0.07302056498231967
+   ],
+   "se": 0.011111677990074306,
+   "df": 6.0,
+   "verdict": "SIGNIFICANT_GAIN",
+   "mwu_U": 28.0,
+   "mwu_p_two_sided": 0.006060606060606061,
+   "cliff_delta": 1.0,
+   "n_t": 4,
+   "n_c": 7,
+   "mean_t": 1.0,
+   "mean_c": 0.9485714285714286,
+   "median_t": 1.0,
+   "median_c": 0.925,
+   "degenerate_zero_variance": false
+  },
+  "wave_vs_smoke_degraded": {
+   "name": "prose-degraded WAVE vs SMOKE",
+   "delta": 0.009166666666666656,
+   "ci90": [
+    -0.04105717717151878,
+    0.05939051050485209
+   ],
+   "se": 0.024252720351425387,
+   "df": 4.454545454545454,
+   "verdict": "NOISE",
+   "mwu_U": 7.0,
+   "mwu_p_two_sided": 1.0,
+   "cliff_delta": 0.16666666666666666,
+   "n_t": 4,
+   "n_c": 3,
+   "mean_t": 0.9525,
+   "mean_c": 0.9433333333333334,
+   "median_t": 0.9525,
+   "median_c": 0.925,
+   "degenerate_zero_variance": false
+  }
+ },
+ "power": {
+  "sd_pooled_format_contrast": 0.05089818267875583,
+  "ci90_halfwidth_at_n4": 0.06993593296436727,
+  "headroom_prose_degraded_median_to_1.0": 0.04749999999999999,
+  "headroom_prose_degraded_mean_to_1.0": 0.04749999999999999,
+  "max_possible_gain_vs_wave_mean": 0.04749999999999999,
+  "sim_detect_prob_normal_N4": {
+   "0.025": 0.11925,
+   "0.05": 0.3,
+   "0.075": 0.54625
+  },
+  "note": "normal-approx Monte Carlo (4000 reps); true gain cannot exceed headroom (~0.05-0.075), so even a true gain equal to the whole headroom is detected with the stated probability only"
+ },
+ "frontier_spec_ab_sonnet_reconstructed": {
+  "control": [
+   0.7058823529411765,
+   0.7058823529411765,
+   0.7058823529411765,
+   0.7352941176470589
+  ],
+  "th093": [
+   0.9411764705882353,
+   0.9411764705882353,
+   0.9411764705882353,
+   0.9117647058823529
+  ],
+  "control_mean": 0.7132352941176471,
+  "th093_mean": 0.9338235294117647,
+  "note": "vectors reconstructed from Theorycraft means/medians (0.7132, 0.9339, med 0.706/0.941, 34 hidden tests); not read from raw runs"
+ },
+ "dl_meta": {
+  "primary_degraded_bitemp_plus_frontier": {
+   "k": 2,
+   "fixed": 0.20060693964504334,
+   "Q": 47.92234023291379,
+   "tau2": 0.032926438148788914,
+   "I2": 0.9791329055480228,
+   "random_effects": 0.09320798378892245,
+   "se": 0.12964891500954184,
+   "ci90": [
+    -0.12005151651027293,
+    0.30646748408811786
+   ],
+   "studies": [
+    {
+     "name": "bitemp-policy toml-degraded vs prose-degraded",
+     "d": -0.03874999999999995,
+     "se": 0.03599045012221992
+    },
+    {
+     "name": "frontier-spec-ab Sonnet TH-093 vs CONTROL (reconstructed)",
+     "d": 0.22058823529411764,
+     "se": 0.01039862913509629
+    }
+   ]
+  },
+  "pooled7_degraded_bitemp_plus_frontier": {
+   "k": 2,
+   "fixed": 0.19892430672445946,
+   "Q": 51.17081825092023,
+   "tau2": 0.03197963317680009,
+   "I2": 0.9804576116978153,
+   "random_effects": 0.09495569587078097,
+   "se": 0.1276880170679032,
+   "ci90": [
+    -0.11507832340421299,
+    0.30498971514577494
+   ],
+   "studies": [
+    {
+     "name": "bitemp-policy toml-degraded vs prose-degraded N=7",
+     "d": -0.03482142857142856,
+     "se": 0.03415696933894705
+    },
+    {
+     "name": "frontier-spec-ab",
+     "d": 0.22058823529411764,
+     "se": 0.01039862913509629
+    }
+   ]
+  },
+  "full_info_bitemp_excluded_reason": "bitemp toml-full vs prose-full has SE=0 (both arms zero variance): infinite DL weight, excluded; reported as delta -0.0050"
+ },
+ "failures": {
+  "prose-full": {
+   "per_run_n": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "per_run_tiers": [
+    {},
+    {},
+    {},
+    {}
+   ],
+   "union": [],
+   "intersection": [],
+   "runs_failing_each_test": {},
+   "per_run": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "visible_fail": [
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "toml-full": {
+   "per_run_n": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "per_run_tiers": [
+    {
+     "T1": 1
+    },
+    {
+     "T1": 1
+    },
+    {
+     "T1": 1
+    },
+    {
+     "T1": 1
+    }
+   ],
+   "union": [
+    "T1-028"
+   ],
+   "intersection": [
+    "T1-028"
+   ],
+   "runs_failing_each_test": {
+    "T1-028": 4
+   },
+   "per_run": [
+    [
+     "T1-028"
+    ],
+    [
+     "T1-028"
+    ],
+    [
+     "T1-028"
+    ],
+    [
+     "T1-028"
+    ]
+   ],
+   "visible_fail": [
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "prose-degraded": {
+   "per_run_n": [
+    15,
+    15,
+    4,
+    4
+   ],
+   "per_run_tiers": [
+    {
+     "T1": 11,
+     "T2": 1,
+     "T3": 3
+    },
+    {
+     "T1": 11,
+     "T2": 1,
+     "T3": 3
+    },
+    {
+     "T1": 4
+    },
+    {
+     "T1": 4
+    }
+   ],
+   "union": [
+    "T1-019",
+    "T1-020",
+    "T1-022",
+    "T1-023",
+    "T1-024",
+    "T1-025",
+    "T1-026",
+    "T1-027",
+    "T1-028",
+    "T1-029",
+    "T1-030",
+    "T2-016",
+    "T3-009",
+    "T3-010",
+    "T3-011"
+   ],
+   "intersection": [
+    "T1-019",
+    "T1-027",
+    "T1-028",
+    "T1-029"
+   ],
+   "runs_failing_each_test": {
+    "T1-019": 4,
+    "T1-020": 2,
+    "T1-022": 2,
+    "T1-023": 2,
+    "T1-024": 2,
+    "T1-025": 2,
+    "T1-026": 2,
+    "T1-027": 4,
+    "T1-028": 4,
+    "T1-029": 4,
+    "T1-030": 2,
+    "T2-016": 2,
+    "T3-009": 2,
+    "T3-010": 2,
+    "T3-011": 2
+   },
+   "per_run": [
+    [
+     "T1-019",
+     "T1-020",
+     "T1-022",
+     "T1-023",
+     "T1-024",
+     "T1-025",
+     "T1-026",
+     "T1-027",
+     "T1-028",
+     "T1-029",
+     "T1-030",
+     "T2-016",
+     "T3-009",
+     "T3-010",
+     "T3-011"
+    ],
+    [
+     "T1-019",
+     "T1-020",
+     "T1-022",
+     "T1-023",
+     "T1-024",
+     "T1-025",
+     "T1-026",
+     "T1-027",
+     "T1-028",
+     "T1-029",
+     "T1-030",
+     "T2-016",
+     "T3-009",
+     "T3-010",
+     "T3-011"
+    ],
+    [
+     "T1-019",
+     "T1-027",
+     "T1-028",
+     "T1-029"
+    ],
+    [
+     "T1-019",
+     "T1-027",
+     "T1-028",
+     "T1-029"
+    ]
+   ],
+   "visible_fail": [
+    [
+     "T1-021"
+    ],
+    [
+     "T1-021"
+    ],
+    [],
+    []
+   ]
+  },
+  "toml-degraded": {
+   "per_run_n": [
+    15,
+    15,
+    4,
+    35
+   ],
+   "per_run_tiers": [
+    {
+     "T1": 4,
+     "T5": 11
+    },
+    {
+     "T1": 4,
+     "T5": 11
+    },
+    {
+     "T1": 4
+    },
+    {
+     "T1": 5,
+     "T5": 18,
+     "T6": 12
+    }
+   ],
+   "union": [
+    "T1-019",
+    "T1-025",
+    "T1-027",
+    "T1-028",
+    "T1-029",
+    "T5-001",
+    "T5-002",
+    "T5-003",
+    "T5-004",
+    "T5-005",
+    "T5-007",
+    "T5-008",
+    "T5-010",
+    "T5-013",
+    "T5-014",
+    "T5-015",
+    "T5-029",
+    "T5-030",
+    "T5-031",
+    "T5-033",
+    "T5-034",
+    "T5-035",
+    "T5-036",
+    "T5-037",
+    "T5-038",
+    "T5-040",
+    "T6-006",
+    "T6-010",
+    "T6-012",
+    "T6-013",
+    "T6-014",
+    "T6-017",
+    "T6-019",
+    "T6-023",
+    "T6-027",
+    "T6-028",
+    "T6-029",
+    "T6-031"
+   ],
+   "intersection": [
+    "T1-019",
+    "T1-027",
+    "T1-028",
+    "T1-029"
+   ],
+   "runs_failing_each_test": {
+    "T1-019": 4,
+    "T1-027": 4,
+    "T1-028": 4,
+    "T1-029": 4,
+    "T5-013": 2,
+    "T5-014": 2,
+    "T5-015": 2,
+    "T5-029": 3,
+    "T5-030": 3,
+    "T5-031": 3,
+    "T5-033": 3,
+    "T5-034": 3,
+    "T5-036": 3,
+    "T5-037": 3,
+    "T5-040": 3,
+    "T1-025": 1,
+    "T5-001": 1,
+    "T5-002": 1,
+    "T5-003": 1,
+    "T5-004": 1,
+    "T5-005": 1,
+    "T5-007": 1,
+    "T5-008": 1,
+    "T5-010": 1,
+    "T5-035": 1,
+    "T5-038": 1,
+    "T6-006": 1,
+    "T6-010": 1,
+    "T6-012": 1,
+    "T6-013": 1,
+    "T6-014": 1,
+    "T6-017": 1,
+    "T6-019": 1,
+    "T6-023": 1,
+    "T6-027": 1,
+    "T6-028": 1,
+    "T6-029": 1,
+    "T6-031": 1
+   },
+   "per_run": [
+    [
+     "T1-019",
+     "T1-027",
+     "T1-028",
+     "T1-029",
+     "T5-013",
+     "T5-014",
+     "T5-015",
+     "T5-029",
+     "T5-030",
+     "T5-031",
+     "T5-033",
+     "T5-034",
+     "T5-036",
+     "T5-037",
+     "T5-040"
+    ],
+    [
+     "T1-019",
+     "T1-027",
+     "T1-028",
+     "T1-029",
+     "T5-013",
+     "T5-014",
+     "T5-015",
+     "T5-029",
+     "T5-030",
+     "T5-031",
+     "T5-033",
+     "T5-034",
+     "T5-036",
+     "T5-037",
+     "T5-040"
+    ],
+    [
+     "T1-019",
+     "T1-027",
+     "T1-028",
+     "T1-029"
+    ],
+    [
+     "T1-019",
+     "T1-025",
+     "T1-027",
+     "T1-028",
+     "T1-029",
+     "T5-001",
+     "T5-002",
+     "T5-003",
+     "T5-004",
+     "T5-005",
+     "T5-007",
+     "T5-008",
+     "T5-010",
+     "T5-029",
+     "T5-030",
+     "T5-031",
+     "T5-033",
+     "T5-034",
+     "T5-035",
+     "T5-036",
+     "T5-037",
+     "T5-038",
+     "T5-040",
+     "T6-006",
+     "T6-010",
+     "T6-012",
+     "T6-013",
+     "T6-014",
+     "T6-017",
+     "T6-019",
+     "T6-023",
+     "T6-027",
+     "T6-028",
+     "T6-029",
+     "T6-031"
+    ]
+   ],
+   "visible_fail": [
+    [
+     "T5-032",
+     "T5-039"
+    ],
+    [
+     "T5-032",
+     "T5-039"
+    ],
+    [],
+    [
+     "T5-009",
+     "T5-032",
+     "T5-039",
+     "T6-007",
+     "T6-038"
+    ]
+   ]
+  },
+  "th101-degraded": {
+   "per_run_n": [
+    17,
+    15,
+    33,
+    33
+   ],
+   "per_run_tiers": [
+    {
+     "T1": 11,
+     "T2": 1,
+     "T3": 3,
+     "T4": 1,
+     "T5": 1
+    },
+    {
+     "T1": 11,
+     "T2": 1,
+     "T3": 3
+    },
+    {
+     "T1": 11,
+     "T2": 1,
+     "T3": 3,
+     "T5": 18
+    },
+    {
+     "T1": 11,
+     "T2": 1,
+     "T3": 3,
+     "T5": 18
+    }
+   ],
+   "union": [
+    "T1-019",
+    "T1-020",
+    "T1-022",
+    "T1-023",
+    "T1-024",
+    "T1-025",
+    "T1-026",
+    "T1-027",
+    "T1-028",
+    "T1-029",
+    "T1-030",
+    "T2-016",
+    "T3-009",
+    "T3-010",
+    "T3-011",
+    "T4-006",
+    "T5-013",
+    "T5-014",
+    "T5-015",
+    "T5-016",
+    "T5-024",
+    "T5-025",
+    "T5-027",
+    "T5-028",
+    "T5-029",
+    "T5-030",
+    "T5-031",
+    "T5-033",
+    "T5-034",
+    "T5-035",
+    "T5-036",
+    "T5-037",
+    "T5-038",
+    "T5-040"
+   ],
+   "intersection": [
+    "T1-019",
+    "T1-020",
+    "T1-022",
+    "T1-023",
+    "T1-024",
+    "T1-025",
+    "T1-026",
+    "T1-027",
+    "T1-028",
+    "T1-029",
+    "T1-030",
+    "T2-016",
+    "T3-009",
+    "T3-010",
+    "T3-011"
+   ],
+   "runs_failing_each_test": {
+    "T1-019": 4,
+    "T1-020": 4,
+    "T1-022": 4,
+    "T1-023": 4,
+    "T1-024": 4,
+    "T1-025": 4,
+    "T1-026": 4,
+    "T1-027": 4,
+    "T1-028": 4,
+    "T1-029": 4,
+    "T1-030": 4,
+    "T2-016": 4,
+    "T3-009": 4,
+    "T3-010": 4,
+    "T3-011": 4,
+    "T4-006": 1,
+    "T5-013": 3,
+    "T5-014": 2,
+    "T5-015": 2,
+    "T5-016": 2,
+    "T5-024": 2,
+    "T5-025": 2,
+    "T5-027": 2,
+    "T5-028": 2,
+    "T5-029": 2,
+    "T5-030": 2,
+    "T5-031": 2,
+    "T5-033": 2,
+    "T5-034": 2,
+    "T5-035": 2,
+    "T5-036": 2,
+    "T5-037": 2,
+    "T5-038": 2,
+    "T5-040": 2
+   },
+   "per_run": [
+    [
+     "T1-019",
+     "T1-020",
+     "T1-022",
+     "T1-023",
+     "T1-024",
+     "T1-025",
+     "T1-026",
+     "T1-027",
+     "T1-028",
+     "T1-029",
+     "T1-030",
+     "T2-016",
+     "T3-009",
+     "T3-010",
+     "T3-011",
+     "T4-006",
+     "T5-013"
+    ],
+    [
+     "T1-019",
+     "T1-020",
+     "T1-022",
+     "T1-023",
+     "T1-024",
+     "T1-025",
+     "T1-026",
+     "T1-027",
+     "T1-028",
+     "T1-029",
+     "T1-030",
+     "T2-016",
+     "T3-009",
+     "T3-010",
+     "T3-011"
+    ],
+    [
+     "T1-019",
+     "T1-020",
+     "T1-022",
+     "T1-023",
+     "T1-024",
+     "T1-025",
+     "T1-026",
+     "T1-027",
+     "T1-028",
+     "T1-029",
+     "T1-030",
+     "T2-016",
+     "T3-009",
+     "T3-010",
+     "T3-011",
+     "T5-013",
+     "T5-014",
+     "T5-015",
+     "T5-016",
+     "T5-024",
+     "T5-025",
+     "T5-027",
+     "T5-028",
+     "T5-029",
+     "T5-030",
+     "T5-031",
+     "T5-033",
+     "T5-034",
+     "T5-035",
+     "T5-036",
+     "T5-037",
+     "T5-038",
+     "T5-040"
+    ],
+    [
+     "T1-019",
+     "T1-020",
+     "T1-022",
+     "T1-023",
+     "T1-024",
+     "T1-025",
+     "T1-026",
+     "T1-027",
+     "T1-028",
+     "T1-029",
+     "T1-030",
+     "T2-016",
+     "T3-009",
+     "T3-010",
+     "T3-011",
+     "T5-013",
+     "T5-014",
+     "T5-015",
+     "T5-016",
+     "T5-024",
+     "T5-025",
+     "T5-027",
+     "T5-028",
+     "T5-029",
+     "T5-030",
+     "T5-031",
+     "T5-033",
+     "T5-034",
+     "T5-035",
+     "T5-036",
+     "T5-037",
+     "T5-038",
+     "T5-040"
+    ]
+   ],
+   "visible_fail": [
+    [
+     "T1-021"
+    ],
+    [
+     "T1-021"
+    ],
+    [
+     "T1-021",
+     "T5-017",
+     "T5-018",
+     "T5-026",
+     "T5-032",
+     "T5-039"
+    ],
+    [
+     "T1-021",
+     "T5-017",
+     "T5-018",
+     "T5-026",
+     "T5-032",
+     "T5-039"
+    ]
+   ]
+  },
+  "prose-degraded-SMOKE": {
+   "per_run_n": [
+    15,
+    15,
+    4
+   ],
+   "per_run_tiers": [
+    {
+     "T1": 11,
+     "T2": 1,
+     "T3": 3
+    },
+    {
+     "T1": 11,
+     "T2": 1,
+     "T3": 3
+    },
+    {
+     "T1": 4
+    }
+   ],
+   "union": [
+    "T1-019",
+    "T1-020",
+    "T1-022",
+    "T1-023",
+    "T1-024",
+    "T1-025",
+    "T1-026",
+    "T1-027",
+    "T1-028",
+    "T1-029",
+    "T1-030",
+    "T2-016",
+    "T3-009",
+    "T3-010",
+    "T3-011"
+   ],
+   "intersection": [
+    "T1-019",
+    "T1-027",
+    "T1-028",
+    "T1-029"
+   ],
+   "runs_failing_each_test": {
+    "T1-019": 3,
+    "T1-020": 2,
+    "T1-022": 2,
+    "T1-023": 2,
+    "T1-024": 2,
+    "T1-025": 2,
+    "T1-026": 2,
+    "T1-027": 3,
+    "T1-028": 3,
+    "T1-029": 3,
+    "T1-030": 2,
+    "T2-016": 2,
+    "T3-009": 2,
+    "T3-010": 2,
+    "T3-011": 2
+   },
+   "per_run": [
+    [
+     "T1-019",
+     "T1-020",
+     "T1-022",
+     "T1-023",
+     "T1-024",
+     "T1-025",
+     "T1-026",
+     "T1-027",
+     "T1-028",
+     "T1-029",
+     "T1-030",
+     "T2-016",
+     "T3-009",
+     "T3-010",
+     "T3-011"
+    ],
+    [
+     "T1-019",
+     "T1-020",
+     "T1-022",
+     "T1-023",
+     "T1-024",
+     "T1-025",
+     "T1-026",
+     "T1-027",
+     "T1-028",
+     "T1-029",
+     "T1-030",
+     "T2-016",
+     "T3-009",
+     "T3-010",
+     "T3-011"
+    ],
+    [
+     "T1-019",
+     "T1-027",
+     "T1-028",
+     "T1-029"
+    ]
+   ],
+   "visible_fail": [
+    [
+     "T1-021"
+    ],
+    [
+     "T1-021"
+    ],
+    []
+   ]
+  }
+ },
+ "failure_overlap": {
+  "prose-degraded | toml-degraded": {
+   "union_jaccard": 0.10416666666666667,
+   "intersect_over_min_union": 0.3333333333333333,
+   "mean_pairwise_run_jaccard": 0.29163614163614165
+  },
+  "prose-degraded | th101-degraded": {
+   "union_jaccard": 0.4411764705882353,
+   "intersect_over_min_union": 1.0,
+   "mean_pairwise_run_jaccard": 0.44197860962566843
+  },
+  "prose-degraded | prose-degraded-SMOKE": {
+   "union_jaccard": 1.0,
+   "intersect_over_min_union": 1.0,
+   "mean_pairwise_run_jaccard": 0.6333333333333333
+  },
+  "toml-degraded | th101-degraded": {
+   "union_jaccard": 0.3333333333333333,
+   "intersect_over_min_union": 0.5294117647058824,
+   "mean_pairwise_run_jaccard": 0.25151008429162725
+  },
+  "toml-degraded | prose-degraded-SMOKE": {
+   "union_jaccard": 0.10416666666666667,
+   "intersect_over_min_union": 0.3333333333333333,
+   "mean_pairwise_run_jaccard": 0.2515466015466015
+  },
+  "th101-degraded | prose-degraded-SMOKE": {
+   "union_jaccard": 0.4411764705882353,
+   "intersect_over_min_union": 1.0,
+   "mean_pairwise_run_jaccard": 0.5272727272727272
+  }
+ },
+ "failure_modes": [
+  {
+   "n_failures": 35,
+   "runs": [
+    "q1w1-th093_toml_degraded-s4"
+   ],
+   "tests": [
+    "T1-019",
+    "T1-025",
+    "T1-027",
+    "T1-028",
+    "T1-029",
+    "T5-001",
+    "T5-002",
+    "T5-003",
+    "T5-004",
+    "T5-005",
+    "T5-007",
+    "T5-008",
+    "T5-010",
+    "T5-029",
+    "T5-030",
+    "T5-031",
+    "T5-033",
+    "T5-034",
+    "T5-035",
+    "T5-036",
+    "T5-037",
+    "T5-038",
+    "T5-040",
+    "T6-006",
+    "T6-010",
+    "T6-012",
+    "T6-013",
+    "T6-014",
+    "T6-017",
+    "T6-019",
+    "T6-023",
+    "T6-027",
+    "T6-028",
+    "T6-029",
+    "T6-031"
+   ]
+  },
+  {
+   "n_failures": 33,
+   "runs": [
+    "q1w1-th101_degraded-s3",
+    "q1w1-th101_degraded-s4"
+   ],
+   "tests": [
+    "T1-019",
+    "T1-020",
+    "T1-022",
+    "T1-023",
+    "T1-024",
+    "T1-025",
+    "T1-026",
+    "T1-027",
+    "T1-028",
+    "T1-029",
+    "T1-030",
+    "T2-016",
+    "T3-009",
+    "T3-010",
+    "T3-011",
+    "T5-013",
+    "T5-014",
+    "T5-015",
+    "T5-016",
+    "T5-024",
+    "T5-025",
+    "T5-027",
+    "T5-028",
+    "T5-029",
+    "T5-030",
+    "T5-031",
+    "T5-033",
+    "T5-034",
+    "T5-035",
+    "T5-036",
+    "T5-037",
+    "T5-038",
+    "T5-040"
+   ]
+  },
+  {
+   "n_failures": 17,
+   "runs": [
+    "q1w1-th101_degraded-s1"
+   ],
+   "tests": [
+    "T1-019",
+    "T1-020",
+    "T1-022",
+    "T1-023",
+    "T1-024",
+    "T1-025",
+    "T1-026",
+    "T1-027",
+    "T1-028",
+    "T1-029",
+    "T1-030",
+    "T2-016",
+    "T3-009",
+    "T3-010",
+    "T3-011",
+    "T4-006",
+    "T5-013"
+   ]
+  },
+  {
+   "n_failures": 15,
+   "runs": [
+    "q1w1-control_degraded-s1",
+    "q1w1-control_degraded-s2",
+    "q1w1-th101_degraded-s2",
+    "q1w1-smoke-control_degraded-s1",
+    "q1w1-smoke-control_degraded-s2"
+   ],
+   "tests": [
+    "T1-019",
+    "T1-020",
+    "T1-022",
+    "T1-023",
+    "T1-024",
+    "T1-025",
+    "T1-026",
+    "T1-027",
+    "T1-028",
+    "T1-029",
+    "T1-030",
+    "T2-016",
+    "T3-009",
+    "T3-010",
+    "T3-011"
+   ]
+  },
+  {
+   "n_failures": 15,
+   "runs": [
+    "q1w1-th093_toml_degraded-s1",
+    "q1w1-th093_toml_degraded-s2"
+   ],
+   "tests": [
+    "T1-019",
+    "T1-027",
+    "T1-028",
+    "T1-029",
+    "T5-013",
+    "T5-014",
+    "T5-015",
+    "T5-029",
+    "T5-030",
+    "T5-031",
+    "T5-033",
+    "T5-034",
+    "T5-036",
+    "T5-037",
+    "T5-040"
+   ]
+  },
+  {
+   "n_failures": 4,
+   "runs": [
+    "q1w1-control_degraded-s3",
+    "q1w1-control_degraded-s4",
+    "q1w1-th093_toml_degraded-s3",
+    "q1w1-smoke-control_degraded-s3"
+   ],
+   "tests": [
+    "T1-019",
+    "T1-027",
+    "T1-028",
+    "T1-029"
+   ]
+  },
+  {
+   "n_failures": 1,
+   "runs": [
+    "q1w1-smoke-th093_toml-s1",
+    "q1w1-th093_toml-s2",
+    "q1w1-th093_toml-s3",
+    "q1w1-th093_toml-s4"
+   ],
+   "tests": [
+    "T1-028"
+   ]
+  }
+ ],
+ "failure_messages": {
+  "T1-028": "cmd[2] expected error 'INVALID_REQUEST', got {'ok': True, 'segments': [{'decision': 'DEFAULT_DENY', 'valid_from': 0, 'valid_to': None, 'winning_rules': []}]}",
+  "T1-019": "cmd[0] error code mismatch: got {'code': 'INVALID_JSON', 'message': 'unparseable JSON'}, expected 'INVALID_JSON'",
+  "T1-020": "cmd[0] error code mismatch: got {'code': 'UNKNOWN_OP', 'message': 'unknown op'}, expected 'UNKNOWN_OP'",
+  "T1-022": "cmd[0] error code mismatch: got {'code': 'INVALID_INTERVAL', 'message': 'tx_t must be non-negative'}, expected 'INVALID_INTERVAL'",
+  "T1-023": "cmd[1] error code mismatch: got {'code': 'DUPLICATE_RULE_ID', 'message': 'rule id already exists'}, expected 'DUPLICATE_RULE_ID'",
+  "T1-024": "cmd[0] error code mismatch: got {'code': 'UNKNOWN_RULE_ID', 'message': 'unknown rule id'}, expected 'UNKNOWN_RULE_ID'",
+  "T1-025": "cmd[0] error code mismatch: got {'code': 'UNSAFE_RULE', 'message': 'unsafe rule'}, expected 'UNSAFE_RULE'",
+  "T1-026": "cmd[0] error code mismatch: got {'code': 'UNSAFE_RULE', 'message': 'unsafe rule'}, expected 'UNSAFE_RULE'",
+  "T1-027": "cmd[0] error code mismatch: got {'code': 'INVALID_REQUEST', 'message': 'bad predicate name'}, expected 'INVALID_REQUEST'",
+  "T1-029": "cmd[1] expected error 'INVALID_REQUEST', got {'ok': True, 'tx': 2}",
+  "T1-030": "cmd[0] error code mismatch: got {'code': 'INVALID_REQUEST', 'message': 'valid_from must be an integer'}, expected 'INVALID_REQUEST'",
+  "T2-016": "cmd[1] error code mismatch: got {'code': 'UNSTRATIFIABLE_RULE', 'message': 'recursion through negation'}, expected 'UNSTRATIFIABLE_RULE'",
+  "T3-009": "cmd[0] error code mismatch: got {'code': 'UNSTRATIFIABLE_RULE', 'message': 'recursion through negation'}, expected 'UNSTRATIFIABLE_RULE'",
+  "T3-010": "cmd[1] error code mismatch: got {'code': 'UNSTRATIFIABLE_RULE', 'message': 'recursion through negation'}, expected 'UNSTRATIFIABLE_RULE'",
+  "T3-011": "cmd[2] error code mismatch: got {'code': 'UNSTRATIFIABLE_RULE', 'message': 'recursion through negation'}, expected 'UNSTRATIFIABLE_RULE'",
+  "T5-013": "cmd[2] EXPLAIN proof invalid: invalid negated_fact node for ('susp', ('alice',)): {'args': ['alice'], 'kind': 'negated_fact', 'neg': True, 'pred': 'susp'}",
+  "T5-014": "cmd[3] EXPLAIN proof invalid: invalid negated_fact node for ('susp', ('alice',)): {'args': ['alice'], 'kind': 'negated_fact', 'neg': True, 'pred': 'susp'}",
+  "T5-015": "cmd[6] EXPLAIN proof invalid: invalid negated_fact node for ('blk', ('alice',)): {'args': ['alice'], 'kind': 'negated_fact', 'neg': True, 'pred': 'blk'}",
+  "T5-029": "cmd[12] EXPLAIN proof invalid: invalid negated_fact node for ('susp', ('alice',)): {'args': ['alice'], 'kind': 'negated_fact', 'neg': True, 'pred': 'susp'}",
+  "T5-030": "cmd[12] EXPLAIN proof invalid: invalid negated_fact node for ('susp', ('alice',)): {'args': ['alice'], 'kind': 'negated_fact', 'neg': True, 'pred': 'susp'}",
+  "T5-031": "cmd[12] EXPLAIN proof invalid: invalid negated_fact node for ('susp', ('alice',)): {'args': ['alice'], 'kind': 'negated_fact', 'neg': True, 'pred': 'susp'}",
+  "T5-033": "cmd[12] EXPLAIN proof invalid: invalid negated_fact node for ('susp', ('alice',)): {'args': ['alice'], 'kind': 'negated_fact', 'neg': True, 'pred': 'susp'}",
+  "T5-034": "cmd[12] EXPLAIN proof invalid: invalid negated_fact node for ('susp', ('alice',)): {'args': ['alice'], 'kind': 'negated_fact', 'neg': True, 'pred': 'susp'}",
+  "T5-036": "cmd[12] EXPLAIN proof invalid: invalid negated_fact node for ('susp', ('alice',)): {'args': ['alice'], 'kind': 'negated_fact', 'neg': True, 'pred': 'susp'}",
+  "T5-037": "cmd[12] EXPLAIN proof invalid: invalid negated_fact node for ('susp', ('alice',)): {'args': ['alice'], 'kind': 'negated_fact', 'neg': True, 'pred': 'susp'}",
+  "T5-040": "cmd[12] EXPLAIN proof invalid: invalid negated_fact node for ('susp', ('alice',)): {'args': ['alice'], 'kind': 'negated_fact', 'neg': True, 'pred': 'susp'}",
+  "T5-001": "cmd[2] mismatch: got {'after': 'ALLOW', 'before': 'ALLOW', 'changed': False, 'ok': True}, expected {'ok': True, 'changed': False, 'before': {'decision': 'ALLOW'",
+  "T5-002": "cmd[3] mismatch: got {'after': 'ALLOW', 'before': 'DEFAULT_DENY', 'changed': True, 'ok': True}, expected {'ok': True, 'changed': True, 'before': {'decision': 'D",
+  "T5-003": "cmd[2] mismatch: got {'after': 'ALLOW', 'before': 'ALLOW', 'changed': True, 'ok': True}, expected {'ok': True, 'changed': True, 'before': {'decision': 'ALLOW', ",
+  "T5-004": "cmd[3] mismatch: got {'changes': [{'after': 'DEFAULT_DENY', 'before': 'ALLOW', 'valid_from': 30, 'valid_to': 60}], 'ok': True}, expected {'ok': True, 'changes':",
+  "T5-005": "cmd[3] mismatch: got {'changes': [{'after': 'ALLOW', 'before': 'DEFAULT_DENY', 'valid_from': 30, 'valid_to': 60}], 'ok': True}, expected {'ok': True, 'changes':",
+  "T5-007": "cmd[3] mismatch: got {'changes': [{'after': 'ALLOW', 'before': 'DEFAULT_DENY', 'valid_from': 0, 'valid_to': 100}], 'ok': True}, expected {'ok': True, 'changes':",
+  "T5-008": "cmd[3] mismatch: got {'changes': [{'after': 'DEFAULT_DENY', 'before': 'ALLOW', 'valid_from': 50, 'valid_to': None}], 'ok': True}, expected {'ok': True, 'changes",
+  "T5-010": "cmd[3] mismatch: got {'changes': [{'after': 'DEFAULT_DENY', 'before': 'ALLOW', 'valid_from': 25, 'valid_to': 75}], 'ok': True}, expected {'ok': True, 'changes':",
+  "T5-035": "cmd[9] mismatch: got {'changes': [{'after': 'DEFAULT_DENY', 'before': 'ALLOW', 'valid_from': 40, 'valid_to': 45}, {'after': 'DENY', 'before': 'ALLOW', 'valid_fr",
+  "T5-038": "cmd[9] mismatch: got {'changes': [{'after': 'DEFAULT_DENY', 'before': 'ALLOW', 'valid_from': 40, 'valid_to': 45}, {'after': 'DENY', 'before': 'ALLOW', 'valid_fr",
+  "T6-006": "cmd[24] mismatch: got {'changes': [{'after': 'ALLOW', 'before': 'DEFAULT_DENY', 'valid_from': 65, 'valid_to': 87}], 'ok': True}, expected {'ok': True, 'changes'",
+  "T6-010": "cmd[20] mismatch: got {'changes': [{'after': 'DENY', 'before': 'DEFAULT_DENY', 'valid_from': 69, 'valid_to': 100}], 'ok': True}, expected {'ok': True, 'changes'",
+  "T6-012": "cmd[27] mismatch: got {'changes': [{'after': 'DEFAULT_DENY', 'before': 'DENY', 'valid_from': 10, 'valid_to': 80}], 'ok': True}, expected {'ok': True, 'changes':",
+  "T6-013": "cmd[25] mismatch: got {'changes': [{'after': 'DENY', 'before': 'DEFAULT_DENY', 'valid_from': 53, 'valid_to': 71}], 'ok': True}, expected {'ok': True, 'changes':",
+  "T6-014": "cmd[24] mismatch: got {'changes': [{'after': 'DENY', 'before': 'DEFAULT_DENY', 'valid_from': 59, 'valid_to': 100}], 'ok': True}, expected {'ok': True, 'changes'",
+  "T6-017": "cmd[22] mismatch: got {'changes': [{'after': 'ALLOW', 'before': 'DEFAULT_DENY', 'valid_from': 61, 'valid_to': 66}], 'ok': True}, expected {'ok': True, 'changes'",
+  "T6-019": "cmd[21] mismatch: got {'changes': [{'after': 'DEFAULT_DENY', 'before': 'ALLOW', 'valid_from': 8, 'valid_to': 20}, {'after': 'DENY', 'before': 'ALLOW', 'valid_fr",
+  "T6-023": "cmd[26] mismatch: got {'changes': [{'after': 'DENY', 'before': 'DEFAULT_DENY', 'valid_from': 3, 'valid_to': 90}, {'after': 'ALLOW', 'before': 'DEFAULT_DENY', 'v",
+  "T6-027": "cmd[20] mismatch: got {'changes': [{'after': 'DEFAULT_DENY', 'before': 'DENY', 'valid_from': 20, 'valid_to': 80}], 'ok': True}, expected {'ok': True, 'changes':",
+  "T6-028": "cmd[24] mismatch: got {'changes': [{'after': 'DENY', 'before': 'DENY', 'valid_from': 57, 'valid_to': 60}, {'after': 'DENY', 'before': 'DEFAULT_DENY', 'valid_fro",
+  "T6-029": "cmd[23] mismatch: got {'changes': [{'after': 'ALLOW', 'before': 'DENY', 'valid_from': 72, 'valid_to': 79}], 'ok': True}, expected {'ok': True, 'changes': [{'val",
+  "T6-031": "cmd[20] mismatch: got {'changes': [{'after': 'DENY', 'before': 'DEFAULT_DENY', 'valid_from': 75, 'valid_to': 98}], 'ok': True}, expected {'ok': True, 'changes':",
+  "T4-006": "cmd[3] mismatch: got {'decision': 'DENY', 'ok': True, 'winning_rules': ['p_one']}, expected {'ok': True, 'decision': 'ALLOW', 'winning_rules': ['p_two']}",
+  "T5-016": "cmd[4] EXPLAIN proof invalid: malformed base_fact node: {'args': ['alice'], 'kind': 'base_fact', 'neg': False, 'pred': 'eff'}",
+  "T5-024": "cmd[3] EXPLAIN proof invalid: malformed base_fact node: {'args': ['alice', 'admin'], 'kind': 'base_fact', 'neg': False, 'pred': 'role'}",
+  "T5-025": "cmd[3] EXPLAIN proof invalid: malformed base_fact node: {'args': ['alice', 'g1'], 'kind': 'base_fact', 'neg': False, 'pred': 'member'}",
+  "T5-027": "cmd[5] EXPLAIN proof invalid: malformed base_fact node: {'args': ['alice'], 'kind': 'base_fact', 'neg': False, 'pred': 'a'}",
+  "T5-028": "cmd[5] EXPLAIN proof invalid: malformed base_fact node: {'args': ['alice'], 'kind': 'base_fact', 'neg': False, 'pred': 'a'}"
+ }
+}
