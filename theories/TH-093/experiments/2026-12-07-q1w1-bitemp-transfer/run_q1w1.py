@@ -153,6 +153,10 @@ def _score_one(binary: Path, suite_path: Path, json_out: Path, timeout: float, w
     return json.loads(json_out.read_text(encoding="utf-8"))
 
 
+# Theorycraft splits for bitemp-policy: visible (40 public, selection only) | hidden (200, hidden_s_test).
+LEDGER_SPLIT = {"public": "visible", "hidden": "hidden", "visible": "visible"}
+
+
 def score_binary(binary: Path, suites: dict[str, Path], out_dir: Path, timeout: float = 5.0, workers: int = 8) -> dict:
     """Score a candidate on public and hidden filtered suites. Returns scores + per-test outcomes."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -164,7 +168,7 @@ def score_binary(binary: Path, suites: dict[str, Path], out_dir: Path, timeout: 
             ok = bool(r["passed"])
             outcomes.append({
                 "item_id": r["id"],
-                "split": name,
+                "split": LEDGER_SPLIT[name],
                 "category": r["tier"],
                 "status": "passed" if ok else "failed",
                 "duration_ms": float(r.get("elapsed_ms", 0.0)),
@@ -480,7 +484,7 @@ def post_results(paths: list[Path], ledger=None, force: bool = False,
         if not rid:
             print(f"ERROR: start_run for {rec['run_id']} returned no run id: {resp!r}", file=sys.stderr)
             return 4
-        ledger.append_outcomes(rid, rec["outcomes"])
+        ledger.append_outcomes(rid, [{**o, "split": LEDGER_SPLIT.get(o.get("split"), o.get("split"))} for o in rec["outcomes"]])
         ledger.complete_run(rid, status=rec["status"], tokens=rec["tokens"], agent_time_s=rec["wall_s"],
                             failure_reason=None if rec["status"] == "ok" else rec.get("error"),
                             evidence_path=rec.get("archive_path"))

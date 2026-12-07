@@ -40,7 +40,7 @@ def test_filtered_suites(tmp_path):
 def test_oracle_through_scoring_path(tmp_path):
     sc = r.score_binary(r.ORACLE, r.write_filtered_suites(tmp_path / "s"), tmp_path / "o")
     assert sc["s_test"] == 1.0 and sc["s_val"] == 1.0
-    assert {o["split"] for o in sc["outcomes"]} == {"public", "hidden"}
+    assert {o["split"] for o in sc["outcomes"]} == {"visible", "hidden"}
     assert len(sc["outcomes"]) == 240 and all(o["category"].startswith("T") for o in sc["outcomes"])
 
 
