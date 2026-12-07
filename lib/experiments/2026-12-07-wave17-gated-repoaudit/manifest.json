@@ -1,0 +1,30 @@
+{
+  "wave": "wave17-smoke",
+  "theory_id": "TH-121",
+  "runner": "run_w17_gated.py",
+  "unit_test": "test_gate.py",
+  "smoke_runs": [
+    {
+      "run_id": "run-000895-scb-dag-execution-th-121",
+      "benchmark_id": "scb-dag_execution",
+      "arm": "TH-121",
+      "runner": "agy",
+      "model": "gemini-4-hydrogen-medium",
+      "host": "ledger-host",
+      "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-000895-scb-dag-execution-th-121"
+    },
+    {
+      "run_id": "run-000896-frontier-spec-ab-th-121",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-121",
+      "runner": "claude",
+      "model": "claude-sonnet-5-5",
+      "host": "devhost",
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/run-000896-frontier-spec-ab-th-121"
+    }
+  ],
+  "theorycraft_run_ids": [
+    "run-000895-scb-dag-execution-th-121",
+    "run-000896-frontier-spec-ab-th-121"
+  ]
+}
