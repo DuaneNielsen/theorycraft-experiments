@@ -61,7 +61,7 @@ PUBLIC_WARMUP_SEED = 777
 PUBLIC_EVAL_SEEDS = (11, 12, 13, 14, 15)
 PUBLIC_TIMEOUT_S = 30
 HELDOUT_TIMEOUT_S = 60
-BUILD_TIMEOUT_S = 600
+BUILD_TIMEOUT_S = 900
 DISTILL_TIMEOUT_S = 180
 BRIEF_MAX_WORDS = 400
 
@@ -499,6 +499,8 @@ def run_one(
         "status": run_status,
         "err": err,
         "round_tokens": round_toks,
+        "round_walls_s": round_walls,
+        "round_timed_out": [to or (w >= BUILD_TIMEOUT_S - 5) for to, w in zip(round_tos, round_walls)],
         "distill_tokens": distill_tok,
         "brief_words": brief_words,
         "total_tokens": total_tokens,
