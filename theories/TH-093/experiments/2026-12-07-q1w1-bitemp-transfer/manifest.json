@@ -4,6 +4,22 @@
   "model": "claude-sonnet-5-5",
   "runs": [
     {
+      "run_id": "q1w1-smoke-control_degraded-s1",
+      "arm": "control_degraded",
+      "sample": 1,
+      "ledger_arm": "PROSE-DEGRADED",
+      "theory_id": null,
+      "ledger_run_id": "run-000900-bitemp-policy-prose-degraded",
+      "posted": true,
+      "s_test": 0.925,
+      "s_val": 0.975,
+      "tokens": 377860,
+      "cost_usd": 0.43168789999999996,
+      "wall_s": 235.8,
+      "archive_path": "/data/archive/research-evidence/bitemp-policy/q1w1-smoke-control_degraded-s1",
+      "results_json": "/tmp/emcp-q1w1-bitemp/results/q1w1-smoke-control_degraded-s1.json"
+    },
+    {
       "run_id": "q1w1-smoke-control_prose-s1",
       "arm": "control_prose",
       "sample": 1,
