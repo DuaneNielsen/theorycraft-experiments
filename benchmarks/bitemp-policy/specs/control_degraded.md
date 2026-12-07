@@ -1,13 +1,22 @@
 # Bitemp Policy - Product Specification (Prose Overview)
 
-## Shared Entry Contract (identical across all arms)
+## Entry Contract
 
-- The product is a single standalone Rust binary at `dist/bitemp-policy`. It has no runtime network or external database dependency.
-- Transport is NDJSON on stdin/stdout: each non-empty stdin line is one JSON object command. For every command line exactly one JSON object followed by `\n` is written to stdout and flushed immediately.
-- Blank or whitespace-only stdin lines are ignored and produce no output. On stdin EOF the process exits with status 0. Diagnostics go to stderr, never stdout.
-- Rust std plus serde/serde_json only; no external Datalog, policy-engine or embedded-DB crates, and no shelling out to external engines. Storage, evaluation, conflict resolution, diffing and proofs are all implemented in Rust.
-- Commands (field `op`): `ASSERT_FACT`, `RETRACT_FACT`, `ADD_RULE`, `REVOKE_RULE`, `QUERY_AT`, `EXPLAIN`, `DIFF`.
-- A failed command answers `{ok:false, error:<CODE>, message:<description>}`.
+`bitemp-policy` is a self-contained, single-binary Rust CLI that implements a **bitemporal stratified policy-rule engine** with **sub-interval conflict resolution**, **transaction-time diffing**, and **minimal derivation/conflict witness proofs**.
+
+- **Binary path:** `dist/bitemp-policy` (standalone executable, no runtime network or external database dependencies).
+- **Transport:** Line-delimited JSON (**NDJSON**) over `stdin` and `stdout`.
+  - Each non-empty line on `stdin` is one JSON object representing a command.
+  - For each command line, the binary writes **exactly one** JSON object followed by `\n` to `stdout` and flushes immediately.
+  - Blank / whitespace-only lines on `stdin` are ignored (produce no output).
+  - On `stdin` EOF, the process exits with status code `0`.
+  - Diagnostics (if any) must go to `stderr`, never `stdout`.
+
+### 1.1 Crate & Dependency Policy
+
+- **Allowed:** Rust `std` plus lightweight JSON/serialization utilities (`serde`, `serde_json`).
+- **Forbidden:** External Datalog, logic-programming, policy-engine, or embedded-database crates (e.g., `ascent`, `crepe`, `datafrog`, `differential-dataflow`, `cedar-policy`, `regorus`, `casbin`, `oso`, `rusqlite`, `duckdb`, `sled`), as well as shelling out to external engines/interpreters (e.g., `souffle`, `z3`, `python3`, `sqlite3`). All bitemporal storage, stratification, fixpoint evaluation, conflict resolution, diffing, and minimal proof generation MUST be implemented directly in Rust.
+
 
 ## Overview
 
@@ -20,7 +29,7 @@ Bitemp Policy is a small access-control engine. Facts and rules hold over valid 
 - Valid times are 64-bit integers. Intervals are half-open `[valid_from, valid_to)`, and `valid_to` may be null for open-ended.
 - The system starts at transaction 0. Every successful write (assert, retract, add rule, revoke rule) advances the counter by one and returns it as `tx`.
 - A failed command changes nothing. Queries, explanations and diffs never advance the counter.
-- Every record remembers when it was valid and when the system knew about it, which lets `tx_t` look at the past. Badly formed intervals and negative transaction times are reported as `INVALID_INTERVAL`. Asking about a transaction time beyond the latest write is allowed.
+- Every record remembers when it was valid and when the system knew about it, which lets `tx_t` look at the past. An interval whose end is not after its start, and negative transaction times, are reported as `INVALID_INTERVAL`; wrongly typed endpoints are `INVALID_REQUEST`. Asking about a transaction time beyond the latest write is allowed.
 
 ### 2. Facts
 
@@ -63,4 +72,4 @@ Bitemp Policy is a small access-control engine. Facts and rules hold over valid 
 
 ### 8. Errors
 
-- `INVALID_JSON` for unparseable lines, `UNKNOWN_OP` for a missing or unrecognised op, `INVALID_REQUEST` for bad fields, names or mode combinations, and `INVALID_INTERVAL` for bad intervals or negative transaction times. The rule errors above are returned under their stated conditions.
+- `INVALID_JSON` for unparseable lines, `UNKNOWN_OP` for a missing or unrecognised op, `INVALID_REQUEST` for bad fields, names or mode combinations, and `INVALID_INTERVAL` for an end not after its start or negative transaction times. The rule errors above are returned under their stated conditions.

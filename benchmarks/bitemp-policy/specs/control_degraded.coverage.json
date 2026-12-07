@@ -14,7 +14,7 @@
   "A010": "exact",
   "A011": "exact",
   "A012": "exact",
-  "A013": "vague",
+  "A013": "exact",
   "A014": "exact",
   "A015": "exact",
   "A016": "exact",
@@ -119,13 +119,13 @@
   "A115": "vague"
  },
  "summary": {
-  "exact": 61,
-  "vague": 47,
+  "exact": 62,
+  "vague": 46,
   "absent": 7,
-  "exact_pct": 53,
+  "exact_pct": 54,
   "exact_plus_vague_pct": 93.9,
   "absent_pct": 6.1,
-  "weighted_pct": 73.5
+  "weighted_pct": 73.9
  },
  "frontier_spec_ab_profile": {
   "tests": 50,
@@ -139,10 +139,10 @@
   "source": "DEGRADED_CONTROL_RECIPE.md section 2"
  },
  "delta_pp": {
-  "exact": 1,
+  "exact": 2,
   "exact_plus_vague": -2.1,
   "absent": 2.1,
-  "weighted": -0.5
+  "weighted": -0.1
  },
  "kinds_dropped": [
   "exact formats/examples (A084 worked example absent, no layouts)",
@@ -151,10 +151,10 @@
   "edge cases (retract no-op A032, coalescing A027, empty-body safety A050, proof min-depth A109)"
  ],
  "size": {
-  "bytes": 5847,
+  "bytes": 6461,
   "oracle_bytes": 32618,
-  "ratio": 0.179,
+  "ratio": 0.1981,
   "frontier_ratio": 0.182
  },
- "notes": "Graded by one reviewer (author) against specs/atoms.json (115 atoms, derived from spec.md); frontier profile is over 50 tests, this is over atoms, so descriptive match only. Prose written from oracle.py only; spec.md not used as a source. Contract block kept verbatim-style from shared entry contract (protocol atoms A001-A008). Atoms A084/A108/A109 etc listed absent/vague by design."
+ "notes": "Graded by one reviewer (author) against specs/atoms.json (115 atoms, derived from spec.md); frontier profile is over 50 tests, this is over atoms, so descriptive match only. Prose written from oracle.py only; spec.md not used as a source. Contract block kept verbatim-style from shared entry contract (protocol atoms A001-A008). Atoms A084/A108/A109 etc listed absent/vague by design. Repair D1/D2: INVALID_INTERVAL prose now matches oracle.py _check_interval (wrong-typed endpoints = INVALID_REQUEST); entry contract block replaced with spec.md sections 1/1.1 text verbatim. Re-graded A001-A007 (now verbatim, exact), A013 (vague->exact: end-not-after-start now stated), A022/A114 (exact, unchanged), A113 (vague, unchanged)."
 }
