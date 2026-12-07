@@ -2,5 +2,38 @@
   "wave": "q1w1",
   "benchmark_id": "bitemp-policy",
   "model": "claude-sonnet-5-5",
-  "runs": []
+  "runs": [
+    {
+      "run_id": "q1w1-smoke-control_prose-s1",
+      "arm": "control_prose",
+      "sample": 1,
+      "ledger_arm": "CONTROL",
+      "theory_id": null,
+      "ledger_run_id": null,
+      "posted": false,
+      "s_test": 1.0,
+      "s_val": 1.0,
+      "tokens": 383745,
+      "cost_usd": 0.4926311,
+      "wall_s": 165.7,
+      "archive_path": "/data/archive/research-evidence/bitemp-policy/q1w1-smoke-control_prose-s1",
+      "results_json": "/tmp/emcp-q1w1-bitemp/results/q1w1-smoke-control_prose-s1.json"
+    },
+    {
+      "run_id": "q1w1-smoke-th093_toml-s1",
+      "arm": "th093_toml",
+      "sample": 1,
+      "ledger_arm": "TH-093",
+      "theory_id": "TH-093",
+      "ledger_run_id": null,
+      "posted": false,
+      "s_test": 0.995,
+      "s_val": 1.0,
+      "tokens": 362807,
+      "cost_usd": 0.44353719999999996,
+      "wall_s": 142.8,
+      "archive_path": "/data/archive/research-evidence/bitemp-policy/q1w1-smoke-th093_toml-s1",
+      "results_json": "/tmp/emcp-q1w1-bitemp/results/q1w1-smoke-th093_toml-s1.json"
+    }
+  ]
 }
