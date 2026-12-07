@@ -1,0 +1,697 @@
+{
+  "benchmark": "bitemp-policy",
+  "source": "spec.md",
+  "count": 115,
+  "atoms": [
+    {
+      "id": "A001",
+      "section": "1",
+      "statement": "Binary is a single standalone Rust CLI at dist/bitemp-policy with no runtime network or external DB dependency.",
+      "kind": "protocol"
+    },
+    {
+      "id": "A002",
+      "section": "1",
+      "statement": "Transport is NDJSON: each non-empty stdin line is one JSON object command.",
+      "kind": "protocol"
+    },
+    {
+      "id": "A003",
+      "section": "1",
+      "statement": "For each command line, exactly one JSON object followed by \\n is written to stdout and flushed immediately.",
+      "kind": "protocol"
+    },
+    {
+      "id": "A004",
+      "section": "1",
+      "statement": "Blank or whitespace-only stdin lines are ignored and produce no output.",
+      "kind": "protocol"
+    },
+    {
+      "id": "A005",
+      "section": "1",
+      "statement": "On stdin EOF the process exits with status 0.",
+      "kind": "protocol"
+    },
+    {
+      "id": "A006",
+      "section": "1",
+      "statement": "Diagnostics go to stderr, never stdout.",
+      "kind": "protocol"
+    },
+    {
+      "id": "A007",
+      "section": "1.1",
+      "statement": "Only Rust std plus serde/serde_json allowed; external Datalog/logic/policy-engine/embedded-DB crates are forbidden.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A008",
+      "section": "1.1",
+      "statement": "Shelling out to external engines/interpreters (souffle, z3, python3, sqlite3) is forbidden; storage, stratification, fixpoint, conflict resolution, diffing and proofs are implemented in Rust.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A009",
+      "section": "2.1",
+      "statement": "Valid-time timestamps are signed 64-bit integers.",
+      "kind": "schema"
+    },
+    {
+      "id": "A010",
+      "section": "2.1",
+      "statement": "Valid intervals are half-open [valid_from, valid_to); valid_from is finite i64.",
+      "kind": "schema"
+    },
+    {
+      "id": "A011",
+      "section": "2.1",
+      "statement": "valid_to is a finite integer strictly greater than valid_from, or null meaning +infinity.",
+      "kind": "schema"
+    },
+    {
+      "id": "A012",
+      "section": "2.1",
+      "statement": "Point t is in interval iff valid_from <= t and (valid_to null or t < valid_to).",
+      "kind": "invariant"
+    },
+    {
+      "id": "A013",
+      "section": "2.1",
+      "statement": "Integer valid_to <= valid_from is rejected with INVALID_INTERVAL.",
+      "kind": "error"
+    },
+    {
+      "id": "A014",
+      "section": "2.1",
+      "statement": "Initial empty state is tx = 0.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A015",
+      "section": "2.1",
+      "statement": "Every successful ASSERT_FACT, RETRACT_FACT, ADD_RULE, REVOKE_RULE increments current_tx by 1 and returns \"tx\": new current_tx.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A016",
+      "section": "2.1",
+      "statement": "A failed command (ok:false) leaves all state unchanged and does not increment current_tx.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A017",
+      "section": "2.1",
+      "statement": "Read-only commands QUERY_AT, EXPLAIN, DIFF never increment current_tx.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A018",
+      "section": "2.1",
+      "statement": "Each record has rectangle [valid_from,valid_to) x [tx_from,tx_to) with tx_from >= 1 and tx_to an integer > tx_from or null (live).",
+      "kind": "schema"
+    },
+    {
+      "id": "A019",
+      "section": "2.1",
+      "statement": "A record is alive at tx_t iff tx_from <= tx_t and (tx_to null or tx_t < tx_to).",
+      "kind": "invariant"
+    },
+    {
+      "id": "A020",
+      "section": "2.1",
+      "statement": "At tx_t = 0 no records are alive.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A021",
+      "section": "2.1",
+      "statement": "If tx_t > current_tx the view equals that at tx_t = current_tx.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A022",
+      "section": "2.1",
+      "statement": "Negative tx_t, tx1 or tx2 is rejected with INVALID_INTERVAL.",
+      "kind": "error"
+    },
+    {
+      "id": "A023",
+      "section": "2.2",
+      "statement": "Base fact pred must match ^[a-z][a-z0-9_]*$.",
+      "kind": "schema"
+    },
+    {
+      "id": "A024",
+      "section": "2.2",
+      "statement": "Base fact args is an array of zero or more string constants, none starting with '?'.",
+      "kind": "schema"
+    },
+    {
+      "id": "A025",
+      "section": "2.2",
+      "statement": "Valid-time set of (pred,args) at tx_t is the union of intervals of records alive at tx_t.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A026",
+      "section": "2.2",
+      "statement": "ASSERT_FACT at tx makes the fact true on [valid_from,valid_to) for all tx_t >= tx without altering any view at tx_t < tx.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A027",
+      "section": "2.2",
+      "statement": "Assert may append or coalesce records; observable valid-time unions at every tx_t must be identical either way.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A028",
+      "section": "2.2",
+      "statement": "RETRACT_FACT at tx removes the fact on the window for all tx_t >= tx and preserves all views at tx_t < tx.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A029",
+      "section": "2.2",
+      "statement": "Retract closes each overlapping live record by setting tx_to = tx.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A030",
+      "section": "2.2",
+      "statement": "Retract inserts left remainder [vf, valid_from) x [tx,null) if vf < valid_from.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A031",
+      "section": "2.2",
+      "statement": "Retract inserts right remainder [valid_to, vt) x [tx,null) if valid_to != null and (vt null or valid_to < vt).",
+      "kind": "invariant"
+    },
+    {
+      "id": "A032",
+      "section": "2.2",
+      "statement": "Retracting a fact/window with no live overlap succeeds as a no-op and still increments current_tx.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A033",
+      "section": "2.3",
+      "statement": "Rules are bitemporal: ADD_RULE registers rule id on [valid_from,valid_to) x [tx,null).",
+      "kind": "invariant"
+    },
+    {
+      "id": "A034",
+      "section": "2.3",
+      "statement": "Rule id must be a non-empty string.",
+      "kind": "schema"
+    },
+    {
+      "id": "A035",
+      "section": "2.3",
+      "statement": "Reusing a rule id (even if previously revoked) returns DUPLICATE_RULE_ID.",
+      "kind": "error"
+    },
+    {
+      "id": "A036",
+      "section": "2.3",
+      "statement": "REVOKE_RULE for an id never added returns UNKNOWN_RULE_ID.",
+      "kind": "error"
+    },
+    {
+      "id": "A037",
+      "section": "2.3",
+      "statement": "REVOKE_RULE with valid_from and valid_to both omitted closes all live valid-time intervals of the rule by setting tx_to = tx.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A038",
+      "section": "2.3",
+      "statement": "REVOKE_RULE with valid_from (and valid_to as integer or null) retracts that window from the rule's live intervals using the same retroactive split as RETRACT_FACT.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A039",
+      "section": "2.3",
+      "statement": "REVOKE_RULE providing only one of valid_from / valid_to returns INVALID_REQUEST.",
+      "kind": "error"
+    },
+    {
+      "id": "A040",
+      "section": "3.1",
+      "statement": "Variable is a string matching ^\\?[a-zA-Z_][a-zA-Z0-9_]*$.",
+      "kind": "schema"
+    },
+    {
+      "id": "A041",
+      "section": "3.1",
+      "statement": "Constant is any string not starting with '?'.",
+      "kind": "schema"
+    },
+    {
+      "id": "A042",
+      "section": "3.1",
+      "statement": "A string starting with '?' not matching the variable regex is INVALID_REQUEST.",
+      "kind": "error"
+    },
+    {
+      "id": "A043",
+      "section": "3.1",
+      "statement": "Body literal is {pred, args, neg?}; neg is optional and defaults to false.",
+      "kind": "schema"
+    },
+    {
+      "id": "A044",
+      "section": "3.1",
+      "statement": "Body literal pred must match ^[a-z][a-z0-9_]*$; args is an array of terms.",
+      "kind": "schema"
+    },
+    {
+      "id": "A045",
+      "section": "3.2",
+      "statement": "Derive rule has kind \"derive\", head {pred, args:[terms]} and body array of literals; derives ground facts into relation pred.",
+      "kind": "schema"
+    },
+    {
+      "id": "A046",
+      "section": "3.2",
+      "statement": "Policy rule has kind \"policy\", effect \"ALLOW\" or \"DENY\", priority i64 (higher wins), head {subject, action, resource} terms, and body.",
+      "kind": "schema"
+    },
+    {
+      "id": "A047",
+      "section": "3.2",
+      "statement": "A policy rule yields candidate (effect, priority, specificity, rule_id) for each ground (subject,action,resource) matching head under a body-satisfying substitution.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A048",
+      "section": "3.3",
+      "statement": "Every head variable must appear in a positive body literal, else UNSAFE_RULE.",
+      "kind": "error"
+    },
+    {
+      "id": "A049",
+      "section": "3.3",
+      "statement": "Every variable in a negative body literal must appear in a positive body literal, else UNSAFE_RULE.",
+      "kind": "error"
+    },
+    {
+      "id": "A050",
+      "section": "3.3",
+      "statement": "A rule with empty body (or only negative ground literals) is safe iff head and negative literals contain only constants.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A051",
+      "section": "3.3",
+      "statement": "Safety violations apply to both derive and policy rules and are rejected with UNSAFE_RULE.",
+      "kind": "error"
+    },
+    {
+      "id": "A052",
+      "section": "3.4",
+      "statement": "Dependency graph is over currently live derive rules (>=1 live valid interval at current_tx) plus the candidate derive rule.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A053",
+      "section": "3.4",
+      "statement": "Per derive rule head H and body literal P: positive edge H->P if neg false, negative edge if neg true.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A054",
+      "section": "3.4",
+      "statement": "Stratifiable iff no directed cycle contains a negative edge; positive cycles (e.g. transitive closure) are allowed.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A055",
+      "section": "3.4",
+      "statement": "ADD_RULE derive that introduces a cycle with a negative edge (including self-loop p(?x) :- base(?x), NOT p(?x)) is rejected with UNSTRATIFIABLE_RULE.",
+      "kind": "error"
+    },
+    {
+      "id": "A056",
+      "section": "3.4",
+      "statement": "Revoking a rule only removes edges, so checking stratification at ADD_RULE suffices for all (valid_t, tx_t).",
+      "kind": "invariant"
+    },
+    {
+      "id": "A057",
+      "section": "4",
+      "statement": "Evaluation is at fixed tx_t and query window [q_from,q_to); point valid_t is equivalent to [valid_t, valid_t+1).",
+      "kind": "invariant"
+    },
+    {
+      "id": "A058",
+      "section": "4.1",
+      "statement": "Elementary partition endpoints come from valid_from/non-null valid_to of base fact records and rule records alive at tx_t, plus q_from and q_to if non-null.",
+      "kind": "ordering"
+    },
+    {
+      "id": "A059",
+      "section": "4.1",
+      "statement": "Only endpoints strictly inside (q_from,q_to) are kept, sorted and deduplicated, partitioning the window into elementary intervals (single interval if none).",
+      "kind": "ordering"
+    },
+    {
+      "id": "A060",
+      "section": "4.1",
+      "statement": "Within an elementary interval the active base facts and active rules are identical at every point.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A061",
+      "section": "4.2",
+      "statement": "Predicates are partitioned into strata: positive edge H->P requires stratum(P) <= stratum(H); negative requires stratum(P) < stratum(H).",
+      "kind": "ordering"
+    },
+    {
+      "id": "A062",
+      "section": "4.2",
+      "statement": "Per elementary interval start with all base facts active at tx_t, then process strata 0..m in order.",
+      "kind": "ordering"
+    },
+    {
+      "id": "A063",
+      "section": "4.2",
+      "statement": "Within a stratum, fire all active derive rules with head in that stratum repeatedly until no new facts are added.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A064",
+      "section": "4.2",
+      "statement": "Substitution satisfies body iff every positive literal instance is in facts and every negative literal instance is not in facts; head instance is added.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A065",
+      "section": "4.2",
+      "statement": "NOT interval subtraction and interval-intersection joins arise from this semantics (a negative literal can split one positive interval into two).",
+      "kind": "invariant"
+    },
+    {
+      "id": "A066",
+      "section": "4.3",
+      "statement": "A live policy rule fires for (subject,action,resource) on interval I iff a substitution makes head equal the query and satisfies body against facts.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A067",
+      "section": "5",
+      "statement": "If no policy rule fires on I: decision \"DEFAULT_DENY\" with winning_rules [].",
+      "kind": "invariant"
+    },
+    {
+      "id": "A068",
+      "section": "5",
+      "statement": "Firing rules are ranked by priority first (higher wins).",
+      "kind": "ordering"
+    },
+    {
+      "id": "A069",
+      "section": "5",
+      "statement": "Second axis is specificity: (head_constants, body_literals) compared lexicographically, higher wins.",
+      "kind": "ordering"
+    },
+    {
+      "id": "A070",
+      "section": "5",
+      "statement": "head_constants is the count (0..3) of constant terms among head subject, action, resource; body_literals counts all body literals (positive and negative).",
+      "kind": "invariant"
+    },
+    {
+      "id": "A071",
+      "section": "5",
+      "statement": "Third axis, among rules tied on max (priority, head_constants, body_literals): any DENY tied rule gives decision DENY.",
+      "kind": "ordering"
+    },
+    {
+      "id": "A072",
+      "section": "5",
+      "statement": "If a tie includes DENY, winning_rules is the sorted (ASCII) ids of the tied DENY rules only.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A073",
+      "section": "5",
+      "statement": "If all tied top rules are ALLOW, decision is ALLOW and winning_rules is sorted ids of those tied ALLOW rules.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A074",
+      "section": "5",
+      "statement": "Window QUERY_AT merges adjacent elementary intervals iff identical (decision, winning_rules); segments are maximal uniform sub-intervals in ascending time order.",
+      "kind": "ordering"
+    },
+    {
+      "id": "A075",
+      "section": "6",
+      "statement": "Failed responses have shape {ok:false, error:<CODE>, message:<description>}.",
+      "kind": "schema"
+    },
+    {
+      "id": "A076",
+      "section": "6.1",
+      "statement": "ASSERT_FACT request {op,pred,args,valid_from,valid_to} returns {ok:true, tx:N}.",
+      "kind": "example"
+    },
+    {
+      "id": "A077",
+      "section": "6.2",
+      "statement": "RETRACT_FACT request {op,pred,args,valid_from,valid_to} returns {ok:true, tx:N}.",
+      "kind": "example"
+    },
+    {
+      "id": "A078",
+      "section": "6.3",
+      "statement": "ADD_RULE derive request has id, kind, valid_from, valid_to (null allowed), head {pred,args}, body; returns {ok:true, tx:N}.",
+      "kind": "example"
+    },
+    {
+      "id": "A079",
+      "section": "6.3",
+      "statement": "ADD_RULE policy request has id, kind, effect, priority, valid_from, valid_to, head {subject,action,resource}, body; returns {ok:true, tx:N}.",
+      "kind": "example"
+    },
+    {
+      "id": "A080",
+      "section": "6.4",
+      "statement": "REVOKE_RULE accepts {op,id} (full) or {op,id,valid_from,valid_to} (partial); returns {ok:true, tx:N}.",
+      "kind": "example"
+    },
+    {
+      "id": "A081",
+      "section": "6.5",
+      "statement": "QUERY_AT point mode: valid_t provided, valid_from/valid_to omitted; response {ok, decision, winning_rules}.",
+      "kind": "schema"
+    },
+    {
+      "id": "A082",
+      "section": "6.5",
+      "statement": "QUERY_AT window mode: valid_from and valid_to provided, valid_t omitted; response {ok, segments:[{valid_from,valid_to,decision,winning_rules}]}.",
+      "kind": "schema"
+    },
+    {
+      "id": "A083",
+      "section": "6.5",
+      "statement": "QUERY_AT with both valid_t and valid_from/valid_to, or neither, returns INVALID_REQUEST.",
+      "kind": "error"
+    },
+    {
+      "id": "A084",
+      "section": "6.5",
+      "statement": "QUERY_AT window example yields segments [0,30) ALLOW, [30,60) DEFAULT_DENY, [60,100) ALLOW after a retract of [30,60).",
+      "kind": "example"
+    },
+    {
+      "id": "A085",
+      "section": "6.6",
+      "statement": "DIFF compares evaluation of (subject,action,resource) between tx1 and tx2.",
+      "kind": "schema"
+    },
+    {
+      "id": "A086",
+      "section": "6.6",
+      "statement": "DIFF point mode (valid_t) response {ok, changed, before:{decision,winning_rules}, after:{decision,winning_rules}}.",
+      "kind": "schema"
+    },
+    {
+      "id": "A087",
+      "section": "6.6",
+      "statement": "DIFF window mode (valid_from, valid_to) response {ok, changes:[{valid_from,valid_to,before,after}]}.",
+      "kind": "schema"
+    },
+    {
+      "id": "A088",
+      "section": "6.6",
+      "statement": "DIFF changes include only sub-intervals where before != after, comparing both decision and winning_rules.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A089",
+      "section": "6.6",
+      "statement": "DIFF adjacent sub-intervals with identical (before, after) are coalesced into one maximal change interval.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A090",
+      "section": "6.6",
+      "statement": "DIFF returns changes [] when nothing changed across the window.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A091",
+      "section": "6.7",
+      "statement": "EXPLAIN is always point-in-time (valid_t, tx_t); response {ok, decision, winning_rules, proof}.",
+      "kind": "schema"
+    },
+    {
+      "id": "A092",
+      "section": "7.1",
+      "statement": "DEFAULT_DENY proof is {\"kind\":\"default_deny\"}.",
+      "kind": "schema"
+    },
+    {
+      "id": "A093",
+      "section": "7.1",
+      "statement": "ALLOW/DENY proof is {kind:\"policy_rule\", rule_id, effect, priority, specificity, bindings, premises, overridden_rules}.",
+      "kind": "schema"
+    },
+    {
+      "id": "A094",
+      "section": "7.1",
+      "statement": "proof.rule_id is any rule in winning_rules (any tied winner accepted).",
+      "kind": "invariant"
+    },
+    {
+      "id": "A095",
+      "section": "7.1",
+      "statement": "proof.specificity is the 2-element array [head_constants, body_literals].",
+      "kind": "schema"
+    },
+    {
+      "id": "A096",
+      "section": "7.1",
+      "statement": "proof.bindings maps every variable in the rule, and no other keys, to its constant string ({} if no variables).",
+      "kind": "schema"
+    },
+    {
+      "id": "A097",
+      "section": "7.1",
+      "statement": "premises has exactly the length of rule.body and premises[i] justifies body[i] under bindings.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A098",
+      "section": "7.1",
+      "statement": "Positive literal justified by base fact: {kind:\"base_fact\", pred, args}.",
+      "kind": "schema"
+    },
+    {
+      "id": "A099",
+      "section": "7.1",
+      "statement": "Positive literal justified by derivation: {kind:\"derived_fact\", pred, args, rule_id, bindings, premises}.",
+      "kind": "schema"
+    },
+    {
+      "id": "A100",
+      "section": "7.1",
+      "statement": "Negative literal justified by {kind:\"negated_fact\", pred, args}.",
+      "kind": "schema"
+    },
+    {
+      "id": "A101",
+      "section": "7.1",
+      "statement": "overridden_rules is the ASCII-sorted ids of all active policy rules that also fired at (valid_t,tx_t) with the opposite effect of decision.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A102",
+      "section": "7.2",
+      "statement": "Soundness: every referenced policy_rule and derived_fact rule is alive at (valid_t, tx_t).",
+      "kind": "invariant"
+    },
+    {
+      "id": "A103",
+      "section": "7.2",
+      "statement": "Soundness: each bindings map has exactly the rule's variables and instantiates head to the claimed target/fact.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A104",
+      "section": "7.2",
+      "statement": "Soundness: every base_fact is active at (valid_t, tx_t).",
+      "kind": "invariant"
+    },
+    {
+      "id": "A105",
+      "section": "7.2",
+      "statement": "Soundness: every negated_fact is not derivable (base or derived) at (valid_t, tx_t).",
+      "kind": "invariant"
+    },
+    {
+      "id": "A106",
+      "section": "7.2",
+      "statement": "Soundness: overridden_rules equals the exact sorted list of firing opposing-effect policy rules.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A107",
+      "section": "7.2",
+      "statement": "Acyclicity: no derived_fact (pred,args) is an ancestor of itself in the proof tree.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A108",
+      "section": "7.2",
+      "statement": "Base-over-derived: a positive premise directly active as a base fact must be justified as base_fact, not derived_fact.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A109",
+      "section": "7.2",
+      "statement": "Minimum depth: depth(base)=0, depth(negated)=0, depth(derived)=1+max(premise depths, default 0).",
+      "kind": "invariant"
+    },
+    {
+      "id": "A110",
+      "section": "7.2",
+      "statement": "Every derived_fact node's depth equals the minimum possible derivation depth of its (pred,args) at (valid_t, tx_t); any rule/binding achieving the minimum is accepted.",
+      "kind": "invariant"
+    },
+    {
+      "id": "A111",
+      "section": "8",
+      "statement": "INVALID_JSON: input line is not valid JSON or not a JSON object.",
+      "kind": "error"
+    },
+    {
+      "id": "A112",
+      "section": "8",
+      "statement": "UNKNOWN_OP: missing or unrecognized op field.",
+      "kind": "error"
+    },
+    {
+      "id": "A113",
+      "section": "8",
+      "statement": "INVALID_REQUEST: missing/wrong-type field, invalid predicate/variable name, invalid kind/effect, or invalid valid_t vs valid_from/valid_to mode combination.",
+      "kind": "error"
+    },
+    {
+      "id": "A114",
+      "section": "8",
+      "statement": "INVALID_INTERVAL: integer valid_to <= valid_from, or negative tx_t/tx1/tx2.",
+      "kind": "error"
+    },
+    {
+      "id": "A115",
+      "section": "8",
+      "statement": "DUPLICATE_RULE_ID, UNKNOWN_RULE_ID, UNSAFE_RULE and UNSTRATIFIABLE_RULE are returned under the conditions listed in sections 2.3, 3.3 and 3.4.",
+      "kind": "error"
+    }
+  ]
+}
