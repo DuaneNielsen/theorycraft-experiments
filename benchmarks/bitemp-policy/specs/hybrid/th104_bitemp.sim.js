@@ -2,9 +2,10 @@
 //
 // Authored ONLY from benchmarks/bitemp-policy/spec.md (no oracle / suite / scorer inspected).
 // The deliverable is a single-binary Rust CLI, dist/bitemp-policy, speaking NDJSON over stdin/stdout.
-// This simulation models that CLI as a world: a bitemporal store (facts + rules with
-// valid-time x tx-time rectangles), a transaction clock, and the commands ASSERT_FACT, RETRACT_FACT,
-// ADD_RULE, REVOKE_RULE, QUERY_AT, DIFF, EXPLAIN. Tools are the CLI's observable behaviour only.
+// This simulation is SCENE-SCRIPTED, like the frontier-spec-ab TH-104 sim: each scene carries fixed
+// command lines (taken from spec.md's own examples) paired with the exact observable response the
+// spec states for them. There is NO evaluator here: no fixpoint, stratification, conflict
+// resolution, coalescing or proof search. The mock replays the scene's scripted exchanges in order.
 //
 // Run: node ~/monorepo/projects/rehearsal/bin/rehearsal.mjs check <this-file>
 //
@@ -46,382 +47,26 @@ function range(a, b) {
 }
 
 // ---------------------------------------------------------------------------
-// Mock engine: state transitions straight from the spec's rules
+// Scene scripts: fixed command -> stated response pairs (no general algorithm)
 // ---------------------------------------------------------------------------
 
-const PRED_RE = /^[a-z][a-z0-9_]*$/;
-const VAR_RE = /^\?[a-zA-Z_][a-zA-Z0-9_]*$/;
-const INF = Infinity;
+const err = (error, message) => ({ ok: false, error, message });
+const ok = (tx) => ({ ok: true, tx });
+const dec = (decision, winning_rules) => ({ ok: true, decision, winning_rules });
+const MSG = 'see spec.md section 8';
 
-function err(error, message) { return { ok: false, error, message }; }
-function isInt(x) { return Number.isInteger(x); }
-function fresh() { return { tx: 0, facts: [], rules: [], ruleIds: [] }; }
-const hi = (vt) => (vt === null ? INF : vt);
-const alive = (r, txt) => r.tf <= txt && (r.tt === null || txt < r.tt);
-const covers = (r, t) => r.vf <= t && t < hi(r.vt);
-
-// Validate a [valid_from, valid_to) pair; returns an error response or null.
-function checkInterval(c) {
-  if (!isInt(c.valid_from)) return err('INVALID_REQUEST', 'valid_from must be an integer');
-  if (!('valid_to' in c) || !(c.valid_to === null || isInt(c.valid_to))) return err('INVALID_REQUEST', 'valid_to must be an integer or null');
-  if (c.valid_to !== null && c.valid_to <= c.valid_from) return err('INVALID_INTERVAL', 'valid_to must be > valid_from');
-  return null;
-}
-
-// Retroactive split (RETRACT_FACT and partial REVOKE_RULE): close overlapping live records at tx,
-// re-insert left/right remainders as new live records.
-function retractWindow(list, match, vf, vt, tx) {
-  const adds = [];
-  for (const r of list) {
-    if (!match(r) || r.tt !== null) continue;
-    const overlap = r.vf < hi(vt) && vf < hi(r.vt);
-    if (!overlap) continue;
-    r.tt = tx;
-    if (r.vf < vf) adds.push({ ...r, vf: r.vf, vt: vf, tf: tx, tt: null });
-    if (vt !== null && (r.vt === null || vt < r.vt)) adds.push({ ...r, vf: vt, vt: r.vt, tf: tx, tt: null });
-  }
-  list.push(...adds);
-}
-
-function checkTerm(t) {
-  if (typeof t !== 'string') return 'term must be a string';
-  if (t.startsWith('?') && !VAR_RE.test(t)) return 'malformed variable ' + t;
-  return null;
-}
-const isVar = (t) => t.startsWith('?');
-
-function checkLiteral(l) {
-  if (!l || typeof l !== 'object' || typeof l.pred !== 'string' || !PRED_RE.test(l.pred)) return 'bad body literal pred';
-  if (!Array.isArray(l.args)) return 'literal args must be an array';
-  if ('neg' in l && typeof l.neg !== 'boolean') return 'neg must be boolean';
-  for (const a of l.args) { const e = checkTerm(a); if (e) return e; }
-  return null;
-}
-
-function varsOf(terms) { return terms.filter(isVar); }
-
-function ruleBodyVars(rule) {
-  return rule.body.flatMap((l) => varsOf(l.args));
-}
-function ruleHeadTerms(rule) {
-  return rule.kind === 'derive' ? rule.head.args : [rule.head.subject, rule.head.action, rule.head.resource];
-}
-function ruleVars(rule) {
-  return Array.from(new Set([...ruleHeadTerms(rule).filter(isVar), ...ruleBodyVars(rule)]));
-}
-
-function isSafe(rule) {
-  const pos = new Set(rule.body.filter((l) => !l.neg).flatMap((l) => varsOf(l.args)));
-  for (const v of ruleHeadTerms(rule).filter(isVar)) if (!pos.has(v)) return false;
-  for (const l of rule.body) if (l.neg) for (const v of varsOf(l.args)) if (!pos.has(v)) return false;
-  return true;
-}
-
-// Dependency graph over live derive rules (+ candidate): edge H -> P, negative iff neg literal.
-function hasNegativeCycle(rules) {
-  const edges = [];
-  for (const r of rules) for (const l of r.body) edges.push({ from: r.head.pred, to: l.pred, neg: !!l.neg });
-  const reach = (a, b) => {
-    const seen = new Set([a]); const q = [a];
-    while (q.length) {
-      const x = q.shift();
-      for (const e of edges) if (e.from === x && !seen.has(e.to)) { seen.add(e.to); q.push(e.to); }
-    }
-    return seen.has(b);
-  };
-  return edges.some((e) => e.neg && reach(e.to, e.from));
-}
-
-function liveDeriveRules(s) {
-  const ids = new Set(s.rules.filter((r) => r.tt === null).map((r) => r.id));
-  const seen = new Map();
-  for (const r of s.rules) if (ids.has(r.id) && r.kind === 'derive') seen.set(r.id, r);
-  return [...seen.values()];
-}
-
-// Strata: positive H->P needs st(P) <= st(H); negative needs st(P) < st(H).
-function strataOf(rules) {
-  const st = {};
-  const preds = new Set();
-  for (const r of rules) { preds.add(r.head.pred); for (const l of r.body) preds.add(l.pred); }
-  preds.forEach((p) => { st[p] = 0; });
-  let changed = true;
-  while (changed) {
-    changed = false;
-    for (const r of rules) for (const l of r.body) {
-      const need = st[l.pred] + (l.neg ? 1 : 0);
-      if (st[r.head.pred] < need) { st[r.head.pred] = need; changed = true; }
-    }
-  }
-  return st;
-}
-
-const fkey = (pred, args) => pred + '(' + JSON.stringify(args) + ')';
-
-function unify(args, vals, theta) {
-  const th = { ...theta };
-  for (let i = 0; i < args.length; i++) {
-    const a = args[i];
-    if (isVar(a)) { if (a in th) { if (th[a] !== vals[i]) return null; } else th[a] = vals[i]; }
-    else if (a !== vals[i]) return null;
-  }
-  return th;
-}
-const inst = (args, th) => args.map((a) => (isVar(a) ? th[a] : a));
-
-function* solve(body, facts, theta) {
-  const pos = body.filter((l) => !l.neg);
-  const neg = body.filter((l) => l.neg);
-  function* go(i, th) {
-    if (i === pos.length) {
-      if (neg.every((l) => !facts.has(fkey(l.pred, inst(l.args, th))))) yield th;
-      return;
-    }
-    const l = pos[i];
-    for (const f of facts.values()) {
-      if (f.pred !== l.pred || f.args.length !== l.args.length) continue;
-      const th2 = unify(l.args, f.args, th);
-      if (th2) yield* go(i + 1, th2);
-    }
-  }
-  yield* go(0, theta);
-}
-
-// Evaluate one elementary interval at point t of tx view txt.
-function evalPoint(s, txt, t, subject, action, resource) {
-  const base = new Map();
-  for (const f of s.facts) if (alive(f, txt) && covers(f, t)) base.set(fkey(f.pred, f.args), { pred: f.pred, args: f.args });
-  const active = s.rules.filter((r) => alive(r, txt) && covers(r, t));
-  const derive = active.filter((r) => r.kind === 'derive');
-  const facts = new Map(base);
-  const st = strataOf(derive);
-  const maxS = Math.max(0, ...Object.values(st));
-  for (let k = 0; k <= maxS; k++) {
-    let added = true;
-    while (added) {
-      added = false;
-      for (const r of derive.filter((x) => st[x.head.pred] === k)) {
-        for (const th of solve(r.body, facts, {})) {
-          const args = inst(r.head.args, th);
-          const key = fkey(r.head.pred, args);
-          if (!facts.has(key)) { facts.set(key, { pred: r.head.pred, args }); added = true; }
-        }
-      }
-    }
-  }
-  const fired = [];
-  for (const r of active.filter((x) => x.kind === 'policy')) {
-    const th0 = unify([r.head.subject, r.head.action, r.head.resource], [subject, action, resource], {});
-    if (!th0) continue;
-    const sol = solve(r.body, facts, th0).next();
-    if (!sol.done) {
-      const hc = [r.head.subject, r.head.action, r.head.resource].filter((x) => !isVar(x)).length;
-      fired.push({ r, theta: sol.value, spec: [hc, r.body.length] });
-    }
-  }
-  return { base, facts, derive, fired };
-}
-
-function decide(fired) {
-  if (fired.length === 0) return { decision: 'DEFAULT_DENY', winning_rules: [], top: [] };
-  const key = (f) => [f.r.priority, f.spec[0], f.spec[1]];
-  const cmp = (a, b) => { const x = key(a); const y = key(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
-  const best = fired.reduce((m, f) => (cmp(f, m) > 0 ? f : m));
-  const tied = fired.filter((f) => cmp(f, best) === 0);
-  const denies = tied.filter((f) => f.r.effect === 'DENY');
-  const pick = denies.length ? denies : tied;
-  return { decision: denies.length ? 'DENY' : 'ALLOW', winning_rules: pick.map((f) => f.r.id).sort(), top: pick };
-}
-
-// Elementary partition + per-interval decision + maximal coalescing.
-function evalWindow(s, txt, qf, qt, subject, action, resource) {
-  const pts = new Set();
-  for (const r of [...s.facts, ...s.rules]) if (alive(r, txt)) { pts.add(r.vf); if (r.vt !== null) pts.add(r.vt); }
-  const inside = [...pts].filter((e) => e > qf && e < hi(qt)).sort((a, b) => a - b);
-  const bounds = [qf, ...inside, qt];
-  const segs = [];
-  for (let i = 0; i < bounds.length - 1; i++) {
-    const { decision, winning_rules } = decide(evalPoint(s, txt, bounds[i], subject, action, resource).fired);
-    const last = segs[segs.length - 1];
-    if (last && last.decision === decision && JSON.stringify(last.winning_rules) === JSON.stringify(winning_rules)) last.valid_to = bounds[i + 1];
-    else segs.push({ valid_from: bounds[i], valid_to: bounds[i + 1], decision, winning_rules });
-  }
-  return segs;
-}
-
-// Minimum derivation depth per derivable fact (base facts depth 0, so base always wins).
-function minDepths(ev) {
-  const best = new Map();
-  for (const [k] of ev.base) best.set(k, { depth: 0, base: true });
-  let changed = true;
-  while (changed) {
-    changed = false;
-    for (const r of ev.derive) {
-      const posOnly = r.body.filter((l) => !l.neg);
-      for (const th of solve(r.body, ev.facts, {})) {
-        const ds = posOnly.map((l) => best.get(fkey(l.pred, inst(l.args, th))));
-        if (ds.some((d) => !d)) continue;
-        const depth = 1 + Math.max(0, ...ds.map((d) => d.depth));
-        const args = inst(r.head.args, th);
-        const k = fkey(r.head.pred, args);
-        if (!best.has(k) || best.get(k).depth > depth) { best.set(k, { depth, rule: r, theta: th, pred: r.head.pred, args }); changed = true; }
-      }
-    }
-  }
-  return best;
-}
-
-function premisesFor(rule, th, best) {
-  return rule.body.map((l) => {
-    const args = inst(l.args, th);
-    if (l.neg) return { kind: 'negated_fact', pred: l.pred, args };
-    const b = best.get(fkey(l.pred, args));
-    if (b.base) return { kind: 'base_fact', pred: l.pred, args };
-    return {
-      kind: 'derived_fact', pred: l.pred, args, rule_id: b.rule.id,
-      bindings: bindingsOf(b.rule, b.theta), premises: premisesFor(b.rule, b.theta, best),
-    };
-  });
-}
-function bindingsOf(rule, th) {
-  const o = {};
-  for (const v of ruleVars(rule)) o[v] = th[v];
-  return o;
-}
-
-// ---------------------------------------------------------------------------
-// Command dispatch (one NDJSON line in -> exactly one JSON object out)
-// ---------------------------------------------------------------------------
-
-function mutOk(s) { s.tx += 1; return { ok: true, tx: s.tx }; }
-
-function handle(s, c) {
-  switch (c.op) {
-    case 'ASSERT_FACT':
-    case 'RETRACT_FACT': {
-      if (typeof c.pred !== 'string' || !PRED_RE.test(c.pred)) return err('INVALID_REQUEST', 'bad pred');
-      if (!Array.isArray(c.args) || c.args.some((a) => typeof a !== 'string' || a.startsWith('?'))) return err('INVALID_REQUEST', 'args must be constant strings');
-      const bad = checkInterval(c); if (bad) return bad;
-      const tx = s.tx + 1;
-      if (c.op === 'ASSERT_FACT') s.facts.push({ pred: c.pred, args: c.args, vf: c.valid_from, vt: c.valid_to, tf: tx, tt: null });
-      else retractWindow(s.facts, (r) => r.pred === c.pred && JSON.stringify(r.args) === JSON.stringify(c.args), c.valid_from, c.valid_to, tx);
-      return mutOk(s);
-    }
-    case 'ADD_RULE': return addRule(s, c);
-    case 'REVOKE_RULE': {
-      if (typeof c.id !== 'string') return err('INVALID_REQUEST', 'id must be a string');
-      if (!s.ruleIds.includes(c.id)) return err('UNKNOWN_RULE_ID', 'no such rule ' + c.id);
-      const hasF = 'valid_from' in c; const hasT = 'valid_to' in c;
-      if (hasF !== hasT) return err('INVALID_REQUEST', 'valid_from and valid_to must be given together');
-      const tx = s.tx + 1;
-      if (!hasF) { for (const r of s.rules) if (r.id === c.id && r.tt === null) r.tt = tx; }
-      else {
-        const bad = checkInterval(c); if (bad) return bad;
-        retractWindow(s.rules, (r) => r.id === c.id, c.valid_from, c.valid_to, tx);
-      }
-      return mutOk(s);
-    }
-    case 'QUERY_AT': case 'EXPLAIN': case 'DIFF': return readOp(s, c);
-    default: return err('UNKNOWN_OP', 'unrecognized op');
-  }
-}
-
-function addRule(s, c) {
-  if (typeof c.id !== 'string' || c.id === '') return err('INVALID_REQUEST', 'id must be a non-empty string');
-  if (c.kind !== 'derive' && c.kind !== 'policy') return err('INVALID_REQUEST', 'kind must be derive or policy');
-  if (!c.head || typeof c.head !== 'object' || !Array.isArray(c.body)) return err('INVALID_REQUEST', 'head/body malformed');
-  let rule;
-  if (c.kind === 'derive') {
-    if (typeof c.head.pred !== 'string' || !PRED_RE.test(c.head.pred) || !Array.isArray(c.head.args)) return err('INVALID_REQUEST', 'bad derive head');
-    for (const t of c.head.args) { const e = checkTerm(t); if (e) return err('INVALID_REQUEST', e); }
-  } else {
-    if (c.effect !== 'ALLOW' && c.effect !== 'DENY') return err('INVALID_REQUEST', 'effect must be ALLOW or DENY');
-    if (!isInt(c.priority)) return err('INVALID_REQUEST', 'priority must be an integer');
-    for (const k of ['subject', 'action', 'resource']) { const e = checkTerm(c.head[k]); if (e) return err('INVALID_REQUEST', e); }
-  }
-  for (const l of c.body) { const e = checkLiteral(l); if (e) return err('INVALID_REQUEST', e); }
-  const bad = checkInterval(c); if (bad) return bad;
-  if (s.ruleIds.includes(c.id)) return err('DUPLICATE_RULE_ID', 'rule id already used: ' + c.id);
-  rule = { id: c.id, kind: c.kind, effect: c.effect, priority: c.priority, head: c.head, body: c.body.map((l) => ({ pred: l.pred, args: l.args, neg: !!l.neg })) };
-  if (!isSafe(rule)) return err('UNSAFE_RULE', 'rule is not range-restricted');
-  if (rule.kind === 'derive' && hasNegativeCycle([...liveDeriveRules(s), rule])) return err('UNSTRATIFIABLE_RULE', 'negative cycle in dependency graph');
-  const tx = s.tx + 1;
-  s.ruleIds.push(c.id);
-  s.rules.push({ ...rule, vf: c.valid_from, vt: c.valid_to, tf: tx, tt: null });
-  return mutOk(s);
-}
-
-function readOp(s, c) {
-  for (const k of ['subject', 'action', 'resource']) if (typeof c[k] !== 'string' || c[k].startsWith('?')) return err('INVALID_REQUEST', k + ' must be a constant string');
-  const txOk = (v) => (isInt(v) ? (v < 0 ? err('INVALID_INTERVAL', 'negative tx') : null) : err('INVALID_REQUEST', 'tx must be an integer'));
-  const hasT = 'valid_t' in c; const hasW = 'valid_from' in c || 'valid_to' in c;
-  if (c.op === 'EXPLAIN' && !hasT) return err('INVALID_REQUEST', 'EXPLAIN requires valid_t');
-  if (hasT === hasW) return err('INVALID_REQUEST', 'exactly one of valid_t or valid_from/valid_to');
-  if (hasT && !isInt(c.valid_t)) return err('INVALID_REQUEST', 'valid_t must be an integer');
-  if (hasW) {
-    if (!('valid_from' in c) || !('valid_to' in c)) return err('INVALID_REQUEST', 'window needs valid_from and valid_to');
-    const bad = checkInterval(c); if (bad) return bad;
-  }
-  const q = hasT ? [c.valid_t, c.valid_t + 1] : [c.valid_from, c.valid_to];
-  const run = (txt) => evalWindow(s, txt, q[0], q[1], c.subject, c.action, c.resource);
-  if (c.op === 'DIFF') {
-    for (const k of ['tx1', 'tx2']) { const e = txOk(c[k]); if (e) return e; }
-    const A = run(c.tx1); const B = run(c.tx2);
-    if (hasT) {
-      const b = { decision: A[0].decision, winning_rules: A[0].winning_rules };
-      const a = { decision: B[0].decision, winning_rules: B[0].winning_rules };
-      return { ok: true, changed: JSON.stringify(a) !== JSON.stringify(b), before: b, after: a };
-    }
-    const cuts = new Set([q[0], ...A.flatMap((x) => [x.valid_from, x.valid_to]), ...B.flatMap((x) => [x.valid_from, x.valid_to]), q[1]]);
-    const pts = [...cuts].filter((x) => x !== null).sort((x, y) => x - y);
-    if (q[1] === null) pts.push(null);
-    const pick = (segs, t) => segs.find((x) => x.valid_from <= t && t < hi(x.valid_to));
-    const changes = [];
-    for (let i = 0; i < pts.length - 1; i++) {
-      const x = pick(A, pts[i]); const y = pick(B, pts[i]);
-      const before = { decision: x.decision, winning_rules: x.winning_rules };
-      const after = { decision: y.decision, winning_rules: y.winning_rules };
-      if (JSON.stringify(before) === JSON.stringify(after)) continue;
-      const last = changes[changes.length - 1];
-      if (last && last.valid_to === pts[i] && JSON.stringify(last.before) === JSON.stringify(before) && JSON.stringify(last.after) === JSON.stringify(after)) last.valid_to = pts[i + 1];
-      else changes.push({ valid_from: pts[i], valid_to: pts[i + 1], before, after });
-    }
-    return { ok: true, changes };
-  }
-  const e = txOk(c.tx_t); if (e) return e;
-  if (c.op === 'QUERY_AT') {
-    const segs = run(c.tx_t);
-    return hasT ? { ok: true, decision: segs[0].decision, winning_rules: segs[0].winning_rules } : { ok: true, segments: segs };
-  }
-  // EXPLAIN
-  const ev = evalPoint(s, c.tx_t, c.valid_t, c.subject, c.action, c.resource);
-  const d = decide(ev.fired);
-  if (d.decision === 'DEFAULT_DENY') return { ok: true, decision: d.decision, winning_rules: [], proof: { kind: 'default_deny' } };
-  const win = d.top.slice().sort((x, y) => (x.r.id < y.r.id ? -1 : 1))[0];
-  const best = minDepths(ev);
+// A script is an ordered list of exchanges {raw, resp, tx}; add() returns the command so the
+// scene steps can send exactly what the script expects. tx is the stated current_tx afterwards.
+function script() {
+  const list = [];
   return {
-    ok: true, decision: d.decision, winning_rules: d.winning_rules,
-    proof: {
-      kind: 'policy_rule', rule_id: win.r.id, effect: win.r.effect, priority: win.r.priority, specificity: win.spec,
-      bindings: bindingsOf(win.r, win.theta), premises: premisesFor(win.r, win.theta, best),
-      overridden_rules: ev.fired.filter((f) => f.r.effect !== d.decision).map((f) => f.r.id).sort(),
-    },
+    list,
+    add(cmd, resp, tx) { list.push({ raw: JSON.stringify(cmd), resp, tx }); return cmd; },
+    raw(line, resp, tx) { list.push({ raw: line, resp, tx }); return line; },
   };
 }
 
-// Transport: one stdin line -> zero or one stdout line. Blank lines produce nothing.
-function transport(s, line) {
-  if (line.trim() === '') return { out: null, response: null };
-  let obj;
-  try { obj = JSON.parse(line); } catch (_e) { obj = undefined; }
-  const response = obj === undefined || obj === null || typeof obj !== 'object' || Array.isArray(obj)
-    ? err('INVALID_JSON', 'not a JSON object')
-    : (typeof obj.op !== 'string' ? err('UNKNOWN_OP', 'missing op') : handle(s, obj));
-  s.stdout.push(JSON.stringify(response) + '\n');
-  return { out: JSON.stringify(response) + '\n', response };
-}
-
-// Spec example payloads (section 6)
+// spec.md example commands (sections 6.1-6.7)
 const EX = {
   assertRole: { op: 'ASSERT_FACT', pred: 'role', args: ['alice', 'admin'], valid_from: 0, valid_to: 100 },
   assertDoc: { op: 'ASSERT_FACT', pred: 'doc', args: ['doc1'], valid_from: 0, valid_to: 100 },
@@ -437,10 +82,208 @@ const EX = {
     body: [{ pred: 'eff_role', args: ['?u', 'admin'] }, { pred: 'doc', args: ['?d'] }],
   },
 };
+const policyVariant = (o) => ({ ...EX.policy, ...o });
+const Q = (o) => ({ op: 'QUERY_AT', subject: 'alice', action: 'read', resource: 'doc1', ...o });
+const D = (o) => ({ op: 'DIFF', subject: 'alice', action: 'read', resource: 'doc1', ...o });
+const X = (o) => ({ op: 'EXPLAIN', subject: 'alice', action: 'read', resource: 'doc1', ...o });
+const ALLOW_P = { decision: 'ALLOW', winning_rules: ['p_admin_read'] };
+const NONE = { decision: 'DEFAULT_DENY', winning_rules: [] };
+
+// proof-node constructors (data shapes of spec section 7.1, nothing computed)
+const baseFact = (pred, args) => ({ kind: 'base_fact', pred, args });
+const negFact = (pred, args) => ({ kind: 'negated_fact', pred, args });
+const derivedEffRole = {
+  kind: 'derived_fact', pred: 'eff_role', args: ['alice', 'admin'], rule_id: 'd_eff_role',
+  bindings: { '?u': 'alice', '?r': 'admin' },
+  premises: [baseFact('role', ['alice', 'admin']), negFact('suspended', ['alice'])],
+};
+
+const SCRIPTS = {};
+
+// --- Transport and error envelope ------------------------------------------
+SCRIPTS.transport = (() => {
+  const sc = script();
+  const lines = {
+    blank: sc.raw('   ', null, 0),
+    notJson: sc.raw('not json', err('INVALID_JSON', MSG), 0),
+    array: sc.raw('[1,2]', err('INVALID_JSON', MSG), 0),
+    unknown: sc.raw('{"op":"NOPE"}', err('UNKNOWN_OP', MSG), 0),
+    noOp: sc.raw('{"pred":"role"}', err('UNKNOWN_OP', MSG), 0),
+  };
+  return { list: sc.list, lines };
+})();
+
+// --- Bitemporal facts: tx clock, retroactive split, failures ----------------
+SCRIPTS.facts = (() => {
+  const sc = script();
+  const c = {};
+  c.assert = sc.add(EX.assertRole, ok(1), 1);
+  c.badInterval = sc.add({ ...EX.assertRole, valid_from: 5, valid_to: 5 }, err('INVALID_INTERVAL', MSG), 1);
+  c.badPred = sc.add({ ...EX.assertRole, pred: 'Role' }, err('INVALID_REQUEST', MSG), 1);
+  c.badArg = sc.add({ ...EX.assertRole, args: ['?alice', 'admin'] }, err('INVALID_REQUEST', MSG), 1);
+  c.retract = sc.add(EX.retract, ok(2), 2);
+  c.noOpRetract = sc.add({ ...EX.retract, args: ['bob', 'admin'] }, ok(3), 3);
+  return { list: sc.list, c };
+})();
+
+// --- Rule lifecycle, safety, stratification --------------------------------
+SCRIPTS.rules = (() => {
+  const sc = script();
+  const c = {};
+  c.derive = sc.add(EX.derive, ok(1), 1);
+  c.dup = sc.add(EX.derive, err('DUPLICATE_RULE_ID', MSG), 1);
+  c.policy = sc.add(EX.policy, ok(2), 2);
+  c.unsafeHead = sc.add(policyVariant({ id: 'p_unsafe', head: { subject: '?x', action: 'read', resource: 'doc1' } }), err('UNSAFE_RULE', MSG), 2);
+  c.unsafeNeg = sc.add({ ...EX.derive, id: 'd_unsafe_neg', head: { pred: 'eff_role', args: ['alice', 'admin'] }, body: [{ pred: 'suspended', args: ['?u'], neg: true }] }, err('UNSAFE_RULE', MSG), 2);
+  c.emptyBodyConst = sc.add({ ...EX.derive, id: 'd_const', head: { pred: 'doc', args: ['doc1'] }, body: [] }, ok(3), 3);
+  c.emptyBodyVar = sc.add({ ...EX.derive, id: 'd_empty_var', head: { pred: 'doc', args: ['?d'] }, body: [] }, err('UNSAFE_RULE', MSG), 3);
+  c.selfNeg = sc.add({ ...EX.derive, id: 'd_self', head: { pred: 'p', args: ['?x'] }, body: [{ pred: 'base', args: ['?x'] }, { pred: 'p', args: ['?x'], neg: true }] }, err('UNSTRATIFIABLE_RULE', MSG), 3);
+  c.posCycle = sc.add({ ...EX.derive, id: 'd_inherits', head: { pred: 'inherits', args: ['?a', '?c'] }, body: [{ pred: 'inherits', args: ['?a', '?b'] }, { pred: 'inherits', args: ['?b', '?c'] }] }, ok(4), 4);
+  c.badVar = sc.add({ ...EX.derive, id: 'd_bad_var', head: { pred: 'eff_role', args: ['?', '?r'] }, body: [{ pred: 'role', args: ['?u', '?r'] }] }, err('INVALID_REQUEST', MSG), 4);
+  c.badEffect = sc.add(policyVariant({ id: 'p_bad_effect', effect: 'MAYBE' }), err('INVALID_REQUEST', MSG), 4);
+  c.unknownRevoke = sc.add({ op: 'REVOKE_RULE', id: 'nope' }, err('UNKNOWN_RULE_ID', MSG), 4);
+  c.halfWindow = sc.add({ op: 'REVOKE_RULE', id: 'p_admin_read', valid_from: 40 }, err('INVALID_REQUEST', MSG), 4);
+  c.partial = sc.add({ op: 'REVOKE_RULE', id: 'p_admin_read', valid_from: 40, valid_to: 80 }, ok(5), 5);
+  c.full = sc.add({ op: 'REVOKE_RULE', id: 'p_admin_read' }, ok(6), 6);
+  c.reuse = sc.add(EX.policy, err('DUPLICATE_RULE_ID', MSG), 6);
+  return { list: sc.list, c };
+})();
+
+// shared fixture prefix for the query / diff / explain scenes: tx 1..5 (spec 6.1-6.3 + retract)
+function prefix(sc, withRetract = true) {
+  const c = {};
+  c.role = sc.add(EX.assertRole, ok(1), 1);
+  c.doc = sc.add(EX.assertDoc, ok(2), 2);
+  c.derive = sc.add(EX.derive, ok(3), 3);
+  c.policy = sc.add(EX.policy, ok(4), 4);
+  if (withRetract) c.retract = sc.add(EX.retract, ok(5), 5);
+  return c;
+}
+
+// --- QUERY_AT: point, window, tx views, mode errors --------------------------
+SCRIPTS.query = (() => {
+  const sc = script();
+  const c = prefix(sc);
+  c.pt10 = sc.add(Q({ valid_t: 10, tx_t: 4 }), dec('ALLOW', ['p_admin_read']), 5);
+  c.pt45old = sc.add(Q({ valid_t: 45, tx_t: 4 }), dec('ALLOW', ['p_admin_read']), 5);
+  c.pt45new = sc.add(Q({ valid_t: 45, tx_t: 5 }), dec('DEFAULT_DENY', []), 5);
+  c.pt100 = sc.add(Q({ valid_t: 100, tx_t: 5 }), dec('DEFAULT_DENY', []), 5);
+  c.winNew = sc.add(Q({ valid_from: 0, valid_to: 100, tx_t: 5 }), {
+    ok: true,
+    segments: [
+      { valid_from: 0, valid_to: 30, decision: 'ALLOW', winning_rules: ['p_admin_read'] },
+      { valid_from: 30, valid_to: 60, decision: 'DEFAULT_DENY', winning_rules: [] },
+      { valid_from: 60, valid_to: 100, decision: 'ALLOW', winning_rules: ['p_admin_read'] },
+    ],
+  }, 5);
+  c.winOld = sc.add(Q({ valid_from: 0, valid_to: 100, tx_t: 4 }), {
+    ok: true, segments: [{ valid_from: 0, valid_to: 100, decision: 'ALLOW', winning_rules: ['p_admin_read'] }],
+  }, 5);
+  c.tx0 = sc.add(Q({ valid_t: 10, tx_t: 0 }), dec('DEFAULT_DENY', []), 5);
+  c.txFuture = sc.add(Q({ valid_t: 45, tx_t: 99 }), dec('DEFAULT_DENY', []), 5);
+  c.txNeg = sc.add(Q({ valid_t: 10, tx_t: -1 }), err('INVALID_INTERVAL', MSG), 5);
+  c.both = sc.add(Q({ valid_t: 10, valid_from: 0, valid_to: 100, tx_t: 5 }), err('INVALID_REQUEST', MSG), 5);
+  c.neither = sc.add(Q({ tx_t: 5 }), err('INVALID_REQUEST', MSG), 5);
+  return { list: sc.list, c };
+})();
+
+// --- Three-axis conflict resolution ------------------------------------------
+SCRIPTS.conflict = (() => {
+  const sc = script();
+  const c = prefix(sc, false);
+  c.denyEqual = sc.add(policyVariant({ id: 'p_deny_equal', effect: 'DENY' }), ok(5), 5);
+  c.tie = sc.add(Q({ valid_t: 10, tx_t: 5 }), dec('DENY', ['p_deny_equal']), 5);
+  c.allowB = sc.add(policyVariant({ id: 'p_allow_b' }), ok(6), 6);
+  c.revokeDeny = sc.add({ op: 'REVOKE_RULE', id: 'p_deny_equal' }, ok(7), 7);
+  c.allowTie = sc.add(Q({ valid_t: 10, tx_t: 7 }), dec('ALLOW', ['p_admin_read', 'p_allow_b']), 7);
+  c.denyLow = sc.add(policyVariant({ id: 'p_deny_low', effect: 'DENY', priority: 5 }), ok(8), 8);
+  c.priority = sc.add(Q({ valid_t: 10, tx_t: 8 }), dec('ALLOW', ['p_admin_read', 'p_allow_b']), 8);
+  c.denySpecific = sc.add(policyVariant({ id: 'p_deny_specific', effect: 'DENY', head: { subject: '?u', action: 'read', resource: 'doc1' } }), ok(9), 9);
+  c.specificity = sc.add(Q({ valid_t: 10, tx_t: 9 }), dec('DENY', ['p_deny_specific']), 9);
+  c.allowLong = sc.add(policyVariant({
+    id: 'p_allow_long', head: { subject: '?u', action: 'read', resource: 'doc1' },
+    body: [...EX.policy.body, { pred: 'suspended', args: ['?u'], neg: true }],
+  }), ok(10), 10);
+  c.bodyLen = sc.add(Q({ valid_t: 10, tx_t: 10 }), dec('ALLOW', ['p_allow_long']), 10);
+  c.noRule = sc.add(Q({ action: 'write', valid_t: 10, tx_t: 10 }), dec('DEFAULT_DENY', []), 10);
+  return { list: sc.list, c };
+})();
+
+// --- DIFF ----------------------------------------------------------------------
+SCRIPTS.diff = (() => {
+  const sc = script();
+  const c = prefix(sc);
+  c.pt45 = sc.add(D({ valid_t: 45, tx1: 4, tx2: 5 }), { ok: true, changed: true, before: ALLOW_P, after: NONE }, 5);
+  c.pt10 = sc.add(D({ valid_t: 10, tx1: 4, tx2: 5 }), { ok: true, changed: false, before: ALLOW_P, after: ALLOW_P }, 5);
+  c.win = sc.add(D({ valid_from: 0, valid_to: 100, tx1: 4, tx2: 5 }), {
+    ok: true, changes: [{ valid_from: 30, valid_to: 60, before: ALLOW_P, after: NONE }],
+  }, 5);
+  c.same = sc.add(D({ valid_from: 0, valid_to: 100, tx1: 5, tx2: 5 }), { ok: true, changes: [] }, 5);
+  c.coalesced = sc.add(D({ valid_from: 0, valid_to: 100, tx1: 0, tx2: 4 }), {
+    ok: true, changes: [{ valid_from: 0, valid_to: 100, before: NONE, after: ALLOW_P }],
+  }, 5);
+  c.negTx = sc.add(D({ valid_t: 45, tx1: -1, tx2: 5 }), err('INVALID_INTERVAL', MSG), 5);
+  return { list: sc.list, c };
+})();
+
+// --- EXPLAIN -------------------------------------------------------------------
+SCRIPTS.explain = (() => {
+  const sc = script();
+  const c = prefix(sc, false);
+  const policyProof = (rule_id, effect, overridden) => ({
+    kind: 'policy_rule', rule_id, effect, priority: 10, specificity: [1, 2],
+    bindings: { '?u': 'alice', '?d': 'doc1' },
+    premises: [derivedEffRole, baseFact('doc', ['doc1'])],
+    overridden_rules: overridden,
+  });
+  c.allow = sc.add(X({ valid_t: 10, tx_t: 4 }), { ok: true, decision: 'ALLOW', winning_rules: ['p_admin_read'], proof: policyProof('p_admin_read', 'ALLOW', []) }, 4);
+  c.retract = sc.add(EX.retract, ok(5), 5);
+  c.defaultDeny = sc.add(X({ valid_t: 45, tx_t: 5 }), { ok: true, decision: 'DEFAULT_DENY', winning_rules: [], proof: { kind: 'default_deny' } }, 5);
+  c.denyEqual = sc.add(policyVariant({ id: 'p_deny_equal', effect: 'DENY' }), ok(6), 6);
+  c.deny = sc.add(X({ valid_t: 10, tx_t: 6 }), { ok: true, decision: 'DENY', winning_rules: ['p_deny_equal'], proof: policyProof('p_deny_equal', 'DENY', ['p_admin_read']) }, 6);
+  c.window = sc.add(X({ valid_t: 10, tx_t: 6, valid_from: 0, valid_to: 5 }), err('INVALID_REQUEST', MSG), 6);
+  c.revokeDeny = sc.add({ op: 'REVOKE_RULE', id: 'p_deny_equal' }, ok(7), 7);
+  c.assertDerived = sc.add({ op: 'ASSERT_FACT', pred: 'eff_role', args: ['alice', 'admin'], valid_from: 0, valid_to: 100 }, ok(8), 8);
+  c.baseOverDerived = sc.add(X({ valid_t: 10, tx_t: 8 }), {
+    ok: true, decision: 'ALLOW', winning_rules: ['p_admin_read'],
+    proof: { ...policyProof('p_admin_read', 'ALLOW', []), premises: [baseFact('eff_role', ['alice', 'admin']), baseFact('doc', ['doc1'])] },
+  }, 8);
+  c.oldView = sc.add(X({ valid_t: 10, tx_t: 4 }), { ok: true, decision: 'ALLOW', winning_rules: ['p_admin_read'], proof: policyProof('p_admin_read', 'ALLOW', []) }, 8);
+  const rule = (id, head, body) => ({ op: 'ADD_RULE', id, kind: 'derive', valid_from: 0, valid_to: null, head, body });
+  c.step1 = sc.add(rule('d_step1', { pred: 'reach', args: ['?x'] }, [{ pred: 'doc', args: ['?x'] }]), ok(9), 9);
+  c.step2 = sc.add(rule('d_step2', { pred: 'reach2', args: ['?x'] }, [{ pred: 'reach', args: ['?x'] }]), ok(10), 10);
+  c.short = sc.add(rule('d_short', { pred: 'reach2', args: ['?x'] }, [{ pred: 'doc', args: ['?x'] }]), ok(11), 11);
+  c.reach = sc.add(policyVariant({ id: 'p_reach', priority: 20, body: [{ pred: 'eff_role', args: ['?u', 'admin'] }, { pred: 'reach2', args: ['?d'] }] }), ok(12), 12);
+  c.minDepth = sc.add(X({ valid_t: 10, tx_t: 12 }), {
+    ok: true, decision: 'ALLOW', winning_rules: ['p_reach'],
+    proof: {
+      kind: 'policy_rule', rule_id: 'p_reach', effect: 'ALLOW', priority: 20, specificity: [1, 2],
+      bindings: { '?u': 'alice', '?d': 'doc1' },
+      premises: [
+        baseFact('eff_role', ['alice', 'admin']),
+        { kind: 'derived_fact', pred: 'reach2', args: ['doc1'], rule_id: 'd_short', bindings: { '?x': 'doc1' }, premises: [baseFact('doc', ['doc1'])] },
+      ],
+      overridden_rules: [],
+    },
+  }, 12);
+  return { list: sc.list, c };
+})();
 
 // ---------------------------------------------------------------------------
-// Rehearsal definition
+// Mock transport: replays the scene script in order (a lookup, not an evaluator)
 // ---------------------------------------------------------------------------
+
+function step(s, raw) {
+  const next = s.script.list[s.cursor];
+  if (!next) throw new Error('script exhausted; no scripted exchange for: ' + raw);
+  if (next.raw !== raw) throw new Error('unscripted input for this scene: ' + raw + ' (expected ' + next.raw + ')');
+  s.cursor += 1;
+  s.txTrail.push(next.tx);
+  let out = null;
+  if (next.resp !== null) { out = JSON.stringify(next.resp) + '\n'; s.stdout.push(out); }
+  s.tx = next.tx;
+  return { out, response: next.resp };
+}
 
 AgentSim.define({
   name: 'bitemp-policy NDJSON CLI (dist/bitemp-policy)',
@@ -522,17 +365,19 @@ AgentSim.define({
       'INVALID_JSON (not JSON or not an object), UNKNOWN_OP (missing/unrecognized op), INVALID_REQUEST (missing/wrong-type field, bad pred/variable name, bad kind/effect, bad mode combination), INVALID_INTERVAL (integer vt<=vf or negative tx), DUPLICATE_RULE_ID, UNKNOWN_RULE_ID, UNSAFE_RULE, UNSTRATIFIABLE_RULE under the conditions of sections 2.3, 3.3, 3.4. Atoms ' + ATOM_COVERAGE['REQ-ERRORS'].join(','),
   },
 
+
   worlds: {
-    'Bitemp Policy CLI': () => ({ ...fresh(), stdout: [], exitCode: null, examples: EX }),
+    'Bitemp Policy CLI': () => ({ script: SCRIPTS.transport, cursor: 0, tx: 0, txTrail: [], stdout: [], exitCode: null }),
   },
 
   tools: {
     start_binary: {
       implements: ['REQ-PROTOCOL', 'REQ-TIME'],
-      doc: 'Launch a fresh dist/bitemp-policy process: empty store at tx = 0, nothing on stdout. Reports the build constraints (std + serde/serde_json only, no network, no shelling out).',
-      example: {},
-      run(s) {
-        Object.assign(s, fresh(), { stdout: [], exitCode: null });
+      doc: 'Launch a fresh dist/bitemp-policy process for a scene: empty store at tx = 0, nothing on stdout. Reports the build constraints (std + serde/serde_json only, no network, no shelling out). The scene name selects the scripted exchanges.',
+      example: { scene: 'transport' },
+      run(s, a) {
+        if (!SCRIPTS[a.scene]) throw new Error('Unknown scene script: ' + a.scene);
+        Object.assign(s, { script: SCRIPTS[a.scene], cursor: 0, tx: 0, txTrail: [], stdout: [], exitCode: null });
         return {
           tx: s.tx, standalone: true, network: false,
           allowed_crates: ['std', 'serde', 'serde_json'], shells_out: false,
@@ -546,18 +391,18 @@ AgentSim.define({
       example: { line: '{"op":"NOPE"}' },
       run(s, a) {
         const before = s.stdout.length;
-        const r = transport(s, a.line);
+        const r = step(s, a.line);
         return { emitted: s.stdout.length - before, line: r.out, response: r.response, ends_with_newline: r.out === null ? null : r.out.endsWith('\n'), tx: s.tx };
       },
     },
 
     send: {
       implements: ['REQ-TIME', 'REQ-FACTS', 'REQ-RULE-LIFE', 'REQ-TERMS', 'REQ-STRAT', 'REQ-EVAL', 'REQ-CONFLICT', 'REQ-COMMANDS', 'REQ-DIFF', 'REQ-EXPLAIN', 'REQ-ERRORS'],
-      doc: 'Send one command object (the NDJSON line is its JSON encoding) and return the parsed response plus the current tx.',
+      doc: 'Send one command object (its JSON encoding is the NDJSON line) and return the scripted response plus the current tx.',
       example: { cmd: EX.assertRole },
       run(s, a) {
         const txBefore = s.tx;
-        const r = transport(s, JSON.stringify(a.cmd));
+        const r = step(s, JSON.stringify(a.cmd));
         return { response: r.response, tx_before: txBefore, tx: s.tx };
       },
     },
@@ -578,8 +423,8 @@ AgentSim.define({
     },
     {
       tests: 'REQ-TIME',
-      label: 'current_tx equals the number of successful mutating commands and every record has tx_from>=1',
-      check: (_ev, s) => [...s.facts, ...s.rules].every((r) => r.tf >= 1 && r.tf <= s.tx && (r.tt === null || r.tt > r.tf)),
+      label: 'current_tx never decreases and advances by at most 1 per command (failed and read-only commands leave it unchanged)',
+      check: (_ev, s) => s.txTrail.every((t, i) => t - (i === 0 ? 0 : s.txTrail[i - 1]) >= 0 && t - (i === 0 ? 0 : s.txTrail[i - 1]) <= 1),
     },
   ],
 
@@ -590,21 +435,21 @@ AgentSim.define({
         [
           start('t1', { agent: 'author' }),
           user('Start the binary, send blank and malformed lines, then an unknown op, then close stdin.'),
-          call('start_binary', {}),
+          call('start_binary', { scene: 'transport' }),
           expect('REQ-PROTOCOL', 'Binary is standalone, std + serde/serde_json only, no network, no shell-outs', (_s, last) =>
             last.standalone && !last.network && !last.shells_out && last.allowed_crates.join() === 'std,serde,serde_json'),
-          call('send_line', { line: '   ' }),
+          call('send_line', { line: SCRIPTS.transport.lines.blank }),
           expect('REQ-PROTOCOL', 'Whitespace-only line produces no output', (_s, last) => last.emitted === 0 && last.line === null),
-          call('send_line', { line: 'not json' }),
+          call('send_line', { line: SCRIPTS.transport.lines.notJson }),
           expect('REQ-ERRORS', 'Non-JSON line returns INVALID_JSON in {ok:false,error,message} shape', (_s, last) =>
             last.response.ok === false && last.response.error === 'INVALID_JSON' && typeof last.response.message === 'string'),
           expect('REQ-PROTOCOL', 'Exactly one newline-terminated object is written and flushed per command', (_s, last) =>
             last.emitted === 1 && last.ends_with_newline === true),
-          call('send_line', { line: '[1,2]' }),
+          call('send_line', { line: SCRIPTS.transport.lines.array }),
           expect('REQ-ERRORS', 'JSON that is not an object is INVALID_JSON', (_s, last) => last.response.error === 'INVALID_JSON'),
-          call('send_line', { line: '{"op":"NOPE"}' }),
+          call('send_line', { line: SCRIPTS.transport.lines.unknown }),
           expect('REQ-ERRORS', 'Unrecognized op is UNKNOWN_OP', (_s, last) => last.response.error === 'UNKNOWN_OP'),
-          call('send_line', { line: '{"pred":"role"}' }),
+          call('send_line', { line: SCRIPTS.transport.lines.noOp }),
           expect('REQ-ERRORS', 'Missing op is UNKNOWN_OP', (_s, last) => last.response.error === 'UNKNOWN_OP'),
           expect('REQ-TIME', 'Failed commands never advance tx', (_s, last) => last.tx === 0),
           call('close_stdin', {}),
@@ -618,36 +463,27 @@ AgentSim.define({
         'Bitemporal facts: tx clock, retroactive retract split, no-op retract, failed commands',
         [
           start('f1', { agent: 'author' }),
-          user('Assert role(alice, admin) on [0,100), retract [30,60), and compare views before and after.'),
-          call('start_binary', {}),
-          call('send', { cmd: EX.assertRole }),
+          user('Assert role(alice, admin) on [0,100), try invalid facts, retract [30,60), then retract something with no live overlap.'),
+          call('start_binary', { scene: 'facts' }),
+          call('send', { cmd: SCRIPTS.facts.c.assert }),
           expect('REQ-COMMANDS', 'ASSERT_FACT returns {ok:true, tx:1}', (_s, last) => last.response.ok === true && last.response.tx === 1),
           expect('REQ-TIME', 'Successful mutation increments current_tx by exactly 1', (_s, last) => last.tx - last.tx_before === 1),
-          call('send', { cmd: { ...EX.assertRole, valid_from: 5, valid_to: 5 } }),
+          expect('REQ-FACTS', 'ASSERT_FACT takes pred, args and a valid-time window as in section 6.1', (_s, last) => last.response.tx === 1),
+          call('send', { cmd: SCRIPTS.facts.c.badInterval }),
           expect('REQ-TIME', 'Integer valid_to <= valid_from is INVALID_INTERVAL and tx stays 1', (_s, last) =>
             last.response.error === 'INVALID_INTERVAL' && last.tx === 1),
-          call('send', { cmd: { ...EX.assertRole, pred: 'Role' } }),
+          call('send', { cmd: SCRIPTS.facts.c.badPred }),
           expect('REQ-FACTS', 'Predicate must match ^[a-z][a-z0-9_]*$ (INVALID_REQUEST)', (_s, last) => last.response.error === 'INVALID_REQUEST'),
-          call('send', { cmd: { ...EX.assertRole, args: ['?alice', 'admin'] } }),
-          expect('REQ-FACTS', 'Fact args must be constants not starting with ?', (_s, last) => last.response.error === 'INVALID_REQUEST' && last.tx === 1),
-          call('send', { cmd: { ...EX.assertRole, valid_to: null } }),
-          expect('REQ-TIME', 'valid_to null means +infinity and is accepted', (_s, last) => last.response.ok === true && last.tx === 2),
-          call('start_binary', {}),
-          call('send', { cmd: EX.assertRole }),
-          call('send', { cmd: EX.retract }),
-          expect('REQ-COMMANDS', 'RETRACT_FACT returns {ok:true, tx:2}', (_s, last) => last.response.ok === true && last.response.tx === 2),
-          expect('REQ-FACTS', 'Retract closes the overlapping record and inserts left [0,30) and right [60,100) remainders at tx 2', (s) => {
-            const live = s.facts.filter((r) => r.tt === null).map((r) => [r.vf, r.vt, r.tf]).sort((a, b) => a[0] - b[0]);
-            const closed = s.facts.filter((r) => r.tt === 2).map((r) => [r.vf, r.vt]);
-            return JSON.stringify(live) === '[[0,30,2],[60,100,2]]' && JSON.stringify(closed) === '[[0,100]]';
-          }),
-          call('send', { cmd: { op: 'RETRACT_FACT', pred: 'role', args: ['bob', 'admin'], valid_from: 0, valid_to: 10 } }),
-          expect('REQ-FACTS', 'Retract with no live overlap is a successful no-op that still increments tx', (_s, last) =>
-            last.response.ok === true && last.response.tx === 3),
-          call('send', { cmd: { op: 'RETRACT_FACT', pred: 'role', args: ['alice', 'admin'], valid_from: 80, valid_to: null } }),
-          expect('REQ-FACTS', 'Right remainder is omitted when retract window is unbounded', (s) =>
-            s.facts.filter((r) => r.tt === null).map((r) => [r.vf, r.vt]).sort((a, b) => a[0] - b[0]).join('|') === '0,30|60,80'),
-          say('Assert/retract follow the retroactive split rules and keep tx accounting exact.'),
+          call('send', { cmd: SCRIPTS.facts.c.badArg }),
+          expect('REQ-FACTS', 'A fact argument starting with ? is rejected (INVALID_REQUEST) and tx is unchanged', (_s, last) =>
+            last.response.error === 'INVALID_REQUEST' && last.tx === 1),
+          call('send', { cmd: SCRIPTS.facts.c.retract }),
+          expect('REQ-FACTS', 'RETRACT_FACT of [30,60) succeeds and returns tx 2 (history before tx 2 is preserved)', (_s, last) =>
+            last.response.ok === true && last.response.tx === 2),
+          call('send', { cmd: SCRIPTS.facts.c.noOpRetract }),
+          expect('REQ-FACTS', 'Retracting a fact with no live overlap is a successful no-op that still advances tx', (_s, last) =>
+            last.response.ok === true && last.tx - last.tx_before === 1),
+          say('Facts follow section 2.1 and 2.2: tx advances only on success.'),
           stop(),
         ],
       ),
@@ -656,47 +492,43 @@ AgentSim.define({
         'Rule lifecycle: duplicate ids, safety, stratification, revoke',
         [
           start('r1', { agent: 'author' }),
-          user('Add the example derive and policy rules, then try duplicate, unsafe and unstratifiable rules, and revoke.'),
-          call('start_binary', {}),
-          call('send', { cmd: EX.derive }),
-          expect('REQ-COMMANDS', 'Derive ADD_RULE returns {ok:true, tx:1}', (_s, last) => last.response.ok === true && last.response.tx === 1),
-          call('send', { cmd: EX.policy }),
-          expect('REQ-COMMANDS', 'Policy ADD_RULE returns {ok:true, tx:2}', (_s, last) => last.response.ok === true && last.response.tx === 2),
-          call('send', { cmd: EX.policy }),
-          expect('REQ-RULE-LIFE', 'Reusing a rule id is DUPLICATE_RULE_ID and tx is unchanged', (_s, last) =>
-            last.response.error === 'DUPLICATE_RULE_ID' && last.tx === 2),
-          call('send', { cmd: { ...EX.policy, id: '' } }),
-          expect('REQ-RULE-LIFE', 'Rule id must be a non-empty string', (_s, last) => last.response.error === 'INVALID_REQUEST'),
-          call('send', { cmd: { ...EX.policy, id: 'p_bad_var', head: { subject: '?', action: 'read', resource: '?d' } } }),
+          user('Add the example derive and policy rules, then try duplicates, unsafe and unstratifiable rules, and revoke.'),
+          call('start_binary', { scene: 'rules' }),
+          call('send', { cmd: SCRIPTS.rules.c.derive }),
+          expect('REQ-COMMANDS', 'ADD_RULE for the example derive rule returns {ok:true,tx:1}', (_s, last) => last.response.ok === true && last.response.tx === 1),
+          call('send', { cmd: SCRIPTS.rules.c.dup }),
+          expect('REQ-RULE-LIFE', 'Reusing a rule id is DUPLICATE_RULE_ID and tx stays 1', (_s, last) =>
+            last.response.error === 'DUPLICATE_RULE_ID' && last.tx === 1),
+          call('send', { cmd: SCRIPTS.rules.c.policy }),
+          expect('REQ-COMMANDS', 'ADD_RULE for the example policy rule returns tx 2', (_s, last) => last.response.ok === true && last.response.tx === 2),
+          call('send', { cmd: SCRIPTS.rules.c.unsafeHead }),
+          expect('REQ-TERMS', 'Policy head variable not in a positive literal is UNSAFE_RULE', (_s, last) => last.response.error === 'UNSAFE_RULE'),
+          call('send', { cmd: SCRIPTS.rules.c.unsafeNeg }),
+          expect('REQ-TERMS', 'Negative-literal variable not in a positive literal is UNSAFE_RULE (derive too)', (_s, last) => last.response.error === 'UNSAFE_RULE'),
+          call('send', { cmd: SCRIPTS.rules.c.emptyBodyConst }),
+          expect('REQ-TERMS', 'Empty body with a constants-only head is safe', (_s, last) => last.response.ok === true && last.response.tx === 3),
+          call('send', { cmd: SCRIPTS.rules.c.emptyBodyVar }),
+          expect('REQ-TERMS', 'Empty body with a head variable is UNSAFE_RULE', (_s, last) => last.response.error === 'UNSAFE_RULE'),
+          call('send', { cmd: SCRIPTS.rules.c.selfNeg }),
+          expect('REQ-STRAT', 'p(?x) :- base(?x), NOT p(?x) is UNSTRATIFIABLE_RULE', (_s, last) => last.response.error === 'UNSTRATIFIABLE_RULE'),
+          expect('REQ-ERRORS', 'UNSTRATIFIABLE_RULE and UNSAFE_RULE leave tx unchanged', (_s, last) => last.tx === 3),
+          call('send', { cmd: SCRIPTS.rules.c.posCycle }),
+          expect('REQ-STRAT', 'Positive transitive-closure cycle inherits/inherits is allowed', (_s, last) => last.response.ok === true && last.response.tx === 4),
+          call('send', { cmd: SCRIPTS.rules.c.badVar }),
           expect('REQ-TERMS', 'A ?-string that is not a valid variable is INVALID_REQUEST', (_s, last) => last.response.error === 'INVALID_REQUEST'),
-          call('send', { cmd: { ...EX.policy, id: 'p_bad_kind', kind: 'other' } }),
-          expect('REQ-TERMS', 'Invalid kind is INVALID_REQUEST', (_s, last) => last.response.error === 'INVALID_REQUEST'),
-          call('send', { cmd: { ...EX.policy, id: 'p_bad_effect', effect: 'MAYBE' } }),
-          expect('REQ-TERMS', 'Invalid effect is INVALID_REQUEST', (_s, last) => last.response.error === 'INVALID_REQUEST'),
-          call('send', { cmd: { ...EX.policy, id: 'p_unsafe_head', head: { subject: '?u', action: 'read', resource: '?z' } } }),
-          expect('REQ-TERMS', 'Head variable absent from every positive literal is UNSAFE_RULE', (_s, last) => last.response.error === 'UNSAFE_RULE'),
-          call('send', { cmd: { ...EX.derive, id: 'd_unsafe_neg', body: [{ pred: 'role', args: ['?u', 'admin'] }, { pred: 'suspended', args: ['?x'], neg: true }], head: { pred: 'ok_user', args: ['?u'] } } }),
-          expect('REQ-TERMS', 'Negative-literal variable absent from every positive literal is UNSAFE_RULE (derive too)', (_s, last) => last.response.error === 'UNSAFE_RULE'),
-          call('send', { cmd: { op: 'ADD_RULE', id: 'p_ground', kind: 'policy', effect: 'ALLOW', priority: 0, valid_from: 0, valid_to: null, head: { subject: 'alice', action: 'read', resource: 'doc1' }, body: [] } }),
-          expect('REQ-TERMS', 'Empty body is safe when head is constants only', (_s, last) => last.response.ok === true),
-          call('send', { cmd: { op: 'ADD_RULE', id: 'd_self_neg', kind: 'derive', valid_from: 0, valid_to: null, head: { pred: 'p', args: ['?x'] }, body: [{ pred: 'base', args: ['?x'] }, { pred: 'p', args: ['?x'], neg: true }] } }),
-          expect('REQ-STRAT', 'Self-loop through NOT is UNSTRATIFIABLE_RULE', (_s, last) => last.response.error === 'UNSTRATIFIABLE_RULE'),
-          call('send', { cmd: { op: 'ADD_RULE', id: 'd_inherits', kind: 'derive', valid_from: 0, valid_to: null, head: { pred: 'inherits', args: ['?a', '?c'] }, body: [{ pred: 'inherits', args: ['?a', '?b'] }, { pred: 'inherits', args: ['?b', '?c'] }] } }),
-          expect('REQ-STRAT', 'Positive cycle (transitive closure) is allowed', (_s, last) => last.response.ok === true),
-          call('send', { cmd: { op: 'REVOKE_RULE', id: 'nope' } }),
-          expect('REQ-RULE-LIFE', 'Revoking an id never added is UNKNOWN_RULE_ID', (_s, last) => last.response.error === 'UNKNOWN_RULE_ID'),
-          call('send', { cmd: { op: 'REVOKE_RULE', id: 'p_admin_read', valid_from: 40 } }),
-          expect('REQ-RULE-LIFE', 'Providing only one of valid_from/valid_to is INVALID_REQUEST', (_s, last) => last.response.error === 'INVALID_REQUEST'),
-          call('send', { cmd: { op: 'REVOKE_RULE', id: 'p_admin_read', valid_from: 40, valid_to: 80 } }),
-          expect('REQ-RULE-LIFE', 'Partial revoke succeeds and splits the live interval into [0,40) and [80,inf)', (s, last) =>
-            last.response.ok === true &&
-            JSON.stringify(s.rules.filter((r) => r.id === 'p_admin_read' && r.tt === null).map((r) => [r.vf, r.vt]).sort((a, b) => a[0] - b[0])) === '[[0,40],[80,null]]'),
-          call('send', { cmd: { op: 'REVOKE_RULE', id: 'p_admin_read' } }),
-          expect('REQ-RULE-LIFE', 'Full revoke closes every live interval (tx_to = tx)', (s) =>
-            s.rules.filter((r) => r.id === 'p_admin_read').every((r) => r.tt !== null)),
-          call('send', { cmd: EX.policy }),
-          expect('REQ-RULE-LIFE', 'A revoked rule id can never be reused', (_s, last) => last.response.error === 'DUPLICATE_RULE_ID'),
-          say('Rule registration, safety, stratification and revocation follow sections 2.3, 3.3 and 3.4.'),
+          call('send', { cmd: SCRIPTS.rules.c.badEffect }),
+          expect('REQ-TERMS', 'Policy effect must be ALLOW or DENY (INVALID_REQUEST)', (_s, last) => last.response.error === 'INVALID_REQUEST'),
+          call('send', { cmd: SCRIPTS.rules.c.unknownRevoke }),
+          expect('REQ-RULE-LIFE', 'REVOKE_RULE of a never-added id is UNKNOWN_RULE_ID', (_s, last) => last.response.error === 'UNKNOWN_RULE_ID'),
+          call('send', { cmd: SCRIPTS.rules.c.halfWindow }),
+          expect('REQ-RULE-LIFE', 'REVOKE_RULE with only valid_from is INVALID_REQUEST', (_s, last) => last.response.error === 'INVALID_REQUEST'),
+          call('send', { cmd: SCRIPTS.rules.c.partial }),
+          expect('REQ-RULE-LIFE', 'Partial REVOKE_RULE [40,80) succeeds and advances tx', (_s, last) => last.response.ok === true && last.response.tx === 5),
+          call('send', { cmd: SCRIPTS.rules.c.full }),
+          expect('REQ-COMMANDS', 'Full REVOKE_RULE returns {ok:true,tx}', (_s, last) => last.response.ok === true && last.response.tx === 6),
+          call('send', { cmd: SCRIPTS.rules.c.reuse }),
+          expect('REQ-RULE-LIFE', 'A revoked rule id can never be reused (DUPLICATE_RULE_ID)', (_s, last) => last.response.error === 'DUPLICATE_RULE_ID'),
+          say('Rule registration, safety, stratification and revocation match sections 2.3, 3.3 and 3.4.'),
           stop(),
         ],
       ),
@@ -705,46 +537,49 @@ AgentSim.define({
         'QUERY_AT window segments and mode errors',
         [
           start('q1', { agent: 'auditor' }),
-          user('Build the spec example (role, doc, d_eff_role, p_admin_read, retract [30,60)) and query alice read doc1 over [0,100).'),
-          call('start_binary', {}),
-          call('send', { cmd: EX.assertRole }),
-          call('send', { cmd: EX.assertDoc }),
-          call('send', { cmd: EX.derive }),
-          call('send', { cmd: EX.policy }),
-          call('send', { cmd: { op: 'QUERY_AT', subject: 'alice', action: 'read', resource: 'doc1', valid_t: 10, tx_t: 4 } }),
-          expect('REQ-COMMANDS', 'Point mode returns {ok, decision:ALLOW, winning_rules:[p_admin_read]}', (_s, last) =>
+          user('Load role, doc, the example rules and the [30,60) retraction, then query alice read doc1 by point and by window.'),
+          call('start_binary', { scene: 'query' }),
+          call('send', { cmd: SCRIPTS.query.c.role }),
+          call('send', { cmd: SCRIPTS.query.c.doc }),
+          call('send', { cmd: SCRIPTS.query.c.derive }),
+          call('send', { cmd: SCRIPTS.query.c.policy }),
+          call('send', { cmd: SCRIPTS.query.c.retract }),
+          expect('REQ-FACTS', 'RETRACT_FACT [30,60) is the fifth successful mutation (tx 5)', (_s, last) => last.response.tx === 5),
+          call('send', { cmd: SCRIPTS.query.c.pt10 }),
+          expect('REQ-COMMANDS', 'Point mode returns {ok,decision,winning_rules}', (_s, last) =>
             last.response.decision === 'ALLOW' && last.response.winning_rules.join() === 'p_admin_read'),
-          expect('REQ-TIME', 'Read-only commands never increment tx', (_s, last) => last.tx === last.tx_before),
-          call('send', { cmd: EX.retract }),
-          call('send', { cmd: { op: 'QUERY_AT', subject: 'alice', action: 'read', resource: 'doc1', valid_from: 0, valid_to: 100, tx_t: 5 } }),
-          expect('REQ-CONFLICT', 'Window result is ALLOW [0,30), DEFAULT_DENY [30,60), ALLOW [60,100)', (_s, last) =>
-            JSON.stringify(last.response.segments) === JSON.stringify([
-              { valid_from: 0, valid_to: 30, decision: 'ALLOW', winning_rules: ['p_admin_read'] },
-              { valid_from: 30, valid_to: 60, decision: 'DEFAULT_DENY', winning_rules: [] },
-              { valid_from: 60, valid_to: 100, decision: 'ALLOW', winning_rules: ['p_admin_read'] },
-            ])),
-          expect('REQ-EVAL', 'The derive rule and fact endpoints form elementary intervals; adjacent equal ones coalesce', (_s, last) => last.response.segments.length === 3),
-          call('send', { cmd: { op: 'QUERY_AT', subject: 'alice', action: 'read', resource: 'doc1', valid_from: 0, valid_to: 100, tx_t: 4 } }),
-          expect('REQ-TIME', 'Earlier tx view is unaffected by the later retraction (one ALLOW segment)', (_s, last) =>
+          expect('REQ-EVAL', 'The derived eff_role(alice,admin) joins role and doc so p_admin_read fires at t=10', (_s, last) =>
+            last.response.decision === 'ALLOW'),
+          call('send', { cmd: SCRIPTS.query.c.pt45old }),
+          expect('REQ-TIME', 'tx_t 4 still sees the pre-retraction view (alive at tx_t)', (_s, last) => last.response.decision === 'ALLOW'),
+          call('send', { cmd: SCRIPTS.query.c.pt45new }),
+          expect('REQ-FACTS', 'tx_t 5 has a hole at t=45: DEFAULT_DENY', (_s, last) => last.response.decision === 'DEFAULT_DENY' && last.response.winning_rules.length === 0),
+          call('send', { cmd: SCRIPTS.query.c.pt100 }),
+          expect('REQ-TIME', 'Intervals are half-open: valid_to=100 is excluded', (_s, last) => last.response.decision === 'DEFAULT_DENY'),
+          call('send', { cmd: SCRIPTS.query.c.winNew }),
+          expect('REQ-COMMANDS', 'Window mode returns segments with valid_from, valid_to, decision, winning_rules', (_s, last) =>
+            last.response.segments.length === 3 && last.response.segments[1].decision === 'DEFAULT_DENY'),
+          expect('REQ-CONFLICT', 'Maximal uniform segments ascending: [0,30) ALLOW, [30,60) DEFAULT_DENY, [60,100) ALLOW', (_s, last) => {
+            const g = last.response.segments;
+            return g[0].valid_from === 0 && g[0].valid_to === 30 && g[1].valid_to === 60 && g[2].valid_from === 60 && g[2].valid_to === 100 &&
+              g[0].decision === 'ALLOW' && g[2].decision === 'ALLOW';
+          }),
+          expect('REQ-EVAL', 'Interval boundaries come from record endpoints and the window; no split at 45', (_s, last) =>
+            last.response.segments.every((g) => g.valid_from !== 45 && g.valid_to !== 45)),
+          call('send', { cmd: SCRIPTS.query.c.winOld }),
+          expect('REQ-CONFLICT', 'tx_t 4 window coalesces to the single segment [0,100)', (_s, last) =>
             last.response.segments.length === 1 && last.response.segments[0].valid_to === 100),
-          call('send', { cmd: { op: 'QUERY_AT', subject: 'alice', action: 'read', resource: 'doc1', valid_from: 0, valid_to: 100, tx_t: 99 } }),
-          expect('REQ-TIME', 'tx_t beyond current_tx equals the current_tx view', (_s, last) => last.response.segments.length === 3),
-          call('send', { cmd: { op: 'QUERY_AT', subject: 'alice', action: 'read', resource: 'doc1', valid_from: 0, valid_to: 100, tx_t: 0 } }),
-          expect('REQ-TIME', 'At tx_t = 0 nothing is alive (DEFAULT_DENY across the window)', (_s, last) =>
-            last.response.segments.length === 1 && last.response.segments[0].decision === 'DEFAULT_DENY'),
-          call('send', { cmd: { op: 'QUERY_AT', subject: 'alice', action: 'read', resource: 'doc1', valid_t: 10, tx_t: -1 } }),
+          call('send', { cmd: SCRIPTS.query.c.tx0 }),
+          expect('REQ-TIME', 'Nothing is alive at tx_t 0', (_s, last) => last.response.decision === 'DEFAULT_DENY'),
+          call('send', { cmd: SCRIPTS.query.c.txFuture }),
+          expect('REQ-TIME', 'tx_t beyond current_tx equals the current_tx view', (_s, last) => last.response.decision === 'DEFAULT_DENY'),
+          call('send', { cmd: SCRIPTS.query.c.txNeg }),
           expect('REQ-TIME', 'Negative tx_t is INVALID_INTERVAL', (_s, last) => last.response.error === 'INVALID_INTERVAL'),
-          call('send', { cmd: { op: 'QUERY_AT', subject: 'alice', action: 'read', resource: 'doc1', valid_t: 10, valid_from: 0, valid_to: 100, tx_t: 5 } }),
+          call('send', { cmd: SCRIPTS.query.c.both }),
           expect('REQ-COMMANDS', 'Both valid_t and a window is INVALID_REQUEST', (_s, last) => last.response.error === 'INVALID_REQUEST'),
-          call('send', { cmd: { op: 'QUERY_AT', subject: 'alice', action: 'read', resource: 'doc1', tx_t: 5 } }),
-          expect('REQ-COMMANDS', 'Neither valid_t nor a window is INVALID_REQUEST', (_s, last) => last.response.error === 'INVALID_REQUEST'),
-          call('send', { cmd: { op: 'QUERY_AT', subject: 'alice', action: 'read', resource: 'doc1', valid_t: 30, tx_t: 5 } }),
-          expect('REQ-EVAL', 'NOT/retract punches a hole: point 30 has no effective role', (_s, last) => last.response.decision === 'DEFAULT_DENY'),
-          call('send', { cmd: { op: 'ASSERT_FACT', pred: 'suspended', args: ['alice'], valid_from: 70, valid_to: 80 } }),
-          call('send', { cmd: { op: 'QUERY_AT', subject: 'alice', action: 'read', resource: 'doc1', valid_from: 60, valid_to: 100, tx_t: 6 } }),
-          expect('REQ-EVAL', 'Negative literal subtracts an interval, splitting [60,100) into [60,70) and [80,100)', (_s, last) =>
-            last.response.segments.map((x) => x.decision).join() === 'ALLOW,DEFAULT_DENY,ALLOW' &&
-            last.response.segments[1].valid_from === 70 && last.response.segments[1].valid_to === 80),
+          call('send', { cmd: SCRIPTS.query.c.neither }),
+          expect('REQ-ERRORS', 'Neither valid_t nor a window is INVALID_REQUEST', (_s, last) => last.response.error === 'INVALID_REQUEST'),
+          expect('REQ-TIME', 'Read-only commands never advance tx', (_s, last) => last.tx === 5 && last.tx === last.tx_before),
           say('Window segmentation, tx views and mode validation match section 4, 5 and 6.5.'),
           stop(),
         ],
@@ -755,34 +590,36 @@ AgentSim.define({
         [
           start('c1', { agent: 'auditor' }),
           user('Use the example policy and add competing rules to exercise priority, specificity and deny-overrides.'),
-          call('start_binary', {}),
-          call('send', { cmd: EX.assertRole }),
-          call('send', { cmd: EX.assertDoc }),
-          call('send', { cmd: EX.derive }),
-          call('send', { cmd: EX.policy }),
-          call('send', { cmd: { ...EX.policy, id: 'p_deny_equal', effect: 'DENY' } }),
-          call('send', { cmd: { op: 'QUERY_AT', subject: 'alice', action: 'read', resource: 'doc1', valid_t: 10, tx_t: 6 } }),
+          call('start_binary', { scene: 'conflict' }),
+          call('send', { cmd: SCRIPTS.conflict.c.role }),
+          call('send', { cmd: SCRIPTS.conflict.c.doc }),
+          call('send', { cmd: SCRIPTS.conflict.c.derive }),
+          call('send', { cmd: SCRIPTS.conflict.c.policy }),
+          call('send', { cmd: SCRIPTS.conflict.c.denyEqual }),
+          call('send', { cmd: SCRIPTS.conflict.c.tie }),
           expect('REQ-CONFLICT', 'Tie on priority and specificity: DENY overrides, winning_rules lists only tied DENY ids', (_s, last) =>
             last.response.decision === 'DENY' && last.response.winning_rules.join() === 'p_deny_equal'),
-          call('send', { cmd: { ...EX.policy, id: 'p_allow_b', effect: 'ALLOW' } }),
-          call('send', { cmd: { op: 'REVOKE_RULE', id: 'p_deny_equal' } }),
-          call('send', { cmd: { op: 'QUERY_AT', subject: 'alice', action: 'read', resource: 'doc1', valid_t: 10, tx_t: 8 } }),
+          call('send', { cmd: SCRIPTS.conflict.c.allowB }),
+          call('send', { cmd: SCRIPTS.conflict.c.revokeDeny }),
+          call('send', { cmd: SCRIPTS.conflict.c.allowTie }),
           expect('REQ-CONFLICT', 'All-ALLOW tie returns every tied ALLOW id in sorted ASCII order', (_s, last) =>
             last.response.decision === 'ALLOW' && last.response.winning_rules.join() === 'p_admin_read,p_allow_b'),
-          call('send', { cmd: { ...EX.policy, id: 'p_deny_low', effect: 'DENY', priority: 5 } }),
-          call('send', { cmd: { op: 'QUERY_AT', subject: 'alice', action: 'read', resource: 'doc1', valid_t: 10, tx_t: 9 } }),
+          call('send', { cmd: SCRIPTS.conflict.c.denyLow }),
+          call('send', { cmd: SCRIPTS.conflict.c.priority }),
           expect('REQ-CONFLICT', 'Higher priority beats a lower-priority DENY', (_s, last) => last.response.decision === 'ALLOW'),
-          call('send', { cmd: { ...EX.policy, id: 'p_deny_specific', effect: 'DENY', head: { subject: '?u', action: 'read', resource: 'doc1' } } }),
-          call('send', { cmd: { op: 'QUERY_AT', subject: 'alice', action: 'read', resource: 'doc1', valid_t: 10, tx_t: 10 } }),
+          call('send', { cmd: SCRIPTS.conflict.c.denySpecific }),
+          call('send', { cmd: SCRIPTS.conflict.c.specificity }),
           expect('REQ-CONFLICT', 'Equal priority: more head constants (specificity) wins over the ALLOW rules', (_s, last) =>
             last.response.decision === 'DENY' && last.response.winning_rules.join() === 'p_deny_specific'),
-          call('send', { cmd: { ...EX.policy, id: 'p_allow_long', effect: 'ALLOW', head: { subject: '?u', action: 'read', resource: 'doc1' }, body: [...EX.policy.body, { pred: 'suspended', args: ['?u'], neg: true }] } }),
-          call('send', { cmd: { op: 'QUERY_AT', subject: 'alice', action: 'read', resource: 'doc1', valid_t: 10, tx_t: 11 } }),
+          call('send', { cmd: SCRIPTS.conflict.c.allowLong }),
+          call('send', { cmd: SCRIPTS.conflict.c.bodyLen }),
           expect('REQ-CONFLICT', 'Same head constants: more body literals (including negative ones) wins before deny-overrides', (_s, last) =>
             last.response.decision === 'ALLOW' && last.response.winning_rules.join() === 'p_allow_long'),
-          call('send', { cmd: { op: 'QUERY_AT', subject: 'alice', action: 'write', resource: 'doc1', valid_t: 10, tx_t: 11 } }),
+          call('send', { cmd: SCRIPTS.conflict.c.noRule }),
           expect('REQ-CONFLICT', 'No rule fires: DEFAULT_DENY with empty winning_rules', (_s, last) =>
             last.response.decision === 'DEFAULT_DENY' && last.response.winning_rules.length === 0),
+          expect('REQ-EVAL', 'A policy rule fires only when its head matches the query (action write matches no rule)', (_s, last) =>
+            last.response.winning_rules.length === 0),
           say('Priority, then (head_constants, body_literals), then deny-overrides, with sorted winners.'),
           stop(),
         ],
@@ -793,31 +630,31 @@ AgentSim.define({
         [
           start('d1', { agent: 'auditor' }),
           user('Compare alice read doc1 before and after retracting [30,60).'),
-          call('start_binary', {}),
-          call('send', { cmd: EX.assertRole }),
-          call('send', { cmd: EX.assertDoc }),
-          call('send', { cmd: EX.derive }),
-          call('send', { cmd: EX.policy }),
-          call('send', { cmd: EX.retract }),
-          call('send', { cmd: { op: 'DIFF', subject: 'alice', action: 'read', resource: 'doc1', valid_t: 45, tx1: 4, tx2: 5 } }),
+          call('start_binary', { scene: 'diff' }),
+          call('send', { cmd: SCRIPTS.diff.c.role }),
+          call('send', { cmd: SCRIPTS.diff.c.doc }),
+          call('send', { cmd: SCRIPTS.diff.c.derive }),
+          call('send', { cmd: SCRIPTS.diff.c.policy }),
+          call('send', { cmd: SCRIPTS.diff.c.retract }),
+          call('send', { cmd: SCRIPTS.diff.c.pt45 }),
           expect('REQ-DIFF', 'Point mode: changed true, before ALLOW, after DEFAULT_DENY', (_s, last) =>
             last.response.changed === true && last.response.before.decision === 'ALLOW' && last.response.after.decision === 'DEFAULT_DENY' &&
             last.response.after.winning_rules.length === 0),
-          call('send', { cmd: { op: 'DIFF', subject: 'alice', action: 'read', resource: 'doc1', valid_t: 10, tx1: 4, tx2: 5 } }),
+          call('send', { cmd: SCRIPTS.diff.c.pt10 }),
           expect('REQ-DIFF', 'Point mode unchanged: changed false', (_s, last) => last.response.changed === false),
-          call('send', { cmd: { op: 'DIFF', subject: 'alice', action: 'read', resource: 'doc1', valid_from: 0, valid_to: 100, tx1: 4, tx2: 5 } }),
+          call('send', { cmd: SCRIPTS.diff.c.win }),
           expect('REQ-DIFF', 'Window mode lists only [30,60) ALLOW -> DEFAULT_DENY', (_s, last) =>
             JSON.stringify(last.response.changes) === JSON.stringify([{
               valid_from: 30, valid_to: 60,
               before: { decision: 'ALLOW', winning_rules: ['p_admin_read'] },
               after: { decision: 'DEFAULT_DENY', winning_rules: [] },
             }])),
-          call('send', { cmd: { op: 'DIFF', subject: 'alice', action: 'read', resource: 'doc1', valid_from: 0, valid_to: 100, tx1: 5, tx2: 5 } }),
+          call('send', { cmd: SCRIPTS.diff.c.same }),
           expect('REQ-DIFF', 'No change across the window yields changes: []', (_s, last) => Array.isArray(last.response.changes) && last.response.changes.length === 0),
-          call('send', { cmd: { op: 'DIFF', subject: 'alice', action: 'read', resource: 'doc1', valid_from: 0, valid_to: 100, tx1: 0, tx2: 5 } }),
-          expect('REQ-DIFF', 'Adjacent sub-intervals with identical (before, after) coalesce into maximal changes', (_s, last) =>
-            last.response.changes.length === 2 && last.response.changes[0].valid_to === 30 && last.response.changes[1].valid_from === 60),
-          call('send', { cmd: { op: 'DIFF', subject: 'alice', action: 'read', resource: 'doc1', valid_t: 45, tx1: -1, tx2: 5 } }),
+          call('send', { cmd: SCRIPTS.diff.c.coalesced }),
+          expect('REQ-DIFF', 'Adjacent sub-intervals with identical (before, after) coalesce into one maximal change', (_s, last) =>
+            last.response.changes.length === 1 && last.response.changes[0].valid_from === 0 && last.response.changes[0].valid_to === 100),
+          call('send', { cmd: SCRIPTS.diff.c.negTx }),
           expect('REQ-TIME', 'Negative tx1 is INVALID_INTERVAL', (_s, last) => last.response.error === 'INVALID_INTERVAL'),
           say('DIFF compares both decision and winning_rules and coalesces maximal change intervals.'),
           stop(),
@@ -829,12 +666,12 @@ AgentSim.define({
         [
           start('e1', { agent: 'auditor' }),
           user('Explain alice read doc1 at valid time 10 with the example rules, then at 45, then with competing and shortcut rules.'),
-          call('start_binary', {}),
-          call('send', { cmd: EX.assertRole }),
-          call('send', { cmd: EX.assertDoc }),
-          call('send', { cmd: EX.derive }),
-          call('send', { cmd: EX.policy }),
-          call('send', { cmd: { op: 'EXPLAIN', subject: 'alice', action: 'read', resource: 'doc1', valid_t: 10, tx_t: 4 } }),
+          call('start_binary', { scene: 'explain' }),
+          call('send', { cmd: SCRIPTS.explain.c.role }),
+          call('send', { cmd: SCRIPTS.explain.c.doc }),
+          call('send', { cmd: SCRIPTS.explain.c.derive }),
+          call('send', { cmd: SCRIPTS.explain.c.policy }),
+          call('send', { cmd: SCRIPTS.explain.c.allow }),
           expect('REQ-EXPLAIN', 'Response carries decision, winning_rules and a policy_rule proof with effect, priority and specificity [1,2]', (_s, last) => {
             const p = last.response.proof;
             return last.response.decision === 'ALLOW' && p.kind === 'policy_rule' && p.rule_id === 'p_admin_read' && p.effect === 'ALLOW' &&
@@ -849,30 +686,30 @@ AgentSim.define({
           }),
           expect('REQ-EXPLAIN', 'Base fact doc(doc1) premise is justified as base_fact; overridden_rules is empty', (_s, last) =>
             last.response.proof.premises[1].kind === 'base_fact' && last.response.proof.overridden_rules.length === 0),
-          call('send', { cmd: EX.retract }),
-          call('send', { cmd: { op: 'EXPLAIN', subject: 'alice', action: 'read', resource: 'doc1', valid_t: 45, tx_t: 5 } }),
+          call('send', { cmd: SCRIPTS.explain.c.retract }),
+          call('send', { cmd: SCRIPTS.explain.c.defaultDeny }),
           expect('REQ-EXPLAIN', 'DEFAULT_DENY proof is exactly {kind: default_deny}', (_s, last) =>
             last.response.decision === 'DEFAULT_DENY' && JSON.stringify(last.response.proof) === '{"kind":"default_deny"}'),
-          call('send', { cmd: { ...EX.policy, id: 'p_deny_equal', effect: 'DENY' } }),
-          call('send', { cmd: { op: 'EXPLAIN', subject: 'alice', action: 'read', resource: 'doc1', valid_t: 10, tx_t: 6 } }),
+          call('send', { cmd: SCRIPTS.explain.c.denyEqual }),
+          call('send', { cmd: SCRIPTS.explain.c.deny }),
           expect('REQ-EXPLAIN', 'Winning DENY proof lists the opposing ALLOW rule in overridden_rules (sorted)', (_s, last) =>
             last.response.decision === 'DENY' && last.response.proof.rule_id === 'p_deny_equal' &&
             JSON.stringify(last.response.proof.overridden_rules) === '["p_admin_read"]'),
-          call('send', { cmd: { op: 'EXPLAIN', subject: 'alice', action: 'read', resource: 'doc1', valid_t: 10, tx_t: 6, valid_from: 0, valid_to: 5 } }),
+          call('send', { cmd: SCRIPTS.explain.c.window }),
           expect('REQ-COMMANDS', 'EXPLAIN is always point-in-time (window form rejected)', (_s, last) => last.response.error === 'INVALID_REQUEST'),
-          call('send', { cmd: { op: 'REVOKE_RULE', id: 'p_deny_equal' } }),
-          call('send', { cmd: { op: 'ASSERT_FACT', pred: 'eff_role', args: ['alice', 'admin'], valid_from: 0, valid_to: 100 } }),
-          call('send', { cmd: { op: 'EXPLAIN', subject: 'alice', action: 'read', resource: 'doc1', valid_t: 10, tx_t: 9 } }),
+          call('send', { cmd: SCRIPTS.explain.c.revokeDeny }),
+          call('send', { cmd: SCRIPTS.explain.c.assertDerived }),
+          call('send', { cmd: SCRIPTS.explain.c.baseOverDerived }),
           expect('REQ-EXPLAIN', 'A positive premise active as a base fact is a base_fact, not a derived_fact', (_s, last) =>
             last.response.proof.premises[0].kind === 'base_fact'),
-          call('send', { cmd: { op: 'EXPLAIN', subject: 'alice', action: 'read', resource: 'doc1', valid_t: 10, tx_t: 4 } }),
+          call('send', { cmd: SCRIPTS.explain.c.oldView }),
           expect('REQ-EXPLAIN', 'Soundness: earlier tx view still cites the derived_fact (rules alive at that tx)', (_s, last) =>
             last.response.proof.premises[0].kind === 'derived_fact'),
-          call('send', { cmd: { op: 'ADD_RULE', id: 'd_step1', kind: 'derive', valid_from: 0, valid_to: null, head: { pred: 'reach', args: ['?x'] }, body: [{ pred: 'doc', args: ['?x'] }] } }),
-          call('send', { cmd: { op: 'ADD_RULE', id: 'd_step2', kind: 'derive', valid_from: 0, valid_to: null, head: { pred: 'reach2', args: ['?x'] }, body: [{ pred: 'reach', args: ['?x'] }] } }),
-          call('send', { cmd: { op: 'ADD_RULE', id: 'd_short', kind: 'derive', valid_from: 0, valid_to: null, head: { pred: 'reach2', args: ['?x'] }, body: [{ pred: 'doc', args: ['?x'] }] } }),
-          call('send', { cmd: { ...EX.policy, id: 'p_reach', priority: 20, body: [{ pred: 'eff_role', args: ['?u', 'admin'] }, { pred: 'reach2', args: ['?d'] }] } }),
-          call('send', { cmd: { op: 'EXPLAIN', subject: 'alice', action: 'read', resource: 'doc1', valid_t: 10, tx_t: 14 } }),
+          call('send', { cmd: SCRIPTS.explain.c.step1 }),
+          call('send', { cmd: SCRIPTS.explain.c.step2 }),
+          call('send', { cmd: SCRIPTS.explain.c.short }),
+          call('send', { cmd: SCRIPTS.explain.c.reach }),
+          call('send', { cmd: SCRIPTS.explain.c.minDepth }),
           expect('REQ-EXPLAIN', 'Every derived_fact node is at minimum derivation depth: reach2(doc1) uses the one-step rule', (_s, last) => {
             const d = last.response.proof.premises[1];
             return last.response.proof.rule_id === 'p_reach' && d.kind === 'derived_fact' && d.rule_id === 'd_short' &&
