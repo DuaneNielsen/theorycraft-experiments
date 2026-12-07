@@ -35,9 +35,35 @@
       "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-000906-scb-dag-execution-th-121"
     }
   ],
+  "gated_regress_runs": [
+    {"run_id": "run-000909-scb-dag-execution-th-121", "benchmark_id": "scb-dag_execution", "arm": "TH-121", "model": "gemini-4-hydrogen-medium", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-000909-scb-dag-execution-th-121"},
+    {"run_id": "run-000910-scb-dag-execution-th-121", "benchmark_id": "scb-dag_execution", "arm": "TH-121", "model": "gemini-4-hydrogen-medium", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-000910-scb-dag-execution-th-121"},
+    {"run_id": "run-000919-scb-dag-execution-th-121", "benchmark_id": "scb-dag_execution", "arm": "TH-121", "model": "gemini-4-hydrogen-medium", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-000919-scb-dag-execution-th-121"},
+    {"run_id": "run-000920-scb-dag-execution-th-121", "benchmark_id": "scb-dag_execution", "arm": "TH-121", "model": "gemini-4-hydrogen-medium", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-000920-scb-dag-execution-th-121"},
+    {"run_id": "run-000911-scb-file-backup-th-121", "benchmark_id": "scb-file_backup", "arm": "TH-121", "model": "gemini-4-hydrogen-medium", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/scb-file_backup/run-000911-scb-file-backup-th-121"},
+    {"run_id": "run-000912-scb-file-backup-th-121", "benchmark_id": "scb-file_backup", "arm": "TH-121", "model": "gemini-4-hydrogen-medium", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/scb-file_backup/run-000912-scb-file-backup-th-121"},
+    {"run_id": "run-000915-scb-file-backup-th-121", "benchmark_id": "scb-file_backup", "arm": "TH-121", "model": "gemini-4-hydrogen-medium", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/scb-file_backup/run-000915-scb-file-backup-th-121"},
+    {"run_id": "run-000918-scb-file-backup-th-121", "benchmark_id": "scb-file_backup", "arm": "TH-121", "model": "gemini-4-hydrogen-medium", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/scb-file_backup/run-000918-scb-file-backup-th-121"},
+    {"run_id": "run-000913-lossy-dna-th-121", "benchmark_id": "lossy-dna", "arm": "TH-121", "model": "gemini-4-hydrogen-medium", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/lossy-dna/run-000913-lossy-dna-th-121"},
+    {"run_id": "run-000914-lossy-dna-th-121", "benchmark_id": "lossy-dna", "arm": "TH-121", "model": "gemini-4-hydrogen-medium", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/lossy-dna/run-000914-lossy-dna-th-121"},
+    {"run_id": "run-000947-lossy-dna-th-121", "benchmark_id": "lossy-dna", "arm": "TH-121", "model": "gemini-4-hydrogen-medium", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/lossy-dna/run-000947-lossy-dna-th-121"},
+    {"run_id": "run-000948-lossy-dna-th-121", "benchmark_id": "lossy-dna", "arm": "TH-121", "model": "gemini-4-hydrogen-medium", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/lossy-dna/run-000948-lossy-dna-th-121"}
+  ],
   "theorycraft_run_ids": [
     "run-000895-scb-dag-execution-th-121",
     "run-000896-frontier-spec-ab-th-121",
-    "run-000906-scb-dag-execution-th-121"
+    "run-000906-scb-dag-execution-th-121",
+    "run-000909-scb-dag-execution-th-121",
+    "run-000910-scb-dag-execution-th-121",
+    "run-000911-scb-file-backup-th-121",
+    "run-000912-scb-file-backup-th-121",
+    "run-000913-lossy-dna-th-121",
+    "run-000914-lossy-dna-th-121",
+    "run-000915-scb-file-backup-th-121",
+    "run-000918-scb-file-backup-th-121",
+    "run-000919-scb-dag-execution-th-121",
+    "run-000920-scb-dag-execution-th-121",
+    "run-000947-lossy-dna-th-121",
+    "run-000948-lossy-dna-th-121"
   ]
 }
