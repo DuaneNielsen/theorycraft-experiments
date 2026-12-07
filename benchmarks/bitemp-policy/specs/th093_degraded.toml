@@ -1,0 +1,179 @@
+# bitemp-policy typed spec (TOML arm, DEGRADED information). Source: benchmarks/bitemp-policy/specs/control_degraded.md only.
+# Format-only cell of the 2x2: same information as the degraded prose, restructured and typed.
+# Every entry carries section = "<prose section>" naming the prose section it came from.
+# vague = true marks entries whose prose is vague; "prose" holds the prose wording verbatim and nothing is added.
+
+[meta]
+section = "Overview"
+binary = "dist/bitemp-policy"
+kind = "single standalone Rust binary; no runtime network or external database dependency"
+purpose = "small access-control engine; facts and rules hold over valid time and are recorded in transaction time, so any past view can be re-asked and an answer justified with a proof"
+transport = "NDJSON on stdin/stdout"
+
+[implementation]
+section = "Shared Entry Contract"
+allowed_crates = "Rust std plus serde/serde_json only"
+forbidden = "external Datalog, policy-engine or embedded-DB crates; shelling out to external engines"
+implement_in_rust = "storage, evaluation, conflict resolution, diffing and proofs"
+
+[protocol]
+section = "Shared Entry Contract"
+framing = "each non-empty stdin line is one JSON object command"
+responses_per_command = 1
+response_format = "exactly one JSON object followed by \n, written to stdout and flushed immediately"
+blank_lines = "blank or whitespace-only stdin lines are ignored and produce no output"
+eof = { exit_status = 0, when = "stdin EOF" }
+diagnostics = "stderr, never stdout"
+op_field = "op"
+ops = ["ASSERT_FACT", "RETRACT_FACT", "ADD_RULE", "REVOKE_RULE", "QUERY_AT", "EXPLAIN", "DIFF"]
+error_shape = { ok = false, error = "<CODE>", message = "<description>" }
+
+[time]
+section = "1. Time and transactions"
+valid_time = { type = "i64", prose = "Valid times are 64-bit integers." }
+interval = { form = "half-open [valid_from, valid_to)", valid_to_nullable = true, null_means = "open-ended" }
+tx_start = 0
+tx_advance = "every successful write (assert, retract, add rule, revoke rule) advances the counter by one and returns it as tx"
+failed_command = "changes nothing"
+read_only_ops = { ops = ["QUERY_AT", "EXPLAIN", "DIFF"], tx_effect = "never advance the counter" }
+bitemporal = { vague = true, prose = "Every record remembers when it was valid and when the system knew about it, which lets tx_t look at the past." }
+invalid_interval = { error = "INVALID_INTERVAL", vague = true, prose = "Badly formed intervals and negative transaction times are reported as INVALID_INTERVAL." }
+future_tx_t = { allowed = true, prose = "Asking about a transaction time beyond the latest write is allowed." }
+
+[facts]
+section = "2. Facts"
+pred = "lowercase letter first, then lowercase letters, digits or underscores"
+args = "list of constant string arguments"
+[facts.write_semantics]
+section = "2. Facts"
+assert = { vague = true, prose = "Asserting makes the fact hold over the window from that transaction onward without altering what earlier transactions show" }
+retract = { vague = true, prose = "retracting removes it likewise" }
+partial_retract = "Retracting part of an interval leaves the rest in place."
+
+[commands.ASSERT_FACT]
+section = "2. Facts"
+fields = ["pred", "args", "valid_from", "valid_to"]
+ok_response = { ok = true, tx = "N" }
+
+[commands.RETRACT_FACT]
+section = "2. Facts"
+fields = ["pred", "args", "valid_from", "valid_to"]
+ok_response = { ok = true, tx = "N" }
+
+[rules]
+section = "3. Rules"
+[rules.add_rule]
+section = "3. Rules"
+fields = ["id", "kind", "valid_from", "valid_to", "head", "body"]
+id = "non-empty"
+[rules.derive]
+section = "3. Rules"
+head = "predicate with arguments"
+recursion = "may recurse"
+[rules.policy]
+section = "3. Rules"
+fields = ["effect", "priority", "head"]
+effect = ["ALLOW", "DENY"]
+priority = "integer"
+head = "subject, action, resource"
+[rules.terms]
+section = "3. Rules"
+variable = "? then letters, digits or underscores"
+constant = "anything not starting with ?"
+[rules.body_literal]
+section = "3. Rules"
+fields = ["pred", "args", "neg"]
+neg = { optional = true, default = false }
+[rules.id_uniqueness]
+section = "3. Rules"
+unique = true
+on_reuse = "DUPLICATE_RULE_ID"
+[rules.safety]
+section = "3. Rules"
+on_unsafe = "UNSAFE_RULE"
+unsafe_definition = { vague = true, prose = "Unsafe rules give UNSAFE_RULE." }
+[rules.stratification]
+section = "3. Rules"
+recursion_through_negation = "rejected with UNSTRATIFIABLE_RULE"
+rules_counted = { vague = true, prose = "Only rules still in force count when this is checked." }
+
+[commands.ADD_RULE]
+section = "3. Rules"
+fields = ["id", "kind", "valid_from", "valid_to", "head", "body"]
+kinds = ["derive", "policy"]
+errors = ["DUPLICATE_RULE_ID", "UNSAFE_RULE", "UNSTRATIFIABLE_RULE"]
+
+[commands.REVOKE_RULE]
+section = "3. Rules"
+id_only = "withdraws the rule entirely"
+with_window = "withdraws just that part of the rule's validity"
+errors = { UNKNOWN_RULE_ID = "unknown ids", INVALID_REQUEST = "malformed revokes" }
+malformed_definition = { vague = true, prose = "malformed revokes are INVALID_REQUEST" }
+
+[evaluation]
+section = "4. Evaluation"
+windowing = { vague = true, prose = "The window being asked about is cut wherever the facts or rules in force change, and each piece is evaluated on its own." }
+derive_rules = { vague = true, prose = "Derive rules run to a fixpoint, lower layers first, so negation sees finished results." }
+body_satisfied = "positive literals are present and negative literals are absent"
+policy_fires = "a policy rule fires for a subject, action and resource when its head matches and its body is satisfied"
+
+[decisions]
+section = "5. Decisions"
+no_firing_rule = { decision = "DEFAULT_DENY", winning_rules = [] }
+priority = "higher priority wins"
+tiebreak_equal_priority = { vague = true, prose = "among equal priority the more specific rule wins" }
+tiebreak_leading_tie = "if the leading rules still tie, a DENY among them wins"
+winning_rules = "lists the tied rule ids of the winning effect, sorted"
+window_merge = "window answers merge adjacent pieces that agree into maximal segments"
+
+[commands.QUERY_AT]
+section = "6. Queries"
+fields = ["subject", "action", "resource", "tx_t"]
+mode_exclusive = "either valid_t or a valid_from/valid_to window"
+point_response = { ok = true, decision = "<decision>", winning_rules = "<ids>" }
+window_response = { ok = true, segments = "[{valid_from, valid_to, decision, winning_rules}]" }
+both_or_neither = "INVALID_REQUEST"
+
+[commands.DIFF]
+section = "6. Queries"
+fields = ["tx1", "tx2"]
+point_response = { ok = true, changed = "<changed>", before = "<before>", after = "<after>" }
+window_response = { ok = true, changes = "[{valid_from, valid_to, before, after}]" }
+reporting = "only spans that differ are reported, and equal neighbours are merged"
+
+[commands.EXPLAIN]
+section = "6. Queries"
+mode = "point-in-time"
+fields = ["valid_t", "tx_t"]
+response = { ok = true, decision = "<decision>", winning_rules = "<ids>", proof = "<proof>" }
+
+[proof]
+section = "7. Proofs"
+default_deny = { kind = "default_deny", prose = "A default deny has a trivial proof of kind default_deny." }
+policy_rule_kind = "policy_rule"
+policy_rule_fields = ["rule_id", "effect", "priority", "specificity", "bindings", "premises", "overridden_rules"]
+rule_id = "one of the winning rules"
+specificity = { type = "array", length = 2, vague = true, prose = "specificity is a two-element array" }
+direct_fact = { vague = true, prose = "Where a fact is directly present, the proof should say so rather than derive it." }
+[proof.premise]
+section = "7. Proofs"
+justifies = "one body literal"
+kinds = ["base_fact", "derived_fact", "negated_fact"]
+derived_fact = "with its own rule, bindings and premises"
+[proof.overridden_rules]
+section = "7. Proofs"
+lists = "the firing rules of the opposite effect"
+[proof.soundness]
+section = "7. Proofs"
+rules_and_facts_in_force_at_that_time = true
+bindings_consistent = true
+derivations_finite = true
+derivation_depth = { vague = true, prose = "as shallow as possible" }
+
+[errors]
+section = "8. Errors"
+INVALID_JSON = "unparseable lines"
+UNKNOWN_OP = "missing or unrecognised op"
+INVALID_REQUEST = "bad fields, names or mode combinations"
+INVALID_INTERVAL = "bad intervals or negative transaction times"
+rule_errors = "the rule errors above are returned under their stated conditions"
