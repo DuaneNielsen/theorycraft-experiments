@@ -23,3 +23,15 @@ _Implemented directly in the wave runner or benchmark harness (not stored in `li
 - Failure modes: the TOML spec fixed the error-envelope decision (4/4) that prose-degraded got wrong in 2/4, but failed proof/diff payload shapes in 3/4. It fails a different test set than degraded prose (5 shared of 48 in the union; the 4 shared are the `T1-019/027/028/029` validation floor).
 - Runs (Theorycraft ledger): TOML-degraded `run-000931..000934`, TOML-full `run-000891`, `run-000928..000930`; prose-degraded `run-000921..000924` (+ smoke `run-000900`, `000903`, `000904`); prose-full `run-000890`, `run-000925..000927`.
 - Analysis: `experiments/2026-12-07-q1w1-bitemp-transfer/q1w1_2x2_analysis.txt`.
+
+## Q1W2 2x2 on frontier-spec-ab (2026-12-07, Sonnet 5.5, N=6/cell, hidden `s_test`, `delta_min = 0.05`): the confound is resolved
+
+- **The flagship lift is information, not format.** Cells: CONTROL (degraded prose) mean 0.721; TH-093 0.946; TOML-FROM-PROSE (TOML format, prose info) 0.755; PROSE-FROM-TOML (prose format, TOML info) 0.946.
+- Format at prose info (TOML-FROM-PROSE vs CONTROL): +3.4 pp, CI90 [-0.1, +6.9], MW-U p 0.115, Cliff +0.56, `NOISE`. Format at TOML info (TH-093 vs PROSE-FROM-TOML): +0.0 pp, CI90 [-2.7, +2.7], p 1.0, `NOISE`.
+- Information in prose (PROSE-FROM-TOML vs CONTROL): +22.6 pp, CI90 [+19.4, +25.7], p 0.0022, Cliff +1.00, `SIGNIFICANT_GAIN`. Information in TOML (TH-093 vs TOML-FROM-PROSE): +19.1 pp, CI90 [+16.0, +22.2], p 0.0022, Cliff +1.00, `SIGNIFICANT_GAIN`. Interaction -3.4 pp, `NOISE` (perm. p 0.25).
+- Failure overlap: the prose-information cells fail the same seven hidden tests in 6/6 runs (hid_03, 08, 12, 14, 24, 28, 31); TOML-information cells nearly never do. Failures group by information; format does not move them.
+- DL meta of the format effect across Q1W1 bitemp degraded (-3.9 pp) and the two Q1W2 format contrasts: +0.6 pp, CI90 [-2.2, +3.4], I2 48%, k=3. Pooled format effect about zero.
+- Costs: TH-093 vs CONTROL 1.09x tokens, 1.42x wall; format at TOML info 0.94x / 0.95x.
+- Consequence: the +22 pp is attributable to what the TOML specifies, not to TOML syntax. Complete prose with the same atoms does the same. TOML still helps as a forcing function for completeness, but the card should not claim a format effect. A few pp of format effect at prose information is not excluded (CI reaches +6.9 pp).
+- Runs: `fs-control_prose-s1..s6`, `fs-th093_typed_toml-s1..s6`, `fs-toml_from_prose-s1..s6`, `fs-prose_from_toml-s1..s6` (all `-claude-sonnet-5-5`).
+- Analysis: `experiments/2026-12-07-q1w2-frontier-spec-ab-2x2/RESULTS.md`.
