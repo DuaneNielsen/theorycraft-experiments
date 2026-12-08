@@ -8,8 +8,14 @@ Deep non-none tasks: 18 (all of them). Candidate set per task: gold + 11 distrac
 | --- | --- | --- | --- |
 | rerank_gold_shown | 13/18 = 72% | >= 90% | NO |
 | fulltext_gold_judged | 18/18 = 100% | >= 100% | yes |
-| fulltext_gold_ge_best | 14/18 = 78% | >= 60% | yes |
+| fulltext_gold_ge_best | 11/18 = 61% | >= 60% | yes |
+| snowball_gold_scored_in_pool | 0/0 = 0% | >= 90% | not evaluated |
 | no_call_over_bash_timeout | 0 | 0 | yes |
+
+## Reported (no gate)
+
+- fulltext-rag gave the gold the no_support line (no supporting excerpt in the part read) in 7 of 18 tasks where its PDF fetched: arb-deep-003, arb-deep-007, arb-deep-008, arb-deep-009, arb-deep-012, arb-deep-014, arb-deep-019. Since Q4SR3-01 that line says how much of the paper was read and that it is not evidence against the paper.
+- snowball: gold in the full pool in 0 of 0 calls whose trace carries the full pool (ranked_ids; traces before Q4SR3-02 do not, so those calls are not measured).
 
 ## Per tool
 
@@ -42,6 +48,10 @@ Deep non-none tasks: 18 (all of them). Candidate set per task: gold + 11 distrac
 | arb-deep-018 | 4 (full 4) | 5.0 (of 60 above 0) | scored | 8.0 / 10.0 | not shown | not shown |
 | arb-deep-019 | 25 (full 25) | 1.0 (of 30 above 0) | no_support | 0.0 / 0.0 | not shown | not shown |
 | arb-deep-020 | not shown (full 55) | 0.0 (of 10 above 0) | scored | 8.0 / 1.0 | 8 | 19 |
+
+## Graph tools: the gold in the FULL pool (Q4SR3-02)
+
+- No call carries the full pool yet (all graph-tool records predate Q4SR3-02); re-run snowball / cocite-ppr to measure.
 
 ## Rerank score spread
 

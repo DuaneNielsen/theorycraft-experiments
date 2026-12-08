@@ -151,3 +151,24 @@ Applies per treatment arm, on the Theorycraft official verdict (section 3), wave
 
 The gate checker's report for the full wave is included in th11x_stage2v2_run.md. A failed gate is reported there, not hidden, and the
 result is labelled accordingly.
+
+## Amendment 2026-12-08 (before the wave): cap, one tool per arm, tool output (Q4-SMOKE-REVIEW-REVIEW-FIX-1)
+
+Written after the Q4-T28 smoke review (findings Q4SR3-01..03, -08) and before any wave session runs. Sections 1-9 above are unchanged
+except where this section says so.
+
+- **Cap (section 1), ruling Duane Q4-ASK-WAVE-BUDGET = cap-90:** the full 300-session wave runs as registered with the spend cap raised from
+  $50 to **$90 in total, the $2.71 Q4-T28 smoke included**. Launch with `--max-usd 90`; th117.py starts the spend guard at the smoke's
+  `spent_usd` (results/stage2v2_smoke_run.json, `--prior-usd` overrides), so the wave stops before measured + estimated spend passes $90.
+  Session cost estimates for the tool arms now come from their own smoke measurement (results/stage2v2_smoke_run.json), not SONNET x1.5.
+- **Exactly one tool per arm (sections 1, 6, 7; Q4SR3-03):** a tool arm's workspace holds only its own mechanism module plus the shared
+  llm/embed/trace modules, and lit_search.py registers only the `.protocol.json` mechanism; the control has none. The gate checker adds a
+  `foreign_tool` gate: 0 sessions in any arm may call another arm's mechanism subcommand. A session that does so is reported by that gate; it
+  is not an exclusion (section 6 is unchanged), and the gate failing is reported with the result.
+- **fulltext-rag partial read (Q4SR3-01, the v1 defect-2 path):** a paper whose excerpts scored below 3/10 is no longer printed as "judged: no
+  supporting evidence". The line says how many of its text chunks were read and that the unread text may hold the answer and that it is not
+  evidence against the paper. The gate checker reports no_support papers and how many were gold (no gate). Under section 7, a gold paper given
+  that line is not by itself a tool failure; the agent dropping it is judged as before.
+- **snowball pool (Q4SR3-02):** snowball prints the pool size and how many papers the model scored vs skipped, and the trace keeps the whole
+  pool order, so section 7's "a gold paper in its pool absent from what it printed" is measurable for TH-111. The tool canary records the
+  gold's rank in the full pool and gates "gold scored by the model when in the pool" at >= 90%.
