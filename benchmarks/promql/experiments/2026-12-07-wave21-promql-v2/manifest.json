@@ -1,0 +1,18 @@
+{
+  "wave": "wave21-promql-v2",
+  "status": "prepared",
+  "benchmark_id": "promql",
+  "benchmark_rev": "v2",
+  "delta_min": 0.01,
+  "model": "gemini-4-hydrogen-medium",
+  "runner": "run_w21_promql_v2.py",
+  "unit_test": "test_w21_promql.py",
+  "reused_control_runs": [
+    "promql-v2-control-h2m-s1",
+    "promql-v2-control-h2m-s2",
+    "promql-v2-control-h2m-s3"
+  ],
+  "smoke_runs": [],
+  "batch_runs": [],
+  "theorycraft_run_ids": []
+}
