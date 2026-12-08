@@ -1,7 +1,7 @@
 # TH-065: MapCoder 4-Stage Pipeline
 
 - **Theory ID:** `TH-065`
-- **Status:** `confirmed`
+- **Status:** `testing` (relabelled from `confirmed`/`accepted` on 2026-12-08 per Theorycraft 2-cell powered rule: beat CONTROL only on `scb-file_backup` at `N=5`, `+7.09pp`, `p=0.029`, `0.84×` tokens; `NOISE`/`REJECT` on other cells and all 12 cells have `N<6`)
 - **Reference Citation:** Islam et al., "MapCoder: Multi-Agent Code Generation for Competitive Problem Solving" (ACL 2024, arXiv:2405.11403)
 - **Reference URL:** https://arxiv.org/abs/2405.11403
 - **Relevant Benchmarks:** `algotune-burgers`, `algotune-vanderpol`, `algotune-vertex-cover`, `fb-fastapi`, `fb-pytest`, `fcs-189`, `fcs-207`, `frontier-spec-ab`, `ircv3`, `lossy-dna`, `scb-dag_execution`, `scb-file_backup`
