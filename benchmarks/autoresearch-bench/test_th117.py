@@ -398,7 +398,8 @@ class MechanismArmTests(unittest.TestCase):
                 self.assertEqual(th117.mechanism_ready("r"), (True, "ready"))
 
     def test_dry_run_uses_smoke_measurements(self) -> None:
-        per = th117.smoke_per_arm()
+        # the TH-117 smoke alone (no tool arm measured): a tool arm falls back to SONNET x MECH_COST_FACTOR
+        per = th117.smoke_per_arm(th117.SMOKE_RESULTS)
         self.assertAlmostEqual(per["SONNET"]["cost_usd"], 0.184876, places=5)
         self.assertAlmostEqual(per["SONNET-DR"]["cost_usd"], 0.550751, places=5)
         self.assertAlmostEqual(per["OPUS"]["cost_usd"], 0.360262, places=5)

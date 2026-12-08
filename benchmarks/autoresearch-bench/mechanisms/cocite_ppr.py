@@ -356,6 +356,8 @@ def run(args: argparse.Namespace, ctx: Any) -> dict[str, Any]:
     top = max(1, int(getattr(args, "top", TOP_K) or TOP_K))
     counts = dict(out["counts"], unresolved=len(unresolved), candidates=len(out["ranked_full"]))
     return {
+        "note": (f"{len(out['ranked_full'])} candidates in the co-citation graph, every one scored; showing the top "
+                 f"{min(top, len(out['ranked_full']))} of {len(out['ranked_full'])}."),
         "inputs": {"anchors": ids, "also_score": _split(getattr(args, "also_score", "")), "question": question,
                    "unresolved": unresolved},
         "params": {"alpha": ALPHA, "citers_per_anchor": CITERS_PER_ANCHOR, "max_cocited": MAX_COCITED,

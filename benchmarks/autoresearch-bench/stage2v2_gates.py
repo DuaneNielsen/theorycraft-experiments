@@ -9,10 +9,12 @@ Per arm it reports (and gates):
   tool_output    sessions where the tool arm's mechanism output (MECHANISM_OUTPUT sentinel) reached a tool_result
                  (tool arms only)                                                                    must be >= 90%
   not_judged     fulltext-rag papers "not judged" / papers requested (TH-114 arm only), reasons listed  must be <= 25%
+  foreign_tool   sessions that called another arm's mechanism subcommand (any arm; the control has none)  must be 0
   api_error      lit_search error JSON ("error": ...) and tracebacks / lit_search subcommand calls     must be <= 5%
   submit         sessions with no `lit_search.py submit` call or no submission.json                    must be 0
   spend          total measured + estimated cost against --max-usd (when given)
-Reported without a gate: Bash tool errors, cost per session (measured Claude + estimated Luna), and post hoc
+Reported without a gate: fulltext-rag no_support papers (partial read, no supporting excerpt) and how often the
+gold paper got that line, Bash tool errors, cost per session (measured Claude + estimated Luna), and post hoc
 gold-in-tool-output vs gold-submitted. Gold is read from tasks.jsonl by this checker only; no agent sees it.
 
 Usage: python3 stage2v2_gates.py WORK_DIR [--tasks tasks.jsonl] [--max-usd 5] [--md out.md] [--json out.json]
@@ -37,10 +39,11 @@ import th117  # noqa: E402
 from eval_submission import load_jsonl_or_json  # noqa: E402
 
 LIMITS = {"backgrounded_max": 0, "tool_output_min_pct": 90.0, "not_judged_max_pct": 25.0,
-          "api_error_max_pct": 5.0, "no_submit_max": 0}
+          "api_error_max_pct": 5.0, "no_submit_max": 0, "foreign_tool_sessions_max": 0}
+MECH_NAMES = frozenset(name for _theory, name in th117.MECH_ARM_SPECS.values())
 ARM_RE = re.compile(r"(SONNET-DR|OPUS|SONNET[+-]TH-\d+|SONNET)-s(\d+)")
-HEADER_RE = re.compile(r"(\d+) papers requested: (\d+) with scored evidence, (\d+) judged with no supporting evidence, "
-                       r"(\d+) NOT judged")
+HEADER_RE = re.compile(r"(\d+) papers requested: (\d+) with scored evidence, (\d+) (?:judged with no supporting evidence|"
+                       r"with no supporting excerpt in the part read[^,]*), (\d+) NOT judged")
 NOT_JUDGED_RE = re.compile(r"^\s*\d+\. \S+: not judged \((.*)\)\s*$", re.M)
 ARXIV_RE = re.compile(r"(\d{4}\.\d{4,5})(?:v\d+)?|([a-z\-]+(?:\.[A-Z]{2})?/\d{7})", re.I)
 TRACEBACK = "Traceback (most recent call last)"
@@ -97,6 +100,12 @@ def analyse_session(session_dir: Path, tasks: dict[str, dict[str, Any]]) -> dict
     # tool output: the mechanism's sentinel reached the agent inside some tool_result
     delivered = any(sc.SENTINEL_RE.search(c["result_text"] or "") for c in calls if c["result_text"]) if mech else None
     mech_called = sum(c["subcommands"].count(mech) for c in ls_bash) if mech else 0
+    # one tool per arm (Q4SR3-03): any call of a mechanism subcommand that is not this arm's own, attempted or run
+    foreign: dict[str, int] = {}
+    for c in ls_bash:
+        for s in c["subcommands"]:
+            if s in MECH_NAMES and s != mech:
+                foreign[s] = foreign.get(s, 0) + 1
 
     # lit_search errors (per error name) and tracebacks, over lit_search Bash calls
     errors: dict[str, int] = {}
@@ -108,13 +117,17 @@ def analyse_session(session_dir: Path, tasks: dict[str, dict[str, Any]]) -> dict
     n_sub = sum(len(c["subcommands"]) for c in ls_bash)
 
     traces = _traces(session_dir)
-    nj = {"requested": 0, "not_judged": 0, "reasons": {}}
+    nj = {"requested": 0, "not_judged": 0, "no_support": 0, "gold_no_support": 0, "reasons": {}}
+    gold = {_norm(g) for g in (tasks.get(task_id, {}).get("arxiv_id") or [])}
     if mech == "fulltext-rag":
         ranked = [r for t in traces if t.get("cmd") == "fulltext-rag"
                   for r in ((t.get("result") or {}).get("ranked") or [])]
         if ranked:
             nj["requested"] = len(ranked)
             for r in ranked:
+                if r.get("status") == "no_support":
+                    nj["no_support"] += 1
+                    nj["gold_no_support"] += int(_norm(str(r.get("paper") or "")) in gold)
                 if r.get("status") == "not_judged":
                     nj["not_judged"] += 1
                     reason = str(r.get("reason") or "?")
@@ -124,6 +137,7 @@ def analyse_session(session_dir: Path, tasks: dict[str, dict[str, Any]]) -> dict
                 if "fulltext-rag" in c["subcommands"]:
                     for h in HEADER_RE.finditer(c["result_text"] or ""):
                         nj["requested"] += int(h.group(1))
+                        nj["no_support"] += int(h.group(3))
                         nj["not_judged"] += int(h.group(4))
                     for reason in NOT_JUDGED_RE.findall(c["result_text"] or ""):
                         nj["reasons"][reason] = nj["reasons"].get(reason, 0) + 1
@@ -140,7 +154,6 @@ def analyse_session(session_dir: Path, tasks: dict[str, dict[str, Any]]) -> dict
     submit_called = any("submit" in c["subcommands"] for c in ls_bash)
     submitted = {_norm(p.get("arxiv_id") or p.get("doi") or "") for p in ((sub or {}).get("papers") or [])}
 
-    gold = {_norm(g) for g in (tasks.get(task_id, {}).get("arxiv_id") or [])}
     any_text = "\n".join(c["result_text"] or "" for c in ls_bash)
     tool_text = "\n".join(c["result_text"] or "" for c in calls
                           if c["result_text"] and sc.SENTINEL_RE.search(c["result_text"]))
@@ -150,6 +163,7 @@ def analyse_session(session_dir: Path, tasks: dict[str, dict[str, Any]]) -> dict
         "arm": arm, "sample": sample, "task_id": task_id, "type": tasks.get(task_id, {}).get("type"),
         "backgrounded": sum(c["backgrounded"] for c in calls),
         "mechanism": mech, "mech_called": mech_called, "tool_output_delivered": delivered,
+        "foreign_tool_calls": foreign, "foreign_tool_total": sum(foreign.values()),
         "lit_search_calls": n_sub, "lit_search_errors": errors, "errors_total": sum(errors.values()),
         "bash_errors": sum(c["is_error"] for c in bash),
         "submit_called": submit_called, "submission_exists": sub is not None,
@@ -200,8 +214,18 @@ def aggregate(sessions: list[dict[str, Any]], max_usd: float | None = None) -> d
             a["not_judged_pct"], a["not_judged_reasons"] = _pct(nj, req), reasons
             gate("fulltext_not_judged", arm, (a["not_judged_pct"] or 0.0) <= LIMITS["not_judged_max_pct"],
                  f"{nj}/{req} papers not judged ({a['not_judged_pct']}%)")
+            a["no_support"] = sum(s["not_judged"]["no_support"] for s in ss)
+            a["gold_no_support"] = sum(s["not_judged"]["gold_no_support"] for s in ss)
         else:
             gate("fulltext_not_judged", arm, None, "not the fulltext-rag arm")
+        bad = [s for s in ss if s["foreign_tool_total"]]
+        names_f: dict[str, int] = {}
+        for s in bad:
+            for k, v in s["foreign_tool_calls"].items():
+                names_f[k] = names_f.get(k, 0) + v
+        a["foreign_tool_sessions"] = [f"{s['task_id']} s{s['sample']}" for s in bad]
+        gate("foreign_tool", arm, len(bad) <= LIMITS["foreign_tool_sessions_max"],
+             f"{len(bad)} session(s) called another arm's tool {names_f or ''}".strip())
         calls = sum(s["lit_search_calls"] for s in ss)
         errs = sum(s["errors_total"] for s in ss)
         names: dict[str, int] = {}
@@ -236,7 +260,8 @@ def render_md(agg: dict[str, Any], title: str = "Stage 2 v2 gates") -> str:
     lim = LIMITS
     limits = {"backgrounded": "0 backgrounded calls", "tool_output": f">= {lim['tool_output_min_pct']:.0f}% of tool-arm sessions",
               "fulltext_not_judged": f"<= {lim['not_judged_max_pct']:.0f}% not judged", "api_error": f"<= {lim['api_error_max_pct']:.0f}% of calls",
-              "submit": "0 sessions without submit", "spend": "<= cap"}
+              "submit": "0 sessions without submit", "spend": "<= cap",
+              "foreign_tool": "0 sessions calling another arm's tool"}
     for name, v in agg["verdict"].items():
         out.append(f"| {name} | {limits.get(name, '')} | **{v.upper()}** |")
     out += ["", "## Per arm", "", "| arm | n | bg | tool out | api/err | no submit | bash err |", "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
@@ -249,6 +274,8 @@ def render_md(agg: dict[str, Any], title: str = "Stage 2 v2 gates") -> str:
             out.append(f"- {name} / {arm}: {_mark(v['pass'])} ({v['detail']})")
     for arm, a in agg["arms"].items():
         if "not_judged_reasons" in a:
+            out += ["", f"fulltext-rag no supporting excerpt in the part read ({arm}): {a.get('no_support', 0)} paper(s), "
+                        f"{a.get('gold_no_support', 0)} of them a gold paper (reported, no gate; the line says the read was partial)"]
             out += ["", f"fulltext-rag not judged ({arm}), reasons:"]
             out += [f"- {k}: {v}" for k, v in sorted(a["not_judged_reasons"].items(), key=lambda kv: -kv[1])] or ["- (none)"]
     out += ["", "## Cost per session (USD)", "", "Measured = Claude session total from the stream; estimated = Luna calls the mechanism made "

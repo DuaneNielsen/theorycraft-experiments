@@ -1,5 +1,9 @@
-"""TH-111: `lit_search.py snowball` (Q4_FAIR_DESIGN.md section 4): 2-hop citation snowball with embedding rerank,
-after Sahu et al. (arXiv 2605.29234) with the LLM reranker replaced by relevance scoring (Haiku listwise under Q4_MECH_MODELS=v2, nomic-embed-text-v1.5 under v1).
+"""TH-111: `lit_search.py snowball` (Q4_FAIR_DESIGN.md section 4): 2-hop citation snowball with relevance ranking,
+after Sahu et al. (arXiv 2605.29234) with the LLM reranker replaced by relevance scoring (GPT-6-Luna listwise under
+Q4_MECH_MODELS=v2, nomic-embed-text-v1.5 under v1). Under v2 each hop's model budget (HOP1_CALLS / HOP2_CALLS calls of
+llm.BUDGET_ITEMS_PER_CALL papers) caps how many pool papers the model scores; the rest are ranked below every scored
+paper by word overlap alone. The output says how many were scored and skipped, and the trace keeps the full pool order
+(ranked_ids, unjudged_ids) so the canary can find the gold anywhere in the pool (Q4SR3-02).
 
   Hop 1: references plus forward citations (newest first) of each seed, up to 50 each.
   Embed title + abstract of every hop-1 node, score by cosine similarity to the task question, keep the top 10
@@ -170,6 +174,8 @@ def snowball(api: Any, seeds: list[dict[str, Any]], question: str, *, embed: Emb
 
     scores: dict[str, float] = {}
 
+    unjudged: set[str] = set()   # pool ids the model never scored (budget prefilter), ranked by word overlap only
+
     def score(ids: list[str], max_calls: int) -> None:
         nonlocal gpu_s
         if not ids:
@@ -177,10 +183,12 @@ def snowball(api: Any, seeds: list[dict[str, Any]], question: str, *, embed: Emb
         from mechanisms import llm as _llm  # noqa: PLC0415
 
         _llm.progress(f"snowball: scoring {len(ids)} candidates")
-        with _llm.call_budget(max_calls):  # v2: hop 1 + hop 2 together make at most 5 model calls
-            sims, secs = embed(question, [_doc(api, nodes[i]["work"]) for i in ids])
+        docs = [_doc(api, nodes[i]["work"]) for i in ids]
+        with _llm.call_budget(max_calls), _llm.record_unjudged() as skipped:  # v2: at most 5 model calls in total
+            sims, secs = embed(question, docs)
         gpu_s += secs
         scores.update(zip(ids, sims))
+        unjudged.update(i for i, d in zip(ids, docs) if d in skipped)
 
     from mechanisms import llm as _llm0  # noqa: PLC0415
 
@@ -195,7 +203,7 @@ def snowball(api: Any, seeds: list[dict[str, Any]], question: str, *, embed: Emb
     _llm0.progress(f"snowball: hop 2 added {len(hop2_new)} papers")
     score(hop2_new, HOP2_CALLS)
 
-    ranked_ids = sorted(nodes, key=lambda i: (-scores[i], i))
+    ranked_ids = sorted(nodes, key=lambda i: (i in unjudged, -scores[i], i))
     ranked = [_row(api, nodes[i]["work"], nodes[i]["hop"], scores[i]) for i in ranked_ids]
 
     pin_rows: list[dict[str, Any]] = []
@@ -207,8 +215,13 @@ def snowball(api: Any, seeds: list[dict[str, Any]], question: str, *, embed: Emb
     return {
         "seed_ids": sorted(seed_ids),
         "counts": {"seeds": len(seeds), "hop1_nodes": len(hop1), "hop2_expansions": len(frontier),
-                   "hop2_nodes": len(hop2_new), "pool": len(nodes)},
+                   "hop2_nodes": len(hop2_new), "pool": len(nodes), "pool_scored": len(nodes) - len(unjudged),
+                   "pool_unscored": len(unjudged),
+                   "hop1_unscored": sum(1 for i in hop1 if i in unjudged),
+                   "hop2_unscored": sum(1 for i in hop2_new if i in unjudged)},
         "ranked_full": ranked,
+        "ranked_ids": ranked_ids,
+        "unjudged_ids": sorted(unjudged),
         "pinned_rows": pin_rows,
         "gpu_s": round(gpu_s, 3),
     }
@@ -234,14 +247,28 @@ def run(args: argparse.Namespace, ctx: Any) -> dict[str, Any]:
         raise api.BadRequest(f"only {len(seeds)} distinct seed(s) resolved in OpenAlex (unresolved: {unresolved}); need {MIN_SEEDS}")
     res = snowball(api, seeds, ctx.question, client=client)
     return {
+        "note": pool_note(res["counts"], min(TOP_PRINT, len(res["ranked_full"]))),
         "inputs": {"seeds": ids, "seed_openalex_ids": res["seed_ids"], "unresolved": unresolved,
                    "question": ctx.question},
         "params": {"hop1_width": HOP1_WIDTH, "hop2_frontier": HOP2_FRONTIER, "hop2_width": HOP2_WIDTH,
                    "embedder": _embedder_id()},
         "counts": res["counts"],
         "ranked": res["ranked_full"][:TOP_PRINT],
+        "ranked_ids": res["ranked_ids"],
+        "unjudged_ids": res["unjudged_ids"],
         "gpu_s": res["gpu_s"],
     }
+
+
+def pool_note(counts: dict[str, Any], shown: int) -> str:
+    """The line the agent reads above the ranked rows: pool size, how many the model scored vs skipped, rows shown."""
+    pool, unscored = int(counts.get("pool") or 0), int(counts.get("pool_unscored") or 0)
+    s = (f"Pool: {pool} papers (hop 1: {counts.get('hop1_nodes', 0)}, hop 2: {counts.get('hop2_nodes', 0)}). "
+         f"The model scored {pool - unscored} of them")
+    if unscored:
+        s += (f"; {unscored} were NOT scored by the model (its budget only covers the papers sharing the most words with "
+              f"the question) and rank below every scored paper by word overlap alone, so a good paper can be among them")
+    return s + f". Showing the top {shown} of {pool}."
 
 
 def structural_check(traces: list[dict[str, Any]], workdir: Path) -> list[str]:

@@ -11,9 +11,14 @@ measure whether the gold surfaces. Gold is read here, never written to a workspa
 
 Gates (fixed before results; never tuned on these tasks):
   rerank       gold in the printed output for >= 90% of tasks
-  fulltext-rag gold judged in 100% of tasks where its PDF fetched; gold >= best distractor in >= 60% of those tasks
+  fulltext-rag gold judged in 100% of tasks where its PDF fetched; gold >= best distractor in >= 60% of those tasks,
+               where a tie counts only above 0 (a 0-vs-0 tie, or a gold 0 with no scored distractor, is NOT a pass;
+               Q4SR3-01). Reported: the share of tasks where the gold got the no_support (partial read) line.
+  snowball     (Q4SR3-02, added 2026-12-08 before any run of it) gold scored by the model in >= 90% of the tasks where
+               the gold is in the snowball pool; the gold's rank in the FULL pool (scored or not) and pool membership are
+               recorded from the trace, not only its rank within the printed 25
   all tools    no call longer than the Bash timeout (600 s)
-snowball / cocite-ppr: reachability only (gold in printed output, rank) - reported, no pass/fail gate.
+snowball / cocite-ppr reachability (gold in printed output, rank in the printed list and in the full pool) is reported.
 """
 from __future__ import annotations
 
@@ -51,7 +56,30 @@ USD_CAP = 4.0
 TOOLS = ("rerank", "fulltext-rag", "snowball", "cocite-ppr")
 GRAPH_TASKS_N = 6         # snowball / cocite-ppr run on 6 tasks: random.Random(SEED).sample(sorted task ids, 6), fixed before the run
 GRAPH_TOOLS = ("snowball", "cocite-ppr")
-GATES = {"rerank_gold_shown": 0.90, "fulltext_gold_judged": 1.00, "fulltext_gold_ge_best": 0.60}
+GATES = {"rerank_gold_shown": 0.90, "fulltext_gold_judged": 1.00, "fulltext_gold_ge_best": 0.60,
+         "snowball_gold_scored_in_pool": 0.90}
+
+
+def gold_ge_best(gold_score: float | None, best_other: float | None) -> bool:
+    """Gold scored at least as high as the best wrong paper, where a tie counts only above 0: a 0-vs-0 tie (or a gold
+    0 with no scored distractor) is no evidence the tool can tell the gold apart (Q4SR3-01)."""
+    if gold_score is None or gold_score <= 0:
+        return False
+    return best_other is None or gold_score >= best_other
+
+
+def graph_pool_stats(res: dict[str, Any], gold_ids: list[str]) -> dict[str, Any]:
+    """Where the gold sits in a graph tool's FULL pool (trace ranked_ids), scored by the model or not (Q4SR3-02).
+    Old traces without ranked_ids give None everywhere (not measured)."""
+    ids = res.get("ranked_ids")
+    if ids is None:
+        return {"gold_in_pool": None, "gold_rank_full": None, "gold_scored": None, "pool_size": None, "pool_unscored": None}
+    gset = {g for g in gold_ids if g}
+    rank = next((k for k, i in enumerate(ids, 1) if i in gset), None)
+    unj = set(res.get("unjudged_ids") or [])
+    return {"gold_in_pool": rank is not None, "gold_rank_full": rank,
+            "gold_scored": (not bool(gset & unj)) if rank is not None else None,
+            "pool_size": len(ids), "pool_unscored": len(unj)}
 
 _WORD = re.compile(r"[a-z0-9][a-z0-9\-]+")
 
@@ -321,6 +349,8 @@ def run_task(tid: str, rec: dict[str, Any], tools: tuple[str, ...]) -> list[dict
             dis = [x for x in ranked if x["paper"] != rec["gold_arxiv"]]
             dscores = [x["max_rcs_score"] for x in dis if x.get("max_rcs_score") is not None]
             r.update({"gold_status": g["status"] if g else "missing", "gold_score": g.get("max_rcs_score") if g else None,
+                      "gold_chunks_read": g.get("chunks_read") if g else None,
+                      "gold_chunks_total": g.get("chunks_total") if g else None,
                       "gold_pdf_fetched": rec["gold_arxiv"] in ((res.get("inputs") or {}).get("arxiv_ids") or [])
                                           and rec["gold_arxiv"] not in (counts.get("failed") or {}),
                       "best_distractor_score": max(dscores) if dscores else None,
@@ -329,11 +359,9 @@ def run_task(tid: str, rec: dict[str, Any], tools: tuple[str, ...]) -> list[dict
                       "failed": counts.get("failed")})
         else:
             r["gold_rank"] = printed_rank_json(trace, [extra["seed_info"]["gold_wid"], rec["gold_arxiv"]], rec["gold_title"])
+            r.update(graph_pool_stats(res, [extra["seed_info"]["gold_wid"]]))  # full pool, not the printed rows
             if tool == "cocite-ppr":
-                ids = res.get("ranked_ids") or []
-                gw = extra["seed_info"]["gold_wid"]
-                r["gold_rank_full"] = ids.index(gw) + 1 if gw in ids else None
-                r["graph_candidates"] = len(ids)
+                r["graph_candidates"] = len(res.get("ranked_ids") or [])
         pth.write_text(json.dumps(r, indent=1, ensure_ascii=False))
         results.append(r)
     return results
@@ -350,11 +378,22 @@ def evaluate(calls: list[dict[str, Any]], n_tasks: int = 0) -> dict[str, Any]:
     ft = by["fulltext-rag"]
     fetched = [c for c in ft if c["ok"] and c.get("gold_pdf_fetched")]
     judged = [c for c in fetched if c["gold_status"] in ("scored", "no_support")]
-    ge = [c for c in fetched if c["gold_status"] in ("scored", "no_support") and c["gold_score"] is not None
-          and (c["best_distractor_score"] is None or c["gold_score"] >= c["best_distractor_score"])]
+    ge = [c for c in fetched if c["gold_status"] in ("scored", "no_support")
+          and gold_ge_best(c["gold_score"], c["best_distractor_score"])]
+    nosup = [c for c in fetched if c["gold_status"] == "no_support"]
+    out["reported"] = {"fulltext_gold_no_support": {"k": len(nosup), "n": len(fetched),
+                                                     "value": len(nosup) / len(fetched) if fetched else 0.0,
+                                                     "tasks": sorted(c["task_id"] for c in nosup)}}
     out["gates"]["fulltext_gold_judged"] = {"value": len(judged) / len(fetched) if fetched else 0.0, "n": len(fetched), "k": len(judged),
                                            "need": GATES["fulltext_gold_judged"], "calls": len(ft), "pdf_not_fetched": len(ft) - len(fetched)}
     out["gates"]["fulltext_gold_ge_best"] = {"value": len(ge) / len(fetched) if fetched else 0.0, "n": len(fetched), "k": len(ge), "need": GATES["fulltext_gold_ge_best"]}
+    sb = [c for c in by["snowball"] if c["ok"] and c.get("gold_in_pool") is not None]
+    sb_in = [c for c in sb if c["gold_in_pool"]]
+    sb_scored = [c for c in sb_in if c.get("gold_scored")]
+    out["gates"]["snowball_gold_scored_in_pool"] = {"value": len(sb_scored) / len(sb_in) if sb_in else 0.0, "n": len(sb_in),
+                                                   "k": len(sb_scored), "need": GATES["snowball_gold_scored_in_pool"],
+                                                   "measured_calls": len(sb), "calls": len(by["snowball"])}
+    out["reported"]["snowball_gold_in_pool"] = {"k": len(sb_in), "n": len(sb)}
     over = [c for c in calls if c.get("over_bash_timeout")]
     out["gates"]["no_call_over_bash_timeout"] = {"value": len(over), "need": 0}
     for k, g in out["gates"].items():
@@ -362,6 +401,10 @@ def evaluate(calls: list[dict[str, Any]], n_tasks: int = 0) -> dict[str, Any]:
         g["passed"] = ok
         if k.startswith("fulltext") and g.get("n", 0) < n_tasks:   # run stopped after the rerank gate failed: not evaluated
             g["passed"], g["incomplete"] = None, f"only {g.get('n', 0)} of {n_tasks} tasks run; not evaluated"
+            continue
+        if k == "snowball_gold_scored_in_pool" and (not g["calls"] or g["measured_calls"] < g["calls"] or not g["n"]):
+            g["passed"], g["incomplete"] = None, (f"{g['measured_calls']} of {g['calls']} snowball calls carry the full pool "
+                                                  f"(older traces predate Q4SR3-02); gold in pool in {g['n']}; not evaluated")
             continue
         if not ok:
             out["failed_gates"].append(k)
@@ -395,17 +438,33 @@ def write_report(sets: dict[str, Any]) -> dict[str, Any]:
         res = f"{g['k']}/{g['n']} = {g['value']:.0%}" if "k" in g else str(g["value"])
         need = f">= {g['need']:.0%}" if "k" in g else "0"
         L.append(f"| {k} | {res} | {need} | {'not evaluated' if g['passed'] is None else ('yes' if g['passed'] else 'NO')} |")
+    rp = ev.get("reported", {})
+    ns, ip = rp.get("fulltext_gold_no_support", {}), rp.get("snowball_gold_in_pool", {})
+    L += ["", "## Reported (no gate)", "",
+          f"- fulltext-rag gave the gold the no_support line (no supporting excerpt in the part read) in {ns.get('k', 0)} of "
+          f"{ns.get('n', 0)} tasks where its PDF fetched: {', '.join(ns.get('tasks') or []) or 'none'}. Since Q4SR3-01 that line "
+          "says how much of the paper was read and that it is not evidence against the paper.",
+          f"- snowball: gold in the full pool in {ip.get('k', 0)} of {ip.get('n', 0)} calls whose trace carries the full pool "
+          "(ranked_ids; traces before Q4SR3-02 do not, so those calls are not measured)."]
     L += ["", "## Per tool", "", "| tool | calls | gold shown | mean s | max s | over 120 s | USD |", "| --- | --- | --- | --- | --- | --- | --- |"]
     for t, s in per_tool.items():
         L.append(f"| {t} | {s['calls']} | {s['gold_shown']} | {s['wall_mean_s']} | {s['wall_max_s']} | {s['over_120s']} | {s['cost_usd']} |")
     L += ["", "## Per task", "", "| task | rerank rank | rerank gold score | ft status | ft gold / best other | snowball rank | cocite rank |", "| --- | --- | --- | --- | --- | --- | --- |"]
     idx = {(c["task_id"], c["tool"]): c for c in calls}
+    full_rows: list[str] = []
     for tid in sets:
         g = lambda t: idx.get((tid, t), {})
         rr, ft, sb, cc = g("rerank"), g("fulltext-rag"), g("snowball"), g("cocite-ppr")
         L.append(f"| {tid} | {rr.get('gold_rank') if rr.get('gold_shown') else 'not shown'} (full {rr.get('gold_rank_full')}) | {rr.get('gold_score')} (of {rr.get('n_scored_above_0')} above 0) | {ft.get('gold_status', '-')} | "
                  f"{ft.get('gold_score')} / {ft.get('best_distractor_score')} | {sb.get('gold_rank') if sb.get('gold_shown') else ('skipped' if sb.get('skipped') else 'not shown')} | "
                  f"{cc.get('gold_rank') if cc.get('gold_shown') else ('skipped' if cc.get('skipped') else 'not shown')} |")
+        for t, c in (("snowball", sb), ("cocite-ppr", cc)):
+            if c and not c.get("skipped") and c.get("gold_in_pool") is not None:
+                full_rows.append(f"| {tid} | {t} | {'yes' if c['gold_in_pool'] else 'no'} | {c.get('gold_rank_full')} | "
+                                 f"{c.get('pool_size')} | {c.get('pool_unscored')} | {c.get('gold_scored')} |")
+    L += ["", "## Graph tools: the gold in the FULL pool (Q4SR3-02)", ""]
+    L += (["| task | tool | gold in pool | full rank | pool | not scored by model | gold scored |", "| --- | --- | --- | --- | --- | --- | --- |"]
+          + full_rows) if full_rows else ["- No call carries the full pool yet (all graph-tool records predate Q4SR3-02); re-run snowball / cocite-ppr to measure."]
     rr_calls = [c for c in calls if c["tool"] == "rerank" and c.get("ok")]
     if rr_calls:
         z = sum(1 for c in rr_calls if c.get("gold_score") == 0)

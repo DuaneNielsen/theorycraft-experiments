@@ -242,7 +242,7 @@ def test_fulltext_rag_output_tells_not_judged_from_judged_no_evidence_from_score
     res = ft.run(_args("2001.00001,2001.00002,2999.99999,not-an-id"), _ctx(workspace))
     d = res["display"]
     assert "2001.00001: max RCS 9/10" in d
-    assert "2001.00002: judged: no supporting evidence" in d
+    assert "2001.00002: no supporting excerpt in the part read" in d and "NOT evidence against the paper" in d
     assert "2999.99999: not judged (PDF failed: pdf download failed: HTTP 404" in d
     assert "not-an-id: not judged (no arXiv id" in d
     assert "no scored evidence" not in d

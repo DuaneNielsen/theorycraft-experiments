@@ -796,7 +796,9 @@ def main() -> int:
     sub.add_parser("protocol-check")
 
     mechs = _mechanisms()
-    mech_mods = mechs.load_all() if mechs else {}
+    # a tool arm's workspace registers only its own mechanism (.protocol.json), never another arm's (Q4SR3-03)
+    only = _protocol_marker(".").get("mechanism") or None
+    mech_mods = (mechs.load_all(only=only) if only else mechs.load_all()) if mechs else {}
     for name, mod in mech_mods.items():
         mod.add_arguments(sub.add_parser(name, help=mod.RULE))
 

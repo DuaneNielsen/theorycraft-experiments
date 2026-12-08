@@ -72,15 +72,38 @@ class MechanismContext:
 
 
 _LOADED: dict[str, ModuleType] = {}
+# Shared support modules every mechanism may import; a tool arm's workspace gets these plus its ONE mechanism module
+# (th117.setup_workspace), so lit_search.py there exposes exactly that arm's subcommand (Q4SR3-03).
+SHARED_MODULES = ("__init__", "llm", "embed", "trace")
 
 
-def load_all() -> dict[str, ModuleType]:
-    """Mechanism modules keyed by subcommand NAME, in MODULES order."""
+def module_file(mod_name: str) -> Path:
+    return Path(__file__).resolve().parent / f"{mod_name}.py"
+
+
+def load_all(only: str | None = None) -> dict[str, ModuleType]:
+    """Mechanism modules keyed by subcommand NAME, in MODULES order. A module whose file is not in this package copy
+    is skipped (a tool arm's workspace holds only its own mechanism). only: keep just that subcommand NAME (the arm's
+    .protocol.json mechanism), so a workspace never registers another arm's tool even if its file were present."""
     if not _LOADED:
         for mod_name in MODULES:
+            if not module_file(mod_name).exists():
+                continue
             mod = importlib.import_module(f"{__name__}.{mod_name}")
             _LOADED[mod.NAME] = mod
+    if only:
+        return {k: v for k, v in _LOADED.items() if k == only}
     return dict(_LOADED)
+
+
+def module_name_of(name: str) -> str:
+    """The module file stem of a mechanism subcommand NAME (e.g. "cocite-ppr" -> "cocite_ppr")."""
+    return get(name).__name__.rsplit(".", 1)[-1]
+
+
+def all_names() -> tuple[str, ...]:
+    """Every mechanism subcommand NAME (module stem with '_' -> '-'), whether or not its file is in this copy."""
+    return tuple(m.replace("_", "-") for m in MODULES)
 
 
 def get(name: str) -> ModuleType:

@@ -8,7 +8,9 @@ top 10. Scores are parsed and clamped to 0-10; an unparseable reply is retried o
 NOT JUDGED, never given a number. v1 = nomic-embed-text-v1.5, PaperQA2 evidence_k = 10 over the pooled chunks and a
 local llama-server (Qwen3.5-9B) as the RCS summary_llm.
 Prints, per paper, one of three states: scored evidence (the score, page, snippets and the question constraints they
-match), "judged: no supporting evidence", or "not judged (reason)" (PDF failed, no text, judge failed).
+match), "no supporting excerpt in the part read" (status no_support: says how much of the paper was read and that the
+unread text may hold the answer, so it is never a verdict against the paper; Q4SR3-01), or "not judged (reason)" (PDF
+failed, no text, judge failed).
 
 Faithfulness gap (v1): published PaperQA2 runs RCS on a frontier LLM; v1 swaps in a local 9B, so a negative result
 is about "PaperQA2 with a 9B summariser". v2 uses a small frontier-family model (Luna) with the same RCS prompt.
@@ -45,7 +47,7 @@ V2_EMBEDDING = "none: lexical prefilter + Luna listwise"
 PAPER_PREFILTER = 6          # v2: chunks of one paper sent to the judge (lexical top)
 EVIDENCE_PER_PAPER = 3       # v2: judged chunks kept as that paper's evidence
 WINDOW_CHARS = 1500          # v2: the judge sees the best window of each chunk, not its first 700 characters
-SUPPORT_MIN = 3.0            # v2: best excerpt score below this = "judged: no supporting evidence"
+SUPPORT_MIN = 3.0            # v2: best excerpt score below this = "no supporting excerpt in the part read" (no_support)
 JUDGE_PARALLEL = 4
 EVIDENCE_K = 10              # v1 only
 
@@ -248,7 +250,8 @@ def judge_paper(aid: str, texts: list[Any], question: str, cons: list[str], pool
 
     base = {"paper": aid, "max_rcs_score": None, "evidence": [], "matched_constraints": [], "page": "", "snippet": ""}
     if not texts:
-        return {**base, "status": "not_judged", "reason": "no text could be extracted from the PDF"}
+        return {**base, "status": "not_judged", "reason": "no text could be extracted from the PDF", "chunks_total": 0,
+                "chunks_read": 0}
     qt = _tokens(question)
     order = sorted(range(len(texts)), key=lambda i: (-len(qt & _tokens(texts[i].text)), i))[:PAPER_PREFILTER]
     cand = [texts[i] for i in order]
@@ -257,18 +260,28 @@ def judge_paper(aid: str, texts: list[Any], question: str, cons: list[str], pool
     judged = [i for i, s in enumerate(scores) if s is not None]
     if not judged:
         return {**base, "status": "not_judged", "reason": "the judge's reply could not be parsed after one retry (or its call failed)",
-                "chunks_sent": len(cand)}
+                "chunks_sent": len(cand), "chunks_total": len(texts), "chunks_read": 0}
     keep = sorted(judged, key=lambda i: (-scores[i], i))[:EVIDENCE_PER_PAPER]
     ev = [{"score": scores[i], "page": _page(cand[i].name), "snippet": windows[i][:SNIPPET_CHARS],
            "matched_constraints": matched_constraints(cons, windows[i])} for i in keep]
     best = ev[0]
     out = {**base, "max_rcs_score": best["score"], "evidence": ev, "page": best["page"], "snippet": best["snippet"],
            "matched_constraints": best["matched_constraints"], "evidence_chunks": len(ev),
-           "chunks_judged": len(judged), "chunk_scores": [scores[i] for i in judged]}
+           "chunks_judged": len(judged), "chunk_scores": [scores[i] for i in judged],
+           "chunks_total": len(texts), "chunks_read": len(judged)}
     if best["score"] >= SUPPORT_MIN:
         return {**out, "status": "scored"}
-    return {**out, "status": "no_support",
-            "reason": f"best of {len(judged)} judged excerpts scored {best['score']:g}/10"}
+    return {**out, "status": "no_support", "reason": partial_read_note(len(judged), len(texts), best["score"])}
+
+
+def partial_read_note(read: int, total: int, best: float) -> str:
+    """Why a no_support paper is NOT evidence against it (Q4SR3-01): how much was read, and that the rest was not."""
+    unread = max(0, total - read)
+    part = (f"read {read} of its {total} text chunks (the ones sharing the most words with the question), "
+            f"one {WINDOW_CHARS}-character window of each; best scored {best:g}/10")
+    tail = (f"; the other {unread} chunk(s) were NOT read and may hold the answer" if unread else
+            "; only one window of each chunk was read, so the rest of the text may hold the answer")
+    return part + tail + ". This is NOT evidence against the paper"
 
 
 async def _parse(pdfs: dict[str, Path], settings: Any) -> tuple[Any, Any, dict[str, int], dict[str, str]]:
@@ -378,13 +391,14 @@ def _display(question: str, ranked: list[dict[str, Any]]) -> str:
     """Three distinct states per paper: scored evidence, "judged: no supporting evidence", "not judged (reason)"."""
     n = {s: sum(1 for r in ranked if r["status"] == s) for s in ("scored", "no_support", "not_judged")}
     lines = [f"fulltext-rag evidence for: {question[:300]}",
-             f"{len(ranked)} papers requested: {n['scored']} with scored evidence, {n['no_support']} judged with no "
-             f"supporting evidence, {n['not_judged']} NOT judged (a not-judged paper says nothing about whether it matches)"]
+             f"{len(ranked)} papers requested: {n['scored']} with scored evidence, {n['no_support']} with no supporting "
+             f"excerpt in the part read (only part of each paper is read: NOT evidence against it), {n['not_judged']} NOT "
+             f"judged (a not-judged paper says nothing about whether it matches)"]
     for r in ranked:
         if r["status"] == "not_judged":
             lines.append(f"{r['rank']}. {r['paper']}: not judged ({r['reason']})")
         elif r["status"] == "no_support":
-            lines.append(f"{r['rank']}. {r['paper']}: judged: no supporting evidence ({r['reason']})")
+            lines.append(f"{r['rank']}. {r['paper']}: no supporting excerpt in the part read ({r['reason']})")
             if r.get("snippet"):
                 lines.append(f"   best excerpt p.{r['page'] or '?'}: {r['snippet']}")
         else:

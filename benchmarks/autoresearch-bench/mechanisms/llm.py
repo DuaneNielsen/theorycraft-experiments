@@ -183,6 +183,7 @@ def parse_listwise(reply: str, n: int) -> dict[int, float]:
 
 
 _BUDGET: list[int] = []   # innermost call_budget(n): the most listwise calls the enclosed scoring may make
+_UNJUDGED: list[set[str]] = []  # active record_unjudged() sets: texts the budget prefilter kept from the model
 BUDGET_ITEMS_PER_CALL = 80
 _WORD = re.compile(r"[a-z0-9][a-z0-9\-]+")
 
@@ -197,6 +198,18 @@ def call_budget(n: int):
         yield
     finally:
         _BUDGET.pop()
+
+
+@contextlib.contextmanager
+def record_unjudged():
+    """Collect (into the yielded set) every text that listwise_scores inside the block did NOT send to the model
+    because of the call_budget prefilter, so a tool can say how much of its pool was scored vs skipped (Q4SR3-02)."""
+    skipped: set[str] = set()
+    _UNJUDGED.append(skipped)
+    try:
+        yield skipped
+    finally:
+        _UNJUDGED.remove(skipped)
 
 
 def lexical_overlap(question: str, text: str) -> float:
@@ -238,6 +251,9 @@ def listwise_scores(question: str, texts: Sequence[str], pool: LunaPool | None =
         lex = [lexical_overlap(question, t) for t in texts]
         scores = [v - 1.0 for v in lex]  # below every Luna score (>= 0), among themselves by lexical overlap
         keep = sorted(sorted(range(len(texts)), key=lambda i: (-lex[i], i))[:calls * BUDGET_ITEMS_PER_CALL])
+        kept = set(keep)
+        for rec in _UNJUDGED:
+            rec.update(str(texts[i]) for i in range(len(texts)) if i not in kept)
     size = max(LISTWISE_BATCH, -(-len(keep) // calls))
     batches = [keep[i:i + size] for i in range(0, len(keep), size)]
     progress(f"scoring {len(keep)} of {len(texts)} candidates in {len(batches)} model call(s)")

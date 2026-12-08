@@ -73,7 +73,11 @@ DEFAULT_WORK = Path("/tmp/emcp-th117")
 LIT_SEARCH_PY = ROOT / "lit_search.py"
 MECHANISMS_DIR = ROOT / "mechanisms"
 MECH_VENV_PYTHON = ROOT / ".venv" / "bin" / "python"
-SMOKE_RESULTS = ROOT / "results" / "th117_smoke2.json"
+SMOKE_RESULTS = ROOT / "results" / "th117_smoke2.json"          # TH-117 smoke: OPUS, SONNET, SONNET-DR
+STAGE2V2_SMOKE = ROOT / "results" / "stage2v2_smoke_run.json"   # Q4-T28 smoke: SONNET + the four tool arms, Luna incl.
+# Q4-ASK-WAVE-BUDGET (Duane, 2026-12-08): the Stage 2 v2 wave may spend $90 in total, the $2.71 smoke included. The
+# guard starts from the smoke's spend (--prior-usd, default STAGE2V2_SMOKE spent_usd), so --max-usd 90 stops at $90.
+WAVE_CAP_USD = 90.0
 BENCHMARK_ID = "autoresearch-bench-s42"
 LEDGER_WAVE = "th117"
 EXIT_SPEND_STOP = 4
@@ -294,8 +298,13 @@ def setup_workspace(arm: str, task: dict[str, Any], ws: Path, timeout_s: int) ->
     shutil.copy2(LIT_SEARCH_PY, ws / "lit_search.py")
     (ws / "PROMPT.md").write_text(build_prompt(arm, task, timeout_s), encoding="utf-8")
     mech = ARMS[arm].get("mechanism")
-    if mech:  # only a mechanism arm gets the package, so lit_search.py exposes just its one extra subcommand
-        shutil.copytree(MECHANISMS_DIR, ws / "mechanisms", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    if mech:  # only a mechanism arm gets the package, and only its own module plus the shared ones (Q4SR3-03), so
+        # lit_search.py there exposes exactly one extra subcommand; .protocol.json also filters load_all to it
+        import mechanisms  # noqa: PLC0415
+
+        (ws / "mechanisms").mkdir()
+        for stem in (*mechanisms.SHARED_MODULES, mechanisms.module_name_of(mech)):
+            shutil.copy2(MECHANISMS_DIR / f"{stem}.py", ws / "mechanisms" / f"{stem}.py")
         (ws / ".protocol.json").write_text(
             json.dumps({"arm": arm, "protocol": "th117", "mechanism": mech}) + "\n", encoding="utf-8")
 
@@ -438,9 +447,14 @@ MECH_COST_FACTOR = 1.5  # assumed: a mechanism arm costs this much more than SON
 SPEND_SAFETY = 1.25    # the spend stop reserves this multiple of an arm's estimated session cost
 
 
-def smoke_per_arm(path: Path = SMOKE_RESULTS) -> dict[str, dict[str, float]]:
-    """Measured mean per-session cost and tokens per arm from a smoke result file ({} when absent). SONNET-DR
-    tokens are a lower bound (see session_usage); its cost is exact."""
+def smoke_per_arm(path: Path | None = None) -> dict[str, dict[str, float]]:
+    """Measured mean per-session cost and tokens per arm from smoke result files ({} when absent). Default: the Q4-T28
+    Stage 2 v2 smoke (SONNET and the tool arms, session cost including the Luna estimate) and, for arms it lacks
+    (OPUS, SONNET-DR), the TH-117 smoke. SONNET-DR tokens are a lower bound (see session_usage); its cost is exact."""
+    if path is None:
+        merged = smoke_per_arm(SMOKE_RESULTS)
+        merged.update(smoke_per_arm(STAGE2V2_SMOKE))  # the newer smoke wins for the arms it measured
+        return merged
     try:
         sessions = json.loads(path.read_text(encoding="utf-8"))["sessions"]
     except (OSError, ValueError, KeyError):
@@ -501,8 +515,9 @@ def render_estimate(n_tasks: int, samples: int, usage: dict[str, Any] | None, es
         out.append(f"Fallback basis: {usage['runs']} finished Q4 runs ({usage['tasks']} task sessions): mean per "
                    f"task {usage['tokens']:,.0f} tokens, ${usage['cost_usd']:.3f}, {usage['turns']:.1f} turns")
     out += [
-        "Per-arm basis: measured per-session cost from the smoke run (results/th117_smoke2.json) where an arm was "
-        f"measured; a mechanism arm is SONNET x{MECH_COST_FACTOR} (assumed, unmeasured).",
+        "Per-arm basis: measured per-session cost from the smoke runs (results/stage2v2_smoke_run.json, else "
+        f"results/th117_smoke2.json) where an arm was measured; an unmeasured mechanism arm is SONNET x{MECH_COST_FACTOR} "
+        "(assumed).",
         "",
         "| Arm | Sessions | Agents/session | Est tokens | Est cost | Cost x Sonnet |",
         "| --- | ---: | ---: | ---: | ---: | ---: |",
@@ -562,6 +577,19 @@ def session_usage(stdout: str) -> dict[str, Any]:
             "cost_usd": round(cost, 6), "num_turns": turns, "result_events": len(results)}
 
 
+def prior_spend_usd(given: float | None, smoke: bool, path: Path = STAGE2V2_SMOKE) -> float:
+    """Spend the guard starts from: --prior-usd when given, 0 for a smoke, else the Q4-T28 smoke's spent_usd (the
+    prereg cap includes it; Q4SR3-08). A resume replaces it with the saved spent_usd, which already includes it."""
+    if given is not None:
+        return float(given)
+    if smoke:
+        return 0.0
+    try:
+        return float(json.loads(path.read_text(encoding="utf-8")).get("spent_usd") or 0.0)
+    except (OSError, ValueError):
+        return 0.0
+
+
 class SpendGuard:
     """Hard spend stop. reserve() is called before a session starts: measured spend, plus the reserved estimate of
     every session in flight, plus this session's estimate (x SPEND_SAFETY) must stay within max_usd, else it
@@ -572,6 +600,7 @@ class SpendGuard:
         self.est_usd = est_usd
         self.safety = safety
         self.spent = 0.0
+        self.prior = 0.0   # part of spent that was spent before this launch (the Q4-T28 smoke), counted against max_usd
         self.inflight: dict[int, float] = {}
         self.tripped: str | None = None
         self._next = 0
@@ -717,6 +746,7 @@ def run_all(arms: list[str], task_ids: list[str], samples: list[int], workers: i
 
     def dump(extra: dict[str, Any] | None = None) -> None:
         payload = {"sessions": sessions, "skipped": skipped, "spent_usd": round(guard.spent, 6) if guard else None,
+                   "prior_usd": round(guard.prior, 6) if guard else None,
                    "spend_stop": guard.tripped if guard else None, **(extra or {})}
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -779,6 +809,9 @@ def main(argv: list[str] | None = None) -> int:
                     help=f"comma list from {', '.join(ARMS)}; or 'mech' (the five SONNET+TH-11x arms) or 'all'")
     ap.add_argument("--max-usd", type=float, default=None,
                     help="hard spend stop (required to launch): no session starts that would push spend past it")
+    ap.add_argument("--prior-usd", type=float, default=None,
+                    help="spend already counted against --max-usd before this launch (default: the Q4-T28 smoke's "
+                         "spent_usd for a real wave, 0 for --smoke); Q4-ASK-WAVE-BUDGET: --max-usd 90 includes the smoke")
     ap.add_argument("--no-ledger", action="store_true", help="do not record runs on Theorycraft")
     ap.add_argument("--samples", type=int, default=3)
     ap.add_argument("--workers", type=int, default=3)
@@ -829,11 +862,15 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit("--max-usd is required for a real run (the hard spend stop); try --dry-run for the estimate")
     est_usd = {a: session_cost_estimate(a, usage, per_arm, args.opus_ratio)[0] for a in arms}
     guard = SpendGuard(args.max_usd, est_usd)
+    guard.spent = guard.prior = prior_spend_usd(args.prior_usd, args.smoke)
+    if guard.spent:
+        print(f"counting ${guard.spent:.2f} already spent (the Q4-T28 smoke) against --max-usd ${args.max_usd:.2f}", flush=True)
     prior = None
     if args.resume and args.out.exists():
         saved = json.loads(args.out.read_text(encoding="utf-8"))
         prior = [r for r in saved.get("sessions", []) if r["arm"] in arms]
         guard.spent = float(saved.get("spent_usd") or 0.0)
+        guard.prior = float(saved.get("prior_usd") or 0.0)
         print(f"resume: keeping {len(prior)} finished sessions, ${guard.spent:.2f} already spent", flush=True)
     print(f"OpenAlex preflight: {launch_preflight()}", flush=True)
     ledger = None if args.no_ledger else LedgerClient()

@@ -71,7 +71,9 @@ def render_output(cmd: str, sha8: str, trace_path: Path, result: dict[str, Any])
     if isinstance(result.get("display"), str):
         body = result["display"].rstrip("\n")
     else:
-        body = json.dumps({"mechanism": cmd, "trace": str(trace_path), "ranked": result.get("ranked", [])},
-                          indent=1, ensure_ascii=False, default=str)
+        head = {"mechanism": cmd, "trace": str(trace_path)}
+        if isinstance(result.get("note"), str):  # pool / scored / shown counts the agent must see (Q4SR3-02)
+            head["note"] = result["note"]
+        body = json.dumps({**head, "ranked": result.get("ranked", [])}, indent=1, ensure_ascii=False, default=str)
     line = sentinel_line(sha8)
     return f"{line}\n{body}\n{line}"
