@@ -42,18 +42,21 @@ class _Echo:
         self.srv.close()
 
 
-@pytest.fixture(scope="module")
-def box(tmp_path_factory):
+@pytest.fixture(scope="module", params=["claude", "agy"])
+def box(request, tmp_path_factory):
+    runner = request.param
     root = tmp_path_factory.mktemp("sbx")
     ws, sock_dir, ro_dir, rw_dir = root / "ws", root / "socks", root / "ro", root / "rw"
     for d in (ws, ro_dir, rw_dir):
         d.mkdir()
     (ro_dir / "r.txt").write_text("ro-data")
     echo = _Echo(_short_sock(sock_dir))
-    proxy = sandbox.EgressProxy(sandbox.proxy_sock_path(sock_dir), log_path=root / "refusals.log").start()
-    home = sandbox.prepare_home(root / "home")
-    prefix = sandbox.bwrap_prefix(ws, sock_dir, home, {"MY_VAR": "hello"}, extra_ro=[ro_dir], extra_rw=[rw_dir])
-    yield prefix, ws, sock_dir, proxy, ro_dir, rw_dir, home
+    proxy = sandbox.EgressProxy(
+        sandbox.proxy_sock_path(sock_dir), sandbox.allowed_hosts_for(runner), log_path=root / "refusals.log"
+    ).start()
+    home = sandbox.prepare_agy_home(root / "home") if runner == "agy" else sandbox.prepare_home(root / "home")
+    prefix = sandbox.bwrap_prefix(ws, sock_dir, home, {"MY_VAR": "hello"}, extra_ro=[ro_dir], extra_rw=[rw_dir], runner=runner)
+    yield prefix, ws, sock_dir, proxy, ro_dir, rw_dir, home, runner
     proxy.stop()
     echo.stop()
 
@@ -105,10 +108,19 @@ def test_mnt_hidden(box):
 def test_real_home_hidden(box):
     r = sh(box, f"ls -A {HOME}")
     entries = set(r.stdout.split())
-    # .local/.nvm are only the ro-bound claude and node installs (parents of the bound dirs)
-    assert entries <= {".claude", ".claude.json", ".local", ".nvm"}, entries
-    r = sh(box, f"ls {HOME}/research-q1 {HOME}/.ssh {HOME}/.config 2>&1; ls {HOME}/.claude/projects 2>&1; true")
-    assert r.stdout.count("No such file") + r.stderr.count("No such file") >= 4, r
+    # .local/.nvm are only the ro-bound claude/agy and node installs (parents of the bound files)
+    if box[7] == "claude":
+        assert entries <= {".claude", ".claude.json", ".local", ".nvm"}, entries
+        r = sh(box, f"ls {HOME}/research-q1 {HOME}/.ssh {HOME}/.config 2>&1; ls {HOME}/.claude/projects 2>&1; true")
+        assert r.stdout.count("No such file") + r.stderr.count("No such file") >= 4, r
+    else:  # agy: only the throwaway .gemini/antigravity-cli token and .config/antigravity scope id
+        assert entries <= {".gemini", ".config", ".local", ".nvm"}, entries
+        r = sh(box, f"find {HOME}/.gemini {HOME}/.config -mindepth 1 | sort; ls {HOME}/research-q1 {HOME}/.ssh {HOME}/.claude 2>&1; true")
+        found = {l[len(str(HOME)) + 1:] for l in r.stdout.splitlines() if l.startswith(str(HOME))}
+        assert found == {  # nothing else of the 163G agy state
+            ".gemini/antigravity-cli", ".gemini/antigravity-cli/antigravity-oauth-token",
+            ".config/antigravity", ".config/antigravity/credential-user-scope"}, r
+        assert r.stderr.count("No such file") + r.stdout.count("No such file") >= 3, r
 
 
 def test_other_users_files_hidden(box):
@@ -119,6 +131,11 @@ def test_other_users_files_hidden(box):
 
 
 def test_credentials_copy_has_no_refresh_token(box):
+    if box[7] == "agy":
+        txt = (box[6] / ".gemini" / "antigravity-cli" / "antigravity-oauth-token").read_text()
+        assert "refresh_token" not in txt and "access_token" in txt
+        assert [p.name for p in (box[6] / ".gemini" / "antigravity-cli").iterdir()] == ["antigravity-oauth-token"]
+        return
     txt = (box[6] / ".claude" / ".credentials.json").read_text()
     assert "refreshToken" not in txt
 
@@ -166,11 +183,32 @@ def test_prefix_flags(box):
 
 
 def test_real_claude_runs_in_sandbox(box):
+    if box[7] != "claude":
+        pytest.skip("claude configuration only")
     r = subprocess.run(
         box[0] + [str(sandbox.claude_binary()), "-p", "reply ok", "--model", "claude-sonnet-5-5", "--dangerously-skip-permissions"],
         capture_output=True, text=True, timeout=180,
     )
     assert r.returncode == 0 and "ok" in r.stdout.lower(), (r.stdout, r.stderr[-500:])
+
+
+def test_real_agy_runs_in_sandbox(box):
+    if box[7] != "agy":
+        pytest.skip("agy configuration only")
+    r = subprocess.run(
+        box[0] + [str(sandbox.agy_binary()), "--model", "gemini-4-neon-medium", "--disable-slash-commands", "-p", "reply ok"],
+        capture_output=True, text=True, timeout=180,
+    )
+    assert r.returncode == 0 and "ok" in r.stdout.lower(), (r.stdout, r.stderr[-500:])
+    # only allowlisted hosts were dialled; telemetry/avatar/updater hosts were refused, and the run still worked
+    assert set(h.rsplit(":", 1)[0] for h in box[3].allowed_log) <= set(sandbox.AGY_ALLOWED_HOSTS)
+
+
+def test_agy_binary_ro_and_claude_install_absent(box):
+    if box[7] != "agy":
+        pytest.skip("agy configuration only")
+    r = sh(box, f"echo x >> {sandbox.agy_binary()}; echo rc=$?; ls {HOME}/.local/share/claude 2>&1; true")
+    assert "rc=1" in r.stdout and "No such file" in r.stdout, r
 
 
 # ---- own network namespace, allowlisting egress proxy ----
@@ -253,7 +291,21 @@ def test_proxy_refuses_local_and_odd_ports(box, target):
 
 
 def test_proxy_allows_allowlisted_host(box):
-    assert " 200 " in _via_proxy(box, "api.anthropic.com:443").stdout
+    host = "api.anthropic.com" if box[7] == "claude" else "daily-cloudcode-pa.googleapis.com"
+    assert " 200 " in _via_proxy(box, f"{host}:443").stdout
+
+
+@pytest.mark.parametrize("target", ["play.googleapis.com:443", "aicode.googleapis.com:443", "oauth2.googleapis.com:443"])
+def test_agy_proxy_refuses_telemetry_and_refresh_hosts(box, target):
+    if box[7] != "agy":
+        pytest.skip("agy configuration only")
+    assert " 403 " in _via_proxy(box, target).stdout
+
+
+def test_agy_proxy_refuses_anthropic(box):
+    if box[7] != "agy":
+        pytest.skip("agy configuration only")
+    assert " 403 " in _via_proxy(box, "api.anthropic.com:443").stdout
 
 
 def test_proxy_env_set(box):

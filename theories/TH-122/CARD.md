@@ -31,6 +31,14 @@ Full analysis: [`experiments/2026-12-07-q1w3-frontier-spec-ab-recovery/RESULTS.m
 - Completeness-check quality (REQUIREMENTS.md flags vs the 39 V+N atoms in `atoms.json`): recall 0.769 (0.692 to 0.846), flag precision 0.582 (0.515 to 0.655), recall on the 15 gap atoms 0.789; 6/7 gap tests covered in 5 runs, 7/7 in one; the blind spot is the dataflow type-check rule (hid_24, flagged in 1/6 runs).
 - Audit: logged oracle count equals the transcript count in 6/6 runs; no `--reset`, no log edit; no leak flags.
 
+## Version v2 (Q1W4)
+
+- **Rule added to the triage step (Step 1), nothing else changed:** "A requirement that names an error or diagnostic code (for example one of the linter's type-check rules) without stating the exact condition that triggers it is VAGUE, even if the code is listed."
+- **Motivation:** in Q1W3 the one systematic blind spot was the dataflow type-check rule (hid_24): it was flagged in only 1 of 6 `REQUIREMENTS.md` files, because runs marked the whole block of the linter's type-check rules CLEAR when the codes were named, though the spec never states what triggers the dataflow rule. The v2 rule targets exactly that: naming a code is not the same as specifying its trigger.
+- **Arm:** `completeness_pass_v2` in `benchmarks/frontier-spec-ab/run_ab.py` (`COMPLETENESS_V2_STEPS`; ledger arm `COMPLETENESS-PASS-V2`, theory TH-122 version `v2`). Opt-in; `completeness_pass` (v1) is untouched. A test asserts the two prompts differ only by this sentence (`experiments/2026-12-08-q1w4-frontier-spec-ab-neon/test_q1w4.py`).
+- **Version tracking:** the ledger has no theory-version field, so the version is recorded in each run's `q1w4_meta.json` (`theory_id`, `theory_version`, also the run's evidence file) and as a log on TH-122. It is a version of this theory, not a new theory.
+- **Question for Q1W4:** on Neon (gemini-4-neon-medium via agy, sandboxed, oracle fixed at gemini-4-hydrogen-medium), does v2 raise REQUIREMENTS.md recall on the dataflow type-check gap and close the hid_24 blind spot? Result pending; the status stays `testing`.
+
 ## Status
 
 `testing`: one benchmark, one model, N=6. Next: a second benchmark with an information-gap control, and a detector variant that first checks every named FR/code block (the observed blind spot) before asking.

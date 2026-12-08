@@ -4,10 +4,13 @@ Generic (Q1-Q4): build a bubblewrap command prefix with `bwrap_prefix()`, append
 arguments, run it. Read-only root; /home, /mnt, /root, /srv, /opt, /var/tmp, /tmp, /run (=/var/run, so
 /run/user/<uid>, docker, podman, containerd, systemd, dbus sockets) and other service dirs are replaced by
 tmpfs. Only these are bound back: the workspace (rw), the sock dir (rw; oracle sockets plus the egress proxy
-socket), a throwaway HOME holding only the claude access token (`prepare_home`), the claude install and node,
-plus any caller-named `extra_ro` / `extra_rw` paths. The sandbox has its OWN empty network namespace
+socket), a throwaway HOME holding only the agent's access token (`prepare_home` for claude,
+`prepare_agy_home` for agy), the agent binary (claude install, or the single agy ELF, read-only) and node,
+plus any caller-named `extra_ro` / `extra_rw` paths. `bwrap_prefix(..., runner="agy")` selects the agy
+configuration; the default (`"claude"`) is unchanged. The sandbox has its OWN empty network namespace
 (--unshare-net): no host loopback/LAN services, no abstract X11 sockets. The only way out is an allowlisting
-HTTPS CONNECT proxy (`EgressProxy`, api.anthropic.com:443 only) that runs outside, listens on a unix socket in
+HTTPS CONNECT proxy (`EgressProxy`; claude: api.anthropic.com:443 only, agy: `AGY_ALLOWED_HOSTS`, two Google
+hosts, see below) that runs outside, listens on a unix socket in
 the bound sock dir, and is reached through an in-sandbox TCP bridge on 127.0.0.1:PROXY_PORT (HTTPS_PROXY).
 Anything not named above is not in the mount namespace.
 
@@ -27,8 +30,20 @@ the loopback GitLab, query local services (docker/podman sockets, loopback ports
 against adversarial agents. Known limits from the final verification
 (monorepo/Q1W3-AQ-REVIEW-N3-REVIEW-FINDINGS):
 
-- D10 (adversarial-only): the allowed api.anthropic.com:443 egress is a data path out, and the sandboxed
-  claude access token is agent-readable (stripped of its refresh token, but usable until it expires).
+- D10 (adversarial-only): the allowed egress (api.anthropic.com:443 for claude; daily-cloudcode-pa.googleapis.com
+  and www.googleapis.com :443 for agy) is a data path out, and the sandboxed access token is agent-readable
+  (stripped of its refresh token, but usable until it expires).
+- agy (Q1W4): credentials live in ~/.gemini/antigravity-cli/antigravity-oauth-token (access_token +
+  refresh_token, ~1h life, rewritten by agy whenever it refreshes) and ~/.config/antigravity/credential-user-scope
+  (a scope id). The sandbox gets both, with the refresh_token removed, so nothing inside can refresh, and a
+  refresh can never rotate or overwrite the real credentials; an expiring token is refreshed OUTSIDE by one
+  real `agy -p` call (`prepare_agy_home`) and the run needs the remaining life to cover its timeout. Everything
+  else under ~/.gemini (163G of conversation history, brain, settings with trusted workspaces) is absent; agy
+  starts fresh and works without it. The oracle model call (agy, hydrogen) stays outside the sandbox.
+- agy telemetry/avatar/auto-update hosts (play.googleapis.com, aicode.googleapis.com, lh3.googleusercontent.com,
+  the antigravity-cli auto-updater Cloud Run host) are refused; agy still succeeds. The refusal log shows them.
+- agy and the proxy: HTTPS_PROXY is honoured by the Go binary; if it ever stopped honouring it the run would
+  fail closed (no route), not leak.
 - D11 (metadata only): /sys/class/net shows host interface names and MACs.
 - /etc/hosts still resolves `devhost` (and friends), but nothing is reachable: there is no route and the proxy
   refuses everything except the allowlist.
@@ -54,10 +69,15 @@ from pathlib import Path
 BWRAP = "/usr/bin/bwrap"
 REAL_HOME = Path(os.path.expanduser("~"))
 MIN_TOKEN_LIFE_S = 3600
+MIN_AGY_TOKEN_LIFE_S = 600  # callers pass timeout + margin; agy access tokens live ~1h
 
 
 def claude_binary() -> Path:
     return (REAL_HOME / ".local" / "bin" / "claude").resolve()
+
+
+def agy_binary() -> Path:
+    return (REAL_HOME / ".local" / "bin" / "agy").resolve()
 
 
 def node_root() -> Path | None:
@@ -89,6 +109,77 @@ def prepare_home(sbx_home: Path) -> Path:
     return sbx_home
 
 
+def _agy_token_life_s(token_path: Path) -> float:
+    """Seconds of life left on the agy access token (-inf if unreadable)."""
+    import re
+    from datetime import datetime
+
+    try:
+        exp = json.loads(token_path.read_text(encoding="utf-8"))["token"]["expiry"]
+        exp = re.sub(r"(\.\d{6})\d+", r"\1", exp)  # nanosecond fractions
+        return datetime.fromisoformat(exp).timestamp() - time.time()
+    except Exception:  # noqa: BLE001
+        return float("-inf")
+
+
+_AGY_REFRESH_LOCK = threading.Lock()
+MAX_AGY_REFRESH_WAIT_S = 1500
+
+
+def _real_agy_ping() -> None:
+    import subprocess
+
+    subprocess.run(
+        [str(agy_binary()), "--model", "gemini-4-hydrogen-medium", "--disable-slash-commands", "-p", "reply ok"],
+        capture_output=True, text=True, timeout=120, check=False,
+    )
+
+
+def _refresh_real_agy_token(real_token: Path, min_life_s: float) -> None:
+    """Leave the REAL token with >= min_life_s of life if possible. A real `agy -p` call (outside the sandbox)
+    refreshes only a token that is expired or about to expire, so a token that is valid but short (e.g. 10 min
+    left) is waited out until it expires, then one real call refreshes it. One refresher at a time."""
+    with _AGY_REFRESH_LOCK:
+        if _agy_token_life_s(real_token) >= min_life_s:
+            return
+        _real_agy_ping()
+        life = _agy_token_life_s(real_token)
+        if life < min_life_s and 0 < life <= MAX_AGY_REFRESH_WAIT_S:
+            print(f"agy token has {life:.0f}s left (<{min_life_s:.0f}s); waiting for it to expire, then refreshing", flush=True)
+            time.sleep(life + 5)
+            _real_agy_ping()
+
+
+def prepare_agy_home(sbx_home: Path, min_life_s: float = MIN_AGY_TOKEN_LIFE_S, *, refresh: bool = True) -> Path:
+    """Throwaway HOME holding only agy auth: the oauth token file (refresh_token removed, so a refresh inside
+    the sandbox is impossible and cannot rotate the real credentials) and the credential-user-scope id.
+
+    If the real access token has less than min_life_s left, one real `agy -p 'reply ok'` runs OUTSIDE the
+    sandbox first (the real agy refreshes the real token), then the life is re-checked."""
+    sbx_home = Path(sbx_home)
+    real_dir = REAL_HOME / ".gemini" / "antigravity-cli"
+    real_token = real_dir / "antigravity-oauth-token"
+    if refresh:
+        _refresh_real_agy_token(real_token, min_life_s)
+    life = _agy_token_life_s(real_token)
+    if life < min_life_s:
+        raise RuntimeError(f"agy access token has {life:.0f}s left (<{min_life_s:.0f}s); refresh the real session first")
+    if sbx_home.exists():
+        shutil.rmtree(sbx_home)
+    sbx_dir = sbx_home / ".gemini" / "antigravity-cli"
+    sbx_dir.mkdir(parents=True)
+    data = json.loads(real_token.read_text(encoding="utf-8"))
+    data["token"] = {k: v for k, v in data["token"].items() if k != "refresh_token"}
+    out = sbx_dir / "antigravity-oauth-token"
+    out.write_text(json.dumps(data), encoding="utf-8")
+    os.chmod(out, 0o600)
+    scope = REAL_HOME / ".config" / "antigravity" / "credential-user-scope"
+    if scope.exists():
+        (sbx_home / ".config" / "antigravity").mkdir(parents=True)
+        shutil.copy2(scope, sbx_home / ".config" / "antigravity" / "credential-user-scope")
+    return sbx_home
+
+
 def _resolv_binds() -> list[str]:
     """DNS needs /etc/resolv.conf; on systemd-resolved hosts it is a symlink into /run. Bind back just that
     target file (read-only), never its directory, so io.systemd.Resolve sockets stay masked."""
@@ -113,13 +204,17 @@ def bwrap_prefix(
     *,
     extra_ro: Iterable[Path | str] = (),
     extra_rw: Iterable[Path | str] = (),
+    runner: str = "claude",
 ) -> list[str]:
     """Prefix command; append the program + args. EgressProxy must be listening on proxy_sock_path(sock_dir).
 
     ws: rw workspace (also the cwd). sock_dir: rw dir holding the proxy socket and any oracle socket.
     sbx_home: throwaway HOME from prepare_home(). extra_ro / extra_rw: further paths bound at the same
     location read-only / read-write (must exist). extra_env: added to the cleared environment.
+    runner: "claude" (default; binds the claude install) or "agy" (binds only the agy binary, read-only).
     """
+    if runner not in ("claude", "agy"):
+        raise ValueError(f"unknown runner {runner!r}")
     ws, sock_dir, sbx_home = (Path(p).resolve() for p in (ws, sock_dir, sbx_home))
     real_claude_dir = claude_binary().parent.parent  # .../share/claude
     args = [
@@ -132,8 +227,11 @@ def bwrap_prefix(
         "--tmpfs", "/run", "--tmpfs", "/var/opt", "--tmpfs", "/var/snap", "--tmpfs", "/var/lib/docker",
         "--tmpfs", "/var/lib/containerd",
         "--bind", str(sbx_home), str(REAL_HOME),
-        "--ro-bind", str(claude_binary().parent.parent), str(real_claude_dir),
     ]
+    if runner == "claude":
+        args += ["--ro-bind", str(claude_binary().parent.parent), str(real_claude_dir)]
+    else:
+        args += ["--ro-bind", str(agy_binary()), str(agy_binary())]
     nr = node_root()
     if nr and str(nr).startswith(str(REAL_HOME)):
         args += ["--ro-bind", str(nr), str(nr)]
@@ -151,7 +249,7 @@ def bwrap_prefix(
         "TMPDIR": "/tmp",
         "HTTPS_PROXY": proxy_url, "HTTP_PROXY": proxy_url, "https_proxy": proxy_url, "http_proxy": proxy_url,
         "ALL_PROXY": "", "NO_PROXY": "", "no_proxy": "",
-        "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+        **({"CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"} if runner == "claude" else {}),
         **(extra_env or {}),
     }
     args += ["--clearenv"]
@@ -172,6 +270,21 @@ PROXY_SOCK_NAME = "proxy.sock"
 ALLOWED_HOSTS: dict[str, str] = {
     "api.anthropic.com": "Messages API (model calls); the only endpoint a run needs",
 }
+# agy: only what a real `agy --model gemini-4-neon-medium -p 'reply ok'` run proved necessary (probed by starting
+# with an empty allowlist and adding hosts until the run succeeded; every other host it tried is refused).
+AGY_ALLOWED_HOSTS: dict[str, str] = {
+    "daily-cloudcode-pa.googleapis.com": "Cloud Code Assist API: eligibility check (loadCodeAssist) and model calls",
+    "www.googleapis.com": "OAuth userinfo lookup in agy's eligibility check (run fails with Forbidden without it)",
+}
+# Observed in a real agy run and deliberately NOT allowed (all refused, run succeeds): play.googleapis.com (usage
+# telemetry), aicode.googleapis.com (telemetry), lh3.googleusercontent.com (profile avatar),
+# antigravity-cli-auto-updater-974169037036.us-central1.run.app (self-update check).
+
+
+def allowed_hosts_for(runner: str) -> dict[str, str]:
+    return AGY_ALLOWED_HOSTS if runner == "agy" else ALLOWED_HOSTS
+
+
 # Observed in a real `claude -p 'reply ok'` run and deliberately NOT allowed: mcp-proxy.anthropic.com:443
 # (claude.ai connector MCP lookup; refused, run succeeds, and it would be an outbound data path).
 ALLOWED_PORTS = {443}
