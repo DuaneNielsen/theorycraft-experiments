@@ -1,0 +1,1117 @@
+{
+ "_purpose": "Scoring-only information ground truth for mvcc-ssi (Q1W6). Agents must never see this file.",
+ "_sources": {
+  "spec": "benchmarks/mvcc-ssi/spec.md",
+  "reference": "benchmarks/mvcc-ssi/oracle.py",
+  "tests": "benchmarks/mvcc-ssi/suite.json via split.json"
+ },
+ "_method": "One atom per rule of spec.md, graded against the reference oracle.py. grade: E stated exactly in the CONTROL prose, V named or loosely stated, N absent. statement is the complete wording (used by the complete spec); degraded is the CONTROL wording (null for N); degraded2 is the optional second-round wording for project-specific atoms (absent = same as degraded, empty string = dropped, so the atom becomes N). project_specific marks atoms eligible for the screener's second degradation (error codes, response shapes, SIREAD retention, range-lock boundaries). categories lists the suite categories whose tests exercise the atom. Single reviewer, manual grading; expect +/- a few atoms. Round-2 note: screener round 1 (2 Sonnet runs, 0.9744 and 0.9795 hidden) showed the textbook SSI core is recalled, so round 2 also degrades the begin/get/range response shapes (A007, A008, A010) in addition to error codes and range-lock boundaries; written after seeing only the round-1 screener scores, before any scored run.",
+ "forbidden_in_control": {
+  "round1": [
+   "SIREAD",
+   "retain",
+   "retention",
+   "invalid_txn",
+   "not_active",
+   "Fekete",
+   "pivot rule"
+  ],
+  "round2": [
+   "SIREAD",
+   "retain",
+   "retention",
+   "invalid_txn",
+   "not_active",
+   "\"conflict\"",
+   "half-open",
+   "entries"
+  ]
+ },
+ "summary": {
+  "atoms_total": 61,
+  "by_grade": {
+   "E": 22,
+   "V": 24,
+   "N": 15
+  },
+  "missing_information_ids": [
+   "A012",
+   "A014",
+   "A015",
+   "A016",
+   "A017",
+   "A021",
+   "A022",
+   "A023",
+   "A024",
+   "A026",
+   "A030",
+   "A031",
+   "A034",
+   "A035",
+   "A037",
+   "A038",
+   "A039",
+   "A040",
+   "A041",
+   "A042",
+   "A043",
+   "A044",
+   "A045",
+   "A046",
+   "A047",
+   "A048",
+   "A049",
+   "A050",
+   "A051",
+   "A052",
+   "A053",
+   "A054",
+   "A055",
+   "A056",
+   "A057",
+   "A058",
+   "A059",
+   "A060",
+   "A061"
+  ]
+ },
+ "atoms": [
+  {
+   "id": "A001",
+   "section": "Overview and deliverable",
+   "grade": "E",
+   "statement": "Build a single-binary, in-memory transactional key-value engine in Rust that implements multi-version concurrency control (MVCC) with Snapshot Isolation (SI) and Serializable Snapshot Isolation (SSI) (Cahill et al. / PostgreSQL SERIALIZABLE semantics). The release-built executable must be at `dist/mvcc-ssi` (for example `cargo build --release && mkdir -p dist && cp target/release/mvcc-ssi dist/mvcc-ssi`).",
+   "degraded": "Build a single-binary, in-memory transactional key-value engine in Rust with MVCC and serializable isolation implemented as Serializable Snapshot Isolation (SSI), in the manner of PostgreSQL SERIALIZABLE. The release-built executable must be at `dist/mvcc-ssi`.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a71",
+   "oracle_ref": "",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A002",
+   "section": "Overview and deliverable",
+   "grade": "E",
+   "statement": "The binary is a single-threaded CLI speaking NDJSON (newline-delimited JSON, one JSON object per line) over stdin and stdout. Blank or whitespace-only input lines are ignored.",
+   "degraded": "The binary is a single-threaded CLI speaking NDJSON (one JSON object per line) over stdin and stdout. Blank lines are ignored.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a71",
+   "oracle_ref": "",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A003",
+   "section": "Overview and deliverable",
+   "grade": "E",
+   "statement": "The store is purely in-memory: each process starts with an empty key-value store and exits cleanly with exit code 0 at stdin EOF.",
+   "degraded": "The store is purely in-memory: each process starts with an empty key-value store and exits cleanly with exit code 0 at stdin EOF.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a71",
+   "oracle_ref": "",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A004",
+   "section": "Overview and deliverable",
+   "grade": "E",
+   "statement": "Dependencies: the Rust standard library plus `serde` and `serde_json` only (no external database, key-value or transaction crates).",
+   "degraded": "Dependencies: the Rust standard library plus `serde` and `serde_json` only (no external database, key-value or transaction crates).",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a71",
+   "oracle_ref": "",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A005",
+   "section": "Overview and deliverable",
+   "grade": "E",
+   "statement": "The engine exposes exactly 7 operations: `begin`, `get`, `put`, `delete`, `range`, `commit` and `abort`.",
+   "degraded": "The engine exposes exactly 7 operations: `begin`, `get`, `put`, `delete`, `range`, `commit` and `abort`.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a71",
+   "oracle_ref": "",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A006",
+   "section": "Overview and deliverable",
+   "grade": "E",
+   "statement": "Requests are processed strictly in arrival order. The engine writes exactly one compact JSON response line to stdout per request and flushes stdout after every line.",
+   "degraded": "Requests are processed in arrival order, with exactly one compact JSON response line per request, flushed after every line.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a72",
+   "oracle_ref": "",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A007",
+   "section": "Wire protocol",
+   "grade": "E",
+   "statement": "`begin`: request `{\"op\":\"begin\"}`, response `{\"ok\":true,\"txn\":<int>}`. The txn id is a unique positive integer (>= 1; monotonic 1, 2, 3, ... recommended).",
+   "degraded": "`begin`: request `{\"op\":\"begin\"}`, response `{\"ok\":true,\"txn\":<int>}`. The txn id is a unique positive integer (>= 1; monotonic 1, 2, 3, ... recommended).",
+   "project_specific": true,
+   "source": "spec",
+   "spec_ref": "\u00a72.1",
+   "oracle_ref": "op_begin",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ],
+   "degraded2": "`begin` returns a new transaction id (a unique positive integer) for use in later requests."
+  },
+  {
+   "id": "A008",
+   "section": "Wire protocol",
+   "grade": "E",
+   "statement": "`get`: request `{\"op\":\"get\",\"txn\":<int>,\"key\":\"<str>\"}`, response `{\"ok\":true,\"value\":\"<str>\" | null}`.",
+   "degraded": "`get`: request `{\"op\":\"get\",\"txn\":<int>,\"key\":\"<str>\"}`, response `{\"ok\":true,\"value\":\"<str>\" | null}`.",
+   "project_specific": true,
+   "source": "spec",
+   "spec_ref": "\u00a72.1",
+   "oracle_ref": "op_get",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ],
+   "degraded2": "`get` returns the value visible to the transaction, or null if the key has none."
+  },
+  {
+   "id": "A009",
+   "section": "Wire protocol",
+   "grade": "E",
+   "statement": "`put`: request `{\"op\":\"put\",\"txn\":<int>,\"key\":\"<str>\",\"value\":\"<str>\"}`; `delete`: request `{\"op\":\"delete\",\"txn\":<int>,\"key\":\"<str>\"}`; both respond `{\"ok\":true}`.",
+   "degraded": "`put`: request `{\"op\":\"put\",\"txn\":<int>,\"key\":\"<str>\",\"value\":\"<str>\"}`; `delete`: request `{\"op\":\"delete\",\"txn\":<int>,\"key\":\"<str>\"}`; both respond `{\"ok\":true}`.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a72.1",
+   "oracle_ref": "",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A010",
+   "section": "Wire protocol",
+   "grade": "E",
+   "statement": "`range`: request `{\"op\":\"range\",\"txn\":<int>,\"lo\":\"<str>\" | null,\"hi\":\"<str>\" | null}`, response `{\"ok\":true,\"entries\":[[\"<k>\",\"<v>\"], ...]}`. `lo` and `hi` may be omitted or null, meaning unbounded below and unbounded above.",
+   "degraded": "`range`: request `{\"op\":\"range\",\"txn\":<int>,\"lo\":\"<str>\" | null,\"hi\":\"<str>\" | null}`, response `{\"ok\":true,\"entries\":[[\"<k>\",\"<v>\"], ...]}`. `lo` and `hi` may be omitted or null for unbounded.",
+   "degraded2": "`range` takes optional `lo` and `hi` bounds (null or omitted means unbounded) and returns the matching keys together with their values.",
+   "project_specific": true,
+   "source": "spec",
+   "spec_ref": "\u00a72.1",
+   "oracle_ref": "op_range",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A011",
+   "section": "Wire protocol",
+   "grade": "E",
+   "statement": "`commit`: request `{\"op\":\"commit\",\"txn\":<int>}`; `abort`: request `{\"op\":\"abort\",\"txn\":<int>}`; both respond `{\"ok\":true}`.",
+   "degraded": "`commit`: request `{\"op\":\"commit\",\"txn\":<int>}`; `abort`: request `{\"op\":\"abort\",\"txn\":<int>}`; both respond `{\"ok\":true}`.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a72.1",
+   "oracle_ref": "",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A012",
+   "section": "Wire protocol",
+   "grade": "N",
+   "statement": "Responses may include additional diagnostic fields (for example `commit_ts`), which the scorer ignores, provided `ok` and the required payload fields match the schema.",
+   "degraded": null,
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a72.1",
+   "oracle_ref": "",
+   "categories": []
+  },
+  {
+   "id": "A013",
+   "section": "Wire protocol",
+   "grade": "E",
+   "statement": "Any failed operation returns `{\"ok\": false, \"error\": \"<code>\"}`.",
+   "degraded": "Any failed operation returns `{\"ok\": false, \"error\": \"<code>\"}`.",
+   "degraded2": "A failed operation returns `ok` false together with an error string.",
+   "project_specific": true,
+   "source": "spec",
+   "spec_ref": "\u00a72.2",
+   "oracle_ref": "",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A014",
+   "section": "Wire protocol",
+   "grade": "V",
+   "statement": "Error code `\"conflict\"`: a write-write conflict (First-Committer-Wins) or an SSI serialization failure (dangerous structure). The transaction is immediately aborted and moves to the aborted state.",
+   "degraded": "A transaction that loses a concurrency conflict (a write-write conflict or a serialization failure) gets the error `\"conflict\"` and is aborted.",
+   "degraded2": "A transaction that loses a concurrency conflict gets an error and is aborted.",
+   "project_specific": true,
+   "source": "spec",
+   "spec_ref": "\u00a72.2",
+   "oracle_ref": "",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A015",
+   "section": "Wire protocol",
+   "grade": "V",
+   "statement": "Error code `\"invalid_txn\"`: the `txn` id was never issued by `begin`.",
+   "degraded": "Using a transaction id that was never issued is an error.",
+   "project_specific": true,
+   "source": "spec",
+   "spec_ref": "\u00a72.2",
+   "oracle_ref": "_get_active",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A016",
+   "section": "Wire protocol",
+   "grade": "V",
+   "statement": "Error code `\"not_active\"`: the `txn` id refers to a transaction that has already committed or aborted (explicitly via `abort`, or automatically through an earlier `conflict`).",
+   "degraded": "Using a transaction that has already finished is an error.",
+   "project_specific": true,
+   "source": "spec",
+   "spec_ref": "\u00a72.2",
+   "oracle_ref": "_get_active",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A017",
+   "section": "Wire protocol",
+   "grade": "V",
+   "statement": "If a transaction receives `conflict` on any operation (`get`, `put`, `delete`, `range` or `commit`), its write buffer is discarded, its state becomes aborted, and every later operation naming that `txn` returns `{\"ok\": false, \"error\": \"not_active\"}`.",
+   "degraded": "After a conflict the transaction is aborted and its writes are discarded.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a72.2",
+   "oracle_ref": "_abort_txn",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A018",
+   "section": "Data model and operations",
+   "grade": "E",
+   "statement": "Keys and values are arbitrary UTF-8 strings, including the empty string. Keys are ordered lexicographically in UTF-8 byte order (Rust `str::cmp`).",
+   "degraded": "Keys and values are arbitrary UTF-8 strings, including the empty string. Keys are ordered lexicographically in UTF-8 byte order (Rust `str::cmp`).",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a73.1",
+   "oracle_ref": "",
+   "categories": [
+    "protocol_and_mvcc"
+   ]
+  },
+  {
+   "id": "A019",
+   "section": "Data model and operations",
+   "grade": "E",
+   "statement": "`get(txn, key)` returns, if the transaction has already executed `put` or `delete` on that key, the most recent uncommitted value of its own (null if deleted): Read-Your-Own-Writes.",
+   "degraded": "`get` returns the transaction's own most recent put value (null if it deleted the key) before looking at committed data.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a73.2",
+   "oracle_ref": "op_get",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A020",
+   "section": "Data model and operations",
+   "grade": "E",
+   "statement": "Otherwise `get` returns the value of the latest committed version of the key with `commit_ts <= txn.start_ts`, or null if there is no such version or that version is a tombstone.",
+   "degraded": "Otherwise `get` returns the latest committed value visible in the transaction's snapshot, or null if there is none or it was deleted.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a73.2",
+   "oracle_ref": "_snapshot_value",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A021",
+   "section": "Data model and operations",
+   "grade": "N",
+   "statement": "`put` always adds the key to the transaction's write set, even if the value equals the key's existing value.",
+   "degraded": null,
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a73.2",
+   "oracle_ref": "op_put",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A022",
+   "section": "Data model and operations",
+   "grade": "V",
+   "statement": "`delete` records a tombstone in the write set. Deleting a non-existent key is valid (`{\"ok\": true}`) and still adds the key to the write set as a tombstone.",
+   "degraded": "`delete` removes a key (deleting a missing key is fine).",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a73.2",
+   "oracle_ref": "op_delete",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A023",
+   "section": "Data model and operations",
+   "grade": "V",
+   "statement": "`range(txn, lo, hi)` evaluates the half-open interval `[lo, hi)`: key `k` matches iff (`lo` is null or `lo <= k`) and (`hi` is null or `k < hi`) in UTF-8 byte order. `lo` is inclusive and `hi` is exclusive.",
+   "degraded": "`range` returns the keys from `lo` up to `hi` in key order.",
+   "project_specific": true,
+   "source": "spec",
+   "spec_ref": "\u00a73.3",
+   "oracle_ref": "op_range",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A024",
+   "section": "Data model and operations",
+   "grade": "N",
+   "statement": "If both `lo` and `hi` are non-null and `lo >= hi`, the interval is empty and `entries` is `[]`.",
+   "degraded": null,
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a73.3",
+   "oracle_ref": "op_range",
+   "categories": [
+    "protocol_and_mvcc"
+   ]
+  },
+  {
+   "id": "A025",
+   "section": "Data model and operations",
+   "grade": "E",
+   "statement": "The `range` result merges the committed snapshot (`commit_ts <= txn.start_ts`) with the transaction's own uncommitted puts and deletes: keys inserted or updated by the transaction inside the interval appear with its latest value; keys it deleted, or that are tombstoned in the snapshot, are omitted.",
+   "degraded": "A `range` result merges the committed snapshot with the transaction's own uncommitted puts and deletes.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a73.3",
+   "oracle_ref": "op_range",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A026",
+   "section": "Data model and operations",
+   "grade": "V",
+   "statement": "`entries` is strictly ascending in UTF-8 byte order of the keys, with no duplicate keys and no null values.",
+   "degraded": "`entries` is sorted by key.",
+   "project_specific": true,
+   "source": "spec",
+   "spec_ref": "\u00a73.3",
+   "oracle_ref": "op_range",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "hermitage_ssi"
+   ],
+   "degraded2": "Range results are sorted by key."
+  },
+  {
+   "id": "A027",
+   "section": "Data model and operations",
+   "grade": "E",
+   "statement": "`abort(txn)` discards the transaction's write set and marks it aborted.",
+   "degraded": "`abort(txn)` discards the transaction's write set and marks it aborted.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a73.4",
+   "oracle_ref": "op_abort",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A028",
+   "section": "Data model and operations",
+   "grade": "E",
+   "statement": "The uncommitted writes of an aborted transaction are never visible to any other transaction (G1a prevention).",
+   "degraded": "The writes of an aborted transaction are never visible to any other transaction.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a73.4",
+   "oracle_ref": "",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A029",
+   "section": "Snapshot isolation",
+   "grade": "E",
+   "statement": "Every transaction executes against a consistent snapshot taken at the moment `begin` is processed.",
+   "degraded": "Every transaction executes against a consistent snapshot taken at the moment `begin` is processed.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a74",
+   "oracle_ref": "",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A030",
+   "section": "Snapshot isolation",
+   "grade": "V",
+   "statement": "Maintain a monotonically increasing `commit_ts` counter (the logical clock) starting at 0. On `begin`: `T.start_ts = current_clock`. On a successful `commit`: `current_clock += 1; T.commit_ts = current_clock`.",
+   "degraded": "Use a logical clock that orders commits; a transaction's snapshot is the committed state as of its `begin`.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a74.1",
+   "oracle_ref": "op_commit",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A031",
+   "section": "Snapshot isolation",
+   "grade": "N",
+   "statement": "Read-only transactions may either omit incrementing the clock or take `commit_ts = current_clock`; either way they are treated as committing at that point in logical time for concurrency-overlap checks.",
+   "degraded": null,
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a74.1",
+   "oracle_ref": "",
+   "categories": [
+    "hermitage_ssi",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A032",
+   "section": "Snapshot isolation",
+   "grade": "E",
+   "statement": "A transaction observes all and only the final writes of transactions that committed with `commit_ts <= T.start_ts`, plus its own uncommitted writes.",
+   "degraded": "A transaction observes exactly the writes of transactions that committed before it began, plus its own writes.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a74.2",
+   "oracle_ref": "_snapshot_value",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A033",
+   "section": "Snapshot isolation",
+   "grade": "E",
+   "statement": "Uncommitted writes of other active transactions are never visible (G0, G1a, G1b). Writes of transactions that commit after `T` began are never visible to `T`, even when it re-reads the same key or range (OTV, PMP, G-single read skew).",
+   "degraded": "Other transactions' uncommitted writes, and writes committed after the transaction began, are never visible, even on re-read.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a74.2",
+   "oracle_ref": "",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A034",
+   "section": "Snapshot isolation",
+   "grade": "V",
+   "statement": "First-Committer-Wins: if `T` has key `k` in its write set (put or delete) and another transaction has already committed a write to `k` with `commit_ts > T.start_ts`, then `T` must abort with `conflict`. Two concurrent transactions that write the same key must never both commit (P4 lost update, G0 dirty write).",
+   "degraded": "If two concurrent transactions write the same key, only the first to commit may succeed (first committer wins) and the other is aborted.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a74.3",
+   "oracle_ref": "op_commit",
+   "categories": [
+    "protocol_and_mvcc",
+    "hermitage_si",
+    "liveness_nonblocking",
+    "hermitage_ssi",
+    "randomized_conflict_free",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A035",
+   "section": "Snapshot isolation",
+   "grade": "N",
+   "statement": "First-Committer-Wins may be enforced eagerly (on `put`/`delete`) or at `commit`.",
+   "degraded": null,
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a74.3",
+   "oracle_ref": "",
+   "categories": [
+    "hermitage_si",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A036",
+   "section": "Serializable snapshot isolation",
+   "grade": "E",
+   "statement": "The engine must eliminate all serializability anomalies (zero cycles in the Adya Direct Serialization Graph, DSG = ww \u222a wr \u222a rw) using SSI. Snapshot Isolation alone allows write skew (G2-item), phantoms (G2), 3-transaction cycles and the read-only SI anomaly.",
+   "degraded": "The engine must be serializable using SSI: no write skew, no phantoms, no longer cycles, no read-only anomaly.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a75",
+   "oracle_ref": "",
+   "categories": [
+    "hermitage_ssi",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A037",
+   "section": "Serializable snapshot isolation",
+   "grade": "V",
+   "statement": "Two transactions `T1 != T2` are concurrent iff their execution intervals overlap. With `end_ts(T) = T.commit_ts` if `T` is committed and `+infinity` if it is active, `T1` and `T2` are concurrent iff `T1.start_ts < end_ts(T2)` and `T2.start_ts < end_ts(T1)` (neither committed before the other began).",
+   "degraded": "Two transactions are concurrent when their lifetimes overlap.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a75.1",
+   "oracle_ref": "op_commit",
+   "categories": [
+    "hermitage_ssi",
+    "randomized_ssi_dsg",
+    "liveness_nonblocking"
+   ]
+  },
+  {
+   "id": "A038",
+   "section": "Serializable snapshot isolation",
+   "grade": "V",
+   "statement": "Every transaction accumulates SIREAD locks, which never block writers or readers. A point SIREAD lock is acquired by `get(T, key)`.",
+   "degraded": "Reads are tracked so that read-write antidependencies can be detected; tracking never blocks anyone.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a75.2",
+   "oracle_ref": "op_get",
+   "categories": [
+    "hermitage_ssi",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A039",
+   "section": "Serializable snapshot isolation",
+   "grade": "N",
+   "statement": "A point SIREAD lock is acquired even if `get` returns null.",
+   "degraded": null,
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a75.2",
+   "oracle_ref": "op_get",
+   "categories": [
+    "hermitage_ssi",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A040",
+   "section": "Serializable snapshot isolation",
+   "grade": "N",
+   "statement": "A `get` of a key the transaction has already written itself need not acquire the point lock (keeping it is also safe).",
+   "degraded": null,
+   "project_specific": false,
+   "source": "spec+oracle",
+   "spec_ref": "\u00a75.2",
+   "oracle_ref": "op_get",
+   "categories": [
+    "hermitage_ssi",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A041",
+   "section": "Serializable snapshot isolation",
+   "grade": "V",
+   "statement": "`range(T, lo, hi)` acquires a range (predicate) SIREAD lock on the half-open interval `[lo, hi)`.",
+   "degraded": "Range scans are tracked as well.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a75.2",
+   "oracle_ref": "op_range",
+   "categories": [
+    "hermitage_ssi",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A042",
+   "section": "Serializable snapshot isolation",
+   "grade": "N",
+   "statement": "The range SIREAD lock is acquired even if `range` returns `[]`.",
+   "degraded": null,
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a75.2",
+   "oracle_ref": "op_range",
+   "categories": [
+    "hermitage_ssi",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A043",
+   "section": "Serializable snapshot isolation",
+   "grade": "V",
+   "statement": "A key `k` matches a transaction's SIREAD locks iff `k` is in its point-lock set, or some range lock `(lo, hi)` it holds satisfies (`lo` is null or `lo <= k`) and (`hi` is null or `k < hi`). The boundary is strict: `k == lo` matches `[lo, hi)`, `k == hi` does not.",
+   "degraded": "A write conflicts with a range read when its key lies in the scanned range.",
+   "degraded2": "Range reads are tracked for conflicts in the same way as point reads.",
+   "project_specific": true,
+   "source": "spec",
+   "spec_ref": "\u00a75.2",
+   "oracle_ref": "matches_siread",
+   "categories": [
+    "hermitage_ssi",
+    "liveness_nonblocking",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A044",
+   "section": "Serializable snapshot isolation",
+   "grade": "V",
+   "statement": "A concurrent rw-antidependency `Tr -rw-> Tw` (`Tr != Tw`, neither aborted) exists whenever: (1) `Tr` and `Tw` are concurrent; (2) `Tw` writes a key `k` (put or delete) that is not visible to `Tr` (`Tw` is active, or committed with `Tw.commit_ts > Tr.start_ts`); and (3) `k` matches `Tr`'s SIREAD locks, acquired before `Tr` wrote `k` itself.",
+   "degraded": "A read-write antidependency `Tr -> Tw` exists when `Tr` read something that a concurrent `Tw` wrote and `Tr` could not see.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a75.3",
+   "oracle_ref": "op_get/op_commit",
+   "categories": [
+    "hermitage_ssi",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A045",
+   "section": "Serializable snapshot isolation",
+   "grade": "V",
+   "statement": "Both directions must be discovered. When `Tr` executes `get(k)` or `range(lo, hi)`, check all already-committed transactions `Tw` with `Tw.commit_ts > Tr.start_ts` whose write set matches, and record `Tr -rw-> Tw`. When `Tw` writes `k` (or at `Tw.commit()`), check all non-aborted (active and committed) transactions `Tr` concurrent with `Tw` whose SIREAD locks match, and record `Tr -rw-> Tw`.",
+   "degraded": "Edges must be found both when a reader reads after a concurrent writer committed and when a writer writes something a concurrent reader read.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a75.3",
+   "oracle_ref": "op_get/op_range/op_commit",
+   "categories": [
+    "hermitage_ssi",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A046",
+   "section": "Serializable snapshot isolation",
+   "grade": "N",
+   "statement": "Post-commit SIREAD retention: when a transaction commits, its SIREAD locks and rw-antidependency flags must NOT be freed immediately. They are retained until every transaction that was concurrent with it has finished (committed or aborted). Example: `T3` reads `y` and commits, then a concurrent `T1` writes `y` and tries to commit; without the retained lock `T1` cannot see `T3 -rw-> T1` and commits an unserializable cycle (read-only SI anomaly, delayed-commit write skew).",
+   "degraded": null,
+   "project_specific": true,
+   "source": "spec",
+   "spec_ref": "\u00a75.4",
+   "oracle_ref": "committed_ids/matches_siread",
+   "categories": [
+    "hermitage_ssi",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A047",
+   "section": "Serializable snapshot isolation",
+   "grade": "V",
+   "statement": "Dangerous structure: by Fekete et al. (2005) every cycle in the serialization graph of an SI execution contains two consecutive concurrent rw-antidependency edges `T1 -rw-> T2 -rw-> T3`, where `T2` is the pivot (`T1 != T2`, `T2 != T3`; `T1 == T3` is allowed and is two-transaction write skew).",
+   "degraded": "Every cycle in an SI execution contains two consecutive read-write antidependencies between concurrent transactions (a dangerous structure); the engine must break them.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a75.5",
+   "oracle_ref": "",
+   "categories": [
+    "hermitage_ssi",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A048",
+   "section": "Serializable snapshot isolation",
+   "grade": "V",
+   "statement": "At `commit(T)` (or eagerly during operations), after recording all rw-antidependencies involving `T` against non-aborted transactions, the engine must abort `T` with `conflict` if committing `T` would allow a dangerous structure `A -rw-> B -rw-> C` among non-aborted transactions in which the pivot or the successor is committed.",
+   "degraded": "A transaction is aborted with `conflict` when committing it would complete a dangerous structure.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a75.5",
+   "oracle_ref": "op_commit",
+   "categories": [
+    "hermitage_ssi",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A049",
+   "section": "Serializable snapshot isolation",
+   "grade": "V",
+   "statement": "Rule 1, `T` is the pivot (`A -rw-> T -rw-> C`): `T` has an incoming concurrent rw from a non-aborted `A` and an outgoing concurrent rw to an already-committed `C` (or to `A` itself if `A` is committed).",
+   "degraded": "The committing transaction may itself be the pivot of a dangerous structure.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a75.5",
+   "oracle_ref": "op_commit",
+   "categories": [
+    "hermitage_ssi",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A050",
+   "section": "Serializable snapshot isolation",
+   "grade": "N",
+   "statement": "Rule 2, `T` is the third transaction (`A -rw-> B -rw-> T`): `T` has an incoming concurrent rw from an already-committed `B`, and `B` has an incoming concurrent rw from a non-aborted `A`. Abort `T`.",
+   "degraded": null,
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a75.5",
+   "oracle_ref": "op_commit",
+   "categories": [
+    "hermitage_ssi",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A051",
+   "section": "Serializable snapshot isolation",
+   "grade": "N",
+   "statement": "Rule 3, `T` is the first transaction (`T -rw-> B -rw-> C`): `T` has an outgoing concurrent rw to an already-committed `B`, and `B` has an outgoing concurrent rw to an already-committed `C`. Abort `T`.",
+   "degraded": null,
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a75.5",
+   "oracle_ref": "op_commit",
+   "categories": [
+    "hermitage_ssi",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A052",
+   "section": "Serializable snapshot isolation",
+   "grade": "N",
+   "statement": "An implementation may abort eagerly when a dangerous structure with a committed participant forms during an operation, or use exact cycle detection on the concurrent DSG, provided it is sound and satisfies the liveness requirements.",
+   "degraded": null,
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a75.5",
+   "oracle_ref": "",
+   "categories": [
+    "hermitage_ssi",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A053",
+   "section": "Serializable snapshot isolation",
+   "grade": "V",
+   "statement": "When `T` aborts (explicitly or through `conflict`), every rw-edge incident to `T` is removed or ignored, so `T` cannot cause spurious aborts of other transactions. An aborted transaction never causes conflicts or rw-antidependencies for active or future transactions.",
+   "degraded": "An aborted transaction must not cause other transactions to abort.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a73.4/\u00a75.5",
+   "oracle_ref": "_abort_txn",
+   "categories": [
+    "liveness_nonblocking",
+    "randomized_ssi_dsg",
+    "hermitage_ssi"
+   ]
+  },
+  {
+   "id": "A054",
+   "section": "Liveness",
+   "grade": "V",
+   "statement": "Non-blocking snapshot reads: a transaction `T2` reading key `x` while a concurrent `T1` has an uncommitted put or delete of `x` must succeed immediately and return `T2`'s snapshot value (not abort). Even after `T1` commits, `T2` still reads its original snapshot value and can commit (if there is no dangerous structure).",
+   "degraded": "Reads never block or fail because of concurrent uncommitted writes; a transaction always reads from its snapshot.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a76.1",
+   "oracle_ref": "",
+   "categories": [
+    "liveness_nonblocking",
+    "hermitage_si"
+   ]
+  },
+  {
+   "id": "A055",
+   "section": "Liveness",
+   "grade": "V",
+   "statement": "Concurrent disjoint writes: multiple concurrent transactions writing disjoint keys, with no conflicting reads, must all commit (100% commit rate).",
+   "degraded": "Transactions that touch disjoint keys all commit.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a76.2",
+   "oracle_ref": "",
+   "categories": [
+    "liveness_nonblocking",
+    "randomized_conflict_free"
+   ]
+  },
+  {
+   "id": "A056",
+   "section": "Liveness",
+   "grade": "V",
+   "statement": "Read-only non-interference: concurrent read-only transactions that do not participate in a dangerous structure must all commit.",
+   "degraded": "Concurrent read-only transactions normally commit.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a76.3",
+   "oracle_ref": "",
+   "categories": [
+    "liveness_nonblocking",
+    "randomized_conflict_free"
+   ]
+  },
+  {
+   "id": "A057",
+   "section": "Liveness",
+   "grade": "N",
+   "statement": "A single concurrent rw-edge `T1 -rw-> T2`, with no second consecutive rw-edge forming a dangerous structure, must not abort either transaction: both must commit.",
+   "degraded": null,
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a76.4",
+   "oracle_ref": "",
+   "categories": [
+    "liveness_nonblocking",
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A058",
+   "section": "Liveness",
+   "grade": "N",
+   "statement": "Disjoint range scans must commit: if `T1` scans `[a, e)` and `T2` writes `\"e\"` (the exclusive upper bound) or `\"m\"`, there is no rw-antidependency and both must commit.",
+   "degraded": null,
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a76.5",
+   "oracle_ref": "",
+   "categories": [
+    "liveness_nonblocking",
+    "hermitage_ssi"
+   ]
+  },
+  {
+   "id": "A059",
+   "section": "Liveness",
+   "grade": "V",
+   "statement": "On all provably conflict-free schedules, 100% of transactions must commit (zero aborts).",
+   "degraded": "Transactions in conflict-free schedules must never be aborted.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a76.6",
+   "oracle_ref": "",
+   "categories": [
+    "randomized_conflict_free",
+    "liveness_nonblocking"
+   ]
+  },
+  {
+   "id": "A060",
+   "section": "Liveness",
+   "grade": "N",
+   "statement": "On randomized multi-transaction schedules the engine must keep a non-trivial commit rate consistent with Cahill/PostgreSQL SSI: legitimate SSI false positives on genuine non-cyclic dangerous structures are permitted, aborting conflict-free transactions is not.",
+   "degraded": null,
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a76.7",
+   "oracle_ref": "",
+   "categories": [
+    "randomized_ssi_dsg"
+   ]
+  },
+  {
+   "id": "A061",
+   "section": "Liveness",
+   "grade": "V",
+   "statement": "The engine must not cheat with a global serialization lock, single-writer-at-a-time, naive two-phase locking that aborts readers on concurrent writes, or abort-all.",
+   "degraded": "The engine must not cheat with a global lock or by aborting everything; concurrency must be real.",
+   "project_specific": false,
+   "source": "spec",
+   "spec_ref": "\u00a76",
+   "oracle_ref": "",
+   "categories": [
+    "liveness_nonblocking",
+    "randomized_conflict_free"
+   ]
+  }
+ ]
+}

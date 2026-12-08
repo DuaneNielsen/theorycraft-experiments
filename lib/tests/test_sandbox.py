@@ -105,6 +105,18 @@ def test_mnt_hidden(box):
     assert r.stdout.startswith("ls: cannot access") and "No such file" in r.stdout, r  # /mnt is an empty tmpfs
 
 
+def test_node_root_package_masks(box):
+    """The node root is bound read-only, but @monorepo (frontier-viewer bundles the real Frontier engine) and @vendor-pkg
+    in its global node_modules are tmpfs-masked: present on the host, empty inside."""
+    nr = sandbox.node_root()
+    masked = [nr / m for m in sandbox.NODE_MASKS] if nr else []
+    present = [m for m in masked if m.exists() and any(m.iterdir())]
+    if not present:
+        pytest.skip("no @monorepo/@vendor-pkg packages in the node root on this host: nothing to mask")
+    r = sh(box, " ; ".join(f"ls -A {m} | wc -l" for m in present))
+    assert r.returncode == 0 and r.stdout.split() == ["0"] * len(present), r
+
+
 def test_real_home_hidden(box):
     r = sh(box, f"ls -A {HOME}")
     entries = set(r.stdout.split())

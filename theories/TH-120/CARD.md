@@ -26,3 +26,11 @@ Running 3 independent single-agent builds from scratch in isolated directories (
 3. Evaluate each round strictly on the public harness (seeds `[11, 12, 13, 14, 15]`, warmup `777`, `n=10`, 30s timeout) and select `winner = argmax(public_speedup)` among rounds passing `5/5` public validity.
 4. Run the official held-out evaluator (`eval_at.py`, seeds `[101..105]`, warmup `999`) **only** on the selected winner.
 5. Report total tokens and wall time as `round1 + round2 + round3`.
+
+
+## Q1W5 (frontier-spec-ab, Neon `gemini-4-neon-medium`): BoN-3 is NOISE vs CONTROL, public selection degenerate
+
+- BoN-3 hidden s_test mean 0.8014 vs CONTROL N=12 0.8113: **-1.0 pp, CI90 [-4.2, +2.3], NOISE** at 3.1x tokens. BoN-2 identical.
+- Public `s_val` is 1.0 in every run, so argmax-public never discriminates and the tie-break picks round 1: BoN is one CONTROL draw paid for 3x. TH-120 cannot be tested for real on this benchmark until its public test is informative (see `benchmarks/frontier-spec-ab/README.md`, Known properties).
+- Oracle best-of-3 of CONTROL is 0.8235 (all four triples), well below TH-122 v2's 0.9706, so v2's gain is not explained by compute. Details: [`experiments/2026-12-08-q1w5-frontier-spec-ab-bon3/RESULTS.md`](../experiments/2026-12-08-q1w5-frontier-spec-ab-bon3/RESULTS.md).
+- Status stays `testing`. "Benchmarks Tested (Theorycraft)" still lists only the AlgoTune cells; this Neon cell is recorded here and in a Theorycraft log.

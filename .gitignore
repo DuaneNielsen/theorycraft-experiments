@@ -21,3 +21,5 @@ node_modules/
 dist/
 build/
 .DS_Store
+# research-wave process descriptors are source, not results (the *results*.json rule above hid them)
+!plans/descriptors/*.json

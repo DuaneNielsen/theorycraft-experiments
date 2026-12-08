@@ -1,0 +1,61 @@
+{
+  "wave": "wave20-smt-uflra",
+  "status": "completed",
+  "benchmark_id": "smt-uflra",
+  "delta_min": 0.02,
+  "model": "gemini-4-hydrogen-medium",
+  "runner": "run_w20_smt_uflra.py",
+  "analysis": "analysis_w20.py",
+  "results": "RESULTS.md",
+  "unit_test": "test_w20_smt.py",
+  "reused_control_runs": [
+    "ext-smt-uflra-h2m-s1",
+    "ext-smt-uflra-h2m-s2",
+    "ext-smt-uflra-h2m-s3"
+  ],
+  "smoke_runs": [
+    {"run_id": "run-001064-smt-uflra-control", "benchmark_id": "smt-uflra", "arm": "CONTROL", "model": "gemini-4-hydrogen-medium", "host": "ledger-host", "status": "ok", "passed": 381, "total": 390, "unsound": 7, "archive_path": "/data/archive/research-evidence/smt-uflra/run-001064-smt-uflra-control"},
+    {"run_id": "run-001065-smt-uflra-th-106", "benchmark_id": "smt-uflra", "arm": "TH-106", "model": "gemini-4-hydrogen-medium", "host": "ledger-host", "status": "ok", "passed": 389, "total": 390, "unsound": 1, "archive_path": "/data/archive/research-evidence/smt-uflra/run-001065-smt-uflra-th-106"}
+  ],
+  "batch_runs": [
+    {"run_id": "run-001066-smt-uflra-control", "arm": "CONTROL", "status": "ok", "passed": 376, "total": 390, "unsound": 10, "archive_path": "/data/archive/research-evidence/smt-uflra/run-001066-smt-uflra-control"},
+    {"run_id": "run-001067-smt-uflra-control", "arm": "CONTROL", "status": "timeout", "passed": 0, "total": 0, "unsound": 0, "archive_path": "/data/archive/research-evidence/smt-uflra/run-001067-smt-uflra-control"},
+    {"run_id": "run-001069-smt-uflra-control", "arm": "CONTROL", "status": "ok", "passed": 310, "total": 390, "unsound": 74, "archive_path": "/data/archive/research-evidence/smt-uflra/run-001069-smt-uflra-control"},
+    {"run_id": "run-001074-smt-uflra-control", "arm": "CONTROL", "status": "ok", "passed": 379, "total": 390, "unsound": 5, "archive_path": "/data/archive/research-evidence/smt-uflra/run-001074-smt-uflra-control"},
+    {"run_id": "run-001076-smt-uflra-th-106", "arm": "TH-106", "status": "ok", "passed": 373, "total": 390, "unsound": 12, "archive_path": "/data/archive/research-evidence/smt-uflra/run-001076-smt-uflra-th-106"},
+    {"run_id": "run-001077-smt-uflra-th-106", "arm": "TH-106", "status": "ok", "passed": 353, "total": 390, "unsound": 35, "archive_path": "/data/archive/research-evidence/smt-uflra/run-001077-smt-uflra-th-106"},
+    {"run_id": "run-001079-smt-uflra-th-106", "arm": "TH-106", "status": "ok", "passed": 386, "total": 390, "unsound": 3, "archive_path": "/data/archive/research-evidence/smt-uflra/run-001079-smt-uflra-th-106"},
+    {"run_id": "run-001080-smt-uflra-th-106", "arm": "TH-106", "status": "ok", "passed": 355, "total": 390, "unsound": 34, "archive_path": "/data/archive/research-evidence/smt-uflra/run-001080-smt-uflra-th-106"},
+    {"run_id": "run-001082-smt-uflra-th-106", "arm": "TH-106", "status": "ok", "passed": 380, "total": 390, "unsound": 5, "archive_path": "/data/archive/research-evidence/smt-uflra/run-001082-smt-uflra-th-106"},
+    {"run_id": "run-001083-smt-uflra-th-116", "arm": "TH-116", "status": "ok", "passed": 365, "total": 390, "unsound": 23, "archive_path": "/data/archive/research-evidence/smt-uflra/run-001083-smt-uflra-th-116"},
+    {"run_id": "run-001084-smt-uflra-th-116", "arm": "TH-116", "status": "ok", "passed": 355, "total": 390, "unsound": 24, "archive_path": "/data/archive/research-evidence/smt-uflra/run-001084-smt-uflra-th-116"},
+    {"run_id": "run-001085-smt-uflra-th-116", "arm": "TH-116", "status": "ok", "passed": 311, "total": 390, "unsound": 12, "archive_path": "/data/archive/research-evidence/smt-uflra/run-001085-smt-uflra-th-116"},
+    {"run_id": "run-001086-smt-uflra-th-116", "arm": "TH-116", "status": "ok", "passed": 328, "total": 390, "unsound": 57, "archive_path": "/data/archive/research-evidence/smt-uflra/run-001086-smt-uflra-th-116"},
+    {"run_id": "run-001087-smt-uflra-th-116", "arm": "TH-116", "status": "ok", "passed": 384, "total": 390, "unsound": 5, "archive_path": "/data/archive/research-evidence/smt-uflra/run-001087-smt-uflra-th-116"},
+    {"run_id": "run-001088-smt-uflra-th-116", "arm": "TH-116", "status": "timeout", "passed": 0, "total": 0, "unsound": 0, "archive_path": "/data/archive/research-evidence/smt-uflra/run-001088-smt-uflra-th-116"}
+  ],
+  "verdicts": {
+    "TH-106_vs_CONTROL_ok": {"delta_mean": 0.0359, "ci90": [-0.0363, 0.1081], "hedges_g": 0.5015, "mwu_p": 0.5887, "verdict": "INCONCLUSIVE"},
+    "TH-116_vs_CONTROL_ok": {"delta_mean": -0.0258, "ci90": [-0.1140, 0.0624], "hedges_g": -0.2934, "mwu_p": 0.7922, "verdict": "INCONCLUSIVE"},
+    "TH-106_vs_TH-116_ok": {"delta_mean": 0.0617, "ci90": [-0.0109, 0.1343], "hedges_g": 0.97, "mwu_p": 0.1926, "verdict": "INCONCLUSIVE"}
+  },
+  "theorycraft_run_ids": [
+    "run-001064-smt-uflra-control",
+    "run-001065-smt-uflra-th-106",
+    "run-001066-smt-uflra-control",
+    "run-001067-smt-uflra-control",
+    "run-001069-smt-uflra-control",
+    "run-001074-smt-uflra-control",
+    "run-001076-smt-uflra-th-106",
+    "run-001077-smt-uflra-th-106",
+    "run-001079-smt-uflra-th-106",
+    "run-001080-smt-uflra-th-106",
+    "run-001082-smt-uflra-th-106",
+    "run-001083-smt-uflra-th-116",
+    "run-001084-smt-uflra-th-116",
+    "run-001085-smt-uflra-th-116",
+    "run-001086-smt-uflra-th-116",
+    "run-001087-smt-uflra-th-116",
+    "run-001088-smt-uflra-th-116"
+  ]
+}

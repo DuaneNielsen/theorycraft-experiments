@@ -1,0 +1,38 @@
+{
+  "wave": "wave19-xfamily-auditor",
+  "theory_id": "TH-123",
+  "stage1_model": "gemini-4-hydrogen-medium",
+  "stage2_model": "claude-sonnet-5-5",
+  "runner": "../2026-12-07-wave17-gated-repoaudit/run_w17_gated.py",
+  "unit_test": "../2026-12-07-wave17-gated-repoaudit/test_gate.py",
+  "smoke_runs": [
+    {"run_id": "run-001039-scb-dag-execution-th-123", "benchmark_id": "scb-dag_execution", "arm": "TH-123", "stage1_model": "gemini-4-hydrogen-medium", "stage2_model": "claude-sonnet-5-5", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-001039-scb-dag-execution-th-123"},
+    {"run_id": "run-001040-scb-file-backup-th-123", "benchmark_id": "scb-file_backup", "arm": "TH-123", "stage1_model": "gemini-4-hydrogen-medium", "stage2_model": "claude-sonnet-5-5", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/scb-file_backup/run-001040-scb-file-backup-th-123"}
+  ],
+  "batch_runs": [
+    {"run_id": "run-001047-scb-dag-execution-th-123", "benchmark_id": "scb-dag_execution", "arm": "TH-123", "stage1_model": "gemini-4-hydrogen-medium", "stage2_model": "claude-sonnet-5-5", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-001047-scb-dag-execution-th-123"},
+    {"run_id": "run-001048-scb-dag-execution-th-123", "benchmark_id": "scb-dag_execution", "arm": "TH-123", "stage1_model": "gemini-4-hydrogen-medium", "stage2_model": "claude-sonnet-5-5", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-001048-scb-dag-execution-th-123"},
+    {"run_id": "run-001054-scb-dag-execution-th-123", "benchmark_id": "scb-dag_execution", "arm": "TH-123", "stage1_model": "gemini-4-hydrogen-medium", "stage2_model": "claude-sonnet-5-5", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-001054-scb-dag-execution-th-123"},
+    {"run_id": "run-001055-scb-dag-execution-th-123", "benchmark_id": "scb-dag_execution", "arm": "TH-123", "stage1_model": "gemini-4-hydrogen-medium", "stage2_model": "claude-sonnet-5-5", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-001055-scb-dag-execution-th-123"},
+    {"run_id": "run-001057-scb-dag-execution-th-123", "benchmark_id": "scb-dag_execution", "arm": "TH-123", "stage1_model": "gemini-4-hydrogen-medium", "stage2_model": "claude-sonnet-5-5", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-001057-scb-dag-execution-th-123"},
+    {"run_id": "run-001049-scb-file-backup-th-123", "benchmark_id": "scb-file_backup", "arm": "TH-123", "stage1_model": "gemini-4-hydrogen-medium", "stage2_model": "claude-sonnet-5-5", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/scb-file_backup/run-001049-scb-file-backup-th-123"},
+    {"run_id": "run-001050-scb-file-backup-th-123", "benchmark_id": "scb-file_backup", "arm": "TH-123", "stage1_model": "gemini-4-hydrogen-medium", "stage2_model": "claude-sonnet-5-5", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/scb-file_backup/run-001050-scb-file-backup-th-123"},
+    {"run_id": "run-001051-scb-file-backup-th-123", "benchmark_id": "scb-file_backup", "arm": "TH-123", "stage1_model": "gemini-4-hydrogen-medium", "stage2_model": "claude-sonnet-5-5", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/scb-file_backup/run-001051-scb-file-backup-th-123"},
+    {"run_id": "run-001052-scb-file-backup-th-123", "benchmark_id": "scb-file_backup", "arm": "TH-123", "stage1_model": "gemini-4-hydrogen-medium", "stage2_model": "claude-sonnet-5-5", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/scb-file_backup/run-001052-scb-file-backup-th-123"},
+    {"run_id": "run-001053-scb-file-backup-th-123", "benchmark_id": "scb-file_backup", "arm": "TH-123", "stage1_model": "gemini-4-hydrogen-medium", "stage2_model": "claude-sonnet-5-5", "host": "ledger-host", "archive_path": "/data/archive/research-evidence/scb-file_backup/run-001053-scb-file-backup-th-123"}
+  ],
+  "theorycraft_run_ids": [
+    "run-001039-scb-dag-execution-th-123",
+    "run-001040-scb-file-backup-th-123",
+    "run-001047-scb-dag-execution-th-123",
+    "run-001048-scb-dag-execution-th-123",
+    "run-001049-scb-file-backup-th-123",
+    "run-001050-scb-file-backup-th-123",
+    "run-001051-scb-file-backup-th-123",
+    "run-001052-scb-file-backup-th-123",
+    "run-001053-scb-file-backup-th-123",
+    "run-001054-scb-dag-execution-th-123",
+    "run-001055-scb-dag-execution-th-123",
+    "run-001057-scb-dag-execution-th-123"
+  ]
+}

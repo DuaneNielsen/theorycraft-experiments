@@ -196,6 +196,9 @@ def proxy_sock_path(sock_dir: Path) -> Path:
     return Path(sock_dir) / PROXY_SOCK_NAME
 
 
+NODE_MASKS = ("lib/node_modules/@monorepo", "lib/node_modules/@vendor-pkg")
+
+
 def bwrap_prefix(
     ws: Path,
     sock_dir: Path,
@@ -235,6 +238,12 @@ def bwrap_prefix(
     nr = node_root()
     if nr and str(nr).startswith(str(REAL_HOME)):
         args += ["--ro-bind", str(nr), str(nr)]
+        # The node root's global node_modules hold @monorepo/frontier-viewer, which bundles the real Frontier
+        # engine (found by the frontier-plan-engine prep, cee4c5b): an honest leak path for any Frontier-derived
+        # benchmark. Mask it, and @vendor-pkg (proprietary packages have no business in a research sandbox).
+        for m in NODE_MASKS:
+            if (nr / m).exists():
+                args += ["--tmpfs", str(nr / m)]
     args += ["--bind", str(ws), str(ws), "--bind", str(sock_dir), str(sock_dir)]
     for p in extra_ro:
         args += ["--ro-bind", str(Path(p).resolve()), str(Path(p).resolve())]

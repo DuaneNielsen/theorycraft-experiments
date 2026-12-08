@@ -71,7 +71,7 @@ SUPPORTED_BENCHMARKS = (
     "lossy-dna",
     "frontier-spec-ab",
 )
-SUPPORTED_ARMS = ("TH-121", "TH-106", "TH-116")
+SUPPORTED_ARMS = ("TH-121", "TH-106", "TH-116", "TH-123")
 SUPPORTED_RUNNERS = ("agy", "claude")
 
 DEFAULT_MODEL = "gemini-4-hydrogen-medium"
@@ -237,6 +237,21 @@ class GateDecision:
 
     def to_dict(self) -> dict[str, Any]:
         return dataclasses.asdict(self)
+
+
+def resolve_stage2_config(
+    *,
+    stage1_runner: str,
+    stage1_model: str,
+    stage2_runner: str | None = None,
+    stage2_model: str | None = None,
+) -> tuple[str, str]:
+    """Resolve Stage-2 runner/model, falling back to Stage-1 when omitted."""
+    r2 = (stage2_runner or "").strip() or stage1_runner
+    m2 = (stage2_model or "").strip() or stage1_model
+    if r2 not in SUPPORTED_RUNNERS:
+        raise ValueError(f"Unsupported stage2 runner: {r2!r}")
+    return r2, m2
 
 
 def select_adaptive_gate_regime(stage1: PublicCheckResult) -> str:
@@ -1932,8 +1947,16 @@ def execute_one_run(
     do_archive: bool,
     archive_root: Path,
     gate_mode: str = "strict",
+    stage2_runner: str | None = None,
+    stage2_model: str | None = None,
 ) -> dict[str, Any]:
     benchmark_rev = "v1"
+    s2_runner, s2_model = resolve_stage2_config(
+        stage1_runner=runner,
+        stage1_model=model,
+        stage2_runner=stage2_runner,
+        stage2_model=stage2_model,
+    )
     run_id = allocate_run_id(
         ledger,
         benchmark_id=benchmark_id,
@@ -1982,8 +2005,8 @@ def execute_one_run(
                     prompt_filename="PROMPT_TH121_REPOAUDIT.md" if (proof_gated or extra_addendum) else "PROMPT_TH106_REPOAUDIT.md",
                     log_dir=ldir,
                     pass_name="stage2_repoaudit",
-                    runner=runner,
-                    model=model,
+                    runner=s2_runner,
+                    model=s2_model,
                     timeout_s=REVIEW_TIMEOUT_S,
                     remove_prompt_after=True,
                 )
@@ -2012,8 +2035,8 @@ def execute_one_run(
                     prompt_filename="PROMPT_TH121_REPOAUDIT.md" if (proof_gated or extra_addendum) else "PROMPT_TH106_REPOAUDIT.md",
                     log_dir=ldir,
                     pass_name="stage2_repoaudit",
-                    runner=runner,
-                    model=model,
+                    runner=s2_runner,
+                    model=s2_model,
                     timeout_s=REVIEW_TIMEOUT_S,
                     remove_prompt_after=True,
                 )
@@ -2053,8 +2076,8 @@ def execute_one_run(
                 prompt_filename="PROMPT_TH121_REPOAUDIT.md" if (proof_gated or extra_addendum) else "PROMPT_TH106_REPOAUDIT.md",
                 log_dir=ldir,
                 pass_name="stage2_repoaudit",
-                runner=runner,
-                model=model,
+                runner=s2_runner,
+                model=s2_model,
                 timeout_s=FRONTIER_TIMEOUT_S,
                 remove_prompt_after=True,
             )
@@ -2086,8 +2109,8 @@ def execute_one_run(
                 prompt_filename="PROMPT_TH121_REPOAUDIT.md" if (proof_gated or extra_addendum) else "PROMPT_TH106_REPOAUDIT.md",
                 log_dir=ldir,
                 pass_name="stage2_repoaudit",
-                runner=runner,
-                model=model,
+                runner=s2_runner,
+                model=s2_model,
                 timeout_s=LOSSY_DNA_STAGE_TIMEOUT_S,
                 remove_prompt_after=True,
             )
@@ -2096,7 +2119,7 @@ def execute_one_run(
 
     # Arm execution
     eval_target: Path
-    if arm == "TH-121":
+    if arm in ("TH-121", "TH-123"):
         # Stage 1: isolated build in stage1/ (NEVER overwritten!)
         s1_dir = run_root / "stage1"
         init_ws(s1_dir)
@@ -2109,14 +2132,16 @@ def execute_one_run(
             f"score={stage1_pub.score} ({len(stage1_pub.passed_items)}/{stage1_pub.total_items})"
         )
 
-        # Pre-Stage-2 adaptive routing (TH-121 v2) vs always-strict (TH-121 v1)
-        if gate_mode == "adaptive":
+        # Pre-Stage-2 routing: TH-123 (cross-family) uses monotonic_public_gate (public + Stage-1 self-tests, no same-model reproducer choke)
+        if arm == "TH-123":
+            gate_regime = "cross_family_monotonic_gate"
+        elif gate_mode == "adaptive":
             gate_regime = select_adaptive_gate_regime(stage1_pub)
         else:
             gate_regime = "strict_reproducer_gate"
         use_strict_repro = gate_regime == "strict_reproducer_gate"
         log(
-            f"  [{run_id}] TH-121 router (mode={gate_mode}): regime={gate_regime} "
+            f"  [{run_id}] {arm} router (mode={gate_mode}, s2={s2_runner}/{s2_model}): regime={gate_regime} "
             f"(lower_is_better={stage1_pub.lower_is_better}, valid={stage1_pub.valid}, score={stage1_pub.score})"
         )
 
@@ -2319,6 +2344,8 @@ def execute_one_run(
         "theory_id": arm,
         "runner": runner,
         "model": model,
+        "stage2_runner": s2_runner,
+        "stage2_model": s2_model,
         "sample": sample,
         "status": run_status,
         "timed_out": timed_out,
@@ -2391,6 +2418,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--wave", default=DEFAULT_WAVE)
     ap.add_argument("--gate-mode", default="strict", choices=["strict", "adaptive"], help="TH-121 gate mode: strict (v1) or adaptive (v2)")
+    ap.add_argument("--stage2-runner", default=None, choices=list(SUPPORTED_RUNNERS), help="Optional Stage-2 runner override (e.g. claude for cross-family TH-123)")
+    ap.add_argument("--stage2-model", default=None, help="Optional Stage-2 model override (e.g. claude-sonnet-5-5 for cross-family TH-123)")
     ap.add_argument("--work-dir", type=Path, default=None)
     ap.add_argument("--ledger-url", default=os.environ.get("EMCP_LEDGER_URL") or "http://127.0.0.1:4190")
     ap.add_argument("--no-ledger", action="store_true")
@@ -2425,6 +2454,8 @@ def main(argv: list[str] | None = None) -> int:
                 do_archive=not args.no_archive,
                 archive_root=args.archive_root,
                 gate_mode=args.gate_mode,
+                stage2_runner=args.stage2_runner,
+                stage2_model=args.stage2_model,
             )
             for s in samples
         ]

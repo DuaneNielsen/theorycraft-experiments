@@ -1,7 +1,7 @@
 # TH-098: Profile- & Bottleneck-Guided Iterative Search
 
 - **Theory ID:** `TH-098`
-- **Status:** `rejected`
+- **Status:** `testing` (relabelled from `rejected` on 2026-12-08 per Theorycraft status rule: only 1 cell `lossy-dna/gemini` tested)
 - **Relevant Benchmarks:** `lossy-dna`
 - **Benchmarks Tested (Theorycraft):** `lossy-dna`
 

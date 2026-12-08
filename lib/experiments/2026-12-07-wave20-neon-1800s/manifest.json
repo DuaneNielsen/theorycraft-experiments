@@ -1,0 +1,614 @@
+{
+  "wave": "wave20-neon-1800s",
+  "date": "2026-12-08",
+  "frontier_milestone": "Q2-W20-SONNET-ALGOTUNE",
+  "model": "gemini-4-neon-medium",
+  "per_round_timeout_s": 1800,
+  "benchmarks": [
+    "algotune-vanderpol",
+    "algotune-burgers"
+  ],
+  "delta_min": {
+    "mode": "relative",
+    "value": 0.1,
+    "note": "+10% of cell CONTROL median"
+  },
+  "arms": [
+    "CONTROL",
+    "TH-120",
+    "TH-097"
+  ],
+  "n_planned_per_cell": 4,
+  "total_runs": 24,
+  "ok_runs": 22,
+  "total_tokens": 12759518,
+  "round_timeouts": {
+    "timed_out": 4,
+    "total_rounds": 48
+  },
+  "summary": {
+    "algotune-vanderpol": {
+      "CONTROL": {
+        "n_ok": 3,
+        "n_total": 4,
+        "median": 5307.43,
+        "mean": 7146.78,
+        "med_tok": 198366,
+        "round_timeouts": "1/4"
+      },
+      "TH-120": {
+        "n_ok": 4,
+        "n_total": 4,
+        "median": 7525.03,
+        "mean": 7541.99,
+        "med_tok": 669783,
+        "round_timeouts": "1/12"
+      },
+      "TH-097": {
+        "n_ok": 3,
+        "n_total": 4,
+        "median": 15399.86,
+        "mean": 17026.69,
+        "med_tok": 544402,
+        "round_timeouts": "0/8",
+        "r2_public_wins": "4/4",
+        "failed_note": "s4 run-001073 won R2 pub (19,389x) but failed heldout 4/5"
+      },
+      "verdicts": {
+        "TH-097_vs_TH-120": {
+          "med_diff": 7874.83,
+          "ci90": [
+            -3606.2,
+            22575.6
+          ],
+          "cliffs_delta": 1.0,
+          "mwu_p": 0.0571,
+          "tok_ratio": 0.81,
+          "verdict": "PROMISING_UNDERPOWERED (zero overlap, 0.81x tok)"
+        },
+        "TH-097_vs_CONTROL": {
+          "med_diff": 10092.43,
+          "ci90": [
+            -2340.0,
+            22099.8
+          ],
+          "cliffs_delta": 0.778,
+          "mwu_p": 0.2,
+          "tok_ratio": 2.74,
+          "verdict": "NOISE (underpowered n=3v3)"
+        },
+        "TH-120_vs_CONTROL": {
+          "med_diff": 2217.6,
+          "ci90": [
+            -7676.9,
+            8467.3
+          ],
+          "cliffs_delta": 0.333,
+          "mwu_p": 0.6286,
+          "tok_ratio": 3.38,
+          "verdict": "NOISE"
+        }
+      }
+    },
+    "algotune-burgers": {
+      "CONTROL": {
+        "n_ok": 4,
+        "n_total": 4,
+        "median": 343.2,
+        "mean": 351.11,
+        "med_tok": 234812,
+        "round_timeouts": "1/4"
+      },
+      "TH-120": {
+        "n_ok": 4,
+        "n_total": 4,
+        "median": 416.06,
+        "mean": 427.03,
+        "med_tok": 813544,
+        "round_timeouts": "0/12"
+      },
+      "TH-097": {
+        "n_ok": 4,
+        "n_total": 4,
+        "median": 368.73,
+        "mean": 368.38,
+        "med_tok": 756314,
+        "round_timeouts": "1/8",
+        "r2_public_wins": "2/4"
+      },
+      "verdicts": {
+        "TH-097_vs_CONTROL": {
+          "med_diff": 25.53,
+          "ci90": [
+            -48.1,
+            82.7
+          ],
+          "cliffs_delta": 0.25,
+          "mwu_p": 0.6857,
+          "tok_ratio": 3.22,
+          "verdict": "NOISE"
+        },
+        "TH-120_vs_CONTROL": {
+          "med_diff": 72.86,
+          "ci90": [
+            -9.5,
+            161.4
+          ],
+          "cliffs_delta": 0.625,
+          "mwu_p": 0.2,
+          "tok_ratio": 3.46,
+          "verdict": "NOISE"
+        },
+        "TH-097_vs_TH-120": {
+          "med_diff": -47.33,
+          "ci90": [
+            -136.6,
+            19.3
+          ],
+          "cliffs_delta": -0.625,
+          "mwu_p": 0.2,
+          "tok_ratio": 0.93,
+          "verdict": "NOISE"
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "run_id": "run-001046-algotune-burgers-control",
+      "benchmark_id": "algotune-burgers",
+      "arm": "CONTROL",
+      "theory_id": null,
+      "sample": 1,
+      "status": "ok",
+      "winner_round": 1,
+      "heldout_speedup": 418.78,
+      "heldout_valid": 5,
+      "total_tokens": 261646,
+      "total_wall_s": 1013.0,
+      "round_timed_out": [
+        false
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-burgers/run-001046-algotune-burgers-control"
+    },
+    {
+      "run_id": "run-001056-algotune-burgers-control",
+      "benchmark_id": "algotune-burgers",
+      "arm": "CONTROL",
+      "theory_id": null,
+      "sample": 2,
+      "status": "ok",
+      "winner_round": 1,
+      "heldout_speedup": 312.22,
+      "heldout_valid": 5,
+      "total_tokens": 207978,
+      "total_wall_s": 717.6,
+      "round_timed_out": [
+        false
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-burgers/run-001056-algotune-burgers-control"
+    },
+    {
+      "run_id": "run-001062-algotune-burgers-control",
+      "benchmark_id": "algotune-burgers",
+      "arm": "CONTROL",
+      "theory_id": null,
+      "sample": 3,
+      "status": "ok",
+      "winner_round": 1,
+      "heldout_speedup": 299.26,
+      "heldout_valid": 5,
+      "total_tokens": 136799,
+      "total_wall_s": 1801.5,
+      "round_timed_out": [
+        true
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-burgers/run-001062-algotune-burgers-control"
+    },
+    {
+      "run_id": "run-001075-algotune-burgers-control",
+      "benchmark_id": "algotune-burgers",
+      "arm": "CONTROL",
+      "theory_id": null,
+      "sample": 4,
+      "status": "ok",
+      "winner_round": 1,
+      "heldout_speedup": 374.18,
+      "heldout_valid": 5,
+      "total_tokens": 262721,
+      "total_wall_s": 964.5,
+      "round_timed_out": [
+        false
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-burgers/run-001075-algotune-burgers-control"
+    },
+    {
+      "run_id": "run-001045-algotune-burgers-th-097",
+      "benchmark_id": "algotune-burgers",
+      "arm": "TH-097",
+      "theory_id": "TH-097",
+      "sample": 1,
+      "status": "ok",
+      "winner_round": 1,
+      "heldout_speedup": 375.55,
+      "heldout_valid": 5,
+      "total_tokens": 594514,
+      "total_wall_s": 1911.5,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-burgers/run-001045-algotune-burgers-th-097"
+    },
+    {
+      "run_id": "run-001060-algotune-burgers-th-097",
+      "benchmark_id": "algotune-burgers",
+      "arm": "TH-097",
+      "theory_id": "TH-097",
+      "sample": 2,
+      "status": "ok",
+      "winner_round": 2,
+      "heldout_speedup": 330.63,
+      "heldout_valid": 5,
+      "total_tokens": 760221,
+      "total_wall_s": 2474.9,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-burgers/run-001060-algotune-burgers-th-097"
+    },
+    {
+      "run_id": "run-001072-algotune-burgers-th-097",
+      "benchmark_id": "algotune-burgers",
+      "arm": "TH-097",
+      "theory_id": "TH-097",
+      "sample": 3,
+      "status": "ok",
+      "winner_round": 1,
+      "heldout_speedup": 405.44,
+      "heldout_valid": 5,
+      "total_tokens": 752407,
+      "total_wall_s": 2750.8,
+      "round_timed_out": [
+        false,
+        true
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-burgers/run-001072-algotune-burgers-th-097"
+    },
+    {
+      "run_id": "run-001081-algotune-burgers-th-097",
+      "benchmark_id": "algotune-burgers",
+      "arm": "TH-097",
+      "theory_id": "TH-097",
+      "sample": 4,
+      "status": "ok",
+      "winner_round": 2,
+      "heldout_speedup": 361.91,
+      "heldout_valid": 5,
+      "total_tokens": 952160,
+      "total_wall_s": 2504.8,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-burgers/run-001081-algotune-burgers-th-097"
+    },
+    {
+      "run_id": "run-001044-algotune-burgers-th-120",
+      "benchmark_id": "algotune-burgers",
+      "arm": "TH-120",
+      "theory_id": "TH-120",
+      "sample": 1,
+      "status": "ok",
+      "winner_round": 1,
+      "heldout_speedup": 410.89,
+      "heldout_valid": 5,
+      "total_tokens": 726535,
+      "total_wall_s": 2259.6,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-burgers/run-001044-algotune-burgers-th-120"
+    },
+    {
+      "run_id": "run-001058-algotune-burgers-th-120",
+      "benchmark_id": "algotune-burgers",
+      "arm": "TH-120",
+      "theory_id": "TH-120",
+      "sample": 2,
+      "status": "ok",
+      "winner_round": 1,
+      "heldout_speedup": 421.23,
+      "heldout_valid": 5,
+      "total_tokens": 878118,
+      "total_wall_s": 2963.8,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-burgers/run-001058-algotune-burgers-th-120"
+    },
+    {
+      "run_id": "run-001070-algotune-burgers-th-120",
+      "benchmark_id": "algotune-burgers",
+      "arm": "TH-120",
+      "theory_id": "TH-120",
+      "sample": 3,
+      "status": "ok",
+      "winner_round": 3,
+      "heldout_speedup": 518.66,
+      "heldout_valid": 5,
+      "total_tokens": 842833,
+      "total_wall_s": 2570.6,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-burgers/run-001070-algotune-burgers-th-120"
+    },
+    {
+      "run_id": "run-001078-algotune-burgers-th-120",
+      "benchmark_id": "algotune-burgers",
+      "arm": "TH-120",
+      "theory_id": "TH-120",
+      "sample": 4,
+      "status": "ok",
+      "winner_round": 3,
+      "heldout_speedup": 357.34,
+      "heldout_valid": 5,
+      "total_tokens": 784256,
+      "total_wall_s": 2578.5,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-burgers/run-001078-algotune-burgers-th-120"
+    },
+    {
+      "run_id": "run-001036-algotune-vanderpol-control",
+      "benchmark_id": "algotune-vanderpol",
+      "arm": "CONTROL",
+      "theory_id": null,
+      "sample": 1,
+      "status": "ok",
+      "winner_round": 1,
+      "heldout_speedup": 12799.8,
+      "heldout_valid": 5,
+      "total_tokens": 198366,
+      "total_wall_s": 592.2,
+      "round_timed_out": [
+        false
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-vanderpol/run-001036-algotune-vanderpol-control"
+    },
+    {
+      "run_id": "run-001043-algotune-vanderpol-control",
+      "benchmark_id": "algotune-vanderpol",
+      "arm": "CONTROL",
+      "theory_id": null,
+      "sample": 2,
+      "status": "failed",
+      "winner_round": 1,
+      "heldout_speedup": 0.0,
+      "heldout_valid": 0,
+      "total_tokens": 72660,
+      "total_wall_s": 1801.7,
+      "round_timed_out": [
+        true
+      ],
+      "err": "NO solver.py",
+      "evidence_path": "/data/archive/research-evidence/algotune-vanderpol/run-001043-algotune-vanderpol-control"
+    },
+    {
+      "run_id": "run-001059-algotune-vanderpol-control",
+      "benchmark_id": "algotune-vanderpol",
+      "arm": "CONTROL",
+      "theory_id": null,
+      "sample": 3,
+      "status": "ok",
+      "winner_round": 1,
+      "heldout_speedup": 3333.12,
+      "heldout_valid": 5,
+      "total_tokens": 194054,
+      "total_wall_s": 685.4,
+      "round_timed_out": [
+        false
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-vanderpol/run-001059-algotune-vanderpol-control"
+    },
+    {
+      "run_id": "run-001068-algotune-vanderpol-control",
+      "benchmark_id": "algotune-vanderpol",
+      "arm": "CONTROL",
+      "theory_id": null,
+      "sample": 4,
+      "status": "ok",
+      "winner_round": 1,
+      "heldout_speedup": 5307.43,
+      "heldout_valid": 5,
+      "total_tokens": 221095,
+      "total_wall_s": 693.8,
+      "round_timed_out": [
+        false
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-vanderpol/run-001068-algotune-vanderpol-control"
+    },
+    {
+      "run_id": "run-001037-algotune-vanderpol-th-097",
+      "benchmark_id": "algotune-vanderpol",
+      "arm": "TH-097",
+      "theory_id": "TH-097",
+      "sample": 1,
+      "status": "ok",
+      "winner_round": 2,
+      "heldout_speedup": 25594.27,
+      "heldout_valid": 5,
+      "total_tokens": 582585,
+      "total_wall_s": 2067.2,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-vanderpol/run-001037-algotune-vanderpol-th-097"
+    },
+    {
+      "run_id": "run-001041-algotune-vanderpol-th-097",
+      "benchmark_id": "algotune-vanderpol",
+      "arm": "TH-097",
+      "theory_id": "TH-097",
+      "sample": 2,
+      "status": "ok",
+      "winner_round": 2,
+      "heldout_speedup": 10085.94,
+      "heldout_valid": 5,
+      "total_tokens": 544402,
+      "total_wall_s": 1971.8,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-vanderpol/run-001041-algotune-vanderpol-th-097"
+    },
+    {
+      "run_id": "run-001063-algotune-vanderpol-th-097",
+      "benchmark_id": "algotune-vanderpol",
+      "arm": "TH-097",
+      "theory_id": "TH-097",
+      "sample": 3,
+      "status": "ok",
+      "winner_round": 2,
+      "heldout_speedup": 15399.86,
+      "heldout_valid": 5,
+      "total_tokens": 487390,
+      "total_wall_s": 1755.5,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-vanderpol/run-001063-algotune-vanderpol-th-097"
+    },
+    {
+      "run_id": "run-001073-algotune-vanderpol-th-097",
+      "benchmark_id": "algotune-vanderpol",
+      "arm": "TH-097",
+      "theory_id": "TH-097",
+      "sample": 4,
+      "status": "failed",
+      "winner_round": 2,
+      "heldout_speedup": 0.0,
+      "heldout_valid": 4,
+      "total_tokens": 643918,
+      "total_wall_s": 2146.7,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "err": "heldout valid 4/5",
+      "evidence_path": "/data/archive/research-evidence/algotune-vanderpol/run-001073-algotune-vanderpol-th-097"
+    },
+    {
+      "run_id": "run-001038-algotune-vanderpol-th-120",
+      "benchmark_id": "algotune-vanderpol",
+      "arm": "TH-120",
+      "theory_id": "TH-120",
+      "sample": 1,
+      "status": "ok",
+      "winner_round": 3,
+      "heldout_speedup": 9411.19,
+      "heldout_valid": 5,
+      "total_tokens": 598902,
+      "total_wall_s": 2308.8,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-vanderpol/run-001038-algotune-vanderpol-th-120"
+    },
+    {
+      "run_id": "run-001042-algotune-vanderpol-th-120",
+      "benchmark_id": "algotune-vanderpol",
+      "arm": "TH-120",
+      "theory_id": "TH-120",
+      "sample": 2,
+      "status": "ok",
+      "winner_round": 3,
+      "heldout_speedup": 5706.69,
+      "heldout_valid": 5,
+      "total_tokens": 696774,
+      "total_wall_s": 3682.6,
+      "round_timed_out": [
+        false,
+        true,
+        false
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-vanderpol/run-001042-algotune-vanderpol-th-120"
+    },
+    {
+      "run_id": "run-001061-algotune-vanderpol-th-120",
+      "benchmark_id": "algotune-vanderpol",
+      "arm": "TH-120",
+      "theory_id": "TH-120",
+      "sample": 3,
+      "status": "ok",
+      "winner_round": 1,
+      "heldout_speedup": 9122.63,
+      "heldout_valid": 5,
+      "total_tokens": 716392,
+      "total_wall_s": 2749.1,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-vanderpol/run-001061-algotune-vanderpol-th-120"
+    },
+    {
+      "run_id": "run-001071-algotune-vanderpol-th-120",
+      "benchmark_id": "algotune-vanderpol",
+      "arm": "TH-120",
+      "theory_id": "TH-120",
+      "sample": 4,
+      "status": "ok",
+      "winner_round": 2,
+      "heldout_speedup": 5927.44,
+      "heldout_valid": 5,
+      "total_tokens": 642792,
+      "total_wall_s": 2191.0,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "err": "",
+      "evidence_path": "/data/archive/research-evidence/algotune-vanderpol/run-001071-algotune-vanderpol-th-120"
+    }
+  ]
+}

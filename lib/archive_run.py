@@ -138,6 +138,10 @@ def main(argv: list[str] | None = None) -> int:
         res = LedgerClient(args.ledger_url, fail_open=True).set_evidence_path(args.run_id, str(dest))
         if res is None:
             print(f"warning: could not record evidence_path for {args.run_id} in the ledger", file=sys.stderr)
+        elif isinstance(res, dict) and res.get("ok") is False:
+            # framework-v2 ledger: a refusal is HTTP 200 {ok:false, code, reason}; never report it as recorded
+            print(f"error: ledger refused evidence_path for {args.run_id}: {res.get('code')}: {res.get('reason')}", file=sys.stderr)
+            return 3
     return 0
 
 

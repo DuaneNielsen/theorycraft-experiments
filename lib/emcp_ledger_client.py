@@ -18,12 +18,45 @@ Usage in any EMCP benchmark runner:
 """
 from __future__ import annotations
 
+import http.client
 import json
 import os
+import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from typing import Any
+
+
+RUN_STAGES = ("screener", "pilot", "smoke", "scored")
+
+
+class _Retryable(Exception):
+    """Internal: a failed attempt that may be repeated when the caller marked the request safe."""
+
+    def __init__(self, cause_error: RuntimeError) -> None:
+        super().__init__(str(cause_error))
+        self.cause_error = cause_error
+
+
+class LedgerRefusal(RuntimeError):
+    """The ledger understood the request and did not apply it: HTTP 200 with {"ok": false, "applied": false, "code", "reason", "details"}."""
+
+    def __init__(self, method: str, path: str, body: dict[str, Any]) -> None:
+        self.code = body.get("code")
+        self.reason = body.get("reason")
+        self.details = body.get("details")
+        self.body = body
+        super().__init__(f"{method} {path} refused: [{self.code}] {self.reason}")
+
+
+# Retry policy (#11218). Only requests that are safe to repeat are retried, and only on a connection-level
+# failure (refused, reset, DNS) or an HTTP 5xx. A timeout is never retried: waiting out another timeout would hide an
+# outage for tens of seconds. Backoff is short and the whole retry budget is bounded, so a real outage still raises
+# within about 2-5 seconds.
+RETRY_DELAYS = (0.2, 0.5, 1.0)
+RETRY_DEADLINE_S = 5.0
 
 
 class LedgerClient:
@@ -42,7 +75,34 @@ class LedgerClient:
         self.timeout = timeout
         self.fail_open = fail_open
 
-    def _req(self, method: str, path: str, body: dict[str, Any] | None = None) -> dict[str, Any] | None:
+    def _req(
+        self,
+        method: str,
+        path: str,
+        body: dict[str, Any] | None = None,
+        *,
+        retry: bool = False,
+    ) -> dict[str, Any] | None:
+        """Send one request. retry=True only for requests that are safe to repeat (see RETRY_DELAYS)."""
+        started = time.monotonic()
+        attempt = 0
+        while True:
+            try:
+                return self._req_once(method, path, body)
+            except _Retryable as exc:
+                delay = RETRY_DELAYS[attempt] if attempt < len(RETRY_DELAYS) else None
+                if (
+                    not retry
+                    or delay is None
+                    or time.monotonic() - started + delay > RETRY_DEADLINE_S
+                ):
+                    if self.fail_open:
+                        return None
+                    raise exc.cause_error from None
+                attempt += 1
+                time.sleep(delay)
+
+    def _req_once(self, method: str, path: str, body: dict[str, Any] | None = None) -> dict[str, Any] | None:
         url = f"{self.base_url}{path}"
         data = json.dumps(body).encode("utf-8") if body is not None else None
         req = urllib.request.Request(
@@ -54,17 +114,32 @@ class LedgerClient:
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                 raw = resp.read().decode("utf-8")
-                return json.loads(raw) if raw else {}
-        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as exc:
-            if self.fail_open:
-                return None
+                out = json.loads(raw) if raw else {}
+            if isinstance(out, dict) and out.get("ok") is False:
+                if self.fail_open:
+                    print(f"emcp-ledger: {method} {path} refused: [{out.get('code')}] {out.get('reason')}", file=sys.stderr)
+                    return out
+                raise LedgerRefusal(method, path, out)
+            return out
+        except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as exc:
+            # OSError and HTTPException cover a failure while READING the response body (reset, truncated,
+            # remote closed), which urlopen does not wrap in URLError.
             if isinstance(exc, urllib.error.HTTPError):
                 msg = exc.read().decode("utf-8", errors="replace")
-                raise RuntimeError(f"{method} {path} -> HTTP {exc.code}: {msg}") from None
-            raise RuntimeError(f"{method} {path} failed: {exc}") from None
+                err = RuntimeError(f"{method} {path} -> HTTP {exc.code}: {msg}")
+                if exc.code >= 500:
+                    raise _Retryable(err) from None
+            else:
+                err = RuntimeError(f"{method} {path} failed: {exc}")
+                reason = getattr(exc, "reason", exc)
+                if not isinstance(exc, TimeoutError) and not isinstance(reason, TimeoutError):
+                    raise _Retryable(err) from None
+            if self.fail_open:
+                return None
+            raise err from None
 
     def health(self) -> dict[str, Any] | None:
-        return self._req("GET", "/api/v1/health")
+        return self._req("GET", "/api/v1/health", retry=True)
 
     def register_benchmark(
         self,
@@ -102,7 +177,6 @@ class LedgerClient:
         reference_citation: str = "",
         relevant_benchmarks: list[str] | None = None,
         overwrite: bool = False,
-        evidence_path: str | None = None,
     ) -> dict[str, Any] | None:
         payload: dict[str, Any] = {
             "theory_id": theory_id,
@@ -144,6 +218,21 @@ class LedgerClient:
             },
         )
 
+    def post_gate(
+        self, gate_id: str, wave: str | None, benchmark_id: str, kind: str,
+        passed: bool, run_ids: list[str], evidence_path: str, reason: str,
+        theory_id: str | None = None, instrument: str | None = None,
+    ) -> dict[str, Any] | None:
+        body = {
+            "gate_id": gate_id, "wave": wave, "benchmark_id": benchmark_id, "kind": kind,
+            "passed": passed, "run_ids": run_ids, "evidence_path": evidence_path, "reason": reason,
+        }
+        if theory_id is not None:
+            body["theory_id"] = theory_id
+        if instrument is not None:
+            body["instrument"] = instrument
+        return self._req("POST", "/api/v1/gates", body)
+
     def start_run(
         self,
         *,
@@ -153,10 +242,18 @@ class LedgerClient:
         model: str,
         theory_id: str | None = None,
         wave: str = "",
+        stage: str = "scored",
+        question: str | None = None,
         benchmark_rev: str | None = None,
         evidence_path: str | None = None,
         overwrite: bool = False,
     ) -> dict[str, Any] | None:
+        if stage not in RUN_STAGES:
+            raise ValueError(f"unknown run stage: {stage}")
+        q = question if question is not None else os.environ.get("EMCP_QUESTION")
+        tags: dict[str, Any] = {"stage": stage}
+        if q:
+            tags["question"] = q
         payload: dict[str, Any] = {
             "run_id": run_id,
             "benchmark_id": benchmark_id,
@@ -165,6 +262,7 @@ class LedgerClient:
             "model": model,
             "overwrite": overwrite,
             "wave": wave,
+            "tags": tags,
             "status": "running",
             "outcomes": [],
         }
@@ -172,7 +270,10 @@ class LedgerClient:
             payload["benchmark_rev"] = benchmark_rev
         if evidence_path:
             payload["evidence_path"] = evidence_path
-        return self._req("POST", "/api/v1/runs", payload)
+        # A POST with an explicit run_id is safe to repeat: the server answers an identical repeat with the same run
+        # (HTTP 201) and refuses a different identity with 409, which is not retried. Without a run_id the server
+        # allocates a new id each time, so an unkeyed create is never retried.
+        return self._req("POST", "/api/v1/runs", payload, retry=bool(run_id))
 
     def append_outcomes(
         self,
@@ -187,6 +288,7 @@ class LedgerClient:
                 "POST",
                 f"/api/v1/runs/{enc_id}/outcomes",
                 {"outcomes": outcomes[i : i + chunk_size]},
+                retry=True,  # the server upserts by (run_id, item_id): a repeated append does not add rows
             )
 
     def complete_run(
@@ -208,7 +310,26 @@ class LedgerClient:
         }
         if evidence_path:
             body["evidence_path"] = evidence_path
-        return self._req("PATCH", f"/api/v1/runs/{enc_id}/complete", body)
+        return self._req("PATCH", f"/api/v1/runs/{enc_id}/complete", body, retry=True)
+
+    def invalidate_runs(
+        self,
+        reason: str,
+        *,
+        run_ids: list[str] | None = None,
+        wave: str | None = None,
+        benchmark_id: str | None = None,
+        arm: str | None = None,
+        theory_id: str | None = None,
+        status: str | None = None,
+    ) -> dict[str, Any] | None:
+        """Mark bad experiments invalid: explicit run_ids, or every run of a wave (narrowed by the filters)."""
+        body: dict[str, Any] = {"reason": reason}
+        for key, val in (("run_ids", run_ids), ("wave", wave), ("benchmark_id", benchmark_id),
+                         ("arm", arm), ("theory_id", theory_id), ("status", status)):
+            if val:
+                body[key] = val
+        return self._req("POST", "/api/v1/runs/invalidate", body)
 
     def set_evidence_path(self, run_id: str, evidence_path: str) -> dict[str, Any] | None:
         """Record where the run's raw evidence was archived (see archive_run.py)."""
@@ -217,4 +338,5 @@ class LedgerClient:
             "PATCH",
             f"/api/v1/runs/{enc_id}/evidence",
             {"evidence_path": str(evidence_path)},
+            retry=True,
         )

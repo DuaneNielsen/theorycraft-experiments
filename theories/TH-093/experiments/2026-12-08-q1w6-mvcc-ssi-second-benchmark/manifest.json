@@ -1,0 +1,178 @@
+{
+ "wave": "q1w6",
+ "benchmark": "mvcc-ssi",
+ "prereg": "experiments/2026-12-08-q1w6-mvcc-ssi-second-benchmark/PREREG.md",
+ "models": {
+  "claude-sonnet-5-5": "claude runner (lib/sandbox.py, own netns, egress allowlist)",
+  "gemini-4-neon-medium": "agy runner (lib/sandbox.py, own netns, egress allowlist)"
+ },
+ "oracle": "agy gemini-4-hydrogen-medium via mvcc_oracle_server.py on benchmarks/mvcc-ssi/oracle.py (completeness_pass_v2 only)",
+ "arms": {
+  "control_prose": "CONTROL",
+  "th093_complete": "TH-093",
+  "completeness_pass_v2": "COMPLETENESS-PASS-V2 (TH-122 v2)"
+ },
+ "n_per_arm_per_cell": 4,
+ "delta_min": 0.05,
+ "metric": "s_test (hidden pass fraction)",
+ "timeout_s": 900,
+ "timeout_note": "900 s for every arm and both runners, fixed before the first scored run (PREREG: 900 s unless prep shows the 420-900 s window is needed). The screener used the same value.",
+ "frozen": {
+  "specs_sha256": {
+   "complete_spec.md": "26456d9a8eb7abb0f598b1bed67c5199679e5cf8f11e1f0da657b1fa6321a28d",
+   "control_prose_r1.md": "1d17d9a4e1b386183565df981fd2f31d6f00fbdf0105b960e6b147669e865845",
+   "control_prose_r2.md": "28541529041ece6797622b04f8c149cb13fcdecd3e0c5e38ce84e0b5adcb895c"
+  },
+  "atoms_sha256": "b1f76abee8be674c4a24b03fc18cbc01b3c86c77e5d8eaa8166739de77f7065a",
+  "split_sha256": "7456363b0afe4131f0233896bc366222852c6bd03f2748c13145de8d0deb7891",
+  "suite_sha256": "9329cd0f040c42ba8c3b487fb36de70124dc7b597816ecee644918a467daa8c7",
+  "prompts_sha256": {
+   "control_prose": "e813ff1047314f51645f68b69c66ad22a500973963d1d0098df5f5a8d69d28fd",
+   "th093_complete": "e813ff1047314f51645f68b69c66ad22a500973963d1d0098df5f5a8d69d28fd",
+   "completeness_pass_v2": "6a18ca23a6370b3fe3e75a1f033468a8098725a0f67d0288f553f03274c749cb"
+  },
+  "oracle_prompt_sha256": "2fbdbdfe98623d8eefe6e85a26a7723f9bb9458ba7061ebc24aa34502d5ce583",
+  "reference_oracle_py_sha256": "6269569b1e12f6990365aceaceee3b6d0545856a71896331b24a5c24e4e46a1e",
+  "control_round": null
+ },
+ "split": {
+  "public": 24,
+  "hidden": 195,
+  "counts": {
+   "hermitage_si": {
+    "total": 14,
+    "public": 2,
+    "hidden": 12
+   },
+   "hermitage_ssi": {
+    "total": 18,
+    "public": 2,
+    "hidden": 16
+   },
+   "liveness_nonblocking": {
+    "total": 12,
+    "public": 2,
+    "hidden": 10
+   },
+   "protocol_and_mvcc": {
+    "total": 15,
+    "public": 2,
+    "hidden": 13
+   },
+   "randomized_conflict_free": {
+    "total": 40,
+    "public": 4,
+    "hidden": 36
+   },
+   "randomized_ssi_dsg": {
+    "total": 120,
+    "public": 12,
+    "hidden": 108
+   }
+  },
+  "seed": 20261208
+ },
+ "floor_ceiling": {
+  "floor": 0.4308,
+  "ceiling": 1.0,
+  "basis": "hidden s_test of naive_si_stub.py and oracle.py (auto bounds)"
+ },
+ "informativeness_checks": {
+  "oracle_public": 1.0,
+  "oracle_hidden": 1.0,
+  "naive_si_public": 0.4167,
+  "naive_si_hidden": 0.4308,
+  "naive_si_public_ssi_passed": {
+   "hermitage_ssi": [
+    0,
+    2
+   ],
+   "randomized_ssi_dsg": [
+    0,
+    12
+   ]
+  },
+  "naive_si_fails_public_ssi": true,
+  "screener_public_not_saturated_while_hidden_below_one": true
+ },
+ "screener": {
+  "gate": "GO only if both Sonnet CONTROL screener runs score <= 0.80 hidden",
+  "rounds": [
+   {
+    "round": 1,
+    "runs": [
+     {
+      "ledger_run_id": "mv-screener-r1-control_prose-s2-claude-sonnet-5-5",
+      "model": "claude-sonnet-5-5",
+      "s_test": 0.9795,
+      "s_val": 1.0,
+      "hidden_passed": 191,
+      "hidden_total": 195,
+      "tokens": 138227,
+      "wall_s": 105.0,
+      "timed_out": false,
+      "leak": false,
+      "error": null
+     },
+     {
+      "ledger_run_id": "mv-screener-r1-control_prose-s1-claude-sonnet-5-5",
+      "model": "claude-sonnet-5-5",
+      "s_test": 0.9744,
+      "s_val": 1.0,
+      "hidden_passed": 190,
+      "hidden_total": 195,
+      "tokens": 174454,
+      "wall_s": 126.1,
+      "timed_out": false,
+      "leak": false,
+      "error": null
+     }
+    ]
+   },
+   {
+    "round": 2,
+    "runs": [
+     {
+      "ledger_run_id": "mv-screener-r2-control_prose-s1-claude-sonnet-5-5",
+      "model": "claude-sonnet-5-5",
+      "s_test": 0.0,
+      "s_val": 0.0,
+      "hidden_passed": 0,
+      "hidden_total": 195,
+      "tokens": 127339,
+      "wall_s": 76.8,
+      "timed_out": false,
+      "leak": false,
+      "error": null
+     },
+     {
+      "ledger_run_id": "mv-screener-r2-control_prose-s2-claude-sonnet-5-5",
+      "model": "claude-sonnet-5-5",
+      "s_test": 0.0,
+      "s_val": 0.0,
+      "hidden_passed": 0,
+      "hidden_total": 195,
+      "tokens": 130481,
+      "wall_s": 86.8,
+      "timed_out": false,
+      "leak": false,
+      "error": null
+     }
+    ]
+   }
+  ],
+  "decision": "NO-GO: floor",
+  "scores_hidden_last_round": [
+   0.0,
+   0.0
+  ]
+ },
+ "infrastructure_reruns": [],
+ "notes": [
+  "Screener r1 (control_prose_r1, 2 Sonnet runs): hidden 0.9744 and 0.9795, public 1.0 on both: above the 0.80 gate, so the one further degradation was made.",
+  "Screener r2 (control_prose_r2): hidden 0.0 and 0.0 (below the naive-SI floor 0.4308): NO-GO (floor), not a GO. Diagnosis: both builds compiled and ran, the protocol worked (begin, put, get, commit, errors), but range responses used keys items/keys instead of entries because r2 removed the response shape, so every test failed (final observer reads entries). Unimplementable wording, not missing SSI information. Diagnostic only, not data: rewriting items->entries in their output scores 0.9744 and 0.9795, same as r1: the SSI core is recalled.",
+  "r2 was the one allowed further degradation; a third round or the es2024-regexp fallback is the coordinator's call.",
+  "Earlier full-spec mvcc-ssi runs on archive-disk (mvcc-ssi-sonnet-1..3, hydrogen-1..3) all scored 219/219; not Q1W6 runs. Screener runs archived to /data/archive/research-evidence/mvcc-ssi/mv-screener-r{1,2}-control_prose-s{1,2}-claude-sonnet-5-5."
+ ],
+ "runs": []
+}

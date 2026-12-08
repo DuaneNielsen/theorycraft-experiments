@@ -1,0 +1,786 @@
+{
+  "runs": [
+    {
+      "run_id": "promql-v2-control-h2m-s1",
+      "arm": "CONTROL",
+      "status": "ok",
+      "wave": "wave11",
+      "is_w21": false,
+      "passed": 713,
+      "total": 739,
+      "rate": 0.9648173207036536,
+      "tokens": 197715,
+      "wall_s": 454.8,
+      "evidence_path": null,
+      "evidence_exists": false
+    },
+    {
+      "run_id": "promql-v2-control-h2m-s2",
+      "arm": "CONTROL",
+      "status": "ok",
+      "wave": "wave11",
+      "is_w21": false,
+      "passed": 715,
+      "total": 739,
+      "rate": 0.9675236806495264,
+      "tokens": 192074,
+      "wall_s": 443.3,
+      "evidence_path": null,
+      "evidence_exists": false
+    },
+    {
+      "run_id": "promql-v2-control-h2m-s3",
+      "arm": "CONTROL",
+      "status": "ok",
+      "wave": "wave11",
+      "is_w21": false,
+      "passed": 714,
+      "total": 739,
+      "rate": 0.9661705006765899,
+      "tokens": 200902,
+      "wall_s": 465.2,
+      "evidence_path": null,
+      "evidence_exists": false
+    },
+    {
+      "run_id": "run-001092-promql-control",
+      "arm": "CONTROL",
+      "status": "ok",
+      "wave": "wave21-smoke",
+      "is_w21": true,
+      "passed": 715,
+      "total": 739,
+      "rate": 0.9675236806495264,
+      "tokens": 178819,
+      "wall_s": 305.79,
+      "evidence_path": "/data/archive/research-evidence/promql/run-001092-promql-control",
+      "evidence_exists": true
+    },
+    {
+      "run_id": "run-001095-promql-control",
+      "arm": "CONTROL",
+      "status": "ok",
+      "wave": "wave21-promql-v2",
+      "is_w21": true,
+      "passed": 713,
+      "total": 739,
+      "rate": 0.9648173207036536,
+      "tokens": 285462,
+      "wall_s": 326.91,
+      "evidence_path": "/data/archive/research-evidence/promql/run-001095-promql-control",
+      "evidence_exists": true
+    },
+    {
+      "run_id": "run-001096-promql-control",
+      "arm": "CONTROL",
+      "status": "ok",
+      "wave": "wave21-promql-v2",
+      "is_w21": true,
+      "passed": 714,
+      "total": 739,
+      "rate": 0.9661705006765899,
+      "tokens": 181554,
+      "wall_s": 302.32,
+      "evidence_path": "/data/archive/research-evidence/promql/run-001096-promql-control",
+      "evidence_exists": true
+    },
+    {
+      "run_id": "run-001094-promql-th-077",
+      "arm": "TH-077",
+      "status": "ok",
+      "wave": "wave21-smoke",
+      "is_w21": true,
+      "passed": 715,
+      "total": 739,
+      "rate": 0.9675236806495264,
+      "tokens": 541383,
+      "wall_s": 797.46,
+      "evidence_path": "/data/archive/research-evidence/promql/run-001094-promql-th-077",
+      "evidence_exists": true
+    },
+    {
+      "run_id": "run-001102-promql-th-077",
+      "arm": "TH-077",
+      "status": "ok",
+      "wave": "wave21-promql-v2",
+      "is_w21": true,
+      "passed": 715,
+      "total": 739,
+      "rate": 0.9675236806495264,
+      "tokens": 571469,
+      "wall_s": 763.82,
+      "evidence_path": "/data/archive/research-evidence/promql/run-001102-promql-th-077",
+      "evidence_exists": true
+    },
+    {
+      "run_id": "run-001103-promql-th-077",
+      "arm": "TH-077",
+      "status": "ok",
+      "wave": "wave21-promql-v2",
+      "is_w21": true,
+      "passed": 715,
+      "total": 739,
+      "rate": 0.9675236806495264,
+      "tokens": 499039,
+      "wall_s": 707.45,
+      "evidence_path": "/data/archive/research-evidence/promql/run-001103-promql-th-077",
+      "evidence_exists": true
+    },
+    {
+      "run_id": "run-001106-promql-th-077",
+      "arm": "TH-077",
+      "status": "ok",
+      "wave": "wave21-promql-v2",
+      "is_w21": true,
+      "passed": 715,
+      "total": 739,
+      "rate": 0.9675236806495264,
+      "tokens": 586566,
+      "wall_s": 764.64,
+      "evidence_path": "/data/archive/research-evidence/promql/run-001106-promql-th-077",
+      "evidence_exists": true
+    },
+    {
+      "run_id": "run-001107-promql-th-077",
+      "arm": "TH-077",
+      "status": "ok",
+      "wave": "wave21-promql-v2",
+      "is_w21": true,
+      "passed": 715,
+      "total": 739,
+      "rate": 0.9675236806495264,
+      "tokens": 550386,
+      "wall_s": 656.18,
+      "evidence_path": "/data/archive/research-evidence/promql/run-001107-promql-th-077",
+      "evidence_exists": true
+    },
+    {
+      "run_id": "run-001110-promql-th-077",
+      "arm": "TH-077",
+      "status": "ok",
+      "wave": "wave21-promql-v2",
+      "is_w21": true,
+      "passed": 714,
+      "total": 739,
+      "rate": 0.9661705006765899,
+      "tokens": 657228,
+      "wall_s": 652.99,
+      "evidence_path": "/data/archive/research-evidence/promql/run-001110-promql-th-077",
+      "evidence_exists": true
+    },
+    {
+      "run_id": "run-001093-promql-th-106",
+      "arm": "TH-106",
+      "status": "ok",
+      "wave": "wave21-smoke",
+      "is_w21": true,
+      "passed": 705,
+      "total": 739,
+      "rate": 0.9539918809201624,
+      "tokens": 309105,
+      "wall_s": 404.05,
+      "evidence_path": "/data/archive/research-evidence/promql/run-001093-promql-th-106",
+      "evidence_exists": true
+    },
+    {
+      "run_id": "run-001097-promql-th-106",
+      "arm": "TH-106",
+      "status": "ok",
+      "wave": "wave21-promql-v2",
+      "is_w21": true,
+      "passed": 715,
+      "total": 739,
+      "rate": 0.9675236806495264,
+      "tokens": 316401,
+      "wall_s": 456.57,
+      "evidence_path": "/data/archive/research-evidence/promql/run-001097-promql-th-106",
+      "evidence_exists": true
+    },
+    {
+      "run_id": "run-001098-promql-th-106",
+      "arm": "TH-106",
+      "status": "ok",
+      "wave": "wave21-promql-v2",
+      "is_w21": true,
+      "passed": 712,
+      "total": 739,
+      "rate": 0.9634641407307172,
+      "tokens": 317874,
+      "wall_s": 418.26,
+      "evidence_path": "/data/archive/research-evidence/promql/run-001098-promql-th-106",
+      "evidence_exists": true
+    },
+    {
+      "run_id": "run-001099-promql-th-106",
+      "arm": "TH-106",
+      "status": "ok",
+      "wave": "wave21-promql-v2",
+      "is_w21": true,
+      "passed": 714,
+      "total": 739,
+      "rate": 0.9661705006765899,
+      "tokens": 329667,
+      "wall_s": 444.76,
+      "evidence_path": "/data/archive/research-evidence/promql/run-001099-promql-th-106",
+      "evidence_exists": true
+    },
+    {
+      "run_id": "run-001100-promql-th-106",
+      "arm": "TH-106",
+      "status": "ok",
+      "wave": "wave21-promql-v2",
+      "is_w21": true,
+      "passed": 715,
+      "total": 739,
+      "rate": 0.9675236806495264,
+      "tokens": 333706,
+      "wall_s": 490.28,
+      "evidence_path": "/data/archive/research-evidence/promql/run-001100-promql-th-106",
+      "evidence_exists": true
+    },
+    {
+      "run_id": "run-001101-promql-th-106",
+      "arm": "TH-106",
+      "status": "ok",
+      "wave": "wave21-promql-v2",
+      "is_w21": true,
+      "passed": 715,
+      "total": 739,
+      "rate": 0.9675236806495264,
+      "tokens": 334282,
+      "wall_s": 503.91,
+      "evidence_path": "/data/archive/research-evidence/promql/run-001101-promql-th-106",
+      "evidence_exists": true
+    },
+    {
+      "run_id": "run-001111-promql-th-116",
+      "arm": "TH-116",
+      "status": "ok",
+      "wave": "wave21-promql-v2",
+      "is_w21": true,
+      "passed": 714,
+      "total": 739,
+      "rate": 0.9661705006765899,
+      "tokens": 984238,
+      "wall_s": 967.68,
+      "evidence_path": "/data/archive/research-evidence/promql/run-001111-promql-th-116",
+      "evidence_exists": true
+    },
+    {
+      "run_id": "run-001112-promql-th-116",
+      "arm": "TH-116",
+      "status": "ok",
+      "wave": "wave21-promql-v2",
+      "is_w21": true,
+      "passed": 715,
+      "total": 739,
+      "rate": 0.9675236806495264,
+      "tokens": 925831,
+      "wall_s": 1140.53,
+      "evidence_path": "/data/archive/research-evidence/promql/run-001112-promql-th-116",
+      "evidence_exists": true
+    },
+    {
+      "run_id": "run-001113-promql-th-116",
+      "arm": "TH-116",
+      "status": "ok",
+      "wave": "wave21-promql-v2",
+      "is_w21": true,
+      "passed": 712,
+      "total": 739,
+      "rate": 0.9634641407307172,
+      "tokens": 1145113,
+      "wall_s": 1024.96,
+      "evidence_path": "/data/archive/research-evidence/promql/run-001113-promql-th-116",
+      "evidence_exists": true
+    },
+    {
+      "run_id": "run-001114-promql-th-116",
+      "arm": "TH-116",
+      "status": "ok",
+      "wave": "wave21-promql-v2",
+      "is_w21": true,
+      "passed": 714,
+      "total": 739,
+      "rate": 0.9661705006765899,
+      "tokens": 833808,
+      "wall_s": 651.7,
+      "evidence_path": "/data/archive/research-evidence/promql/run-001114-promql-th-116",
+      "evidence_exists": true
+    },
+    {
+      "run_id": "run-001115-promql-th-116",
+      "arm": "TH-116",
+      "status": "ok",
+      "wave": "wave21-promql-v2",
+      "is_w21": true,
+      "passed": 715,
+      "total": 739,
+      "rate": 0.9675236806495264,
+      "tokens": 827575,
+      "wall_s": 805.77,
+      "evidence_path": "/data/archive/research-evidence/promql/run-001115-promql-th-116",
+      "evidence_exists": true
+    },
+    {
+      "run_id": "run-001116-promql-th-116",
+      "arm": "TH-116",
+      "status": "ok",
+      "wave": "wave21-promql-v2",
+      "is_w21": true,
+      "passed": 715,
+      "total": 739,
+      "rate": 0.9675236806495264,
+      "tokens": 519054,
+      "wall_s": 682.29,
+      "evidence_path": "/data/archive/research-evidence/promql/run-001116-promql-th-116",
+      "evidence_exists": true
+    }
+  ],
+  "comparisons": [
+    {
+      "n_treat": 6,
+      "n_ctrl": 3,
+      "mean_treat": 0.9643662607126748,
+      "mean_ctrl": 0.9661705006765899,
+      "med_treat": 0.9668470906630582,
+      "med_ctrl": 0.9661705006765899,
+      "delta_mean": -0.0018042399639150997,
+      "delta_med": 0.0006765899864682456,
+      "ci90": [
+        -0.006277126892826597,
+        0.0026686469649963972
+      ],
+      "hedges_g": -0.3520524597250196,
+      "name": "TH-106 vs CTRL (W21)",
+      "mwu_u": 9.0,
+      "mwu_p": 1.0,
+      "cliffs_delta": 0.0,
+      "verdict": "REJECT"
+    },
+    {
+      "n_treat": 6,
+      "n_ctrl": 3,
+      "mean_treat": 0.967298150654037,
+      "mean_ctrl": 0.9661705006765899,
+      "med_treat": 0.9675236806495264,
+      "med_ctrl": 0.9661705006765899,
+      "delta_mean": 0.001127649977447076,
+      "delta_med": 0.0013531799729364913,
+      "ci90": [
+        -0.0010897948939713404,
+        0.0033450948488654925
+      ],
+      "hedges_g": 1.164304071101331,
+      "name": "TH-077 vs CTRL (W21)",
+      "mwu_u": 14.0,
+      "mwu_p": 0.15476190476190477,
+      "cliffs_delta": 0.5555555555555556,
+      "verdict": "REJECT"
+    },
+    {
+      "n_treat": 6,
+      "n_ctrl": 3,
+      "mean_treat": 0.9663960306720794,
+      "mean_ctrl": 0.9661705006765899,
+      "med_treat": 0.9668470906630582,
+      "med_ctrl": 0.9661705006765899,
+      "delta_mean": 0.00022552999548941521,
+      "delta_med": 0.0006765899864682456,
+      "ci90": [
+        -0.0018435394776831946,
+        0.002294599468662025
+      ],
+      "hedges_g": 0.13188121439089903,
+      "name": "TH-116 vs CTRL (W21)",
+      "mwu_u": 10.5,
+      "mwu_p": 0.7857142857142857,
+      "cliffs_delta": 0.16666666666666666,
+      "verdict": "REJECT"
+    },
+    {
+      "n_treat": 6,
+      "n_ctrl": 6,
+      "mean_treat": 0.9643662607126748,
+      "mean_ctrl": 0.9663960306720794,
+      "med_treat": 0.9668470906630582,
+      "med_ctrl": 0.9668470906630582,
+      "delta_mean": -0.002029769959404515,
+      "delta_med": 0.0,
+      "ci90": [
+        -0.006454180235628159,
+        0.002394640316819129
+      ],
+      "hedges_g": -0.4772644529162406,
+      "name": "TH-106 vs TH-116",
+      "mwu_u": 16.0,
+      "mwu_p": 0.8701298701298701,
+      "cliffs_delta": -0.1111111111111111,
+      "verdict": "REJECT"
+    },
+    {
+      "n_treat": 6,
+      "n_ctrl": 6,
+      "mean_treat": 0.967298150654037,
+      "mean_ctrl": 0.9663960306720794,
+      "med_treat": 0.9675236806495264,
+      "med_ctrl": 0.9668470906630582,
+      "delta_mean": 0.0009021199819576609,
+      "delta_med": 0.0006765899864682456,
+      "ci90": [
+        -0.00042045405155252983,
+        0.0022246940154678515
+      ],
+      "hedges_g": 0.7028187578094612,
+      "name": "TH-077 vs TH-116",
+      "mwu_u": 24.5,
+      "mwu_p": 0.42424242424242425,
+      "cliffs_delta": 0.3611111111111111,
+      "verdict": "REJECT"
+    },
+    {
+      "n_treat": 6,
+      "n_ctrl": 6,
+      "mean_treat": 0.9643662607126748,
+      "mean_ctrl": 0.9661705006765899,
+      "med_treat": 0.9668470906630582,
+      "med_ctrl": 0.9661705006765899,
+      "delta_mean": -0.0018042399639150997,
+      "delta_med": 0.0006765899864682456,
+      "ci90": [
+        -0.0062112798375936725,
+        0.002602799909763473
+      ],
+      "hedges_g": -0.43156115281122226,
+      "name": "TH-106 vs CTRL (pooled)",
+      "mwu_u": 18.0,
+      "mwu_p": 1.0,
+      "cliffs_delta": 0.0,
+      "verdict": "REJECT"
+    },
+    {
+      "n_treat": 6,
+      "n_ctrl": 6,
+      "mean_treat": 0.967298150654037,
+      "mean_ctrl": 0.9661705006765899,
+      "med_treat": 0.9675236806495264,
+      "med_ctrl": 0.9661705006765899,
+      "delta_mean": 0.001127649977447076,
+      "delta_med": 0.0013531799729364913,
+      "ci90": [
+        9.851364088949918e-05,
+        0.002156786314004653
+      ],
+      "hedges_g": 1.1064537726586166,
+      "name": "TH-077 vs CTRL (pooled)",
+      "mwu_u": 28.0,
+      "mwu_p": 0.15151515151515152,
+      "cliffs_delta": 0.5555555555555556,
+      "verdict": "REJECT"
+    },
+    {
+      "n_treat": 6,
+      "n_ctrl": 6,
+      "mean_treat": 0.9663960306720794,
+      "mean_ctrl": 0.9661705006765899,
+      "med_treat": 0.9668470906630582,
+      "med_ctrl": 0.9661705006765899,
+      "delta_mean": 0.00022552999548941521,
+      "delta_med": 0.0006765899864682456,
+      "ci90": [
+        -0.001259046997560828,
+        0.0017101069885396584
+      ],
+      "hedges_g": 0.1478106035123952,
+      "name": "TH-116 vs CTRL (pooled)",
+      "mwu_u": 21.0,
+      "mwu_p": 0.7402597402597403,
+      "cliffs_delta": 0.16666666666666666,
+      "verdict": "REJECT"
+    }
+  ],
+  "universal_failures_count": 24,
+  "universal_failures_by_category": {
+    "Subqueries": 1,
+    "Over-Time Aggregations": 11,
+    "Rate, Counter & Linear Functions": 4,
+    "Vector Selectors & Staleness": 3,
+    "Binary & Unary Operators": 4,
+    "Histograms": 1
+  },
+  "universal_failures": [
+    {
+      "category": "Subqueries",
+      "item_id": "TestPromQLCompliance/candidate/absent_over_time(demo_intermittent_metric[5m:1m])"
+    },
+    {
+      "category": "Over-Time Aggregations",
+      "item_id": "TestPromQLCompliance/candidate/avg_over_time(demo_memory_usage_bytes[1h])"
+    },
+    {
+      "category": "Rate, Counter & Linear Functions",
+      "item_id": "TestPromQLCompliance/candidate/changes(demo_batch_last_success_timestamp_seconds[1h])"
+    },
+    {
+      "category": "Over-Time Aggregations",
+      "item_id": "TestPromQLCompliance/candidate/count_over_time(demo_memory_usage_bytes[1h])"
+    },
+    {
+      "category": "Rate, Counter & Linear Functions",
+      "item_id": "TestPromQLCompliance/candidate/delta(demo_cpu_usage_seconds_total[1h])"
+    },
+    {
+      "category": "Vector Selectors & Staleness",
+      "item_id": "TestPromQLCompliance/candidate/demo_intermittent_metric"
+    },
+    {
+      "category": "Binary & Unary Operators",
+      "item_id": "TestPromQLCompliance/candidate/demo_intermittent_metric_or_on(instance,_job)_demo_num_cpus"
+    },
+    {
+      "category": "Binary & Unary Operators",
+      "item_id": "TestPromQLCompliance/candidate/demo_memory_usage_bytes_<=_on(instance,_job,_type)_demo_memory_usage_bytes"
+    },
+    {
+      "category": "Binary & Unary Operators",
+      "item_id": "TestPromQLCompliance/candidate/demo_memory_usage_bytes_==_on(instance,_job,_type)_demo_memory_usage_bytes"
+    },
+    {
+      "category": "Binary & Unary Operators",
+      "item_id": "TestPromQLCompliance/candidate/demo_memory_usage_bytes_>=_on(instance,_job,_type)_demo_memory_usage_bytes"
+    },
+    {
+      "category": "Vector Selectors & Staleness",
+      "item_id": "TestPromQLCompliance/candidate/demo_memory_usage_bytes_offset_-10m"
+    },
+    {
+      "category": "Vector Selectors & Staleness",
+      "item_id": "TestPromQLCompliance/candidate/demo_memory_usage_bytes_offset_-5m"
+    },
+    {
+      "category": "Histograms",
+      "item_id": "TestPromQLCompliance/candidate/histogram_quantile(0.5,_rate(demo_api_request_duration_seconds_bucket[1m])_*_NaN)"
+    },
+    {
+      "category": "Rate, Counter & Linear Functions",
+      "item_id": "TestPromQLCompliance/candidate/increase(demo_cpu_usage_seconds_total[1h])"
+    },
+    {
+      "category": "Over-Time Aggregations",
+      "item_id": "TestPromQLCompliance/candidate/quantile_over_time(0.1,_demo_memory_usage_bytes[1h])"
+    },
+    {
+      "category": "Over-Time Aggregations",
+      "item_id": "TestPromQLCompliance/candidate/quantile_over_time(0.5,_demo_memory_usage_bytes[1h])"
+    },
+    {
+      "category": "Over-Time Aggregations",
+      "item_id": "TestPromQLCompliance/candidate/quantile_over_time(0.75,_demo_memory_usage_bytes[1h])"
+    },
+    {
+      "category": "Over-Time Aggregations",
+      "item_id": "TestPromQLCompliance/candidate/quantile_over_time(0.90,_demo_memory_usage_bytes[1h])"
+    },
+    {
+      "category": "Over-Time Aggregations",
+      "item_id": "TestPromQLCompliance/candidate/quantile_over_time(0.95,_demo_memory_usage_bytes[1h])"
+    },
+    {
+      "category": "Over-Time Aggregations",
+      "item_id": "TestPromQLCompliance/candidate/quantile_over_time(0.99,_demo_memory_usage_bytes[1h])"
+    },
+    {
+      "category": "Rate, Counter & Linear Functions",
+      "item_id": "TestPromQLCompliance/candidate/rate(demo_cpu_usage_seconds_total[1h])"
+    },
+    {
+      "category": "Over-Time Aggregations",
+      "item_id": "TestPromQLCompliance/candidate/stddev_over_time(demo_memory_usage_bytes[1h])"
+    },
+    {
+      "category": "Over-Time Aggregations",
+      "item_id": "TestPromQLCompliance/candidate/stdvar_over_time(demo_memory_usage_bytes[1h])"
+    },
+    {
+      "category": "Over-Time Aggregations",
+      "item_id": "TestPromQLCompliance/candidate/sum_over_time(demo_memory_usage_bytes[1h])"
+    }
+  ],
+  "rule_advice": {
+    "TH-077": {
+      "current": "accepted",
+      "implied": "testing",
+      "pooled": {
+        "excess_ci90": [
+          -8.4176,
+          2.327
+        ],
+        "excess_over_delta_min": -3.0453,
+        "g": 0.5963,
+        "g_ci90": [
+          -0.0364,
+          1.229
+        ],
+        "k": 2,
+        "scale": "Hedges g (DerSimonian-Laird random effects, CI90)",
+        "studies": 2,
+        "tau2": 21.029,
+        "verdict": "INCONCLUSIVE"
+      },
+      "promql_cell": [
+        {
+          "benchmark_id": "promql",
+          "ci90": [
+            -0.0003,
+            0.0025
+          ],
+          "ci_sd_floor_applied": true,
+          "delta_min": 0.01,
+          "delta_min_mode": "absolute",
+          "delta_min_set": true,
+          "delta_min_spec": 0.01,
+          "delta_signed": 0.0011,
+          "excluded_from_pool_zero_spread": false,
+          "hedges_g": 0.7811,
+          "mann_whitney_method": "exact_ties",
+          "mann_whitney_p": 0.1515,
+          "model_family": "gemini",
+          "models": [
+            "gemini-4-hydrogen-medium"
+          ],
+          "n_control": 6,
+          "n_treatment": 6,
+          "powered": true,
+          "sd_floor_applied": true,
+          "sd_used": 0.0013,
+          "significant_harm": false,
+          "token_ratio": 2.7545,
+          "verdict": "REJECT",
+          "vs_bon2_th116": {
+            "ci90": [
+              -0.0004,
+              0.0022
+            ],
+            "delta_signed": 0.0009,
+            "n_baseline": 6,
+            "verdict": "REJECT"
+          }
+        }
+      ]
+    },
+    "TH-106": {
+      "current": "accepted",
+      "implied": "rejected",
+      "pooled": {
+        "excess_ci90": [
+          -0.9969,
+          0.0712
+        ],
+        "excess_over_delta_min": -0.4629,
+        "g": 0.2458,
+        "g_ci90": [
+          -0.0881,
+          0.5798
+        ],
+        "k": 11,
+        "scale": "Hedges g (DerSimonian-Laird random effects, CI90)",
+        "studies": 11,
+        "tau2": 0.8237,
+        "verdict": "INCONCLUSIVE"
+      },
+      "promql_cell": [
+        {
+          "benchmark_id": "promql",
+          "ci90": [
+            -0.0061,
+            0.0025
+          ],
+          "ci_sd_floor_applied": false,
+          "delta_min": 0.01,
+          "delta_min_mode": "absolute",
+          "delta_min_set": true,
+          "delta_min_spec": 0.01,
+          "delta_signed": -0.0018,
+          "excluded_from_pool_zero_spread": false,
+          "hedges_g": -0.4314,
+          "mann_whitney_method": "exact_ties",
+          "mann_whitney_p": 1.0,
+          "model_family": "gemini",
+          "models": [
+            "gemini-4-hydrogen-medium"
+          ],
+          "n_control": 6,
+          "n_treatment": 6,
+          "powered": true,
+          "sd_floor_applied": false,
+          "sd_used": 0.0039,
+          "significant_harm": false,
+          "token_ratio": 1.5697,
+          "verdict": "REJECT",
+          "vs_bon2_th116": {
+            "ci90": [
+              -0.0064,
+              0.0024
+            ],
+            "delta_signed": -0.002,
+            "n_baseline": 6,
+            "verdict": "REJECT"
+          }
+        }
+      ]
+    },
+    "TH-116": {
+      "current": "accepted",
+      "implied": "rejected",
+      "pooled": {
+        "excess_ci90": [
+          -1.2187,
+          0.3584
+        ],
+        "excess_over_delta_min": -0.4301,
+        "g": 0.3512,
+        "g_ci90": [
+          0.091,
+          0.6115
+        ],
+        "k": 15,
+        "scale": "Hedges g (DerSimonian-Laird random effects, CI90)",
+        "studies": 15,
+        "tau2": 3.0695,
+        "verdict": "INCONCLUSIVE"
+      },
+      "promql_cell": [
+        {
+          "benchmark_id": "promql",
+          "ci90": [
+            -0.0012,
+            0.0017
+          ],
+          "ci_sd_floor_applied": false,
+          "delta_min": 0.01,
+          "delta_min_mode": "absolute",
+          "delta_min_set": true,
+          "delta_min_spec": 0.01,
+          "delta_signed": 0.0002,
+          "excluded_from_pool_zero_spread": false,
+          "hedges_g": 0.1325,
+          "mann_whitney_method": "exact_ties",
+          "mann_whitney_p": 0.7403,
+          "model_family": "gemini",
+          "models": [
+            "gemini-4-hydrogen-medium"
+          ],
+          "n_control": 6,
+          "n_treatment": 6,
+          "powered": true,
+          "sd_floor_applied": false,
+          "sd_used": 0.0014,
+          "significant_harm": false,
+          "token_ratio": 4.2341,
+          "verdict": "REJECT",
+          "vs_bon2_th116": null
+        }
+      ]
+    }
+  }
+}

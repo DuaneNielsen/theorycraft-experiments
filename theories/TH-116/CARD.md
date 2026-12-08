@@ -3,8 +3,8 @@
 - **Theory ID:** `TH-116`
 - **Status:** `confirmed`
 - **Reference Citation:** Compute-matched Best-of-N baseline for Q2 workflow attribution
-- **Relevant Benchmarks:** `algotune-burgers`, `algotune-vanderpol`, `algotune-vertex-cover`, `fb-fastapi`, `fcs-189`, `frontier-spec-ab`, `ircv3`, `lossy-dna`, `scb-dag_execution`, `scb-file_backup`
-- **Benchmarks Tested (Theorycraft):** `algotune-burgers`, `algotune-vanderpol`, `algotune-vertex-cover`, `fb-fastapi`, `fcs-189`, `frontier-spec-ab`, `ircv3`, `lossy-dna`, `scb-dag_execution`, `scb-file_backup`
+- **Relevant Benchmarks:** `algotune-burgers`, `algotune-vanderpol`, `algotune-vertex-cover`, `fb-fastapi`, `fcs-189`, `frontier-spec-ab`, `ircv3`, `lossy-dna`, `promql`, `scb-dag_execution`, `scb-file_backup`, `smt-uflra`
+- **Benchmarks Tested (Theorycraft):** `algotune-burgers`, `algotune-vanderpol`, `algotune-vertex-cover`, `fb-fastapi`, `fcs-189`, `frontier-spec-ab`, `ircv3`, `lossy-dna`, `promql`, `scb-dag_execution`, `scb-file_backup`, `smt-uflra`
 
 ## Hypothesis
 
