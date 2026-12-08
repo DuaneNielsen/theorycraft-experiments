@@ -552,6 +552,7 @@ def parse_agent_usage(stdout: str, runner: str) -> dict[str, Any]:
     tot_tok = int(usage.get("total_tokens") or (in_tok + out_tok))
     return {
         "status": result_ev.get("status", "UNKNOWN"),
+        "finished_reason": result_ev.get("finished_reason"),
         "turns": int(result_ev.get("num_turns") or 0),
         "input_tokens": in_tok,
         "cache_read_tokens": cache_tok,
@@ -654,6 +655,8 @@ def run_agent_pass(
                 cmd, ws, env, timeout_s + 30
             )
             usage = parse_agent_usage(stdout, runner)
+            if runner == "agy" and usage.get("finished_reason") == "print_timeout":
+                timed_out = True
             if (
                 rc != 0
                 and not timed_out

@@ -13,6 +13,7 @@ from run_w17_gated import (
     ReproducerCheckResult,
     SelfTestGateResult,
     evaluate_regression_gate,
+    parse_agent_usage,
     run_stage1_self_tests,
     select_adaptive_gate_regime,
     select_bon2_winner,
@@ -336,3 +337,10 @@ def test_monotonic_public_gate_accepts_edit_without_reproducer_but_still_blocks_
     res_reg = evaluate_regression_gate(s1, s2, self_tests=st_reg, reproducer=no_repro, require_reproducer=False)
     assert res_reg.decision == "reverted_to_stage1"
     assert res_reg.winner_stage == 1
+
+
+def test_parse_agent_usage_detects_agy_print_timeout() -> None:
+    cut = '{"event":"result","result":{"status":"ERROR","finished_reason":"print_timeout","usage":{"input_tokens":10,"output_tokens":5,"total_tokens":15}}}'
+    done = '{"event":"result","result":{"status":"OK","finished_reason":"stop","usage":{"input_tokens":10,"output_tokens":5,"total_tokens":15}}}'
+    assert parse_agent_usage(cut, "agy")["finished_reason"] == "print_timeout"
+    assert parse_agent_usage(done, "agy")["finished_reason"] == "stop"
