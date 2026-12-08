@@ -102,7 +102,6 @@ class LedgerClient:
         reference_citation: str = "",
         relevant_benchmarks: list[str] | None = None,
         overwrite: bool = False,
-        evidence_path: str | None = None,
     ) -> dict[str, Any] | None:
         payload: dict[str, Any] = {
             "theory_id": theory_id,
