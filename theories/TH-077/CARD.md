@@ -2,8 +2,8 @@
 
 - **Theory ID:** `TH-077`
 - **Status:** `confirmed`
-- **Relevant Benchmarks:** `fb-fastapi`, `fb-pytest`, `scb-file_backup`
-- **Benchmarks Tested (Theorycraft):** `fb-fastapi`, `fb-pytest`, `scb-file_backup`
+- **Relevant Benchmarks:** `fb-fastapi`, `fb-pytest`, `promql`, `scb-file_backup`
+- **Benchmarks Tested (Theorycraft):** `fb-fastapi`, `fb-pytest`, `promql`, `scb-file_backup`
 
 ## Hypothesis
 
