@@ -49,6 +49,10 @@ EVIDENCE_PER_PAPER = 3       # v2: judged chunks kept as that paper's evidence
 WINDOW_CHARS = 1500          # v2: the judge sees the best window of each chunk, not its first 700 characters
 SUPPORT_MIN = 3.0            # v2: best excerpt score below this = "no supporting excerpt in the part read" (no_support)
 JUDGE_PARALLEL = 4
+DEADLINE_S = 240.0           # whole-call deadline (Q4N2-02): 3 calls (the prompt's maximum) fit a 1200 s session, each far
+                             # inside the 600 s Bash limit; papers not finished by then are "not judged (time limit)"
+DOWNLOAD_RESERVE_S = 120.0   # no new PDF download with less than this left (parsing and judging still need the time)
+JUDGE_RESERVE_S = 60.0       # parsing stops waiting with less than this left, so the parsed papers can still be judged
 EVIDENCE_K = 10              # v1 only
 
 MAX_PAPERS = 12
@@ -94,16 +98,16 @@ def _arxiv_id(raw: str, api: Any) -> str:
     return str(api._extract_arxiv_from_work(work) or "") if work else ""
 
 
-def fetch_pdf(aid: str, cache_dir: Path, api: Any) -> Path:
+def fetch_pdf(aid: str, cache_dir: Path, api: Any, queue_s: float = PDF_QUEUE_S, timeout_s: float = 60.0) -> Path:
     """The arXiv PDF for aid, downloaded once (paced by the shared arXiv slot) into cache_dir."""
     cache_dir.mkdir(parents=True, exist_ok=True)
     path = cache_dir / f"{aid}.pdf"
     if path.exists() and path.stat().st_size > 1000:
         return path
-    api._arxiv_pace(PDF_QUEUE_S)
+    api._arxiv_pace(queue_s)
     req = urllib.request.Request(PDF_URL.format(aid=aid), headers={"User-Agent": "lit-search-fulltext-rag/1.0"})
     try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
+        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
             body = resp.read(PDF_MAX_BYTES + 1)
     except Exception as exc:  # network, HTTP 4xx/5xx
         raise OSError(f"pdf download failed: {exc}") from exc
@@ -256,7 +260,10 @@ def judge_paper(aid: str, texts: list[Any], question: str, cons: list[str], pool
     order = sorted(range(len(texts)), key=lambda i: (-len(qt & _tokens(texts[i].text)), i))[:PAPER_PREFILTER]
     cand = [texts[i] for i in order]
     windows = [best_window(question, t.text) for t in cand]
-    scores = llm.soft_listwise_scores(question, windows, pool, WINDOW_CHARS, kind="excerpt")
+    try:
+        scores = llm.soft_listwise_scores(question, windows, pool, WINDOW_CHARS, kind="excerpt")
+    except llm.TimeLimit:
+        return {**base, **time_limited(aid, "judged"), "chunks_sent": len(cand), "chunks_total": len(texts), "chunks_read": 0}
     judged = [i for i, s in enumerate(scores) if s is not None]
     if not judged:
         return {**base, "status": "not_judged", "reason": "the judge's reply could not be parsed after one retry (or its call failed)",
@@ -274,6 +281,13 @@ def judge_paper(aid: str, texts: list[Any], question: str, cons: list[str], pool
     return {**out, "status": "no_support", "reason": partial_read_note(len(judged), len(texts), best["score"])}
 
 
+def time_limited(aid: str, stage: str) -> dict[str, Any]:
+    """The verdict of a paper the call's deadline cut off (Q4N2-02): not judged, no score, the stage it did not reach."""
+    return {"paper": aid, "status": "not_judged", "time_limited": True, "max_rcs_score": None,
+            "reason": (f"time limit: the call's {DEADLINE_S:g} s limit ran out before this paper was {stage}; this says "
+                       f"nothing about whether it matches (run fulltext-rag again on it if it matters)")}
+
+
 def partial_read_note(read: int, total: int, best: float) -> str:
     """Why a no_support paper is NOT evidence against it (Q4SR3-01): how much was read, and that the rest was not."""
     unread = max(0, total - read)
@@ -284,13 +298,15 @@ def partial_read_note(read: int, total: int, best: float) -> str:
     return part + tail + ". This is NOT evidence against the paper"
 
 
-async def _parse(pdfs: dict[str, Path], settings: Any) -> tuple[Any, Any, dict[str, int], dict[str, str]]:
-    """(Docs, embedding model, chunks per paper, parse errors): every PDF parsed and chunked by paper-qa (4 at a time)."""
+async def _parse(pdfs: dict[str, Path], settings: Any, docs: Any = None, done: set[str] | None = None,
+                 parse_errors: dict[str, str] | None = None) -> tuple[Any, Any, dict[str, int], dict[str, str]]:
+    """(Docs, embedding model, chunks per paper, parse errors): every PDF parsed and chunked by paper-qa (4 at a time).
+    done (when given) collects each paper id as soon as its parse finished or failed (_parse_until reads it)."""
     from paperqa import Docs
 
-    docs = Docs()
+    docs = Docs() if docs is None else docs
     emb = make_embedding_model()
-    parse_errors: dict[str, str] = {}
+    parse_errors = {} if parse_errors is None else parse_errors
     sem = asyncio.Semaphore(4)
 
     async def add(aid: str, path: Path) -> None:
@@ -300,6 +316,8 @@ async def _parse(pdfs: dict[str, Path], settings: Any) -> tuple[Any, Any, dict[s
                                 settings=settings, embedding_model=emb)
             except Exception as exc:  # an unparseable PDF costs that paper only
                 parse_errors[aid] = str(exc)[:120]
+            if done is not None:
+                done.add(aid)
             _progress(f"parsed {aid}" + (f" (failed: {parse_errors[aid][:60]})" if aid in parse_errors else ""))
 
     await asyncio.gather(*(add(a, p) for a, p in pdfs.items()))
@@ -307,6 +325,38 @@ async def _parse(pdfs: dict[str, Path], settings: Any) -> tuple[Any, Any, dict[s
     for t in docs.texts:
         chunks[t.doc.dockey] = chunks.get(t.doc.dockey, 0) + 1
     return docs, emb, chunks, parse_errors
+
+
+def _parse_until(pdfs: dict[str, Path], settings: Any, budget_s: float | None,
+                 parse: Any = None) -> tuple[Any, dict[str, int], dict[str, str], set[str]]:
+    """v2: parse in a daemon thread, waiting at most budget_s (None: until done). Returns (docs, chunks per paper, parse
+    errors, papers whose parse had not finished when the wait ended: these are cut by the deadline, Q4N2-02). A daemon
+    thread, so a parse still running when the call returns never holds the process open."""
+    import threading
+
+    from paperqa import Docs
+
+    parse = parse or _parse
+    docs, done, errors, box = Docs(), set(), {}, {}
+
+    def work() -> None:
+        try:
+            box["res"] = asyncio.run(parse(pdfs, settings, docs, done, errors))
+        except BaseException as exc:  # noqa: BLE001
+            box["err"] = exc
+
+    th = threading.Thread(target=work, daemon=True, name="fulltext-parse")
+    th.start()
+    th.join(None if budget_s is None else max(0.0, budget_s))
+    if "err" in box:
+        raise box["err"]
+    finished = set(done)
+    cut = {a for a in pdfs if a not in finished}
+    chunks: dict[str, int] = {}
+    for t in list(docs.texts):
+        if t.doc.dockey in finished:
+            chunks[t.doc.dockey] = chunks.get(t.doc.dockey, 0) + 1
+    return docs, chunks, {k: v for k, v in dict(errors).items() if k in finished}, cut
 
 
 def _progress(msg: str) -> None:
@@ -343,7 +393,7 @@ def judge_all(docs: Any, order: list[str], question: str, cons: list[str], pool:
     import concurrent.futures as cf
 
     by_paper: dict[str, list[Any]] = {}
-    for t in docs.texts if docs is not None else []:
+    for t in list(docs.texts) if docs is not None else []:
         by_paper.setdefault(t.doc.dockey, []).append(t)
 
     def one(aid: str) -> dict[str, Any]:
@@ -390,10 +440,12 @@ def rank_papers(order: list[str], contexts: list[Any], cons: list[str]) -> list[
 def _display(question: str, ranked: list[dict[str, Any]]) -> str:
     """Three distinct states per paper: scored evidence, "judged: no supporting evidence", "not judged (reason)"."""
     n = {s: sum(1 for r in ranked if r["status"] == s) for s in ("scored", "no_support", "not_judged")}
+    late = sum(1 for r in ranked if r.get("time_limited"))
     lines = [f"fulltext-rag evidence for: {question[:300]}",
              f"{len(ranked)} papers requested: {n['scored']} with scored evidence, {n['no_support']} with no supporting "
              f"excerpt in the part read (only part of each paper is read: NOT evidence against it), {n['not_judged']} NOT "
-             f"judged (a not-judged paper says nothing about whether it matches)"]
+             f"judged (a not-judged paper says nothing about whether it matches)"
+             + (f"; {late} of the not judged were cut by the call's {DEADLINE_S:g} s time limit" if late else "")]
     for r in ranked:
         if r["status"] == "not_judged":
             lines.append(f"{r['rank']}. {r['paper']}: not judged ({r['reason']})")
@@ -449,6 +501,7 @@ def run(args: argparse.Namespace, ctx: Any) -> dict[str, Any]:
     cache = api.CACHE_DIR / "fulltext-pdfs"
     pdfs: dict[str, Path] = {}
     failed: dict[str, str] = {}
+    late: dict[str, str] = {}  # paper -> the stage the call's deadline cut it at (Q4N2-02)
     requested: list[str] = []  # one entry per distinct requested paper, in the agent's order (arXiv id when known)
     for r in raw:
         aid = _arxiv_id(r, api)
@@ -456,14 +509,24 @@ def run(args: argparse.Namespace, ctx: Any) -> dict[str, Any]:
             failed[r] = "no arXiv id, so no full text"
             requested.append(r)
             continue
-        if aid in pdfs or aid in failed:
+        if aid in pdfs or aid in failed or aid in late:
             continue
         requested.append(aid)
+        left = llm.remaining()
+        if left is not None and left < DOWNLOAD_RESERVE_S and not (cache / f"{aid}.pdf").exists():
+            late[aid] = "downloaded"
+            continue
         _progress(f"downloading {aid} ({len(requested)}/{len(raw)})")
+        kw = ({} if left is None else {"queue_s": max(1.0, min(PDF_QUEUE_S, left - DOWNLOAD_RESERVE_S)),
+                                       "timeout_s": max(5.0, min(60.0, left - DOWNLOAD_RESERVE_S))})
         try:
-            pdfs[aid] = fetch_pdf(aid, cache, api)
+            pdfs[aid] = fetch_pdf(aid, cache, api, **kw)
         except OSError as exc:
             failed[aid] = f"PDF failed: {str(exc)[:100]}"
+        except api.ArxivBusy:
+            if left is None:
+                raise
+            late[aid] = "downloaded"
     _quiet()
     docs = None
     session = None
@@ -472,7 +535,12 @@ def run(args: argparse.Namespace, ctx: Any) -> dict[str, Any]:
     parse_errors: dict[str, str] = {}
     with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
         if pdfs and v2:
-            docs, _emb, chunks, parse_errors = asyncio.run(_parse(pdfs, make_settings(llm_base_url())))
+            left = llm.remaining()
+            docs, chunks, parse_errors, cut = _parse_until(pdfs, make_settings(llm_base_url()),
+                                                           None if left is None else left - JUDGE_RESERVE_S)
+            for aid in cut:
+                late[aid] = "parsed"
+                pdfs.pop(aid, None)
         elif pdfs:
             session, chunks, calls, parse_errors = asyncio.run(_evidence(pdfs, question, make_settings(llm_base_url())))
     failed.update({k: f"PDF could not be parsed: {v}" for k, v in parse_errors.items()})
@@ -486,6 +554,8 @@ def run(args: argparse.Namespace, ctx: Any) -> dict[str, Any]:
                                    -(v["max_rcs_score"] if v["max_rcs_score"] is not None else 0.0)))
         ranked += [{"paper": a, "status": "not_judged", "reason": failed[a], "max_rcs_score": None, "evidence": [],
                     "matched_constraints": [], "page": "", "snippet": ""} for a in requested if a in failed]
+        ranked += [{**time_limited(a, late[a]), "evidence": [], "matched_constraints": [], "page": "", "snippet": ""}
+                   for a in requested if a in late]
         for k, v in enumerate(ranked, 1):
             v["rank"] = k
         scores = [s for v in ranked for s in (v.get("chunk_scores") or [])]
@@ -495,6 +565,8 @@ def run(args: argparse.Namespace, ctx: Any) -> dict[str, Any]:
         ranked += [{"paper": a, "status": "not_judged", "reason": failed[a], "max_rcs_score": None, "evidence": [],
                     "matched_constraints": [], "page": "", "snippet": "", "rank": len(ranked) + k}
                    for k, a in enumerate((a for a in requested if a in failed), 1)]
+        ranked += [{**time_limited(a, late[a]), "evidence": [], "matched_constraints": [], "page": "", "snippet": "",
+                    "rank": len(ranked) + k} for k, a in enumerate((a for a in requested if a in late), 1)]
         scores = [c["score"] for c in calls if c["scored"]]
         rcs_calls, rcs_scored = len(calls), len(scores)
     return {
@@ -511,6 +583,8 @@ def run(args: argparse.Namespace, ctx: Any) -> dict[str, Any]:
                    "papers_scored": sum(1 for r in ranked if r["status"] == "scored"),
                    "papers_no_support": sum(1 for r in ranked if r["status"] == "no_support"),
                    "papers_not_judged": sum(1 for r in ranked if r["status"] == "not_judged"),
+                   "papers_time_limited": sum(1 for r in ranked if r.get("time_limited")),
+                   "deadline_s": DEADLINE_S if llm.remaining() is not None else None,
                    "failed": failed},
         "ranked": ranked,
         "display": _display(question, ranked),

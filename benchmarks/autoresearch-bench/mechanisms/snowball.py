@@ -39,6 +39,9 @@ HOP1_WIDTH = 50        # references and forward citations kept per seed
 HOP2_FRONTIER = 10     # hop-1 nodes (by similarity) expanded in hop 2
 HOP2_WIDTH = 50        # references and forward citations kept per frontier node
 TOP_PRINT = 25
+DEADLINE_S = 240.0     # whole-call deadline (Q4N2-02): 3 calls fit a 1200 s session, far inside the 600 s Bash limit
+HOP2_RESERVE_S = 90.0  # stop fetching hop-2 neighbours when less than this is left, so hop 2 can still be scored
+TOP_TIE_WARN = 0.5     # WARNING when more than this share of the scored pool ties at the top score (as rerank)
 HOP1_CALLS = 2         # v2: model calls to score hop 1 ...
 HOP2_CALLS = 3         # ... and hop 2, so one snowball call makes at most 5
 BATCH = 50             # OpenAlex ids per filter request
@@ -173,8 +176,10 @@ def snowball(api: Any, seeds: list[dict[str, Any]], question: str, *, embed: Emb
     hop1 = list(nodes)
 
     scores: dict[str, float] = {}
+    overlap: dict[str, float] = {}  # word overlap of each pool paper with the question: the tie-break (Q4N2-01)
 
     unjudged: set[str] = set()   # pool ids the model never scored (budget prefilter), ranked by word overlap only
+    timed_out: set[str] = set()  # ... of those, the ones left unscored because the call's deadline ran out (Q4N2-02)
 
     def score(ids: list[str], max_calls: int) -> None:
         nonlocal gpu_s
@@ -184,11 +189,13 @@ def snowball(api: Any, seeds: list[dict[str, Any]], question: str, *, embed: Emb
 
         _llm.progress(f"snowball: scoring {len(ids)} candidates")
         docs = [_doc(api, nodes[i]["work"]) for i in ids]
-        with _llm.call_budget(max_calls), _llm.record_unjudged() as skipped:  # v2: at most 5 model calls in total
-            sims, secs = embed(question, docs)
+        with _llm.call_budget(max_calls), _llm.record_unjudged() as skipped, _llm.record_time_limited() as late:
+            sims, secs = embed(question, docs)  # v2: at most 5 model calls in total
         gpu_s += secs
         scores.update(zip(ids, sims))
         unjudged.update(i for i, d in zip(ids, docs) if d in skipped)
+        timed_out.update(i for i, d in zip(ids, docs) if d in late)
+        overlap.update((i, _llm.lexical_overlap(question, d)) for i, d in zip(ids, docs))
 
     from mechanisms import llm as _llm0  # noqa: PLC0415
 
@@ -196,15 +203,24 @@ def snowball(api: Any, seeds: list[dict[str, Any]], question: str, *, embed: Emb
     score(hop1, HOP1_CALLS)
     frontier = sorted(hop1, key=lambda i: (-scores[i], i))[:HOP2_FRONTIER]
     hop2_new: list[str] = []
+    expanded = 0
     for fid in frontier:
+        left = _llm0.remaining()
+        if left is not None and left < HOP2_RESERVE_S:  # deadline (Q4N2-02): keep the time to score what was fetched
+            _llm0.progress(f"snowball: {left:.0f}s left of the call's deadline; hop 2 stops after {expanded} expansions")
+            break
+        expanded += 1
         w = nodes[fid]["work"]
         hop2_new += add(client.references(w, HOP2_WIDTH), 2)
         hop2_new += add(client.citers(w, HOP2_WIDTH), 2)
     _llm0.progress(f"snowball: hop 2 added {len(hop2_new)} papers")
     score(hop2_new, HOP2_CALLS)
 
-    ranked_ids = sorted(nodes, key=lambda i: (i in unjudged, -scores[i], i))
+    # Q4N2-01: the model's 0-10 scores tie in long runs; ties are ordered by word overlap with the question (as rerank),
+    # then OpenAlex id, never by id alone. tie_key drops the tiny incoming-order offset embed.similarity adds under v2.
+    ranked_ids = sorted(nodes, key=lambda i: (i in unjudged, -tie_key(scores[i]), -overlap.get(i, 0.0), i))
     ranked = [_row(api, nodes[i]["work"], nodes[i]["hop"], scores[i]) for i in ranked_ids]
+    scored_keys = [tie_key(scores[i]) for i in ranked_ids if i not in unjudged]
 
     pin_rows: list[dict[str, Any]] = []
     if pinned:
@@ -214,14 +230,18 @@ def snowball(api: Any, seeds: list[dict[str, Any]], question: str, *, embed: Emb
 
     return {
         "seed_ids": sorted(seed_ids),
-        "counts": {"seeds": len(seeds), "hop1_nodes": len(hop1), "hop2_expansions": len(frontier),
+        "counts": {"seeds": len(seeds), "hop1_nodes": len(hop1), "hop2_expansions": expanded,
                    "hop2_nodes": len(hop2_new), "pool": len(nodes), "pool_scored": len(nodes) - len(unjudged),
                    "pool_unscored": len(unjudged),
                    "hop1_unscored": sum(1 for i in hop1 if i in unjudged),
-                   "hop2_unscored": sum(1 for i in hop2_new if i in unjudged)},
+                   "hop2_unscored": sum(1 for i in hop2_new if i in unjudged),
+                   "pool_unscored_time": len(timed_out), "hop2_frontier_planned": len(frontier),
+                   "top_tie_fraction": round(top_tie_fraction(scored_keys), 3),
+                   "cut_tie": cut_tie(scored_keys, TOP_PRINT)},
         "ranked_full": ranked,
         "ranked_ids": ranked_ids,
         "unjudged_ids": sorted(unjudged),
+        "time_limited_ids": sorted(timed_out),
         "pinned_rows": pin_rows,
         "gpu_s": round(gpu_s, 3),
     }
@@ -256,19 +276,59 @@ def run(args: argparse.Namespace, ctx: Any) -> dict[str, Any]:
         "ranked": res["ranked_full"][:TOP_PRINT],
         "ranked_ids": res["ranked_ids"],
         "unjudged_ids": res["unjudged_ids"],
+        "time_limited_ids": res["time_limited_ids"],
         "gpu_s": res["gpu_s"],
     }
 
 
+def tie_key(score: float) -> float:
+    """The score ties are judged on: 3 decimals (v2 scores are Luna's 0-10 / 10 minus an incoming-order offset of
+    1e-7 per item, so equal Luna scores share a key; v1 cosines differ in the first 3 decimals almost always)."""
+    return round(float(score), 3)
+
+
+def top_tie_fraction(keys: list[float]) -> float:
+    """Share of the scored pool (keys best first) holding the top score (1.0 = every scored paper tied)."""
+    if not keys:
+        return 0.0
+    return sum(1 for k in keys if k == keys[0]) / len(keys)
+
+
+def cut_tie(keys: list[float], k: int) -> dict[str, Any] | None:
+    """When the last printed row's score is shared by unprinted scored papers: {score, first_row, unprinted}."""
+    if len(keys) <= k or k < 1 or keys[k - 1] != keys[k]:
+        return None
+    first = next(j for j in range(k) if keys[j] == keys[k - 1]) + 1
+    return {"score": keys[k - 1], "first_row": first, "unprinted": sum(1 for x in keys[k:] if x == keys[k - 1])}
+
+
 def pool_note(counts: dict[str, Any], shown: int) -> str:
-    """The line the agent reads above the ranked rows: pool size, how many the model scored vs skipped, rows shown."""
+    """The line the agent reads above the ranked rows: pool size, how many the model scored vs skipped (budget or the
+    call's time limit), rows shown, and the tie warnings (Q4N2-01)."""
     pool, unscored = int(counts.get("pool") or 0), int(counts.get("pool_unscored") or 0)
+    late = int(counts.get("pool_unscored_time") or 0)
     s = (f"Pool: {pool} papers (hop 1: {counts.get('hop1_nodes', 0)}, hop 2: {counts.get('hop2_nodes', 0)}). "
          f"The model scored {pool - unscored} of them")
-    if unscored:
-        s += (f"; {unscored} were NOT scored by the model (its budget only covers the papers sharing the most words with "
-              f"the question) and rank below every scored paper by word overlap alone, so a good paper can be among them")
-    return s + f". Showing the top {shown} of {pool}."
+    if unscored - late:
+        s += (f"; {unscored - late} were NOT scored by the model (its budget only covers the papers sharing the most words "
+              f"with the question) and rank below every scored paper by word overlap alone, so a good paper can be among them")
+    if late:
+        s += (f"; {late} were NOT scored because the call reached its {DEADLINE_S:g} s time limit (not judged: time limit); "
+              f"they rank below every scored paper by word overlap alone, so a good paper can be among them")
+    planned, done = int(counts.get("hop2_frontier_planned") or 0), int(counts.get("hop2_expansions") or 0)
+    if planned > done:
+        s += f"; time limit: hop 2 expanded {done} of {planned} planned papers"
+    s += f". Showing the top {shown} of {pool}."
+    tf = float(counts.get("top_tie_fraction") or 0.0)
+    if tf > TOP_TIE_WARN:
+        s += (f" WARNING: {tf:.0%} of the scored pool tied at the top score, so the scores barely separate papers; ties are "
+              f"ordered by word overlap with the question. Do not read this order as relevance.")
+    ct = counts.get("cut_tie")
+    if ct:
+        s += (f" Note: rows {ct['first_row']}-{shown} share score {ct['score']:g} with {ct['unprinted']} more scored papers "
+              f"that are NOT printed; within a tie, papers are ordered by word overlap with the question, so the cut "
+              f"between printed and unprinted is not a relevance judgement.")
+    return s
 
 
 def structural_check(traces: list[dict[str, Any]], workdir: Path) -> list[str]:

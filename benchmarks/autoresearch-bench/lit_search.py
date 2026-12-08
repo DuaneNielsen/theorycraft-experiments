@@ -711,7 +711,16 @@ def run_mechanism(mod: Any, args: argparse.Namespace, workdir: Path | str = ".")
     before = dict(HTTP_STATS)
     t0 = time.time()
     try:
-        result = mod.run(args, ctx)
+        from mechanisms import llm as _mech_llm  # noqa: PLC0415
+
+        call_deadline = _mech_llm.deadline(getattr(mod, "DEADLINE_S", None))  # whole-call deadline (Q4N2-02)
+    except ImportError:
+        import contextlib  # noqa: PLC0415
+
+        call_deadline = contextlib.nullcontext()
+    try:
+        with call_deadline:
+            result = mod.run(args, ctx)
     except NotImplementedError as exc:
         print(json.dumps({"error": "not_implemented", "mechanism": mod.NAME, "detail": str(exc)}))
         return 3

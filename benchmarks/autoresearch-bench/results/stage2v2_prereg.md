@@ -172,3 +172,40 @@ except where this section says so.
 - **snowball pool (Q4SR3-02):** snowball prints the pool size and how many papers the model scored vs skipped, and the trace keeps the whole
   pool order, so section 7's "a gold paper in its pool absent from what it printed" is measurable for TH-111. The tool canary records the
   gold's rank in the full pool and gates "gold scored by the model when in the pool" at >= 90%.
+
+## Amendment 2026-12-08 (2), before the wave: snowball ties, tool deadlines, launch latency check (Q4-SMOKE-REVIEW-REVIEW-N2-FIX-1)
+
+Written after the second smoke review (findings Q4N2-01, Q4N2-02) and before any wave session runs. Nothing else in
+sections 1-9 or the first amendment changes. None of these choices was tuned on the canary tasks; the canary re-run
+after them is a check, not a fit.
+
+- **snowball tie order (Q4N2-01; TH-111, section 7):** snowball's pool is ranked by the model's coarse 0-10 scores,
+  which tie in long runs; the tie used to fall back to the OpenAlex id (in effect pool order), so the printed top 25 was
+  an arbitrary slice of a tie block. **Chosen:** the rerank fix from Q4-T26, applied unchanged: within an equal score,
+  papers are ordered by word overlap with the question, then OpenAlex id. The output adds a WARNING when more than half
+  of the scored pool ties at the top score (as rerank), and a note when the printed cut falls inside a tie (how many
+  equally scored papers are not printed). **Not chosen:** a `--top` argument for snowball (the printed depth stays 25,
+  so the arm is unchanged in what an agent sees by default). Scores, hops, widths, the hop-2 frontier and the model
+  budget are unchanged. cocite-ppr was checked for the same problem and is not changed: its fused rank includes
+  personalised PageRank, which gives every graph node its own rank (no duplicate fused score in any printed row of the
+  fcb82ca canary), and a remaining tie breaks on similarity before the id.
+- **whole-call deadline (Q4N2-02; sections 6, 7):** fulltext-rag, snowball and cocite-ppr (the tools whose canary calls
+  passed 120 s) each run under a **240 s whole-call deadline**: 3 calls, the fulltext-rag prompt's maximum, take at most
+  720 s of the 1200 s session, and each is far inside the 600 s Bash limit. Inside it a Luna call starts only when the
+  time left covers this call's mean model-call time (at least 30 s), and a running call is killed at the deadline (its
+  cost is counted as the mean call cost, an estimate). What the deadline cuts is reported, never given a number:
+  fulltext-rag prints such papers as **"not judged (time limit: ...)"** (it also stops new PDF downloads with under
+  120 s left and stops waiting for parsing with under 60 s left); snowball and cocite-ppr print how many pool papers
+  were not scored for time (they rank below every scored paper by word overlap alone; snowball's hop 2 also stops
+  expanding with under 90 s left). rerank (canary max 27 s) has no deadline. Under section 7 a gold paper left "not
+  judged (time limit)" is a **tool failure** (a timeout), not an agent failure; the gate checker and write-up report
+  the time-limited count per arm.
+- **launch latency check (Q4N2-02):** `th117.py` now probes each launched tool arm's tool once before any session
+  starts (`latency_check`): one timed call on a fixed public question (the Transformer paper; probe ids 1706.03762,
+  1409.0473, 1508.04025, 1810.04805, none of them a benchmark gold) in a scratch workspace, and prints the host load
+  average. **Thresholds:** snowball, cocite-ppr and rerank must finish in **120 s** (half their deadline);
+  fulltext-rag's 4-paper probe is one round of its 4 parallel judge calls while a 12-paper call is 3 rounds, so it
+  must finish in **80 s** (3 x 80 = 240). A probe over its threshold, cut by its own deadline, or erroring refuses the
+  launch (exit 5) and no session starts; the probes' Luna spend counts against `--max-usd`. `--latency-check-only`
+  runs the check alone. **Not chosen:** a load-average threshold (load is reported, not gated: the probe measures what
+  the agent would wait for).

@@ -44,6 +44,7 @@ REFS_PER_ANCHOR = 100
 MAX_COCITED = 100
 MIN_COCITING = 2
 TOP_K = 25
+DEADLINE_S = 240.0  # whole-call deadline (Q4N2-02): papers the model could not score in time get no similarity credit
 ALPHA = 0.85
 PPR_MAX_ITER = 100
 PPR_TOL = 1e-8
@@ -352,12 +353,20 @@ def run(args: argparse.Namespace, ctx: Any) -> dict[str, Any]:
         else:
             unresolved.append(i)
     question = getattr(args, "question", "") or ctx.question
-    out = compute(api, anchors, extras, question, _similarity_fn(ctx) if question else None)
+    from mechanisms import llm as _llm  # noqa: PLC0415
+
+    with _llm.record_time_limited() as late:  # deadline (Q4N2-02): texts the model had no time to score
+        out = compute(api, anchors, extras, question, _similarity_fn(ctx) if question else None)
     top = max(1, int(getattr(args, "top", TOP_K) or TOP_K))
-    counts = dict(out["counts"], unresolved=len(unresolved), candidates=len(out["ranked_full"]))
+    n_late = min(len(late), len(out["ranked_full"]))  # distinct paper texts left unscored for time
+    counts = dict(out["counts"], unresolved=len(unresolved), candidates=len(out["ranked_full"]), sim_unscored_time=n_late)
+    n = len(out["ranked_full"])
+    note = (f"{n} candidates in the co-citation graph, every one scored; showing the top {min(top, n)} of {n}." if not n_late else
+            f"{n} candidates in the co-citation graph; the model scored the similarity of {n - n_late}, and {n_late} were NOT "
+            f"scored because the call reached its {DEADLINE_S:g} s time limit (not judged: time limit; they get no similarity "
+            f"credit, only their citation-graph ranks); showing the top {min(top, n)} of {n}.")
     return {
-        "note": (f"{len(out['ranked_full'])} candidates in the co-citation graph, every one scored; showing the top "
-                 f"{min(top, len(out['ranked_full']))} of {len(out['ranked_full'])}."),
+        "note": note,
         "inputs": {"anchors": ids, "also_score": _split(getattr(args, "also_score", "")), "question": question,
                    "unresolved": unresolved},
         "params": {"alpha": ALPHA, "citers_per_anchor": CITERS_PER_ANCHOR, "max_cocited": MAX_COCITED,

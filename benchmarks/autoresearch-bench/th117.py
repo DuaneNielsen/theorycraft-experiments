@@ -322,6 +322,87 @@ def launch_preflight(need_usd: float = 0.0, check=openalex_preflight, env: dict[
     return detail
 
 
+# --- pre-launch latency check (Q4N2-02) ---------------------------------------------------------------
+# Under host load the tool calls slowed 2-4x (canary at fcb82ca: fulltext-rag mean 267 s, max 487 s), so a TH-114
+# session making its 3 allowed calls could hit the 1200 s wall limit and measure load, not the tool. Before any session
+# starts, each launched tool arm's tool makes one timed probe call on a fixed public question with well-known papers (no
+# benchmark gold), and the launch is refused when a probe is slower than its threshold or was cut by its own deadline.
+# Thresholds: the probe must finish in half its tool's 240 s whole-call deadline (120 s), except fulltext-rag, whose
+# 4-paper probe is ONE round of its 4 parallel judge calls while a 12-paper call is 3 rounds, so 3 x 80 s must fit 240 s.
+LATENCY_PROBE_QUESTION = ("Which paper introduced the Transformer, a sequence transduction model for machine translation "
+                          "based only on attention mechanisms, without recurrence or convolutions?")
+LATENCY_PROBES: dict[str, tuple[list[str], float]] = {
+    "fulltext-rag": (["--papers", "1706.03762,1409.0473,1508.04025,1810.04805", "--question-file", "TASK.json"], 80.0),
+    "snowball": (["--seeds", "1706.03762,1409.0473"], 120.0),
+    "cocite-ppr": (["--anchors", "1706.03762,1409.0473,1508.04025"], 120.0),
+    "rerank": (["--candidates-from-log"], 120.0),
+}
+RERANK_PROBE_SEARCH = ["search-openalex", "attention neural machine translation", "--max", "30"]
+EXIT_LATENCY_STOP = 5
+
+
+def latency_probe(tool: str, work_dir: Path) -> dict[str, Any]:
+    """One timed call of tool in a scratch workspace (a public probe question, no benchmark task): wall seconds, exit
+    code, Luna cost and how many papers the tool's own deadline left unjudged."""
+    argv, _limit = LATENCY_PROBES[tool]
+    ws = Path(work_dir) / "_latency_probe" / tool
+    if ws.exists():
+        shutil.rmtree(ws)
+    ws.mkdir(parents=True)
+    (ws / "TASK.json").write_text(json.dumps({"task_id": "latency-probe", "type": "deep", "category": "",
+                                              "question": LATENCY_PROBE_QUESTION}, indent=2) + "\n", encoding="utf-8")
+    shutil.copy2(LIT_SEARCH_PY, ws / "lit_search.py")
+    shutil.copytree(MECHANISMS_DIR, ws / "mechanisms", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    env = dict(os.environ, Q4_MECH_MODELS="v2", LIT_SEARCH_REEXEC="1")
+    env.pop("TESTQ_ACTIVE", None)
+    py = str(MECH_VENV_PYTHON if MECH_VENV_PYTHON.exists() else sys.executable)
+    if tool == "rerank":  # rerank reads the workspace's logged searches: one search first, not timed
+        subprocess.run([py, "lit_search.py", *RERANK_PROBE_SEARCH], cwd=ws, env=env, capture_output=True, text=True,
+                       timeout=300)
+    t0 = time.time()
+    try:
+        p = subprocess.run([py, "lit_search.py", tool, *argv], cwd=ws, env=env, capture_output=True, text=True,
+                           timeout=BASH_TIMEOUT_MS / 1000)
+        rc, tail = p.returncode, (p.stderr or p.stdout)[-300:]
+    except subprocess.TimeoutExpired:
+        rc, tail = -9, "probe exceeded the Bash timeout"
+    wall = round(time.time() - t0, 1)
+    traces = sorted((ws / ".mechanism").glob(f"{tool}-*.json"), key=lambda x: x.stat().st_mtime)
+    res = (json.loads(traces[-1].read_text(encoding="utf-8")).get("result") or {}) if traces else {}
+    c = res.get("counts") or {}
+    late = int(c.get("papers_time_limited") or c.get("pool_unscored_time") or c.get("sim_unscored_time") or 0)
+    return {"tool": tool, "wall_s": wall, "exit": rc, "cost_usd": float(res.get("cost_usd") or 0.0),
+            "time_limited": late, "tail": "" if rc == 0 else tail}
+
+
+def latency_check(arms: list[str], work_dir: Path, probe=latency_probe, loadavg=os.getloadavg,
+                  cpus: int | None = None) -> dict[str, Any]:
+    """Probe each launched arm's tool once (the checks above). ok is False when any probe errored, took longer than its
+    threshold, or was cut by its own deadline; lines are the report printed at launch (host load first)."""
+    l1, l5, l15 = loadavg()
+    lines = [f"latency check: host load average {l1:.1f} / {l5:.1f} / {l15:.1f} (1/5/15 min) on {cpus or os.cpu_count()} CPUs"]
+    tools = list(dict.fromkeys(ARMS[a]["mechanism"] for a in arms if ARMS.get(a, {}).get("mechanism")))
+    ok, cost, probes = True, 0.0, []
+    for tool in tools:
+        if tool not in LATENCY_PROBES:
+            lines.append(f"  {tool}: no latency probe defined (not checked)")
+            continue
+        limit = LATENCY_PROBES[tool][1]
+        r = probe(tool, work_dir)
+        probes.append(r)
+        cost += float(r.get("cost_usd") or 0.0)
+        good = r["exit"] == 0 and r["wall_s"] <= limit and not r.get("time_limited")
+        ok = ok and good
+        why = ("" if good else " -> TOO SLOW" if r["wall_s"] > limit else
+               " -> CUT BY ITS DEADLINE" if r.get("time_limited") else f" -> ERROR exit {r['exit']}: {r.get('tail', '')!r}")
+        lines.append(f"  {tool}: probe {r['wall_s']:.1f} s (threshold {limit:g} s), {r.get('time_limited', 0)} not judged for "
+                     f"time, {r.get('cost_usd', 0.0):.3f} USD{why}")
+    if not tools:
+        lines.append("  no tool arm launched (nothing to probe)")
+    lines.append("latency check: " + ("PASSED" if ok else "FAILED (refusing to launch; retry when the host is less loaded)"))
+    return {"ok": ok, "lines": lines, "cost_usd": round(cost, 6), "probes": probes, "load": [l1, l5, l15]}
+
+
 # --- the paired subset ------------------------------------------------------------------------------
 def _h(s: str) -> str:
     return hashlib.sha256((SUBSET_SALT + s).encode("utf-8")).hexdigest()
@@ -813,6 +894,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="spend already counted against --max-usd before this launch (default: the Q4-T28 smoke's "
                          "spent_usd for a real wave, 0 for --smoke); Q4-ASK-WAVE-BUDGET: --max-usd 90 includes the smoke")
     ap.add_argument("--no-ledger", action="store_true", help="do not record runs on Theorycraft")
+    ap.add_argument("--latency-check-only", action="store_true",
+                    help="run the pre-launch tool latency check for --arms (Luna spend about 0.5 USD) and exit (5 = failed)")
     ap.add_argument("--samples", type=int, default=3)
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_S)
@@ -858,6 +941,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if skipped:
         raise SystemExit("refusing to launch: " + "; ".join(f"{a}: {w}" for a, w in skipped.items()))
+    if args.latency_check_only:
+        lc = latency_check(arms, args.work_dir)
+        print("\n".join(lc["lines"]) + f"\nprobe spend {lc['cost_usd']:.3f} USD", flush=True)
+        return 0 if lc["ok"] else EXIT_LATENCY_STOP
     if args.max_usd is None or args.max_usd <= 0:
         raise SystemExit("--max-usd is required for a real run (the hard spend stop); try --dry-run for the estimate")
     est_usd = {a: session_cost_estimate(a, usage, per_arm, args.opus_ratio)[0] for a in arms}
@@ -873,6 +960,12 @@ def main(argv: list[str] | None = None) -> int:
         guard.prior = float(saved.get("prior_usd") or 0.0)
         print(f"resume: keeping {len(prior)} finished sessions, ${guard.spent:.2f} already spent", flush=True)
     print(f"OpenAlex preflight: {launch_preflight()}", flush=True)
+    lc = latency_check(arms, args.work_dir)  # Q4N2-02: refuse to launch tool arms on a host too loaded to run them
+    print("\n".join(lc["lines"]), flush=True)
+    guard.spent += lc["cost_usd"]  # the probes' Luna spend counts against --max-usd
+    if not lc["ok"]:
+        print(f"probe spend {lc['cost_usd']:.3f} USD; no session launched", flush=True)
+        return EXIT_LATENCY_STOP
     ledger = None if args.no_ledger else LedgerClient()
     sessions = run_all(arms, task_ids, samples, args.workers, args.work_dir, args.timeout, args.out, args.tasks,
                        guard=guard, ledger=ledger, wave=ledger_wave(args.smoke, args.wave), prior=prior)

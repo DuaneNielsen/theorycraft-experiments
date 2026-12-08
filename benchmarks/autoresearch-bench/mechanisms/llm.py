@@ -36,6 +36,7 @@ LUNA_BIN_DEFAULT = "codex-vix"
 CALL_TIMEOUT_S = 300
 PARALLEL = 4
 USD_PER_M = {"input": 2.5, "cached": 0.25, "output": 15.0}  # estimate, as bakeoff_judge.py LUNA_USD_PER_M
+KILLED_CALL_USD_EST = 0.05  # a call killed at the deadline before any finished: about the canary's per-call mean
 
 
 def progress(msg: str) -> None:
@@ -48,6 +49,49 @@ def progress(msg: str) -> None:
 
 class LlmError(RuntimeError):
     """A Luna call failed twice (or its answer could not be parsed twice). Never answered by another model."""
+
+
+class TimeLimit(LlmError):
+    """The tool call's whole-call deadline (deadline()) left too little time to start, or to finish, a Luna call
+    (Q4N2-02). The items it would have scored are reported as not judged (time limit); never given a number."""
+
+
+# --- whole-call deadline (Q4N2-02): a tool call under host load must not run into the 600 s Bash limit or eat the
+# 1200 s session. lit_search.run_mechanism opens deadline(mod.DEADLINE_S) around a mechanism's run(); inside it a Luna
+# call is started only when the time left covers a typical call, and a running call is killed at the deadline.
+_DEADLINE: list[float] = []      # absolute time.monotonic() deadlines; the earliest applies
+_TIMED_OUT: list[set[str]] = []  # active record_time_limited() sets: texts left unscored because the deadline ran out
+MIN_CALL_S = 30.0                # never start a Luna call with less time left than this (or the pool's mean call time)
+
+
+@contextlib.contextmanager
+def deadline(seconds: float | None):
+    """Bound every Luna call made inside the block by a deadline seconds from now (None: no deadline)."""
+    if seconds is None:
+        yield
+        return
+    _DEADLINE.append(time.monotonic() + float(seconds))
+    try:
+        yield
+    finally:
+        _DEADLINE.pop()
+
+
+def remaining() -> float | None:
+    """Seconds left before the active deadline (may be negative), or None when no deadline is active."""
+    return (min(_DEADLINE) - time.monotonic()) if _DEADLINE else None
+
+
+@contextlib.contextmanager
+def record_time_limited():
+    """Collect (into the yielded set) every text that listwise_scores inside the block left unscored because the
+    deadline ran out, so a tool can say how much of its pool was skipped for time rather than budget."""
+    skipped: set[str] = set()
+    _TIMED_OUT.append(skipped)
+    try:
+        yield skipped
+    finally:
+        _TIMED_OUT.remove(skipped)
 
 
 def usd_estimate(u: dict[str, Any]) -> float:
@@ -92,22 +136,45 @@ class LunaPool:
         self.calls = 0
         self.failed = 0
         self.secs = 0.0
+        self.time_skipped = 0   # calls not started because the deadline was too close (Q4N2-02)
+        self.time_killed = 0    # calls killed at the deadline
         self.tokens = {"input_tokens": 0, "cached_input_tokens": 0, "output_tokens": 0}
         self._lock = threading.Lock()
         self._cwd = tempfile.mkdtemp(prefix=f"mech-luna-{tool}-")  # empty: codex reads no repo context
 
+    def _min_start_s(self) -> float:
+        """Time a call needs to be worth starting: the mean of this pool's finished calls, at least MIN_CALL_S."""
+        with self._lock:
+            ok = self.calls - self.failed
+            return max(MIN_CALL_S, self.secs / ok) if ok > 0 else MIN_CALL_S
+
     def one(self, prompt: str) -> dict[str, Any]:
         last = ""
         for _ in range(2):
+            rem = remaining()
+            if rem is not None and rem < self._min_start_s():
+                with self._lock:
+                    self.time_skipped += 1
+                raise TimeLimit(f"{rem:.0f}s left of the call's deadline; a model call was not started")
             t0 = time.time()
             try:
-                r = self.caller(prompt, self._cwd)
+                if rem is not None:  # a running call is killed at the deadline
+                    r = self.caller(prompt, self._cwd, timeout=max(1.0, min(CALL_TIMEOUT_S, rem)))
+                else:
+                    r = self.caller(prompt, self._cwd)
             except Exception as exc:  # noqa: BLE001
                 last = repr(exc)[:200]
+                killed = isinstance(exc, subprocess.TimeoutExpired) or (remaining() is not None and remaining() <= 1.0)
                 with self._lock:
                     self.calls += 1
                     self.failed += 1
                     self.secs += time.time() - t0
+                    if killed:  # codex reports no usage for a killed call: count the mean call cost as an estimate
+                        self.time_killed += 1
+                        ok = self.calls - self.failed
+                        self.cost += (self.cost / ok) if ok > 0 else KILLED_CALL_USD_EST
+                if killed:
+                    raise TimeLimit(f"a model call was killed at the call's deadline after {time.time() - t0:.0f}s") from exc
                 continue
             with self._lock:
                 self.calls += 1
@@ -124,8 +191,14 @@ class LunaPool:
         with cf.ThreadPoolExecutor(self.parallel) as ex:
             return list(ex.map(self.one, prompts))
 
+    def map_with(self, fn: Callable[[str], Any], prompts: Sequence[str]) -> list[Any]:
+        """fn over prompts with this pool's parallelism (fn wraps one(), e.g. to settle a TimeLimit)."""
+        with cf.ThreadPoolExecutor(self.parallel) as ex:
+            return list(ex.map(fn, prompts))
+
     def summary(self) -> dict[str, Any]:
         return {"model": LUNA_MODEL, "calls": self.calls, "failed": self.failed, "secs": round(self.secs, 2),
+                "time_skipped": self.time_skipped, "time_killed": self.time_killed,
                 "tokens": dict(self.tokens), "cost_usd": round(self.cost, 6), "cost_is_estimate": True,
                 "usd_per_m": USD_PER_M}
 
@@ -229,6 +302,8 @@ def soft_listwise_scores(question: str, texts: Sequence[str], pool: LunaPool | N
     for _ in range(2):
         try:
             parsed = parse_listwise(pool.one(prompt)["reply"], len(texts))
+        except TimeLimit:
+            raise  # the caller reports these items as not judged (time limit)
         except LlmError:
             return [None] * len(texts)
         if parsed:
@@ -258,13 +333,32 @@ def listwise_scores(question: str, texts: Sequence[str], pool: LunaPool | None =
     batches = [keep[i:i + size] for i in range(0, len(keep), size)]
     progress(f"scoring {len(keep)} of {len(texts)} candidates in {len(batches)} model call(s)")
     prompts = [listwise_prompt(question, [texts[i] for i in b], max_chars, kind) for b in batches]
-    outs = pool.map(prompts)
+
+    def settled(prompt: str) -> dict[str, Any] | None:
+        try:
+            return pool.one(prompt)
+        except TimeLimit:
+            return None
+
+    outs = pool.map_with(settled, prompts) if _DEADLINE else pool.map(prompts)
+    lex_all: list[float] | None = None
     for b, prompt, out in zip(batches, prompts, outs):
-        parsed = parse_listwise(out["reply"], len(b))
-        if not parsed:  # one retry on a reply that is not the JSON object; then an error, never a guess
-            parsed = parse_listwise(pool.one(prompt)["reply"], len(b))
-            if not parsed:
-                raise LlmError(f"{LUNA_MODEL} listwise reply unparseable twice: {out['reply'][:120]!r}")
+        parsed = parse_listwise(out["reply"], len(b)) if out is not None else {}
+        if out is not None and not parsed:  # one retry on a reply that is not the JSON object; then an error, never a guess
+            again = settled(prompt) if _DEADLINE else pool.one(prompt)
+            if again is None:
+                out = None
+            else:
+                parsed = parse_listwise(again["reply"], len(b))
+                if not parsed:
+                    raise LlmError(f"{LUNA_MODEL} listwise reply unparseable twice: {out['reply'][:120]!r}")
+        if out is None:  # deadline (Q4N2-02): this batch is not judged; ranked below every judged item by word overlap
+            lex_all = lex_all or [lexical_overlap(question, t) for t in texts]
+            for i in b:
+                scores[i] = lex_all[i] - 1.0
+            for rec in _UNJUDGED + _TIMED_OUT:
+                rec.update(str(texts[i]) for i in b)
+            continue
         for j, s in parsed.items():
             scores[b[j]] = s
     return scores
