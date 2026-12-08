@@ -209,6 +209,25 @@ class LedgerClient:
             body["evidence_path"] = evidence_path
         return self._req("PATCH", f"/api/v1/runs/{enc_id}/complete", body)
 
+    def invalidate_runs(
+        self,
+        reason: str,
+        *,
+        run_ids: list[str] | None = None,
+        wave: str | None = None,
+        benchmark_id: str | None = None,
+        arm: str | None = None,
+        theory_id: str | None = None,
+        status: str | None = None,
+    ) -> dict[str, Any] | None:
+        """Mark bad experiments invalid: explicit run_ids, or every run of a wave (narrowed by the filters)."""
+        body: dict[str, Any] = {"reason": reason}
+        for key, val in (("run_ids", run_ids), ("wave", wave), ("benchmark_id", benchmark_id),
+                         ("arm", arm), ("theory_id", theory_id), ("status", status)):
+            if val:
+                body[key] = val
+        return self._req("POST", "/api/v1/runs/invalidate", body)
+
     def set_evidence_path(self, run_id: str, evidence_path: str) -> dict[str, Any] | None:
         """Record where the run's raw evidence was archived (see archive_run.py)."""
         enc_id = urllib.parse.quote(run_id, safe="")
