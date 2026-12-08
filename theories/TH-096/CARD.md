@@ -1,7 +1,7 @@
 # TH-096: Ambig-SWE ask_oracle
 
 - **Theory ID:** `TH-096`
-- **Status:** `accepted`
+- **Status:** `testing`
 - **Relevant Benchmarks:** `frontier-spec-ab`, `minimail-spec-ab`
 - **Benchmarks Tested (Theorycraft):** `frontier-spec-ab`, `minimail-spec-ab`
 
@@ -12,6 +12,20 @@ Give the agent narrative prose PLUS an interactive ask_oracle tool that answers 
 ## Protocol / Prompt
 
 _Implemented directly in the wave runner or benchmark harness (not stored in `lib/theories_catalog.py`)._
+
+## Status 2026-12-08: testing (one counting ACCEPT cell)
+
+Brought into line with README item 5 by a Theorycraft theory log (38 run ids). The status was `accepted`, but the ledger's rule advice implies `testing`:
+
+| Cell | Δ bits | CI90 | N (T vs C) | Verdict |
+|---|---|---|---|---|
+| frontier-spec-ab / claude | +23.8 | [18.5, 29.1] | 6 vs 7 | ACCEPT, powered |
+| frontier-spec-ab / gemini | +25.8 | [23.7, 27.8] | 3 vs 6 | ACCEPT, unpowered |
+| minimail-spec-ab / gemini | — | — | 1 vs 1 | needs runs |
+
+- `accepted` needs ACCEPT in 2 cells with N ≥ 6 (or N = 4 with exact p < 0.05). The gemini cell has N = 3, so it does not count.
+- The effect is large and consistent; one more powered cell would settle it.
+- Scorer: jeffreys_net_bits on the hidden split, delta_min 8.4 bits.
 
 ## Q1W3 (frontier-spec-ab, Sonnet 5.5, N=6, sandboxed, `agy` oracle)
 
