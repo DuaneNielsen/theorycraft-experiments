@@ -17,7 +17,7 @@ sample id 3, NOT samples 1..3 as in run_ab.py). Ids must be >= 1, unique, ranges
 
 Examples:
   researchq python3 run_mvcc.py --runner claude --model claude-sonnet-5-5 --arms control_prose --control-round 1 \
-      --samples 1,2 --tag screener-r1 --wave q1w6-screener --workers 2 --out /tmp/emcp-q1w6/screener_r1.json
+      --samples 1,2 --stage screener --tag screener-r1 --wave q1w6-screener --workers 2 --out /tmp/emcp-q1w6/screener_r1.json
   python3 run_mvcc.py ... --dry-run     # print the job list and exit (nothing launched, nothing written)
 """
 
@@ -56,7 +56,7 @@ for p in (LIB_DIR, HERE):
         sys.path.insert(0, str(p))
 
 import sandbox  # noqa: E402  (lib/sandbox.py)
-from emcp_ledger_client import LedgerClient  # noqa: E402
+from emcp_ledger_client import LedgerClient, RUN_STAGES  # noqa: E402
 import score_split  # noqa: E402
 import build_specs  # noqa: E402
 from mvcc_oracle_server import OracleServer  # noqa: E402
@@ -367,7 +367,7 @@ def run_one(arm: str, sample: int, a: argparse.Namespace, results: list[dict], l
     (ws / "PROMPT.md").write_text(prompt, encoding="utf-8")
     sock_dir.mkdir(parents=True, exist_ok=True)
 
-    ledger.start_run(run_id=ledger_run_id, benchmark_id=BENCH_ID, arm=ledger_arm, theory_id=ledger_tid, model=model, wave=a.wave)
+    ledger.start_run(run_id=ledger_run_id, benchmark_id=BENCH_ID, arm=ledger_arm, theory_id=ledger_tid, model=model, wave=a.wave, stage=a.stage)
 
     instruction = "Read and follow all instructions in PROMPT.md in the current directory."
     if runner == "claude":
@@ -494,6 +494,7 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--runner", choices=["claude", "agy"], required=True)
     ap.add_argument("--model", required=True)
     ap.add_argument("--control-round", type=int, choices=[1, 2], required=True, help="which degraded CONTROL prose (specs/control_prose_r<N>.md); ignored by th093_complete")
+    ap.add_argument("--stage", choices=RUN_STAGES, default="scored", help="Ledger run stage")
     ap.add_argument("--wave", required=True, help="ledger wave label, e.g. q1w6 or q1w6-screener")
     ap.add_argument("--tag", default="", help="run-id tag, e.g. screener-r1 (keeps pilots apart from scored ids)")
     ap.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT, help=f"per-build timeout seconds (default {DEFAULT_TIMEOUT})")

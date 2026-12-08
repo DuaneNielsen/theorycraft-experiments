@@ -26,6 +26,9 @@ import urllib.request
 from typing import Any
 
 
+RUN_STAGES = ("screener", "pilot", "smoke", "scored")
+
+
 class LedgerClient:
     def __init__(
         self,
@@ -143,6 +146,21 @@ class LedgerClient:
             },
         )
 
+    def post_gate(
+        self, gate_id: str, wave: str | None, benchmark_id: str, kind: str,
+        passed: bool, run_ids: list[str], evidence_path: str, reason: str,
+        theory_id: str | None = None, instrument: str | None = None,
+    ) -> dict[str, Any] | None:
+        body = {
+            "gate_id": gate_id, "wave": wave, "benchmark_id": benchmark_id, "kind": kind,
+            "passed": passed, "run_ids": run_ids, "evidence_path": evidence_path, "reason": reason,
+        }
+        if theory_id is not None:
+            body["theory_id"] = theory_id
+        if instrument is not None:
+            body["instrument"] = instrument
+        return self._req("POST", "/api/v1/gates", body)
+
     def start_run(
         self,
         *,
@@ -152,10 +170,13 @@ class LedgerClient:
         model: str,
         theory_id: str | None = None,
         wave: str = "",
+        stage: str = "scored",
         benchmark_rev: str | None = None,
         evidence_path: str | None = None,
         overwrite: bool = False,
     ) -> dict[str, Any] | None:
+        if stage not in RUN_STAGES:
+            raise ValueError(f"unknown run stage: {stage}")
         payload: dict[str, Any] = {
             "run_id": run_id,
             "benchmark_id": benchmark_id,
@@ -164,6 +185,7 @@ class LedgerClient:
             "model": model,
             "overwrite": overwrite,
             "wave": wave,
+            "tags": {"stage": stage},
             "status": "running",
             "outcomes": [],
         }

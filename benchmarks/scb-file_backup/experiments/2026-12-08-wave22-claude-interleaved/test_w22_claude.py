@@ -62,7 +62,12 @@ def test_to_gate_row_passes_smoke_gate_lib() -> None:
     }
     repo_root = Path(__file__).resolve().parents[2]
     proc = subprocess.run(
-        ["node", str(repo_root / "plans" / "scripts" / "smoke-gate.mjs")],
+        ["node", "--input-type=module", "-e",
+         "import { evaluate } from './plans/scripts/smoke-gate-lib.mjs';"
+         "import { readFileSync } from 'node:fs';"
+         "const { results, policy } = JSON.parse(readFileSync(0));"
+         "console.log(JSON.stringify({ gate: evaluate(results, policy) }));"],
+        cwd=repo_root,
         input=json.dumps(payload),
         capture_output=True,
         text=True,

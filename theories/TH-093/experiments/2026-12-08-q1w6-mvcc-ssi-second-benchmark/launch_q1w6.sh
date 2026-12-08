@@ -27,7 +27,7 @@ case "$stage" in
   screener)
     rnd="${2:?usage: launch_q1w6.sh screener 1|2}"
     "$RQ" --detach python3 "$RUN" --runner claude --model claude-sonnet-5-5 --arms control_prose --control-round "$rnd" \
-      --samples 1,2 --tag "screener-r$rnd" --wave q1w6-screener --workers 2 --timeout 900 \
+      --samples 1,2 --stage screener --tag "screener-r$rnd" --wave q1w6-screener --workers 2 --timeout 900 \
       --work-dir "$OUT/work" --out "$OUT/screener_r$rnd.json"
     ;;
   smoke|batch)
@@ -36,9 +36,9 @@ case "$stage" in
     if [[ "$stage" == smoke ]]; then samples=1; else samples="${2:?usage: launch_q1w6.sh batch FROM TO}-${3:?usage: launch_q1w6.sh batch FROM TO}"; fi
     arms="control_prose,th093_complete,completeness_pass_v2"
     "$RQ" --detach python3 "$RUN" --runner claude --model claude-sonnet-5-5 --arms "$arms" --control-round "$rnd" \
-      --samples "$samples" --wave q1w6 --workers 1 --timeout 900 --work-dir "$OUT/work-claude" --out "$OUT/results_claude.json"
+      --stage "${stage/batch/scored}" --samples "$samples" --wave q1w6 --workers 1 --timeout 900 --work-dir "$OUT/work-claude" --out "$OUT/results_claude.json"
     "$RQ" --detach python3 "$RUN" --runner agy --model gemini-4-neon-medium --arms "$arms" --control-round "$rnd" \
-      --samples "$samples" --wave q1w6 --workers 1 --timeout 900 --work-dir "$OUT/work-agy" --out "$OUT/results_agy.json"
+      --stage "${stage/batch/scored}" --samples "$samples" --wave q1w6 --workers 1 --timeout 900 --work-dir "$OUT/work-agy" --out "$OUT/results_agy.json"
     echo "queued; inspect with: testq status / testq wait <id>"
     ;;
   *)
