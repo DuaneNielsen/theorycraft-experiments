@@ -21,9 +21,9 @@
   "specs_sha256": {
    "complete_spec.md": "26456d9a8eb7abb0f598b1bed67c5199679e5cf8f11e1f0da657b1fa6321a28d",
    "control_prose_r1.md": "1d17d9a4e1b386183565df981fd2f31d6f00fbdf0105b960e6b147669e865845",
-   "control_prose_r2.md": "aee242cd7643501124971cfbf323ae46d048d4aa22cb94ad1d8403c95826dd69"
+   "control_prose_r2.md": "28541529041ece6797622b04f8c149cb13fcdecd3e0c5e38ce84e0b5adcb895c"
   },
-  "atoms_sha256": "117c037e75a691a760dc2003672bc26cd137a95ce89ef62dc5a5e26c5d1a5c4f",
+  "atoms_sha256": "b1f76abee8be674c4a24b03fc18cbc01b3c86c77e5d8eaa8166739de77f7065a",
   "split_sha256": "7456363b0afe4131f0233896bc366222852c6bd03f2748c13145de8d0deb7891",
   "suite_sha256": "9329cd0f040c42ba8c3b487fb36de70124dc7b597816ecee644918a467daa8c7",
   "prompts_sha256": {

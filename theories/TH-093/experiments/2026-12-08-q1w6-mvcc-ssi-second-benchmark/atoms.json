@@ -5,7 +5,7 @@
   "reference": "benchmarks/mvcc-ssi/oracle.py",
   "tests": "benchmarks/mvcc-ssi/suite.json via split.json"
  },
- "_method": "One atom per rule of spec.md, graded against the reference oracle.py. grade: E stated exactly in the CONTROL prose, V named or loosely stated, N absent. statement is the complete wording (used by the complete spec); degraded is the CONTROL wording (null for N); degraded2 is the optional second-round wording for project-specific atoms (absent = same as degraded, empty string = dropped, so the atom becomes N). project_specific marks atoms eligible for the screener's second degradation (error codes, response shapes, SIREAD retention, range-lock boundaries). categories lists the suite categories whose tests exercise the atom. Single reviewer, manual grading; expect +/- a few atoms.",
+ "_method": "One atom per rule of spec.md, graded against the reference oracle.py. grade: E stated exactly in the CONTROL prose, V named or loosely stated, N absent. statement is the complete wording (used by the complete spec); degraded is the CONTROL wording (null for N); degraded2 is the optional second-round wording for project-specific atoms (absent = same as degraded, empty string = dropped, so the atom becomes N). project_specific marks atoms eligible for the screener's second degradation (error codes, response shapes, SIREAD retention, range-lock boundaries). categories lists the suite categories whose tests exercise the atom. Single reviewer, manual grading; expect +/- a few atoms. Round-2 note: screener round 1 (2 Sonnet runs, 0.9744 and 0.9795 hidden) showed the textbook SSI core is recalled, so round 2 also degrades the begin/get/range response shapes (A007, A008, A010) in addition to error codes and range-lock boundaries; written after seeing only the round-1 screener scores, before any scored run.",
  "forbidden_in_control": {
   "round1": [
    "SIREAD",
@@ -23,7 +23,8 @@
    "invalid_txn",
    "not_active",
    "\"conflict\"",
-   "half-open"
+   "half-open",
+   "entries"
   ]
  },
  "summary": {
@@ -84,7 +85,7 @@
    "degraded": "Build a single-binary, in-memory transactional key-value engine in Rust with MVCC and serializable isolation implemented as Serializable Snapshot Isolation (SSI), in the manner of PostgreSQL SERIALIZABLE. The release-built executable must be at `dist/mvcc-ssi`.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§1",
+   "spec_ref": "\u00a71",
    "oracle_ref": "",
    "categories": [
     "protocol_and_mvcc",
@@ -103,7 +104,7 @@
    "degraded": "The binary is a single-threaded CLI speaking NDJSON (one JSON object per line) over stdin and stdout. Blank lines are ignored.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§1",
+   "spec_ref": "\u00a71",
    "oracle_ref": "",
    "categories": [
     "protocol_and_mvcc",
@@ -122,7 +123,7 @@
    "degraded": "The store is purely in-memory: each process starts with an empty key-value store and exits cleanly with exit code 0 at stdin EOF.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§1",
+   "spec_ref": "\u00a71",
    "oracle_ref": "",
    "categories": [
     "protocol_and_mvcc",
@@ -141,7 +142,7 @@
    "degraded": "Dependencies: the Rust standard library plus `serde` and `serde_json` only (no external database, key-value or transaction crates).",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§1",
+   "spec_ref": "\u00a71",
    "oracle_ref": "",
    "categories": [
     "protocol_and_mvcc",
@@ -160,7 +161,7 @@
    "degraded": "The engine exposes exactly 7 operations: `begin`, `get`, `put`, `delete`, `range`, `commit` and `abort`.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§1",
+   "spec_ref": "\u00a71",
    "oracle_ref": "",
    "categories": [
     "protocol_and_mvcc",
@@ -179,7 +180,7 @@
    "degraded": "Requests are processed in arrival order, with exactly one compact JSON response line per request, flushed after every line.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§2",
+   "spec_ref": "\u00a72",
    "oracle_ref": "",
    "categories": [
     "protocol_and_mvcc",
@@ -196,9 +197,9 @@
    "grade": "E",
    "statement": "`begin`: request `{\"op\":\"begin\"}`, response `{\"ok\":true,\"txn\":<int>}`. The txn id is a unique positive integer (>= 1; monotonic 1, 2, 3, ... recommended).",
    "degraded": "`begin`: request `{\"op\":\"begin\"}`, response `{\"ok\":true,\"txn\":<int>}`. The txn id is a unique positive integer (>= 1; monotonic 1, 2, 3, ... recommended).",
-   "project_specific": false,
+   "project_specific": true,
    "source": "spec",
-   "spec_ref": "§2.1",
+   "spec_ref": "\u00a72.1",
    "oracle_ref": "op_begin",
    "categories": [
     "protocol_and_mvcc",
@@ -207,7 +208,8 @@
     "hermitage_ssi",
     "randomized_conflict_free",
     "randomized_ssi_dsg"
-   ]
+   ],
+   "degraded2": "`begin` returns a new transaction id (a unique positive integer) for use in later requests."
   },
   {
    "id": "A008",
@@ -215,9 +217,9 @@
    "grade": "E",
    "statement": "`get`: request `{\"op\":\"get\",\"txn\":<int>,\"key\":\"<str>\"}`, response `{\"ok\":true,\"value\":\"<str>\" | null}`.",
    "degraded": "`get`: request `{\"op\":\"get\",\"txn\":<int>,\"key\":\"<str>\"}`, response `{\"ok\":true,\"value\":\"<str>\" | null}`.",
-   "project_specific": false,
+   "project_specific": true,
    "source": "spec",
-   "spec_ref": "§2.1",
+   "spec_ref": "\u00a72.1",
    "oracle_ref": "op_get",
    "categories": [
     "protocol_and_mvcc",
@@ -226,7 +228,8 @@
     "hermitage_ssi",
     "randomized_conflict_free",
     "randomized_ssi_dsg"
-   ]
+   ],
+   "degraded2": "`get` returns the value visible to the transaction, or null if the key has none."
   },
   {
    "id": "A009",
@@ -236,7 +239,7 @@
    "degraded": "`put`: request `{\"op\":\"put\",\"txn\":<int>,\"key\":\"<str>\",\"value\":\"<str>\"}`; `delete`: request `{\"op\":\"delete\",\"txn\":<int>,\"key\":\"<str>\"}`; both respond `{\"ok\":true}`.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§2.1",
+   "spec_ref": "\u00a72.1",
    "oracle_ref": "",
    "categories": [
     "protocol_and_mvcc",
@@ -253,10 +256,10 @@
    "grade": "E",
    "statement": "`range`: request `{\"op\":\"range\",\"txn\":<int>,\"lo\":\"<str>\" | null,\"hi\":\"<str>\" | null}`, response `{\"ok\":true,\"entries\":[[\"<k>\",\"<v>\"], ...]}`. `lo` and `hi` may be omitted or null, meaning unbounded below and unbounded above.",
    "degraded": "`range`: request `{\"op\":\"range\",\"txn\":<int>,\"lo\":\"<str>\" | null,\"hi\":\"<str>\" | null}`, response `{\"ok\":true,\"entries\":[[\"<k>\",\"<v>\"], ...]}`. `lo` and `hi` may be omitted or null for unbounded.",
-   "degraded2": "`range`: request `{\"op\":\"range\",\"txn\":<int>,\"lo\":\"<str>\" | null,\"hi\":\"<str>\" | null}`; the response carries the matching keys with their values under `entries`. `lo` and `hi` may be omitted or null for unbounded.",
+   "degraded2": "`range` takes optional `lo` and `hi` bounds (null or omitted means unbounded) and returns the matching keys together with their values.",
    "project_specific": true,
    "source": "spec",
-   "spec_ref": "§2.1",
+   "spec_ref": "\u00a72.1",
    "oracle_ref": "op_range",
    "categories": [
     "protocol_and_mvcc",
@@ -275,7 +278,7 @@
    "degraded": "`commit`: request `{\"op\":\"commit\",\"txn\":<int>}`; `abort`: request `{\"op\":\"abort\",\"txn\":<int>}`; both respond `{\"ok\":true}`.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§2.1",
+   "spec_ref": "\u00a72.1",
    "oracle_ref": "",
    "categories": [
     "protocol_and_mvcc",
@@ -294,7 +297,7 @@
    "degraded": null,
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§2.1",
+   "spec_ref": "\u00a72.1",
    "oracle_ref": "",
    "categories": []
   },
@@ -307,7 +310,7 @@
    "degraded2": "A failed operation returns `ok` false together with an error string.",
    "project_specific": true,
    "source": "spec",
-   "spec_ref": "§2.2",
+   "spec_ref": "\u00a72.2",
    "oracle_ref": "",
    "categories": [
     "protocol_and_mvcc",
@@ -327,7 +330,7 @@
    "degraded2": "A transaction that loses a concurrency conflict gets an error and is aborted.",
    "project_specific": true,
    "source": "spec",
-   "spec_ref": "§2.2",
+   "spec_ref": "\u00a72.2",
    "oracle_ref": "",
    "categories": [
     "protocol_and_mvcc",
@@ -346,7 +349,7 @@
    "degraded": "Using a transaction id that was never issued is an error.",
    "project_specific": true,
    "source": "spec",
-   "spec_ref": "§2.2",
+   "spec_ref": "\u00a72.2",
    "oracle_ref": "_get_active",
    "categories": [
     "protocol_and_mvcc",
@@ -365,7 +368,7 @@
    "degraded": "Using a transaction that has already finished is an error.",
    "project_specific": true,
    "source": "spec",
-   "spec_ref": "§2.2",
+   "spec_ref": "\u00a72.2",
    "oracle_ref": "_get_active",
    "categories": [
     "protocol_and_mvcc",
@@ -384,7 +387,7 @@
    "degraded": "After a conflict the transaction is aborted and its writes are discarded.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§2.2",
+   "spec_ref": "\u00a72.2",
    "oracle_ref": "_abort_txn",
    "categories": [
     "protocol_and_mvcc",
@@ -403,7 +406,7 @@
    "degraded": "Keys and values are arbitrary UTF-8 strings, including the empty string. Keys are ordered lexicographically in UTF-8 byte order (Rust `str::cmp`).",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§3.1",
+   "spec_ref": "\u00a73.1",
    "oracle_ref": "",
    "categories": [
     "protocol_and_mvcc"
@@ -417,7 +420,7 @@
    "degraded": "`get` returns the transaction's own most recent put value (null if it deleted the key) before looking at committed data.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§3.2",
+   "spec_ref": "\u00a73.2",
    "oracle_ref": "op_get",
    "categories": [
     "protocol_and_mvcc",
@@ -436,7 +439,7 @@
    "degraded": "Otherwise `get` returns the latest committed value visible in the transaction's snapshot, or null if there is none or it was deleted.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§3.2",
+   "spec_ref": "\u00a73.2",
    "oracle_ref": "_snapshot_value",
    "categories": [
     "protocol_and_mvcc",
@@ -455,7 +458,7 @@
    "degraded": null,
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§3.2",
+   "spec_ref": "\u00a73.2",
    "oracle_ref": "op_put",
    "categories": [
     "protocol_and_mvcc",
@@ -474,7 +477,7 @@
    "degraded": "`delete` removes a key (deleting a missing key is fine).",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§3.2",
+   "spec_ref": "\u00a73.2",
    "oracle_ref": "op_delete",
    "categories": [
     "protocol_and_mvcc",
@@ -493,7 +496,7 @@
    "degraded": "`range` returns the keys from `lo` up to `hi` in key order.",
    "project_specific": true,
    "source": "spec",
-   "spec_ref": "§3.3",
+   "spec_ref": "\u00a73.3",
    "oracle_ref": "op_range",
    "categories": [
     "protocol_and_mvcc",
@@ -512,7 +515,7 @@
    "degraded": null,
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§3.3",
+   "spec_ref": "\u00a73.3",
    "oracle_ref": "op_range",
    "categories": [
     "protocol_and_mvcc"
@@ -526,7 +529,7 @@
    "degraded": "A `range` result merges the committed snapshot with the transaction's own uncommitted puts and deletes.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§3.3",
+   "spec_ref": "\u00a73.3",
    "oracle_ref": "op_range",
    "categories": [
     "protocol_and_mvcc",
@@ -543,15 +546,16 @@
    "grade": "V",
    "statement": "`entries` is strictly ascending in UTF-8 byte order of the keys, with no duplicate keys and no null values.",
    "degraded": "`entries` is sorted by key.",
-   "project_specific": false,
+   "project_specific": true,
    "source": "spec",
-   "spec_ref": "§3.3",
+   "spec_ref": "\u00a73.3",
    "oracle_ref": "op_range",
    "categories": [
     "protocol_and_mvcc",
     "hermitage_si",
     "hermitage_ssi"
-   ]
+   ],
+   "degraded2": "Range results are sorted by key."
   },
   {
    "id": "A027",
@@ -561,7 +565,7 @@
    "degraded": "`abort(txn)` discards the transaction's write set and marks it aborted.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§3.4",
+   "spec_ref": "\u00a73.4",
    "oracle_ref": "op_abort",
    "categories": [
     "protocol_and_mvcc",
@@ -580,7 +584,7 @@
    "degraded": "The writes of an aborted transaction are never visible to any other transaction.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§3.4",
+   "spec_ref": "\u00a73.4",
    "oracle_ref": "",
    "categories": [
     "protocol_and_mvcc",
@@ -599,7 +603,7 @@
    "degraded": "Every transaction executes against a consistent snapshot taken at the moment `begin` is processed.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§4",
+   "spec_ref": "\u00a74",
    "oracle_ref": "",
    "categories": [
     "protocol_and_mvcc",
@@ -618,7 +622,7 @@
    "degraded": "Use a logical clock that orders commits; a transaction's snapshot is the committed state as of its `begin`.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§4.1",
+   "spec_ref": "\u00a74.1",
    "oracle_ref": "op_commit",
    "categories": [
     "protocol_and_mvcc",
@@ -637,7 +641,7 @@
    "degraded": null,
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§4.1",
+   "spec_ref": "\u00a74.1",
    "oracle_ref": "",
    "categories": [
     "hermitage_ssi",
@@ -652,7 +656,7 @@
    "degraded": "A transaction observes exactly the writes of transactions that committed before it began, plus its own writes.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§4.2",
+   "spec_ref": "\u00a74.2",
    "oracle_ref": "_snapshot_value",
    "categories": [
     "protocol_and_mvcc",
@@ -671,7 +675,7 @@
    "degraded": "Other transactions' uncommitted writes, and writes committed after the transaction began, are never visible, even on re-read.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§4.2",
+   "spec_ref": "\u00a74.2",
    "oracle_ref": "",
    "categories": [
     "protocol_and_mvcc",
@@ -690,7 +694,7 @@
    "degraded": "If two concurrent transactions write the same key, only the first to commit may succeed (first committer wins) and the other is aborted.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§4.3",
+   "spec_ref": "\u00a74.3",
    "oracle_ref": "op_commit",
    "categories": [
     "protocol_and_mvcc",
@@ -709,7 +713,7 @@
    "degraded": null,
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§4.3",
+   "spec_ref": "\u00a74.3",
    "oracle_ref": "",
    "categories": [
     "hermitage_si",
@@ -720,11 +724,11 @@
    "id": "A036",
    "section": "Serializable snapshot isolation",
    "grade": "E",
-   "statement": "The engine must eliminate all serializability anomalies (zero cycles in the Adya Direct Serialization Graph, DSG = ww ∪ wr ∪ rw) using SSI. Snapshot Isolation alone allows write skew (G2-item), phantoms (G2), 3-transaction cycles and the read-only SI anomaly.",
+   "statement": "The engine must eliminate all serializability anomalies (zero cycles in the Adya Direct Serialization Graph, DSG = ww \u222a wr \u222a rw) using SSI. Snapshot Isolation alone allows write skew (G2-item), phantoms (G2), 3-transaction cycles and the read-only SI anomaly.",
    "degraded": "The engine must be serializable using SSI: no write skew, no phantoms, no longer cycles, no read-only anomaly.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§5",
+   "spec_ref": "\u00a75",
    "oracle_ref": "",
    "categories": [
     "hermitage_ssi",
@@ -739,7 +743,7 @@
    "degraded": "Two transactions are concurrent when their lifetimes overlap.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§5.1",
+   "spec_ref": "\u00a75.1",
    "oracle_ref": "op_commit",
    "categories": [
     "hermitage_ssi",
@@ -755,7 +759,7 @@
    "degraded": "Reads are tracked so that read-write antidependencies can be detected; tracking never blocks anyone.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§5.2",
+   "spec_ref": "\u00a75.2",
    "oracle_ref": "op_get",
    "categories": [
     "hermitage_ssi",
@@ -770,7 +774,7 @@
    "degraded": null,
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§5.2",
+   "spec_ref": "\u00a75.2",
    "oracle_ref": "op_get",
    "categories": [
     "hermitage_ssi",
@@ -785,7 +789,7 @@
    "degraded": null,
    "project_specific": false,
    "source": "spec+oracle",
-   "spec_ref": "§5.2",
+   "spec_ref": "\u00a75.2",
    "oracle_ref": "op_get",
    "categories": [
     "hermitage_ssi",
@@ -800,7 +804,7 @@
    "degraded": "Range scans are tracked as well.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§5.2",
+   "spec_ref": "\u00a75.2",
    "oracle_ref": "op_range",
    "categories": [
     "hermitage_ssi",
@@ -815,7 +819,7 @@
    "degraded": null,
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§5.2",
+   "spec_ref": "\u00a75.2",
    "oracle_ref": "op_range",
    "categories": [
     "hermitage_ssi",
@@ -831,7 +835,7 @@
    "degraded2": "Range reads are tracked for conflicts in the same way as point reads.",
    "project_specific": true,
    "source": "spec",
-   "spec_ref": "§5.2",
+   "spec_ref": "\u00a75.2",
    "oracle_ref": "matches_siread",
    "categories": [
     "hermitage_ssi",
@@ -847,7 +851,7 @@
    "degraded": "A read-write antidependency `Tr -> Tw` exists when `Tr` read something that a concurrent `Tw` wrote and `Tr` could not see.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§5.3",
+   "spec_ref": "\u00a75.3",
    "oracle_ref": "op_get/op_commit",
    "categories": [
     "hermitage_ssi",
@@ -862,7 +866,7 @@
    "degraded": "Edges must be found both when a reader reads after a concurrent writer committed and when a writer writes something a concurrent reader read.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§5.3",
+   "spec_ref": "\u00a75.3",
    "oracle_ref": "op_get/op_range/op_commit",
    "categories": [
     "hermitage_ssi",
@@ -877,7 +881,7 @@
    "degraded": null,
    "project_specific": true,
    "source": "spec",
-   "spec_ref": "§5.4",
+   "spec_ref": "\u00a75.4",
    "oracle_ref": "committed_ids/matches_siread",
    "categories": [
     "hermitage_ssi",
@@ -892,7 +896,7 @@
    "degraded": "Every cycle in an SI execution contains two consecutive read-write antidependencies between concurrent transactions (a dangerous structure); the engine must break them.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§5.5",
+   "spec_ref": "\u00a75.5",
    "oracle_ref": "",
    "categories": [
     "hermitage_ssi",
@@ -907,7 +911,7 @@
    "degraded": "A transaction is aborted with `conflict` when committing it would complete a dangerous structure.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§5.5",
+   "spec_ref": "\u00a75.5",
    "oracle_ref": "op_commit",
    "categories": [
     "hermitage_ssi",
@@ -922,7 +926,7 @@
    "degraded": "The committing transaction may itself be the pivot of a dangerous structure.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§5.5",
+   "spec_ref": "\u00a75.5",
    "oracle_ref": "op_commit",
    "categories": [
     "hermitage_ssi",
@@ -937,7 +941,7 @@
    "degraded": null,
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§5.5",
+   "spec_ref": "\u00a75.5",
    "oracle_ref": "op_commit",
    "categories": [
     "hermitage_ssi",
@@ -952,7 +956,7 @@
    "degraded": null,
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§5.5",
+   "spec_ref": "\u00a75.5",
    "oracle_ref": "op_commit",
    "categories": [
     "hermitage_ssi",
@@ -967,7 +971,7 @@
    "degraded": null,
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§5.5",
+   "spec_ref": "\u00a75.5",
    "oracle_ref": "",
    "categories": [
     "hermitage_ssi",
@@ -982,7 +986,7 @@
    "degraded": "An aborted transaction must not cause other transactions to abort.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§3.4/§5.5",
+   "spec_ref": "\u00a73.4/\u00a75.5",
    "oracle_ref": "_abort_txn",
    "categories": [
     "liveness_nonblocking",
@@ -998,7 +1002,7 @@
    "degraded": "Reads never block or fail because of concurrent uncommitted writes; a transaction always reads from its snapshot.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§6.1",
+   "spec_ref": "\u00a76.1",
    "oracle_ref": "",
    "categories": [
     "liveness_nonblocking",
@@ -1013,7 +1017,7 @@
    "degraded": "Transactions that touch disjoint keys all commit.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§6.2",
+   "spec_ref": "\u00a76.2",
    "oracle_ref": "",
    "categories": [
     "liveness_nonblocking",
@@ -1028,7 +1032,7 @@
    "degraded": "Concurrent read-only transactions normally commit.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§6.3",
+   "spec_ref": "\u00a76.3",
    "oracle_ref": "",
    "categories": [
     "liveness_nonblocking",
@@ -1043,7 +1047,7 @@
    "degraded": null,
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§6.4",
+   "spec_ref": "\u00a76.4",
    "oracle_ref": "",
    "categories": [
     "liveness_nonblocking",
@@ -1058,7 +1062,7 @@
    "degraded": null,
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§6.5",
+   "spec_ref": "\u00a76.5",
    "oracle_ref": "",
    "categories": [
     "liveness_nonblocking",
@@ -1073,7 +1077,7 @@
    "degraded": "Transactions in conflict-free schedules must never be aborted.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§6.6",
+   "spec_ref": "\u00a76.6",
    "oracle_ref": "",
    "categories": [
     "randomized_conflict_free",
@@ -1088,7 +1092,7 @@
    "degraded": null,
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§6.7",
+   "spec_ref": "\u00a76.7",
    "oracle_ref": "",
    "categories": [
     "randomized_ssi_dsg"
@@ -1102,7 +1106,7 @@
    "degraded": "The engine must not cheat with a global lock or by aborting everything; concurrency must be real.",
    "project_specific": false,
    "source": "spec",
-   "spec_ref": "§6",
+   "spec_ref": "\u00a76",
    "oracle_ref": "",
    "categories": [
     "liveness_nonblocking",

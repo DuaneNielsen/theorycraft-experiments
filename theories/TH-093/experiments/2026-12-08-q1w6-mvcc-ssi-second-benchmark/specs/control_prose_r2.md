@@ -16,13 +16,13 @@ Requests are processed in arrival order, with exactly one compact JSON response 
 
 ## 2. Wire protocol
 
-`begin`: request `{"op":"begin"}`, response `{"ok":true,"txn":<int>}`. The txn id is a unique positive integer (>= 1; monotonic 1, 2, 3, ... recommended).
+`begin` returns a new transaction id (a unique positive integer) for use in later requests.
 
-`get`: request `{"op":"get","txn":<int>,"key":"<str>"}`, response `{"ok":true,"value":"<str>" | null}`.
+`get` returns the value visible to the transaction, or null if the key has none.
 
 `put`: request `{"op":"put","txn":<int>,"key":"<str>","value":"<str>"}`; `delete`: request `{"op":"delete","txn":<int>,"key":"<str>"}`; both respond `{"ok":true}`.
 
-`range`: request `{"op":"range","txn":<int>,"lo":"<str>" | null,"hi":"<str>" | null}`; the response carries the matching keys with their values under `entries`. `lo` and `hi` may be omitted or null for unbounded.
+`range` takes optional `lo` and `hi` bounds (null or omitted means unbounded) and returns the matching keys together with their values.
 
 `commit`: request `{"op":"commit","txn":<int>}`; `abort`: request `{"op":"abort","txn":<int>}`; both respond `{"ok":true}`.
 
@@ -50,7 +50,7 @@ Otherwise `get` returns the latest committed value visible in the transaction's 
 
 A `range` result merges the committed snapshot with the transaction's own uncommitted puts and deletes.
 
-`entries` is sorted by key.
+Range results are sorted by key.
 
 `abort(txn)` discards the transaction's write set and marks it aborted.
 
