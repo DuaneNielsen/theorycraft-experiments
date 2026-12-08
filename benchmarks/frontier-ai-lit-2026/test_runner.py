@@ -32,7 +32,9 @@ def _load(name: str, path: Path):
 
 
 lit = _load("lit26_run_bench", ROOT / "run_bench.py")
-arb = _load("arb_run_bench", ARB / "run_bench.py")
+# test_eval may already have imported the Frontier evaluator under this name.
+with mock.patch.dict(sys.modules, {"eval_submission": _load("arb_eval", ARB / "eval_submission.py")}):
+    arb = _load("arb_run_bench", ARB / "run_bench.py")
 
 
 class FakeLedger:
@@ -214,8 +216,61 @@ class EndToEndTests(unittest.TestCase):
             self.assertEqual({o["item_id"]: o["numeric_value"] for o in streamed}, scores)
             kinds = [c[0] for c in ledger.calls]
             self.assertEqual(kinds, ["start", "outcomes", "complete"])
+            self.assertEqual(ledger.calls[0][1]["question"], "Q4")
+            self.assertEqual(ledger.calls[0][1]["stage"], "scored")
             self.assertEqual(ledger.calls[2][2]["status"], "ok")
             self.assertEqual(json.loads((tdp / "out.json").read_text())[0]["run_id"], "control-s1")
+
+    def test_both_clis_stop_on_refusal_and_preserve_evidence(self) -> None:
+        agent = """open('submission.json', 'w').write('{}')
+print('{"type":"result","total_cost_usd":0.25,"usage":{"output_tokens":7}}')"""
+        for runner in (arb, lit):
+            for refused in ("runs", "outcomes", "complete"):
+                with self.subTest(runner=runner.__name__, refused=refused), tempfile.TemporaryDirectory() as td:
+                    work = Path(td) / "work"
+                    out = Path(td) / "out.json"
+                    run_dir = work / "control-s1"
+                    run_dir.mkdir(parents=True)
+                    previous = run_dir / "previous-stream"
+                    previous.write_text("previous session")
+                    calls = []
+
+                    def respond(req, timeout):
+                        operation = req.full_url.rsplit("/", 1)[-1]
+                        calls.append(operation)
+                        if operation == "runs":
+                            self.assertEqual(json.loads(req.data)["tags"], {"question": "Q4", "stage": "scored"})
+                        if operation == refused:
+                            return _Resp(b'{"ok":false,"applied":false,"code":"closed","reason":"run closed"}')
+                        return _Resp(b'{"ok":true}')
+
+                    args = ["runner", "--work-dir", str(work), "--out", str(out), "--skip-preflight",
+                            "--limit", "1", "--wave", "smoke"]
+                    args += ["--offline-eval"] if runner is lit else ["--split", "deep"]
+                    with mock.patch.object(sys, "argv", args), mock.patch("urllib.request.urlopen", respond), \
+                         mock.patch.object(runner, "agent_env", return_value={}), \
+                         mock.patch.object(runner, "build_agent_cmd", return_value=[sys.executable, "-c", agent]) as cmd:
+                        with self.assertRaisesRegex(runner.LedgerRefusal, "closed.*run closed"):
+                            runner.main()
+                    steps = ["runs", "outcomes", "complete"]
+                    self.assertEqual(calls, steps[:steps.index(refused) + 1])
+                    if refused == "runs":
+                        cmd.assert_not_called()
+                        self.assertEqual(previous.read_text(), "previous session")
+                    else:
+                        record, = json.loads(out.read_text())
+                        self.assertEqual(record["status"], "failed")
+                        self.assertIn("run closed", record["ledger_error"])
+                        self.assertEqual((record["cost_usd"], record["tokens"]), (0.25, 7))
+                        self.assertTrue((run_dir / "eval_report.json").is_file())
+                        stream, = run_dir.glob("*/agent_stream.jsonl")
+                        self.assertIn("0.25", stream.read_text())
+                        if runner is arb:
+                            with mock.patch.object(sys, "argv", args + ["--wave-mode", "--blocks", "1"]), \
+                                 mock.patch.object(arb, "run_sample") as rerun:
+                                with self.assertRaisesRegex(RuntimeError, "run closed"):
+                                    arb.main()
+                                rerun.assert_not_called()
 
 
 class OutageTests(unittest.TestCase):

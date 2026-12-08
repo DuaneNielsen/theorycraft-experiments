@@ -66,6 +66,7 @@ class LedgerClient:
         *,
         timeout: float = 15.0,
         fail_open: bool = False,
+        raise_on_refusal: bool = False,
     ) -> None:
         self.base_url = (
             base_url
@@ -74,6 +75,8 @@ class LedgerClient:
         ).rstrip("/")
         self.timeout = timeout
         self.fail_open = fail_open
+        # Some runners tolerate an outage but must stop on an explicit rejected write.
+        self.raise_on_refusal = raise_on_refusal
 
     def _req(
         self,
@@ -116,7 +119,7 @@ class LedgerClient:
                 raw = resp.read().decode("utf-8")
                 out = json.loads(raw) if raw else {}
             if isinstance(out, dict) and out.get("ok") is False:
-                if self.fail_open:
+                if self.fail_open and not self.raise_on_refusal:
                     print(f"emcp-ledger: {method} {path} refused: [{out.get('code')}] {out.get('reason')}", file=sys.stderr)
                     return out
                 raise LedgerRefusal(method, path, out)

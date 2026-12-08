@@ -62,7 +62,7 @@ for _p in (ROOT, RESULTS_DB_DIR):
 
 from agent_cli import agent_env, openalex_preflight, parse_cli_usage, outage_hits  # noqa: E402
 import stream_calls  # noqa: E402
-from emcp_ledger_client import LedgerClient  # noqa: E402
+from emcp_ledger_client import LedgerClient, LedgerRefusal  # noqa: E402
 from eval_submission import evaluate_submissions, load_jsonl_or_json  # noqa: E402
 
 DEFAULT_TASKS = ROOT / "tasks.jsonl"
@@ -765,7 +765,7 @@ def ledger_wave(smoke: bool, wave: str) -> str:
 
 
 def record_group(ledger: LedgerClient, arm: str, sample: int, group: list[dict[str, Any]], outcomes: list[dict[str, Any]],
-                 expected: int, wave: str = LEDGER_WAVE) -> dict[str, Any]:
+                 expected: int, wave: str = LEDGER_WAVE, stage: str = "scored") -> dict[str, Any]:
     """Record one (arm, sample) group on Theorycraft (POST /api/v1/runs, outcomes, PATCH complete). Never raises:
     the sessions are already paid for, so a ledger failure is returned in the record, not thrown."""
     model = ARMS[arm]["model"]
@@ -784,14 +784,16 @@ def record_group(ledger: LedgerClient, arm: str, sample: int, group: list[dict[s
                            "status": status, "failure_reason": reason, "error": None}
     try:
         ledger.start_run(run_id=run_id, benchmark_id=BENCHMARK_ID, arm=ledger_arm, theory_id=theory_id,
-                         model=model, wave=wave)
+                         model=model, wave=wave, question="Q4", stage=stage)
         if outcomes:
             ledger.append_outcomes(run_id, outcomes)
         ledger.complete_run(run_id, status=status, tokens=sum(int(s.get("tokens") or 0) for s in group),
                             agent_time_s=sum(float(s.get("wall_s") or 0.0) for s in group), failure_reason=reason)
     except Exception as exc:  # noqa: BLE001
+        if isinstance(exc, LedgerRefusal):
+            rec["status"] = "refused"
         rec["error"] = str(exc)
-        print(f"WARNING: Theorycraft recording of {run_id} failed: {exc}", flush=True)
+        print(f"WARNING: Theorycraft recording of {run_id} failed: {exc}", file=sys.stderr, flush=True)
     return rec
 
 
@@ -814,7 +816,7 @@ def guarded_session(guard: SpendGuard | None, arm: str, task: dict[str, Any], sa
 def run_all(arms: list[str], task_ids: list[str], samples: list[int], workers: int, work_dir: Path,
             timeout_s: int, out_path: Path, tasks_path: Path = DEFAULT_TASKS, guard: SpendGuard | None = None,
             ledger: LedgerClient | None = None, session_fn=None, wave: str = LEDGER_WAVE,
-            prior: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
+            prior: list[dict[str, Any]] | None = None, stage: str = "scored") -> list[dict[str, Any]]:
     """Run every (arm, task, sample) job; prior is the sessions an interrupted run of the same launch already
     finished (--resume): they are kept as they are and their jobs are not run again."""
     by_id = {t["task_id"]: t for t in load_jsonl_or_json(tasks_path)}
@@ -862,9 +864,12 @@ def run_all(arms: list[str], task_ids: list[str], samples: list[int], workers: i
             scores[f"{arm}-s{s}"] = score_group([t for t in tasks if t["task_id"] in done], group)
             if ledger is not None:
                 ledger_runs[f"{arm}-s{s}"] = record_group(ledger, arm, s, group, scores[f"{arm}-s{s}"]["outcomes"],
-                                                          expected=len(tasks), wave=wave)
+                                                          expected=len(tasks), wave=wave, stage=stage)
     dump({"scores": {k: {kk: vv for kk, vv in v.items() if kk != "outcomes"} for k, v in scores.items()},
           "ledger": ledger_runs})
+    refusals = [r["error"] for r in ledger_runs.values() if r["status"] == "refused"]
+    if refusals:
+        raise RuntimeError(f"Sessions saved to {out_path}. Theorycraft refused recording: " + "; ".join(refusals))
     return sessions
 
 
@@ -968,7 +973,8 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_LATENCY_STOP
     ledger = None if args.no_ledger else LedgerClient()
     sessions = run_all(arms, task_ids, samples, args.workers, args.work_dir, args.timeout, args.out, args.tasks,
-                       guard=guard, ledger=ledger, wave=ledger_wave(args.smoke, args.wave), prior=prior)
+                       guard=guard, ledger=ledger, wave=ledger_wave(args.smoke, args.wave), prior=prior,
+                       stage="smoke" if args.smoke else "scored")
     print(f"measured spend ${guard.spent:.2f} of --max-usd ${args.max_usd:.2f} over {len(sessions)} sessions", flush=True)
     if guard.tripped:
         print(guard.tripped, flush=True)
