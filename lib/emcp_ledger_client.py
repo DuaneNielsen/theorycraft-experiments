@@ -18,6 +18,7 @@ Usage in any EMCP benchmark runner:
 """
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import sys
@@ -120,7 +121,9 @@ class LedgerClient:
                     return out
                 raise LedgerRefusal(method, path, out)
             return out
-        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as exc:
+        except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as exc:
+            # OSError and HTTPException cover a failure while READING the response body (reset, truncated,
+            # remote closed), which urlopen does not wrap in URLError.
             if isinstance(exc, urllib.error.HTTPError):
                 msg = exc.read().decode("utf-8", errors="replace")
                 err = RuntimeError(f"{method} {path} -> HTTP {exc.code}: {msg}")

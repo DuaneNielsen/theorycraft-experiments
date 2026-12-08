@@ -5,6 +5,7 @@ server-side claims the retry relies on: a repeated start_run with the same run_i
 outcome append does not add rows, and a repeated complete is harmless. Each simulates "the server applied the
 write but the response was lost" by performing the real request and then raising a connection error.
 """
+import http.client
 import io
 import json
 import os
@@ -68,6 +69,60 @@ def test_get_retries_connection_errors_then_succeeds(monkeypatch):
     calls = _stub(monkeypatch, [_refused(), _refused(), b'{"ok":true}'])
     assert LedgerClient("http://fake").health() == {"ok": True}
     assert len(calls) == 3
+
+
+class _BrokenBody:
+    def __init__(self, exc):
+        self.exc = exc
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def read(self):
+        raise self.exc
+
+
+@pytest.mark.parametrize("exc", [ConnectionResetError(104, "reset"), http.client.RemoteDisconnected("closed"),
+                                 http.client.IncompleteRead(b"x")])
+def test_error_while_reading_the_body_is_classified_and_retried(monkeypatch, exc):
+    calls = []
+
+    def respond(req, timeout):
+        calls.append(1)
+        return _BrokenBody(exc) if len(calls) == 1 else io.BytesIO(b'{"ok":true,"run_id":"r1"}')
+
+    monkeypatch.setattr(urllib.request, "urlopen", respond)
+    out = LedgerClient("http://fake").start_run(run_id="r1", benchmark_id="b", arm="a", model="m")
+    assert out["run_id"] == "r1" and len(calls) == 2
+
+
+def test_body_read_error_on_an_unkeyed_create_is_not_retried(monkeypatch):
+    calls = []
+
+    def respond(req, timeout):
+        calls.append(1)
+        return _BrokenBody(ConnectionResetError(104, "reset"))
+
+    monkeypatch.setattr(urllib.request, "urlopen", respond)
+    with pytest.raises(RuntimeError):
+        LedgerClient("http://fake").start_run(benchmark_id="b", arm="a", model="m")
+    assert len(calls) == 1
+
+
+def test_body_read_timeout_is_not_retried(monkeypatch):
+    calls = []
+
+    def respond(req, timeout):
+        calls.append(1)
+        return _BrokenBody(socket.timeout("timed out"))
+
+    monkeypatch.setattr(urllib.request, "urlopen", respond)
+    with pytest.raises(RuntimeError):
+        LedgerClient("http://fake").health()
+    assert len(calls) == 1
 
 
 def test_get_retries_5xx(monkeypatch):
