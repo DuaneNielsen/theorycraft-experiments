@@ -60,6 +60,17 @@ Full analysis: [`RESULTS.md`](../experiments/2026-12-08-q1w5-frontier-spec-ab-bo
 - v2 uses 0.78x BoN-3 ledger tokens (median) and about 36k tokens per pp over CONTROL N=12. Still dominated by TH-093 on cost (equal score).
 - Status stays `testing` (one benchmark and model, v2 N=4, README item 5 needs a second cell).
 
+## Q1W7 result (author-side completion vs per-build asking, frontier-spec-ab, Sonnet 5.5, N=6/arm)
+
+Full analysis: [`RESULTS.md`](../experiments/2026-12-08-q1w7-frontier-spec-ab-author-vs-agent/RESULTS.md). New Sonnet cell for v2 (AGENT-SIDE, `fs-completeness_pass_v2-s1..s6-claude-sonnet-5-5`) and a new protocol, AUTHOR-SIDE: run the completeness pass once, write the answers into the prose, dispatch builders with no oracle. **Author-side numbers are conditional on one completion draw C1** (sha256 `ab0e824f...695c`).
+
+- v2 on Sonnet: hidden `s_test` 0.9020 mean (31 30 29 33 31 30 of 34), vs CONTROL +18.1 pp, ACCEPT, recovers 80% of the 22.55 pp headroom, 294,006 mean tokens per build (1.05x CONTROL mean, 1.12x median), 5 to 10 oracle questions per build (50 per 6 builds). Residual hid_24 (the dataflow type-check rule) fails 5 of 6: the v2 rule does not close it on Sonnet.
+- AUTHOR-SIDE (C1): 0.8676 mean (28 29 29 31 28 32), vs CONTROL +14.7 pp, ACCEPT, 65% recovered. **Primary contrast vs v2: -3.4 pp, CI90 [-8.1, +1.2], INCONCLUSIVE** (not a tie).
+- Cost: completion C = 223,549 tokens / 179.7 s, 9 oracle questions, once. Amortised 241,727 per build, ratio vs v2 0.837 with CI90 [0.680, 1.029]: **not cheaper by the pre-registered CI** (upper 1.029), though the 6-build all-in point estimate is -17.8% and the break-even is 2.5 builds. Oracle questions 9 once vs about 50.
+- Failure profiles differ: AUTHOR never fixes hid_03 / hid_31 (6 of 6 fail); C1 contains a sentence that contradicts the reference (A037, R before H reported under the wrong linter rule), the dropped-information finding. v2 fixes hid_03 / hid_31 in 4 of 6 but misses hid_24.
+- X1 (completions C2, C3 with 6 builds each) is triggered by the INCONCLUSIVE primary and was not run; it needs approval.
+- Status stays `testing`: one benchmark, one model, N=6, one completion draw; no promotion rule met.
+
 ## Status
 
 `testing`: one benchmark, one model, N=6. Next: a second benchmark with an information-gap control, and a detector variant that first checks every named FR/code block (the observed blind spot) before asking.
