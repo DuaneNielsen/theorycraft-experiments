@@ -1,7 +1,7 @@
 # TH-093: Typed Schema + Invariants TOML
 
 - **Theory ID:** `TH-093`
-- **Status:** `testing` (relabelled from `accepted` on 2026-12-08 under the adopted status rule: powered ACCEPTs on frontier-spec-ab only, Claude and Gemini; bitemp-policy is a REJECT; minimail needs runs. Re-evaluate after Q1W6, the mvcc-ssi replication.)
+- **Status:** `accepted` (2026-12-08, ledger log by Q1-REQ-REP citing 17 run ids, under README item 5 as amended through 3ceafb7): ACCEPT in 2 powered cells of different families on frontier-spec-ab, Claude (+0.223, CI90 [0.193, 0.254], n 6 vs 7) and Gemini (+0.185, CI90 [0.166, 0.205], n 11 vs 20); pooled Hedges g 5.32, CI90 [4.05, 6.59]; also ACCEPT vs the TH-116 BoN-2 baseline in both. bitemp-policy/Claude REJECT is saturated (headroom 0.0) and does not count. Not replicated on a second benchmark: Q1W6 found none usable (mvcc-ssi and frontier-plan-engine both NO-GO). Pre-2026-12-08 cells are flagged reused-control and legacy-ungated; verdicts stand.
 - **Relevant Benchmarks:** `frontier-spec-ab`, `minimail-spec-ab`, `bitemp-policy`
 - **Benchmarks Tested (Theorycraft):** `frontier-spec-ab`, `minimail-spec-ab`, `bitemp-policy`
 
