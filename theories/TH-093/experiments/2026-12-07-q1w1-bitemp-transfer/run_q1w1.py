@@ -494,7 +494,7 @@ def post_results(paths: list[Path], ledger=None, force: bool = False,
                 print(f"ERROR: register_theory returned no theory id: {resp!r}", file=sys.stderr)
                 return 4
             rec["theory_id"] = tid
-        resp = ledger.start_run(run_id="", benchmark_id=BENCHMARK_ID, arm=rec["ledger_arm"], model=rec["model"],
+        resp = ledger.start_run(question="Q1", run_id="", benchmark_id=BENCHMARK_ID, arm=rec["ledger_arm"], model=rec["model"],
                                 theory_id=tid, wave=rec.get("wave", DEFAULT_WAVE))
         rid = _extract_id(resp, "run_id", "id")
         if not rid:

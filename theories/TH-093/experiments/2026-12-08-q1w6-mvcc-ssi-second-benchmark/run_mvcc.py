@@ -367,7 +367,7 @@ def run_one(arm: str, sample: int, a: argparse.Namespace, results: list[dict], l
     (ws / "PROMPT.md").write_text(prompt, encoding="utf-8")
     sock_dir.mkdir(parents=True, exist_ok=True)
 
-    ledger.start_run(run_id=ledger_run_id, benchmark_id=BENCH_ID, arm=ledger_arm, theory_id=ledger_tid, model=model, wave=a.wave, stage=a.stage)
+    ledger.start_run(question="Q1", run_id=ledger_run_id, benchmark_id=BENCH_ID, arm=ledger_arm, theory_id=ledger_tid, model=model, wave=a.wave, stage=a.stage)
 
     instruction = "Read and follow all instructions in PROMPT.md in the current directory."
     if runner == "claude":
