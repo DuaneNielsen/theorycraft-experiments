@@ -6,7 +6,7 @@ import emcp_ledger_client as m
 
 def _capture(monkeypatch):
     sent = {}
-    def fake(self, method, path, body=None):
+    def fake(self, method, path, body=None, **kwargs):
         sent["body"] = body
         return {"ok": True}
     monkeypatch.setattr(m.LedgerClient, "_req", fake)
