@@ -37,7 +37,19 @@ Full analysis: [`experiments/2026-12-07-q1w3-frontier-spec-ab-recovery/RESULTS.m
 - **Motivation:** in Q1W3 the one systematic blind spot was the dataflow type-check rule (hid_24): it was flagged in only 1 of 6 `REQUIREMENTS.md` files, because runs marked the whole block of the linter's type-check rules CLEAR when the codes were named, though the spec never states what triggers the dataflow rule. The v2 rule targets exactly that: naming a code is not the same as specifying its trigger.
 - **Arm:** `completeness_pass_v2` in `benchmarks/frontier-spec-ab/run_ab.py` (`COMPLETENESS_V2_STEPS`; ledger arm `COMPLETENESS-PASS-V2`, theory TH-122 version `v2`). Opt-in; `completeness_pass` (v1) is untouched. A test asserts the two prompts differ only by this sentence (`experiments/2026-12-08-q1w4-frontier-spec-ab-neon/test_q1w4.py`).
 - **Version tracking:** the ledger has no theory-version field, so the version is recorded in each run's `q1w4_meta.json` (`theory_id`, `theory_version`, also the run's evidence file) and as a log on TH-122. It is a version of this theory, not a new theory.
-- **Question for Q1W4:** on Neon (gemini-4-neon-medium via agy, sandboxed, oracle fixed at gemini-4-hydrogen-medium), does v2 raise REQUIREMENTS.md recall on the dataflow type-check gap and close the hid_24 blind spot? Result pending; the status stays `testing`.
+- **Question for Q1W4:** on Neon (gemini-4-neon-medium via agy, sandboxed, oracle fixed at gemini-4-hydrogen-medium), does v2 raise REQUIREMENTS.md recall on the dataflow type-check gap and close the hid_24 blind spot? Answered below; the status stays `testing`.
+
+## Q1W4 result (frontier-spec-ab, Neon, v2, N=4, samples s5 to s8; s1 420 s pilot excluded)
+
+Full analysis: [`experiments/2026-12-08-q1w4-frontier-spec-ab-neon/RESULTS.md`](../experiments/2026-12-08-q1w4-frontier-spec-ab-neon/RESULTS.md).
+
+- Hidden `s_test` 1.0000 .9412 .9412 1.0000 (mean 0.9706) vs CONTROL 0.8088: **+16.2 pp, CI90 [+11.8, +20.6], MW-U p 0.029, Cliff +1.00, SIGNIFICANT_GAIN**, 100% of the 16.2 pp headroom, at **2.36x CONTROL ledger tokens (2.29x with thinking), 1.53x wall, median 10 oracle questions** (9, 10, 10, 12), about 34k tokens per pp.
+- vs TH-093: **+0.0 pp, CI90 [-4.0, +4.0], NOISE, at 2.63x ledger tokens (2.52x with thinking) and 1.70x wall.** Equal score at higher cost: **v2 is dominated by TH-093 on this benchmark** unless its value is that it needs no upfront complete spec (it starts from the same vague prose as CONTROL).
+- **Not compute-matched.** Any v2-vs-CONTROL claim needs a compute-matched best-of-N baseline (TH-120 BoN-3, about 3x tokens) before it counts; planned as a backlog wave, not run.
+- Blind spot on the dataflow type-check rule: v2 REQUIREMENTS.md flags that rule in 4/4 runs (v1 on Sonnet 1/6; the literal rule code 0/6) and hid_24 passes 4/4 (v1 2/6); recall of the 39 V+N atoms 0.891 (0.846 to 0.923) vs v1 0.769; gap-atom recall 0.900 vs 0.789; flag precision 0.530 vs 0.582; 7/7 gap tests covered in 4/4 runs vs 1/6. **Model and rule changed together (Sonnet v1 vs Neon v2), so this comparison is confounded**, and hid_24 is not a gap test on Neon (CONTROL, TH-093 and TOML-FROM-PROSE pass it 3/4), so 4/4 is not evidence the rule closed it. No Neon-v1 cell exists.
+- 24 of 28 gap-test cells fixed (85.7%; TH-093 27/28); the four misses are hid_03 and hid_31 in s6 and s7. v2 passes hid_18 4/4 (TH-093 1/4).
+- Audit: oracle questions from transcripts equal the log in 4/4 runs, cap 12 held, all 41 answers from `agy`, no reset or log edit, no leak. agy ledger tokens exclude thinking tokens; thinking is 21.9k to 23.9k per v2 run, reported separately.
+- Status stays `testing` (one benchmark, one model, N=4, confounded and not compute-matched; no written promotion rule).
 
 ## Status
 

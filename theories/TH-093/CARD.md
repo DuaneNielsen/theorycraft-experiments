@@ -35,3 +35,12 @@ _Implemented directly in the wave runner or benchmark harness (not stored in `li
 - Consequence: the +22 pp is attributable to what the TOML specifies, not to TOML syntax. Complete prose with the same atoms does the same. TOML still helps as a forcing function for completeness, but the card should not claim a format effect. A few pp of format effect at prose information is not excluded (CI reaches +6.9 pp).
 - Runs: `fs-control_prose-s1..s6`, `fs-th093_typed_toml-s1..s6`, `fs-toml_from_prose-s1..s6`, `fs-prose_from_toml-s1..s6` (all `-claude-sonnet-5-5`).
 - Analysis: `experiments/2026-12-07-q1w2-frontier-spec-ab-2x2/RESULTS.md`.
+
+## Q1W4 on frontier-spec-ab, Neon (2026-12-08, `gemini-4-neon-medium` via agy, N=4/arm, samples s5 to s8, hidden `s_test`, `delta_min = 0.05`)
+
+- Information-not-format replicates on a second model (no PROSE-FROM-TOML cell, so format at TOML information and the interaction are not tested). CONTROL mean 0.8088; TH-093 0.9706 (zero variance, 4/4 runs fail one test); TOML-FROM-PROSE 0.8162.
+- TH-093 vs CONTROL +16.2 pp, CI90 [+12.7, +19.6], MW-U p 0.029 (minimum at 4 vs 4), Cliff +1.00, `SIGNIFICANT_GAIN`, at 0.90x ledger tokens (0.91x with thinking) and 0.90x wall. TOML-FROM-PROSE vs CONTROL +0.7 pp, CI90 [-2.7, +4.2], `NOISE`. TH-093 vs TOML-FROM-PROSE +15.4 pp, `SIGNIFICANT_GAIN` (Sonnet: +19.1 and +3.4).
+- TH-093 is the efficient reference: it matches the v2 completeness pass (TH-122) on score at 0.38x its tokens.
+- Status unchanged (no written promotion rule; see "Theory status after Q1W3" in the Q1W3 RESULTS.md).
+- Runs: `fs-{control_prose,th093_typed_toml,toml_from_prose}-s{5..8}-gemini-4-neon-medium`. s1 pilot (420 s) excluded.
+- Analysis: `experiments/2026-12-08-q1w4-frontier-spec-ab-neon/RESULTS.md`.
