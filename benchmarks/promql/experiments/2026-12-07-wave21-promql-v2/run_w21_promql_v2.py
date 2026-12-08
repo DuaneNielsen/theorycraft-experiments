@@ -22,8 +22,8 @@ from pathlib import Path
 from typing import Any
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-REPO_ROOT = SCRIPT_DIR.parents[1] if (SCRIPT_DIR.parents[1] / "lib").exists() else SCRIPT_DIR
-LIB_DIR = REPO_ROOT / "lib"
+REPO_ROOT = SCRIPT_DIR.parents[1] if len(SCRIPT_DIR.parents) > 1 and (SCRIPT_DIR.parents[1] / "lib").exists() else SCRIPT_DIR
+LIB_DIR = (SCRIPT_DIR / "lib") if (SCRIPT_DIR / "lib").exists() else (REPO_ROOT / "lib")
 if str(LIB_DIR) not in sys.path:
     sys.path.insert(0, str(LIB_DIR))
 
@@ -285,15 +285,17 @@ def execute_one_run(
     theory_id = None if arm == "CONTROL" else arm
     if ledger is not None:
         resp = ledger.start_run(
+            run_id="",
             benchmark_id=BENCHMARK_ID,
             benchmark_rev=BENCHMARK_REV,
             arm=arm,
             theory_id=theory_id,
             model=model,
             wave=wave,
-            runner="agy",
         )
-        run_id = resp["run_id"]
+        run_id = str((resp or {}).get("run_id") or ((resp or {}).get("run") or {}).get("run_id") or "")
+        if not run_id:
+            raise RuntimeError(f"Theorycraft start_run did not return run_id: {resp!r}")
     else:
         run_id = f"local-{int(time.time())}-{arm.lower()}-s{sample_idx}"
 
