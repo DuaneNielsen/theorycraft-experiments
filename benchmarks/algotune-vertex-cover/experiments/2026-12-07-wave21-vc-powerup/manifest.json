@@ -1,0 +1,27 @@
+{
+  "wave": "wave21",
+  "benchmark_id": "algotune-vertex-cover",
+  "model": "gemini-4-hydrogen-medium",
+  "arms": [
+    "CONTROL",
+    "TH-116",
+    "TH-097"
+  ],
+  "runner": "run_w21_vc_powerup.py",
+  "theorycraft_run_ids": [
+    "run-001027-algotune-vertex-cover-control",
+    "run-001028-algotune-vertex-cover-control",
+    "run-001030-algotune-vertex-cover-control",
+    "run-001026-algotune-vertex-cover-th-097",
+    "run-001033-algotune-vertex-cover-th-097",
+    "run-001034-algotune-vertex-cover-th-097",
+    "run-001035-algotune-vertex-cover-th-097",
+    "run-001025-algotune-vertex-cover-th-116",
+    "run-001029-algotune-vertex-cover-th-116",
+    "run-001031-algotune-vertex-cover-th-116",
+    "run-001032-algotune-vertex-cover-th-116"
+  ],
+  "archive_archive_prefix": "/data/archive/research-evidence",
+  "total_tokens": 2144511,
+  "note": "Powered algotune-vertex-cover to N=8 per arm (11/11 ok, 0 timeouts). Both TH-116 (BoN-2) and TH-097 reached SIGNIFICANT_GAIN vs CONTROL (p=0.0207 / p=0.0379); head-to-head tie (d=+0.12, p=0.72)."
+}
