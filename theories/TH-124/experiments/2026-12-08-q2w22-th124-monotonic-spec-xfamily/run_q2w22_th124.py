@@ -45,6 +45,8 @@ for _p in (_REPO_ROOT / "lib", _SCRIPT_DIR):
 
 from emcp_ledger_client import LedgerClient  # noqa: E402
 
+os.environ.setdefault("EMCP_QUESTION", "Q2")
+
 THEORY_ID = "TH-124"
 SUPPORTED_ARMS = ("CONTROL", "TH-124")
 WAVE = "wave22-th124-monotonic-spec-xfamily"

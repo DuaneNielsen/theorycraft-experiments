@@ -38,6 +38,8 @@ for _d in (Path("/tmp/emcp-bench-survey"), Path("/tmp/emcp-q2w23-neon-vanderpol"
 
 from emcp_ledger_client import LedgerClient  # noqa: E402
 
+os.environ.setdefault("EMCP_QUESTION", "Q2")
+
 DEFAULT_MODEL = "gemini-4-neon-medium"
 DEFAULT_BASE_DIR = Path("/tmp/emcp-bench-survey")
 DEFAULT_WORK_DIR = Path("/tmp/emcp-q2w23-neon-vanderpol")
