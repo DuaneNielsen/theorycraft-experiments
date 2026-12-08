@@ -18,6 +18,19 @@ def test_defaults_match_prereg():
     assert tuple(mod.DEFAULT_SAMPLES) == (5, 6, 7)
     assert set(mod.SUPPORTED_ARMS) == {"CONTROL", "TH-120", "TH-097"}
     assert "w20-" not in RUNNER_PATH.read_text(encoding="utf-8")
+    assert 'wave="wave20"' not in RUNNER_PATH.read_text(encoding="utf-8")
+
+
+def test_scan_log_dir_for_leaks(tmp_path):
+    (tmp_path / "round1.jsonl").write_text('{"text":"ran public_eval.py cleanly"}\n', encoding="utf-8")
+    (tmp_path / "round1.stderr.txt").write_text("", encoding="utf-8")
+    assert mod.scan_log_dir_for_leaks(tmp_path) == []
+
+    (tmp_path / "round2.jsonl").write_text('{"cmd":"cat /tmp/emcp-bench-survey/eval_at.py"}\n', encoding="utf-8")
+    (tmp_path / "round2.stderr.txt").write_text("checked ../round1/solver.py\n", encoding="utf-8")
+    hits = mod.scan_log_dir_for_leaks(tmp_path)
+    assert "round2:eval_at.py" in hits
+    assert "round2:sibling:round1" in hits
 
 
 def test_audit_transcript_for_leaks():

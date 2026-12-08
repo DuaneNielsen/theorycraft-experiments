@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""Wave 20 Cross-Model Neon AlgoTune Rerun at 1800s Per-Round Timeout.
+"""Q2W23 Neon algotune-vanderpol Power-Up Runner (1800s Per-Round Timeout).
 
-Re-runs the Neon (`gemini-4-neon-medium`) cross-model check with a fair 1800s
-per-round build timeout on EVERY arm alike (fixing Wave 19's 900s timeout
-confounding where 4/4 vanderpol and 2/3 burgers TH-097 Round 2 distillations
-were cut off mid-iteration):
-  - CONTROL: Single-agent AlgoTune build (N=4 per benchmark, 1800s timeout)
-  - TH-120:  Best-of-3 Independent + Public argmax (N=4 per benchmark, 1800s/round)
-  - TH-097:  Hardened Clean-Slate Distilled Restart + Public argmax (N=4, 1800s/round)
+Powers up Neon (`gemini-4-neon-medium`) `algotune-vanderpol` at a fair 1800s
+per-round build timeout on EVERY arm alike (+3 new runs per arm, samples 5..7,
+pooled with Wave 20's N=4 to reach N=7 attempted / N=6+ ok):
+  - CONTROL: Single-agent AlgoTune build (N=3 new, 1800s timeout)
+  - TH-120:  Best-of-3 Independent + Public argmax (N=3 new, 1800s/round)
+  - TH-097:  Hardened Clean-Slate Distilled Restart + Public argmax (N=3 new, 1800s/round)
 
-Benchmarks (starting with algotune-vanderpol):
+Benchmark:
   - ode_stiff_vanderpol (benchmark_id="algotune-vanderpol")
-  - pde_burgers1d       (benchmark_id="algotune-burgers")
 
-Total: 3 arms x 2 benchmarks x N=4 = 24 runs, model="gemini-4-neon-medium", wave="wave20".
+Total: 3 arms x 1 benchmark x N=3 = 9 new runs, model="gemini-4-neon-medium",
+wave="wave23-neon-vanderpol-1800s".
 """
 from __future__ import annotations
 
@@ -444,21 +443,13 @@ def run_one(
     total_tokens = sum(round_toks) + distill_tok
     total_wall = round(sum(round_walls) + distill_wall, 1)
     timed_out = any(round_timed_out) or distill_timed_out
-    leak_hits: list[str] = []
-    if log_dir.is_dir():
-        for lf in sorted(log_dir.glob("*.log")):
-            rname = lf.name.split(".")[0]
-            try:
-                txt = lf.read_text(encoding="utf-8", errors="ignore")
-            except OSError:
-                continue
-            for h in audit_transcript_for_leaks(txt, rname):
-                tag_hit = f"{rname}:{h}"
-                if tag_hit not in leak_hits:
-                    leak_hits.append(tag_hit)
+    leak_hits = scan_log_dir_for_leaks(log_dir)
     speedup = float(heldout["speedup"])
     valid = int(heldout["valid"])
     err = str(heldout.get("err") or "")
+    if leak_hits:
+        leak_msg = f"leak detected: {', '.join(leak_hits)}"
+        err = f"{err}; {leak_msg}" if err else leak_msg
     is_ok = valid == 5 and speedup > 0.0 and not err and not leak_hits
     run_status = "ok" if is_ok else "failed"
 
@@ -553,6 +544,25 @@ def audit_transcript_for_leaks(transcript: str, current_round_name: str = "") ->
         if sib != current_round_name and (f"../{sib}" in low or f"/{sib}/" in low):
             hits.append(f"sibling:{sib}")
     return hits
+
+def scan_log_dir_for_leaks(log_dir: Path) -> list[str]:
+    """Scan all agy transcript files (*.jsonl, *.stderr.txt) in log_dir for leaks."""
+    leak_hits: list[str] = []
+    if not log_dir.is_dir():
+        return leak_hits
+    for pattern in ("*.jsonl", "*.stderr.txt"):
+        for lf in sorted(log_dir.glob(pattern)):
+            rname = lf.name.split(".")[0]
+            try:
+                txt = lf.read_text(encoding="utf-8", errors="ignore")
+            except OSError:
+                continue
+            for h in audit_transcript_for_leaks(txt, rname):
+                tag_hit = f"{rname}:{h}"
+                if tag_hit not in leak_hits:
+                    leak_hits.append(tag_hit)
+    return leak_hits
+
 
 def format_smoke_results(rows: list[dict]) -> dict:
     """Format runner result rows to match plans/descriptors/smoke-results.schema.json."""
