@@ -1,0 +1,1111 @@
+{
+  "benchmark": "autoresearch-bench-s42",
+  "live_all_waves": {
+    "TH-112": {
+      "ci90": [
+        -0.0467,
+        0.0803
+      ],
+      "control_mean": 0.1403,
+      "delta_signed": 0.0168,
+      "df": 8.4335,
+      "has_confidence": false,
+      "mean_agent_time_s": 3638.04,
+      "method": "welch_t",
+      "n_control": 10,
+      "n_failed": 5,
+      "n_treatment": 3,
+      "name": "Bibliographic Coupling + Co-Citation PPR",
+      "rank": 4,
+      "theory_id": "TH-112",
+      "token_ratio": 1.3567,
+      "treatment_mean": 0.1571,
+      "treatment_median": 0.1392,
+      "treatment_values": [
+        0.1323,
+        0.1392,
+        0.1998
+      ],
+      "verdict": "NOISE"
+    },
+    "TH-114": {
+      "ci90": [
+        0.0102,
+        0.1168
+      ],
+      "control_mean": 0.1403,
+      "delta_signed": 0.0635,
+      "df": 10.9328,
+      "has_confidence": true,
+      "mean_agent_time_s": 4483.9333,
+      "method": "welch_t",
+      "n_control": 10,
+      "n_failed": 5,
+      "n_treatment": 3,
+      "name": "Multi-Phase Full-Text RAG + Query Refinement (PaperQA2)",
+      "rank": 1,
+      "theory_id": "TH-114",
+      "token_ratio": 1.3077,
+      "treatment_mean": 0.2038,
+      "treatment_median": 0.1916,
+      "treatment_values": [
+        0.1885,
+        0.1916,
+        0.2313
+      ],
+      "verdict": "SIGNIFICANT_GAIN"
+    },
+    "TH-115": {
+      "ci90": [
+        -0.0308,
+        0.0843
+      ],
+      "control_mean": 0.1403,
+      "delta_signed": 0.0267,
+      "df": 10.0623,
+      "has_confidence": false,
+      "mean_agent_time_s": 5734.09,
+      "method": "welch_t",
+      "n_control": 10,
+      "n_failed": 5,
+      "n_treatment": 3,
+      "name": "Retrieve-Rerank + Zero-Assumption API Audit (OpenScholar + CiteCheck)",
+      "rank": 2,
+      "theory_id": "TH-115",
+      "token_ratio": 1.1632,
+      "treatment_mean": 0.167,
+      "treatment_median": 0.1568,
+      "treatment_values": [
+        0.1434,
+        0.1568,
+        0.2009
+      ],
+      "verdict": "NOISE"
+    }
+  },
+  "live_rule_advice": {
+    "TH-112": {
+      "advisory": true,
+      "cells": [
+        {
+          "attainable_ceiling": 1.0,
+          "benchmark_id": "autoresearch-bench",
+          "benchmark_rev": "v1",
+          "ci90": [
+            -0.0637,
+            0.0316
+          ],
+          "ci_sd_floor_applied": false,
+          "delta_min": 0.05,
+          "delta_min_mode": "absolute",
+          "delta_min_set": true,
+          "delta_min_spec": 0.05,
+          "delta_signed": -0.016,
+          "excluded_from_pool_zero_spread": false,
+          "excluded_invalid": {
+            "by_cause": {
+              "unspecified": 3
+            },
+            "control": 3,
+            "reasons": [
+              {
+                "cause": "unspecified",
+                "failure_category": null,
+                "failure_reason": "excluded: arb-deep-006 agent requested OpenAlex per-page > 200, got HTTP 400; lit_search mislabeled the client error as an API outage (fixed in 0028fb4d4: 4xx now bad_request). Replaced by s4.",
+                "n": 1
+              },
+              {
+                "cause": "unspecified",
+                "failure_category": "smoke",
+                "failure_reason": "Q4 keyed smoke test (--limit 2); not a calibration sample",
+                "n": 1
+              },
+              {
+                "cause": "unspecified",
+                "failure_category": "smoke",
+                "failure_reason": "Q4 runner smoke test (--limit 2, wave q4-smoke); not a calibration sample",
+                "n": 1
+              }
+            ],
+            "treatment": 0
+          },
+          "headroom": 0.7831333333333333,
+          "hedges_g": -0.4118,
+          "instrument": "unversioned",
+          "interleaved": "legacy-reused",
+          "mann_whitney_method": "exact",
+          "mann_whitney_p": 0.6286,
+          "model_family": "claude",
+          "models": [
+            "claude-sonnet-5-5"
+          ],
+          "n_control": 3,
+          "n_treatment": 4,
+          "powered": false,
+          "question_tags": {
+            "Q1": 0,
+            "Q2": 0,
+            "Q3": 0,
+            "Q4": 0,
+            "untagged": 7
+          },
+          "run_ids": [
+            "arb-q4-control-s2-claude-sonnet-5-5",
+            "arb-q4-control-s3-claude-sonnet-5-5",
+            "arb-q4-control-s4-claude-sonnet-5-5",
+            "arb-q4g-th112_cocitation-s1-claude-sonnet-5-5",
+            "arb-q4g-th112_cocitation-s2-claude-sonnet-5-5",
+            "arb-q4g-th112_cocitation-s3-claude-sonnet-5-5",
+            "arb-q4g-th112_cocitation-s4-claude-sonnet-5-5"
+          ],
+          "saturated": false,
+          "sd_floor_applied": false,
+          "sd_used": 0.0327,
+          "significant_harm": false,
+          "task_subset": "all",
+          "token_ratio": 1.0049,
+          "validity": "legacy-ungated",
+          "verdict": "REJECT",
+          "vs_bon2_th116": null
+        },
+        {
+          "attainable_ceiling": 1.0,
+          "benchmark_id": "autoresearch-bench-s42",
+          "benchmark_rev": "v1",
+          "ci90": null,
+          "ci_sd_floor_applied": false,
+          "delta_min": 0.05,
+          "delta_min_mode": "absolute",
+          "delta_min_set": true,
+          "delta_min_spec": 0.05,
+          "delta_signed": null,
+          "excluded_from_pool_zero_spread": false,
+          "excluded_invalid": {
+            "by_cause": {
+              "unspecified": 5
+            },
+            "control": 0,
+            "reasons": [
+              {
+                "cause": "unspecified",
+                "failure_category": null,
+                "failure_reason": "Stage 2 v1 instrument defects (results/stage2_failure_analysis.md, research q4/restore-from-monorepo): fulltext-rag left 124/273 papers unjudged and printed them as \"no scored evidence\"; rerank printed top 25 with gold at 32/94 and 47/168; Bash 120 s timeout backgrounded 12 tool calls. Superseded by Stage 2 v2 (Q4-T24).",
+                "n": 4
+              },
+              {
+                "cause": "unspecified",
+                "failure_category": "harness",
+                "failure_reason": "1-task smoke (cost gate) recorded under the real-run wave by mistake; not a result. Real run is wave stage2.",
+                "n": 1
+              }
+            ],
+            "treatment": 5
+          },
+          "headroom": null,
+          "hedges_g": null,
+          "instrument": "unversioned",
+          "interleaved": true,
+          "mann_whitney_method": null,
+          "mann_whitney_p": null,
+          "model_family": "claude",
+          "models": [
+            "claude-sonnet-5-5"
+          ],
+          "n_control": 0,
+          "n_treatment": 0,
+          "powered": false,
+          "question_tags": {
+            "Q1": 0,
+            "Q2": 0,
+            "Q3": 0,
+            "Q4": 0,
+            "untagged": 13
+          },
+          "run_ids": [
+            "th117-th117-SONNET-s1-claude-sonnet-5-5",
+            "th117-th117-SONNET-s2-claude-sonnet-5-5",
+            "th117-th117-SONNET-s3-claude-sonnet-5-5",
+            "th117-stage2-aa-SONNET-s1-claude-sonnet-5-5",
+            "th117-stage2-aa-SONNET-s2-claude-sonnet-5-5",
+            "th117-stage2-aa-SONNET-s3-claude-sonnet-5-5",
+            "th117-smoke-SONNET-s1-claude-sonnet-5-5",
+            "th117-stage2-v2-SONNET-TH-112-s1-claude-sonnet-5-5",
+            "th117-stage2-v2-SONNET-TH-112-s2-claude-sonnet-5-5",
+            "th117-stage2-v2-SONNET-TH-112-s3-claude-sonnet-5-5",
+            "th117-stage2-v2-SONNET-s1-claude-sonnet-5-5",
+            "th117-stage2-v2-SONNET-s2-claude-sonnet-5-5",
+            "th117-stage2-v2-SONNET-s3-claude-sonnet-5-5"
+          ],
+          "saturated": false,
+          "sd_floor_applied": false,
+          "sd_used": null,
+          "significant_harm": false,
+          "task_subset": "all",
+          "token_ratio": null,
+          "verdict": "ungated",
+          "vs_bon2_th116": null
+        },
+        {
+          "attainable_ceiling": 1.0,
+          "benchmark_id": "autoresearch-bench-s42",
+          "benchmark_rev": "v1",
+          "ci90": [
+            -0.1706,
+            -0.0198
+          ],
+          "ci_sd_floor_applied": false,
+          "delta_min": 0.05,
+          "delta_min_mode": "absolute",
+          "delta_min_set": true,
+          "delta_min_spec": 0.05,
+          "delta_signed": -0.0952,
+          "excluded_from_pool_zero_spread": false,
+          "headroom": 0.7831333333333333,
+          "hedges_g": -1.0789,
+          "instrument": "unversioned",
+          "interleaved": "legacy-reused",
+          "mann_whitney_method": "exact",
+          "mann_whitney_p": 0.0952,
+          "model_family": "stage1",
+          "models": [
+            "stage1-sonnet-seeds-v1"
+          ],
+          "n_control": 3,
+          "n_treatment": 6,
+          "powered": false,
+          "question_tags": {
+            "Q1": 0,
+            "Q2": 0,
+            "Q3": 0,
+            "Q4": 0,
+            "untagged": 9
+          },
+          "run_ids": [
+            "arbs42-stage1-control-control-s2",
+            "arbs42-stage1-control-control-s3",
+            "arbs42-stage1-control-control-s4",
+            "arbs42-stage1-th-112-control-s2",
+            "arbs42-stage1-th-112-append-control-s2",
+            "arbs42-stage1-th-112-append-control-s3",
+            "arbs42-stage1-th-112-control-s3",
+            "arbs42-stage1-th-112-control-s4",
+            "arbs42-stage1-th-112-append-control-s4"
+          ],
+          "saturated": false,
+          "sd_floor_applied": false,
+          "sd_used": 0.0784,
+          "significant_harm": false,
+          "task_subset": "all",
+          "token_ratio": 1.0,
+          "validity": "legacy-ungated",
+          "verdict": "REJECT",
+          "vs_bon2_th116": null
+        },
+        {
+          "attainable_ceiling": null,
+          "benchmark_id": "frontier-ai-lit-2026",
+          "benchmark_rev": "v1",
+          "ci90": null,
+          "ci_sd_floor_applied": false,
+          "delta_min": 0.05,
+          "delta_min_mode": "absolute",
+          "delta_min_set": true,
+          "delta_min_spec": 0.05,
+          "delta_signed": null,
+          "excluded_from_pool_zero_spread": false,
+          "excluded_invalid": {
+            "by_cause": {
+              "unspecified": 11
+            },
+            "control": 2,
+            "reasons": [
+              {
+                "cause": "unspecified",
+                "failure_category": null,
+                "failure_reason": "Not a valid test of its theory: the gated Q4 arm did not execute the mechanism (Q4_FAIR_DESIGN.md section 2). Superseded by the Stage 1 mechanism bench.",
+                "n": 4
+              },
+              {
+                "cause": "unspecified",
+                "failure_category": "protocol_not_executed",
+                "failure_reason": "ungated treatment: arm protocol was not enforced (Q4-T3 audit at a454ef1dd: TH-112 made 0 related calls, TH-113 0 author-works, TH-111 used citations in 56% of topics), so the run does not test its theory; superseded by the gated rerun (wave q4g, harness e1f543d2c)",
+                "n": 4
+              },
+              {
+                "cause": "unspecified",
+                "failure_category": "smoke",
+                "failure_reason": "Q4 keyed smoke test (--limit 2); not a calibration sample",
+                "n": 1
+              },
+              {
+                "cause": "unspecified",
+                "failure_category": "smoke",
+                "failure_reason": "Q4 runner smoke test (--limit 2, wave q4-smoke); not a calibration sample",
+                "n": 1
+              },
+              {
+                "cause": "unspecified",
+                "failure_category": "smoke",
+                "failure_reason": "gated smoke (2 topics, N=1) to verify the protocol gate at e1f543d2c; not evidence",
+                "n": 1
+              }
+            ],
+            "treatment": 9
+          },
+          "headroom": null,
+          "hedges_g": null,
+          "instrument": "unversioned",
+          "interleaved": false,
+          "mann_whitney_method": null,
+          "mann_whitney_p": null,
+          "model_family": "claude",
+          "models": [
+            "claude-sonnet-5-5"
+          ],
+          "n_control": 3,
+          "n_treatment": 0,
+          "powered": false,
+          "question_tags": {
+            "Q1": 0,
+            "Q2": 0,
+            "Q3": 0,
+            "Q4": 0,
+            "untagged": 3
+          },
+          "run_ids": [
+            "lit26-q4-control-s1-claude-sonnet-5-5",
+            "lit26-q4-control-s2-claude-sonnet-5-5",
+            "lit26-q4-control-s3-claude-sonnet-5-5"
+          ],
+          "saturated": false,
+          "sd_floor_applied": false,
+          "sd_used": null,
+          "significant_harm": false,
+          "task_subset": "all",
+          "token_ratio": null,
+          "verdict": "VOIDED",
+          "vs_bon2_th116": null
+        }
+      ],
+      "current_status": "testing",
+      "excluded_stage": {
+        "cells": [],
+        "pilot": 0,
+        "screener": 0,
+        "smoke": 0
+      },
+      "flags": [
+        "autoresearch-bench/claude: reused-control",
+        "autoresearch-bench/claude (all): unversioned",
+        "autoresearch-bench/claude: legacy-ungated",
+        "autoresearch-bench-s42/claude (all): unversioned",
+        "autoresearch-bench-s42/stage1: reused-control",
+        "autoresearch-bench-s42/stage1 (all): unversioned",
+        "autoresearch-bench-s42/stage1: legacy-ungated",
+        "frontier-ai-lit-2026/claude (all): unversioned",
+        "frontier-ai-lit-2026/claude: VOIDED: 9 invalid treatment run(s) and no ok treatment runs (cell left out of the rule; 2 invalid control run(s))"
+      ],
+      "implied_status": "testing",
+      "matches_current": true,
+      "no_interleaved_control": [],
+      "note": "advice only: owners set status through a ledger theory log citing run ids",
+      "out_of_scope_cells": [],
+      "out_of_scope_harm": [],
+      "owner_question_id": "Q4",
+      "pooled": {
+        "excess_ci90": [
+          -2.557,
+          -0.7859
+        ],
+        "excess_over_delta_min": -1.6714,
+        "g": -0.7542,
+        "g_ci90": [
+          -1.6397,
+          0.1313
+        ],
+        "k": 2,
+        "scale": "Hedges g (DerSimonian-Laird random effects, CI90)",
+        "studies": 2,
+        "tau2": 0.0,
+        "verdict": "REJECT"
+      },
+      "reasons": [
+        "short of the rule: 0 powered ACCEPT cell(s); rejection needs 2 powered cells on one route: REJECT in 0 powered cells, significant harm in 0 powered cells, pooled REJECT with 0 powered contributors",
+        "1 cell(s) VOIDED by invalid treatment runs and left out of the rule: frontier-ai-lit-2026/claude (9 invalid)"
+      ],
+      "scope": {
+        "benchmarks": [],
+        "model_families": []
+      },
+      "scope_declared": false,
+      "theory_id": "TH-112"
+    },
+    "TH-114": {
+      "advisory": true,
+      "cells": [
+        {
+          "attainable_ceiling": 1.0,
+          "benchmark_id": "autoresearch-bench-s42",
+          "benchmark_rev": "v1",
+          "ci90": null,
+          "ci_sd_floor_applied": false,
+          "delta_min": 0.05,
+          "delta_min_mode": "absolute",
+          "delta_min_set": true,
+          "delta_min_spec": 0.05,
+          "delta_signed": null,
+          "excluded_from_pool_zero_spread": false,
+          "excluded_invalid": {
+            "by_cause": {
+              "unspecified": 5
+            },
+            "control": 0,
+            "reasons": [
+              {
+                "cause": "unspecified",
+                "failure_category": null,
+                "failure_reason": "Stage 2 v1 instrument defects (results/stage2_failure_analysis.md, research q4/restore-from-monorepo): fulltext-rag left 124/273 papers unjudged and printed them as \"no scored evidence\"; rerank printed top 25 with gold at 32/94 and 47/168; Bash 120 s timeout backgrounded 12 tool calls. Superseded by Stage 2 v2 (Q4-T24).",
+                "n": 4
+              },
+              {
+                "cause": "unspecified",
+                "failure_category": "harness",
+                "failure_reason": "1-task smoke (cost gate) recorded under the real-run wave by mistake; not a result. Real run is wave stage2.",
+                "n": 1
+              }
+            ],
+            "treatment": 5
+          },
+          "headroom": null,
+          "hedges_g": null,
+          "instrument": "unversioned",
+          "interleaved": true,
+          "mann_whitney_method": null,
+          "mann_whitney_p": null,
+          "model_family": "claude",
+          "models": [
+            "claude-sonnet-5-5"
+          ],
+          "n_control": 0,
+          "n_treatment": 0,
+          "powered": false,
+          "question_tags": {
+            "Q1": 0,
+            "Q2": 0,
+            "Q3": 0,
+            "Q4": 0,
+            "untagged": 13
+          },
+          "run_ids": [
+            "th117-th117-SONNET-s1-claude-sonnet-5-5",
+            "th117-th117-SONNET-s2-claude-sonnet-5-5",
+            "th117-th117-SONNET-s3-claude-sonnet-5-5",
+            "th117-stage2-aa-SONNET-s1-claude-sonnet-5-5",
+            "th117-stage2-aa-SONNET-s2-claude-sonnet-5-5",
+            "th117-stage2-aa-SONNET-s3-claude-sonnet-5-5",
+            "th117-smoke-SONNET-s1-claude-sonnet-5-5",
+            "th117-stage2-v2-SONNET-TH-114-s1-claude-sonnet-5-5",
+            "th117-stage2-v2-SONNET-TH-114-s2-claude-sonnet-5-5",
+            "th117-stage2-v2-SONNET-TH-114-s3-claude-sonnet-5-5",
+            "th117-stage2-v2-SONNET-s1-claude-sonnet-5-5",
+            "th117-stage2-v2-SONNET-s2-claude-sonnet-5-5",
+            "th117-stage2-v2-SONNET-s3-claude-sonnet-5-5"
+          ],
+          "saturated": false,
+          "sd_floor_applied": false,
+          "sd_used": null,
+          "significant_harm": false,
+          "task_subset": "all",
+          "token_ratio": null,
+          "verdict": "ungated",
+          "vs_bon2_th116": null
+        },
+        {
+          "attainable_ceiling": null,
+          "benchmark_id": "frontier-ai-lit-2026",
+          "benchmark_rev": "v1",
+          "ci90": null,
+          "ci_sd_floor_applied": false,
+          "delta_min": 0.05,
+          "delta_min_mode": "absolute",
+          "delta_min_set": true,
+          "delta_min_spec": 0.05,
+          "delta_signed": null,
+          "excluded_from_pool_zero_spread": false,
+          "excluded_invalid": {
+            "by_cause": {
+              "unspecified": 11
+            },
+            "control": 2,
+            "reasons": [
+              {
+                "cause": "unspecified",
+                "failure_category": null,
+                "failure_reason": "Not a valid test of its theory: the gated Q4 arm did not execute the mechanism (Q4_FAIR_DESIGN.md section 2). Superseded by the Stage 1 mechanism bench.",
+                "n": 4
+              },
+              {
+                "cause": "unspecified",
+                "failure_category": "protocol_not_executed",
+                "failure_reason": "ungated treatment: arm protocol was not enforced (Q4-T3 audit at a454ef1dd: TH-112 made 0 related calls, TH-113 0 author-works, TH-111 used citations in 56% of topics), so the run does not test its theory; superseded by the gated rerun (wave q4g, harness e1f543d2c)",
+                "n": 4
+              },
+              {
+                "cause": "unspecified",
+                "failure_category": "smoke",
+                "failure_reason": "Q4 keyed smoke test (--limit 2); not a calibration sample",
+                "n": 1
+              },
+              {
+                "cause": "unspecified",
+                "failure_category": "smoke",
+                "failure_reason": "Q4 runner smoke test (--limit 2, wave q4-smoke); not a calibration sample",
+                "n": 1
+              },
+              {
+                "cause": "unspecified",
+                "failure_category": "smoke",
+                "failure_reason": "gated smoke (2 topics, N=1) to verify the protocol gate at e1f543d2c; not evidence",
+                "n": 1
+              }
+            ],
+            "treatment": 9
+          },
+          "headroom": null,
+          "hedges_g": null,
+          "instrument": "unversioned",
+          "interleaved": false,
+          "mann_whitney_method": null,
+          "mann_whitney_p": null,
+          "model_family": "claude",
+          "models": [
+            "claude-sonnet-5-5"
+          ],
+          "n_control": 3,
+          "n_treatment": 0,
+          "powered": false,
+          "question_tags": {
+            "Q1": 0,
+            "Q2": 0,
+            "Q3": 0,
+            "Q4": 0,
+            "untagged": 3
+          },
+          "run_ids": [
+            "lit26-q4-control-s1-claude-sonnet-5-5",
+            "lit26-q4-control-s2-claude-sonnet-5-5",
+            "lit26-q4-control-s3-claude-sonnet-5-5"
+          ],
+          "saturated": false,
+          "sd_floor_applied": false,
+          "sd_used": null,
+          "significant_harm": false,
+          "task_subset": "all",
+          "token_ratio": null,
+          "verdict": "VOIDED",
+          "vs_bon2_th116": null
+        }
+      ],
+      "current_status": "testing",
+      "excluded_stage": {
+        "cells": [],
+        "pilot": 0,
+        "screener": 0,
+        "smoke": 0
+      },
+      "flags": [
+        "autoresearch-bench-s42/claude (all): unversioned",
+        "frontier-ai-lit-2026/claude (all): unversioned",
+        "frontier-ai-lit-2026/claude: VOIDED: 9 invalid treatment run(s) and no ok treatment runs (cell left out of the rule; 2 invalid control run(s))"
+      ],
+      "implied_status": "testing",
+      "matches_current": true,
+      "no_interleaved_control": [],
+      "note": "advice only: owners set status through a ledger theory log citing run ids",
+      "out_of_scope_cells": [],
+      "out_of_scope_harm": [],
+      "owner_question_id": "Q4",
+      "pooled": {
+        "excess_ci90": null,
+        "excess_over_delta_min": null,
+        "g": null,
+        "g_ci90": null,
+        "k": 0,
+        "scale": "Hedges g (DerSimonian-Laird random effects, CI90)",
+        "studies": null,
+        "tau2": null,
+        "verdict": null
+      },
+      "reasons": [
+        "short of the rule: 0 powered ACCEPT cell(s); rejection needs 2 powered cells on one route: REJECT in 0 powered cells, significant harm in 0 powered cells, pooled n/a with 0 powered contributors",
+        "1 cell(s) VOIDED by invalid treatment runs and left out of the rule: frontier-ai-lit-2026/claude (9 invalid)"
+      ],
+      "scope": {
+        "benchmarks": [],
+        "model_families": []
+      },
+      "scope_declared": false,
+      "theory_id": "TH-114"
+    },
+    "TH-115": {
+      "advisory": true,
+      "cells": [
+        {
+          "attainable_ceiling": 1.0,
+          "benchmark_id": "autoresearch-bench",
+          "benchmark_rev": "v1",
+          "ci90": [
+            -0.0836,
+            0.0335
+          ],
+          "ci_sd_floor_applied": false,
+          "delta_min": 0.05,
+          "delta_min_mode": "absolute",
+          "delta_min_set": true,
+          "delta_min_spec": 0.05,
+          "delta_signed": -0.0251,
+          "excluded_from_pool_zero_spread": false,
+          "excluded_invalid": {
+            "by_cause": {
+              "unspecified": 3
+            },
+            "control": 3,
+            "reasons": [
+              {
+                "cause": "unspecified",
+                "failure_category": null,
+                "failure_reason": "excluded: arb-deep-006 agent requested OpenAlex per-page > 200, got HTTP 400; lit_search mislabeled the client error as an API outage (fixed in 0028fb4d4: 4xx now bad_request). Replaced by s4.",
+                "n": 1
+              },
+              {
+                "cause": "unspecified",
+                "failure_category": "smoke",
+                "failure_reason": "Q4 keyed smoke test (--limit 2); not a calibration sample",
+                "n": 1
+              },
+              {
+                "cause": "unspecified",
+                "failure_category": "smoke",
+                "failure_reason": "Q4 runner smoke test (--limit 2, wave q4-smoke); not a calibration sample",
+                "n": 1
+              }
+            ],
+            "treatment": 0
+          },
+          "headroom": 0.7831333333333333,
+          "hedges_g": -0.5158,
+          "instrument": "unversioned",
+          "interleaved": "legacy-reused",
+          "mann_whitney_method": "exact",
+          "mann_whitney_p": 1.0,
+          "model_family": "claude",
+          "models": [
+            "claude-sonnet-5-5"
+          ],
+          "n_control": 3,
+          "n_treatment": 4,
+          "powered": false,
+          "question_tags": {
+            "Q1": 0,
+            "Q2": 0,
+            "Q3": 0,
+            "Q4": 0,
+            "untagged": 7
+          },
+          "run_ids": [
+            "arb-q4-control-s2-claude-sonnet-5-5",
+            "arb-q4-control-s3-claude-sonnet-5-5",
+            "arb-q4-control-s4-claude-sonnet-5-5",
+            "arb-q4g-th115_rerank_audit-s1-claude-sonnet-5-5",
+            "arb-q4g-th115_rerank_audit-s2-claude-sonnet-5-5",
+            "arb-q4g-th115_rerank_audit-s3-claude-sonnet-5-5",
+            "arb-q4g-th115_rerank_audit-s4-claude-sonnet-5-5"
+          ],
+          "saturated": false,
+          "sd_floor_applied": false,
+          "sd_used": 0.041,
+          "significant_harm": false,
+          "task_subset": "all",
+          "token_ratio": 0.9133,
+          "validity": "legacy-ungated",
+          "verdict": "REJECT",
+          "vs_bon2_th116": null
+        },
+        {
+          "attainable_ceiling": 1.0,
+          "benchmark_id": "autoresearch-bench-s42",
+          "benchmark_rev": "v1",
+          "ci90": null,
+          "ci_sd_floor_applied": false,
+          "delta_min": 0.05,
+          "delta_min_mode": "absolute",
+          "delta_min_set": true,
+          "delta_min_spec": 0.05,
+          "delta_signed": null,
+          "excluded_from_pool_zero_spread": false,
+          "excluded_invalid": {
+            "by_cause": {
+              "unspecified": 5
+            },
+            "control": 0,
+            "reasons": [
+              {
+                "cause": "unspecified",
+                "failure_category": null,
+                "failure_reason": "Stage 2 v1 instrument defects (results/stage2_failure_analysis.md, research q4/restore-from-monorepo): fulltext-rag left 124/273 papers unjudged and printed them as \"no scored evidence\"; rerank printed top 25 with gold at 32/94 and 47/168; Bash 120 s timeout backgrounded 12 tool calls. Superseded by Stage 2 v2 (Q4-T24).",
+                "n": 4
+              },
+              {
+                "cause": "unspecified",
+                "failure_category": "harness",
+                "failure_reason": "1-task smoke (cost gate) recorded under the real-run wave by mistake; not a result. Real run is wave stage2.",
+                "n": 1
+              }
+            ],
+            "treatment": 5
+          },
+          "headroom": null,
+          "hedges_g": null,
+          "instrument": "unversioned",
+          "interleaved": true,
+          "mann_whitney_method": null,
+          "mann_whitney_p": null,
+          "model_family": "claude",
+          "models": [
+            "claude-sonnet-5-5"
+          ],
+          "n_control": 0,
+          "n_treatment": 0,
+          "powered": false,
+          "question_tags": {
+            "Q1": 0,
+            "Q2": 0,
+            "Q3": 0,
+            "Q4": 0,
+            "untagged": 13
+          },
+          "run_ids": [
+            "th117-th117-SONNET-s1-claude-sonnet-5-5",
+            "th117-th117-SONNET-s2-claude-sonnet-5-5",
+            "th117-th117-SONNET-s3-claude-sonnet-5-5",
+            "th117-stage2-aa-SONNET-s1-claude-sonnet-5-5",
+            "th117-stage2-aa-SONNET-s2-claude-sonnet-5-5",
+            "th117-stage2-aa-SONNET-s3-claude-sonnet-5-5",
+            "th117-smoke-SONNET-s1-claude-sonnet-5-5",
+            "th117-stage2-v2-SONNET-TH-115-s1-claude-sonnet-5-5",
+            "th117-stage2-v2-SONNET-TH-115-s2-claude-sonnet-5-5",
+            "th117-stage2-v2-SONNET-TH-115-s3-claude-sonnet-5-5",
+            "th117-stage2-v2-SONNET-s1-claude-sonnet-5-5",
+            "th117-stage2-v2-SONNET-s2-claude-sonnet-5-5",
+            "th117-stage2-v2-SONNET-s3-claude-sonnet-5-5"
+          ],
+          "saturated": false,
+          "sd_floor_applied": false,
+          "sd_used": null,
+          "significant_harm": false,
+          "task_subset": "all",
+          "token_ratio": null,
+          "verdict": "ungated",
+          "vs_bon2_th116": null
+        },
+        {
+          "attainable_ceiling": 1.0,
+          "benchmark_id": "autoresearch-bench-s42",
+          "benchmark_rev": "v1",
+          "ci90": [
+            -0.1837,
+            -0.0094
+          ],
+          "ci_sd_floor_applied": false,
+          "delta_min": 0.05,
+          "delta_min_mode": "absolute",
+          "delta_min_set": true,
+          "delta_min_spec": 0.05,
+          "delta_signed": -0.0965,
+          "excluded_from_pool_zero_spread": false,
+          "headroom": 0.7831333333333333,
+          "hedges_g": -0.9541,
+          "instrument": "unversioned",
+          "interleaved": "legacy-reused",
+          "mann_whitney_method": "exact_ties",
+          "mann_whitney_p": 0.25,
+          "model_family": "stage1",
+          "models": [
+            "stage1-sonnet-seeds-v1"
+          ],
+          "n_control": 3,
+          "n_treatment": 6,
+          "powered": false,
+          "question_tags": {
+            "Q1": 0,
+            "Q2": 0,
+            "Q3": 0,
+            "Q4": 0,
+            "untagged": 9
+          },
+          "run_ids": [
+            "arbs42-stage1-control-control-s2",
+            "arbs42-stage1-control-control-s3",
+            "arbs42-stage1-control-control-s4",
+            "arbs42-stage1-th-115-control-s2",
+            "arbs42-stage1-th-115-control-s3",
+            "arbs42-stage1-th-115-control-s4",
+            "arbs42-stage1-th-115-ownpool-control-s2",
+            "arbs42-stage1-th-115-ownpool-control-s3",
+            "arbs42-stage1-th-115-ownpool-control-s4"
+          ],
+          "saturated": false,
+          "sd_floor_applied": false,
+          "sd_used": 0.0899,
+          "significant_harm": false,
+          "task_subset": "all",
+          "token_ratio": 1.0,
+          "validity": "legacy-ungated",
+          "verdict": "REJECT",
+          "vs_bon2_th116": null
+        },
+        {
+          "attainable_ceiling": null,
+          "benchmark_id": "frontier-ai-lit-2026",
+          "benchmark_rev": "v1",
+          "ci90": null,
+          "ci_sd_floor_applied": false,
+          "delta_min": 0.05,
+          "delta_min_mode": "absolute",
+          "delta_min_set": true,
+          "delta_min_spec": 0.05,
+          "delta_signed": null,
+          "excluded_from_pool_zero_spread": false,
+          "excluded_invalid": {
+            "by_cause": {
+              "unspecified": 11
+            },
+            "control": 2,
+            "reasons": [
+              {
+                "cause": "unspecified",
+                "failure_category": null,
+                "failure_reason": "Not a valid test of its theory: the gated Q4 arm did not execute the mechanism (Q4_FAIR_DESIGN.md section 2). Superseded by the Stage 1 mechanism bench.",
+                "n": 4
+              },
+              {
+                "cause": "unspecified",
+                "failure_category": "protocol_not_executed",
+                "failure_reason": "ungated treatment: arm protocol was not enforced (Q4-T3 audit at a454ef1dd: TH-112 made 0 related calls, TH-113 0 author-works, TH-111 used citations in 56% of topics), so the run does not test its theory; superseded by the gated rerun (wave q4g, harness e1f543d2c)",
+                "n": 4
+              },
+              {
+                "cause": "unspecified",
+                "failure_category": "smoke",
+                "failure_reason": "Q4 keyed smoke test (--limit 2); not a calibration sample",
+                "n": 1
+              },
+              {
+                "cause": "unspecified",
+                "failure_category": "smoke",
+                "failure_reason": "Q4 runner smoke test (--limit 2, wave q4-smoke); not a calibration sample",
+                "n": 1
+              },
+              {
+                "cause": "unspecified",
+                "failure_category": "smoke",
+                "failure_reason": "gated smoke (2 topics, N=1) to verify the protocol gate at e1f543d2c; not evidence",
+                "n": 1
+              }
+            ],
+            "treatment": 9
+          },
+          "headroom": null,
+          "hedges_g": null,
+          "instrument": "unversioned",
+          "interleaved": false,
+          "mann_whitney_method": null,
+          "mann_whitney_p": null,
+          "model_family": "claude",
+          "models": [
+            "claude-sonnet-5-5"
+          ],
+          "n_control": 3,
+          "n_treatment": 0,
+          "powered": false,
+          "question_tags": {
+            "Q1": 0,
+            "Q2": 0,
+            "Q3": 0,
+            "Q4": 0,
+            "untagged": 3
+          },
+          "run_ids": [
+            "lit26-q4-control-s1-claude-sonnet-5-5",
+            "lit26-q4-control-s2-claude-sonnet-5-5",
+            "lit26-q4-control-s3-claude-sonnet-5-5"
+          ],
+          "saturated": false,
+          "sd_floor_applied": false,
+          "sd_used": null,
+          "significant_harm": false,
+          "task_subset": "all",
+          "token_ratio": null,
+          "verdict": "VOIDED",
+          "vs_bon2_th116": null
+        }
+      ],
+      "current_status": "testing",
+      "excluded_stage": {
+        "cells": [],
+        "pilot": 0,
+        "screener": 0,
+        "smoke": 0
+      },
+      "flags": [
+        "autoresearch-bench/claude: reused-control",
+        "autoresearch-bench/claude (all): unversioned",
+        "autoresearch-bench/claude: legacy-ungated",
+        "autoresearch-bench-s42/claude (all): unversioned",
+        "autoresearch-bench-s42/stage1: reused-control",
+        "autoresearch-bench-s42/stage1 (all): unversioned",
+        "autoresearch-bench-s42/stage1: legacy-ungated",
+        "frontier-ai-lit-2026/claude (all): unversioned",
+        "frontier-ai-lit-2026/claude: VOIDED: 9 invalid treatment run(s) and no ok treatment runs (cell left out of the rule; 2 invalid control run(s))"
+      ],
+      "implied_status": "testing",
+      "matches_current": true,
+      "no_interleaved_control": [],
+      "note": "advice only: owners set status through a ledger theory log citing run ids",
+      "out_of_scope_cells": [],
+      "out_of_scope_harm": [],
+      "owner_question_id": "Q4",
+      "pooled": {
+        "excess_ci90": [
+          -2.3759,
+          -0.6115
+        ],
+        "excess_over_delta_min": -1.4937,
+        "g": -0.7448,
+        "g_ci90": [
+          -1.627,
+          0.1374
+        ],
+        "k": 2,
+        "scale": "Hedges g (DerSimonian-Laird random effects, CI90)",
+        "studies": 2,
+        "tau2": 0.0,
+        "verdict": "REJECT"
+      },
+      "reasons": [
+        "short of the rule: 0 powered ACCEPT cell(s); rejection needs 2 powered cells on one route: REJECT in 0 powered cells, significant harm in 0 powered cells, pooled REJECT with 0 powered contributors",
+        "1 cell(s) VOIDED by invalid treatment runs and left out of the rule: frontier-ai-lit-2026/claude (9 invalid)"
+      ],
+      "scope": {
+        "benchmarks": [],
+        "model_families": []
+      },
+      "scope_declared": false,
+      "theory_id": "TH-115"
+    }
+  },
+  "replay_binary_sha256": "ccb1fbcd0c9c2ab2c88b94e2cc412e955049330ae87c36120e6baa9339c0c5d8",
+  "replay_scorer_sha256": "42209f1534f6c7fd92ed399ebd7291b4b129ca23f483c742abba0317d8bfa7be",
+  "request": {
+    "model": "claude-sonnet-5-5",
+    "scorer_id": "lit_discovery_eval",
+    "version": "v1"
+  },
+  "run_scores": {
+    "th117-stage2-v2-SONNET-TH-112-s1-claude-sonnet-5-5": 0.1323,
+    "th117-stage2-v2-SONNET-TH-112-s2-claude-sonnet-5-5": 0.1998,
+    "th117-stage2-v2-SONNET-TH-112-s3-claude-sonnet-5-5": 0.1392,
+    "th117-stage2-v2-SONNET-TH-114-s1-claude-sonnet-5-5": 0.1885,
+    "th117-stage2-v2-SONNET-TH-114-s2-claude-sonnet-5-5": 0.1916,
+    "th117-stage2-v2-SONNET-TH-114-s3-claude-sonnet-5-5": 0.2313,
+    "th117-stage2-v2-SONNET-TH-115-s1-claude-sonnet-5-5": 0.1568,
+    "th117-stage2-v2-SONNET-TH-115-s2-claude-sonnet-5-5": 0.1434,
+    "th117-stage2-v2-SONNET-TH-115-s3-claude-sonnet-5-5": 0.2009,
+    "th117-stage2-v2-SONNET-s1-claude-sonnet-5-5": 0.2032,
+    "th117-stage2-v2-SONNET-s2-claude-sonnet-5-5": 0.1967,
+    "th117-stage2-v2-SONNET-s3-claude-sonnet-5-5": 0.2023
+  },
+  "stage2_v2": {
+    "TH-112": {
+      "ci90": [
+        -0.1065,
+        0.0193
+      ],
+      "control_mean": 0.2007,
+      "delta_signed": -0.0436,
+      "df": 2.036,
+      "has_confidence": false,
+      "mean_agent_time_s": 3638.04,
+      "method": "welch_t",
+      "n_control": 3,
+      "n_failed": 0,
+      "n_treatment": 3,
+      "name": "TH-112",
+      "rank": 3,
+      "theory_id": "TH-112",
+      "token_ratio": 0.9387,
+      "treatment_mean": 0.1571,
+      "treatment_median": 0.1392,
+      "treatment_values": [
+        0.1323,
+        0.1392,
+        0.1998
+      ],
+      "verdict": "NOISE"
+    },
+    "TH-114": {
+      "ci90": [
+        -0.0376,
+        0.0437
+      ],
+      "control_mean": 0.2007,
+      "delta_signed": 0.0031,
+      "df": 2.0871,
+      "has_confidence": false,
+      "mean_agent_time_s": 4483.9333,
+      "method": "welch_t",
+      "n_control": 3,
+      "n_failed": 0,
+      "n_treatment": 3,
+      "name": "TH-114",
+      "rank": 1,
+      "theory_id": "TH-114",
+      "token_ratio": 0.9048,
+      "treatment_mean": 0.2038,
+      "treatment_median": 0.1916,
+      "treatment_values": [
+        0.1885,
+        0.1916,
+        0.2313
+      ],
+      "verdict": "NOISE"
+    },
+    "TH-115": {
+      "ci90": [
+        -0.0848,
+        0.0174
+      ],
+      "control_mean": 0.2007,
+      "delta_signed": -0.0337,
+      "df": 2.0548,
+      "has_confidence": false,
+      "mean_agent_time_s": 5734.09,
+      "method": "welch_t",
+      "n_control": 3,
+      "n_failed": 0,
+      "n_treatment": 3,
+      "name": "TH-115",
+      "rank": 2,
+      "theory_id": "TH-115",
+      "token_ratio": 0.8048,
+      "treatment_mean": 0.167,
+      "treatment_median": 0.1568,
+      "treatment_values": [
+        0.1434,
+        0.1568,
+        0.2009
+      ],
+      "verdict": "NOISE"
+    }
+  }
+}

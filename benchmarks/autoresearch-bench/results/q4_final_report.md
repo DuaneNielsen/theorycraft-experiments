@@ -1,0 +1,85 @@
+# Q4 final report · Scientific literature discovery
+
+**Use a single Sonnet 5.5 agent with live search as the default for this benchmark.** Search arXiv and OpenAlex, refine the query from the papers found, check candidate identifiers and the question’s constraints, and submit a verified candidate early enough to beat the wall limit. For a Deep question, submit the one matching paper or abstain. For a Wide question, include each paper that qualifies. Extra false positives lower intersection over union (IoU) even when recall improves. The agent sees the public question and search results. Gold papers and gold labels are for analyst-side scoring only. [Agent prompt](../th117.py) · [Initiative question](../../../questions/Q4-lit-discovery.md)
+
+On 20 tasks, plain Sonnet scored **0.2007 composite** at **$0.119 per attempt**. Adding co-citation or reranking ruled out the preregistered useful gain of +0.05. Full-text verification gained one Deep solve in 30 attempts, lost Wide IoU, and left the composite effect unresolved. **For a high-value single-paper identification, Opus is the best-supported upgrade.** In a separate paired run it improved Deep accuracy by 0.40 (90% interval +0.20 to +0.67) at about twice Sonnet’s cost. That estimate comes from five distinct Deep questions. The studies supply no measured effect for a policy that routes tasks between models, and no separate treatment estimate for the ID check common to the arms. [Tool comparison](q4_stage2v2.md) · [Model and workflow comparison](th117_run.md)
+
+## What the agent runs establish
+
+**Stage 2 v2.** Each arm ran the same 10 answerable Deep and 10 Wide tasks on the seed-42 AutoResearchBench slice, with three samples per task and an interleaved Sonnet control. The composite gives equal weight to Deep top-1 accuracy and Wide IoU. Each interval below resamples the 20 within-task treatment-minus-control differences 10,000 times. Intervals are 90% and unadjusted across the three comparisons. For the practical decision, ACCEPT required a positive lower bound and an estimate of at least +0.05. An upper bound below +0.05 meant REJECT. [Amended preregistration](stage2v2_prereg.md) · [Q4-T27 analysis](q4_stage2v2.md)
+
+| Sonnet workflow | Composite | Paired Δ [CI90] | Bootstrap / practical call | Deep solves / 30 | Wide recall / IoU |
+|---|---:|---|---|---:|---|
+| Plain search | 0.2007 | Reference | — | 9 | 0.1891 / 0.1015 |
+| + TH-112 co-citation | 0.1571 | −0.0437 [−0.1081, −0.0050] | HARM / REJECT | 7 | 0.1576 / 0.0808 |
+| + TH-114 full-text | 0.2038 | +0.0030 [−0.0471, +0.0551] | NOISE / INCONCLUSIVE | 10 | 0.1241 / 0.0743 |
+| + TH-115 rerank | 0.1670 | −0.0337 [−0.0760, +0.0024] | NOISE / REJECT | 7 | 0.2133 / 0.1007 |
+
+All 240 sessions count. Six of seven full-wave gates passed. Every treatment delivered its tool output in 60/60 sessions, with zero backgrounded calls and zero foreign mechanisms. Five sessions hit the 1,200-second wall limit before submission (two controls and one per treatment). The submit gate failed. The preregistration scores those five as zero and the audit found no qualifying harness failure. Full-text left 16/494 requests unjudged. Five gold occurrences drew the warning that the excerpt read contained no support. A partial read warrants checking another passage before discarding a candidate. Five of the ten Deep tasks went unsolved across all arms. [Gate report](stage2v2_gates_full.md) · [Retrieval and omission audit](q4_stage2v2.md#tool-execution-gold-retrieval-and-selection)
+
+**Theorycraft scored all three wave-only contrasts NOISE.** With no run pairing IDs, its official scorer applied Welch intervals to three run composites per arm. The task-paired bootstrap above answers how consistently the effect varies across tasks. Only TH-112 changes direction classification between the two analyses. The live score route included seven older controls alongside the three interleaved controls and returned SIGNIFICANT_GAIN for TH-114 (+0.0635). Replaying just the 12 registered runs through the official scorer gives TH-114 +0.0031 [−0.0376, +0.0437]. Only the replay compares the registered cohorts. [Ledger requests and replay](q4_stage2v2_ledger.json)
+
+**Model power and parallel research.** A separate same-launch study used five Deep and five Wide tasks, three samples per arm, and recorded submissions for all 90 sessions. Single-agent Opus 5.5 gained +0.1959 composite [CI90 +0.0581, +0.3909] over single-agent Sonnet 5.5. Its Deep gain was +0.4000 [+0.2000, +0.6667] and its Wide IoU difference was −0.0082 [−0.0203, +0.0039]. Theorycraft’s within-model scorer cannot make this cross-model contrast. The paired task bootstrap is the analysis of record. Sonnet with parallel Sonnet research subagents gained +0.0136 composite [−0.0605, +0.0846], with Deep +0.0000 [−0.1333, +0.1333] and Wide +0.0272 [+0.0165, +0.0349]. Its run-level Welch verdict was also NOISE. These are within-study estimates on a small subset. The scores survive in results records, but the original session workspaces for these three arms are unavailable for transcript audit. [Paired results](th117_run.md) · [Evidence inventory](../../../questions/Q4-lit-discovery.md#evidence)
+
+## What the offline studies measured
+
+The API-only baseline issued one fixed keyword search to OpenAlex per task. It put gold in the top 100 on 0/18 answerable Deep tasks and 9/20 Wide tasks. Stage 1 therefore also started from three saved, gold-blind Sonnet answer sets on all 40 tasks. Each mechanism processed the same 120 task–seed pairs with no new agent session. The 27 valid run records comprise three seed controls and six per mechanism across four mechanisms. Variants reuse the same seeds. Their differences estimate the effect of a fixed ranking or append rule on a submitted answer. [API baseline](mechbench_control.md) · [Stage 1 design](../plan-artifacts/fan-out-q4-stage1.md) · [Run inventory](../../../questions/Q4-lit-discovery.md)
+
+| Offline method | Replace answer with ranked output, composite Δ [CI90] | Keep original answer |
+|---|---|---|
+| TH-111 citation snowball | −0.1965 [−0.2756, −0.1216] | Adding 5 / 10 new Wide papers changed composite by −0.0112 / −0.0149. [Replacement](stage1_snowball.md) · [Append](stage1_snowball_append.md) |
+| TH-112 coupling and co-citation PageRank | −0.1784 [−0.2575, −0.1030] | Adding 5 / 10 changed composite by −0.0060 / −0.0120. The interval included zero at 5. [Replacement](stage1_cocite_ppr.md) · [Append](stage1_cocite_ppr_append.md) |
+| TH-113 author and lab lineage | −0.1828 [−0.2710, −0.1029] | Adding 5 / 10 changed composite by −0.0096 / −0.0169. [Replacement](stage1_lineage.md) · [Append](stage1_lineage_append.md) |
+| TH-115 OpenScholar cross-encoder | −0.1925 [−0.2719, −0.1179] | Reranking only Sonnet’s own papers gave −0.0005 [−0.0016, 0.0000]. [Expanded pool](stage1_th115_rerank.md) · [Own pool](stage1_th115_rerank_ownpool.md) |
+
+Replacement submits the top paper for Deep and the original answer length for Wide. Graph append keeps the Deep answer fixed. Snowball and co-citation recovered at least one previously missed Wide paper in the first 100 new candidates in 37/60 and 36/60 pairs respectively, yet blindly appending candidates reduced set overlap. None of the three graph expansions recovered a missing Deep target in the first 100 new candidates. TH-114 needs an agent to read and reformulate queries, so Stage 1 has no comparable estimate. [Snowball rescue](stage1_snowball_append.md) · [Co-citation rescue](stage1_cocite_ppr_append.md) · [Lineage rescue](stage1_lineage_append.md) · [Stage 1 design](../plan-artifacts/fan-out-q4-stage1.md)
+
+## Evidence excluded from methodology decisions
+
+- **Early prompt studies** on the post-cutoff `frontier-ai-lit-2026` benchmark and the seed-42 slice tested instructions for using search commands. Call-count checks passed even when outputs were discarded, and the required algorithms were absent. Control timing, saturation and selection of the top arms for transfer further limit interpretation. These results motivated building the mechanisms. [Method audit](../Q4_FAIR_DESIGN.md)
+- **First Stage 2 tool wave.** Four local-model tool arms ran 120 sessions on ten tasks using an earlier Sonnet control. A 30-session A/A repeat shifted control composite by −0.036 [−0.134, +0.064]. In the transcript audit, full-text judged only the global top ten chunks, left 124/273 requested papers unjudged, and presented missing judgments as negative evidence. The judge gave 341/410 chunks its lowest score. Reranking buried two Deep targets at ranks 32 and 47 below the 25 shown. Twelve slow calls crossed Bash’s 120-second background threshold. Three of five Deep questions were never solved in the audited tool and A/A sessions. The audit documents instrument failures. The arm estimates, including harms obtained by pooling controls, cannot adjudicate the theories. [First run and A/A](th11x_stage2_run.md) · [Failure analysis](stage2_failure_analysis.md)
+- **Scrapped model bake-off.** On 40 fixed candidate pools, gold was injected on 29 tasks so the scorer could test ranking conditional on a relevant candidate being present. Gemma led the passage judges (AUROC 0.917), Nemotron led the embedders (Deep mean reciprocal rank 0.205 versus nomic 0.029), and Gemma pointwise tied Haiku on rerank merit. The unreranked Nemotron first stage had the highest merit, 0.278. GPU fit and speed rulings superseded the selections. V2 used GPT-6-Luna for its model steps. A usage limit kept Luna out of the bake-off. Those component scores establish neither Luna’s quality nor an end-to-end discovery gain. [Dataset](bakeoff_dataset.md) · [Selections and override](bakeoff_summary.md)
+- **Pre-launch canaries** measured whether a tool exposed known gold in an analyst-constructed pool. Snowball scored gold on all four calls where the pool contained it and printed it on 0/6. Co-citation printed it on 3/6. Rerank printed it on 13/18 (72%, below the 90% gate). The final full-text canary stopped for spend after 11/18 tasks, judged gold on 11/11, and ranked it at least as high as the best distractor under the canary rule on 6/11. Its gate was unevaluated. Amendment 3 retired snowball and disclosed the two remaining limitations before launch. [Canary](tool_canary.md) · [Amendments](stage2v2_prereg.md)
+
+## Theory status at wrap-up
+
+The ledger columns below come from a read-only `GET /api/v1/theories/{id}/rule-advice` on 2026-12-08. “Stored” is the endpoint’s `current_status`. “Advised” is its `implied_status`. Each Q4 response reported zero powered ACCEPT cells. The wave-specific practical calls above apply to shipping the tested workflow. [Q4 cards and benchmark scope](../../../questions/Q4-lit-discovery.md) · [Wave score evidence](q4_stage2v2_ledger.json)
+
+| Theory | Stored | Advised | Evidence behind the decision |
+|---|---|---|---|
+| TH-111 snowball | retired | testing | Pre-launch retirement after 0/6 gold displays. Offline Wide rescue did not translate to higher IoU. No v2 arm. |
+| TH-112 co-citation | testing | testing | V2 paired HARM and practical REJECT. Run-level Welch NOISE. Gold ranked below the printed cutoff in 21 calls. |
+| TH-113 lineage | testing | testing | Both offline append sizes lost composite. Neither Stage 2 wave ran the lineage tool with a selecting agent. |
+| TH-114 full-text | testing | testing | V2 practical INCONCLUSIVE and Welch NOISE. Deep +0.0333 [−0.0667, +0.1333] and Wide −0.0272 [−0.0554, +0.0037]. |
+| TH-115 rerank | testing | testing | V2 practical REJECT and Welch NOISE. Higher Wide recall yielded nearly identical IoU and two fewer Deep solves. |
+| TH-116 best-of-two | accepted | testing | Outside Q4. The registered ID denotes the compute-matched public-selection baseline. An early Q4 note floated the same number for task routing. That proposal was never registered or run. [Registered baseline](../../../theories/TH-116.md) · [Q4 proposal](../../frontier-ai-lit-2026/Q4_FINDINGS.md) |
+| TH-117 Opus | testing | testing | The card says **confirmed** for the small paired run. The observed gain is confined to Deep, on one benchmark in one model family. [Card](../../../theories/TH-117.md) · [Live advice](http://127.0.0.1:4190/api/v1/theories/TH-117/rule-advice) |
+| TH-118 parallel Sonnet | inconclusive | testing | The card matches the stored status. Five Wide tasks showed a gain, while the composite interval spans loss and useful gain. [Card](../../../theories/TH-118.md) · [Live advice](http://127.0.0.1:4190/api/v1/theories/TH-118/rule-advice) |
+
+## Cost per task
+
+One attempt is one agent working on one question (including its subagents for TH-118). The three-sample column is the mean cost of measuring a question three times. Cost per solve uses correct Deep top-1 or Wide IoU ≥0.5. All v2 solves were Deep. Compare prices within the same wave because the task mix and controls differ. [V2 accounting](q4_stage2v2.md#cost-per-task-and-per-solve) · [Paired run spend](th117_run.md)
+
+| Wave | Method | USD / attempt | USD / task at N=3 | USD / solve |
+|---|---|---:|---:|---:|
+| V2, 20 tasks | Sonnet | 0.1191 | 0.3574 | 0.79 |
+| V2 | Sonnet + co-citation | 0.3036 | 0.9109 | 2.60 |
+| V2 | Sonnet + full-text | 0.2333 | 0.6999 | 1.40 |
+| V2 | Sonnet + rerank | 0.1630 | 0.4891 | 1.40 |
+| Paired, 10 tasks | Sonnet | 0.1462 | 0.4387 | 1.46 |
+| Paired | Opus | 0.2987 | 0.8960 | 1.00 |
+| Paired | Parallel Sonnet | 0.3575 | 1.0726 | 3.58 |
+
+The paired run cost $24.07 across 30 attempts per arm, with 3 Sonnet, 9 Opus and 3 parallel-Sonnet solves. V2 cost $49.14 across 60 attempts per arm, including token-priced Luna estimates. That sum uses the archived extra $0.0745 rerank trace. Five timed-out sessions lack final Claude charges, so actual spend for them is unknown. The $52.03 launch-guard figure includes smoke and probes. [Paired scores](th117_run.md) · [V2 accounting reconciliation](q4_stage2v2.md#cost-per-task-and-per-solve)
+
+Stage 1 incurred zero incremental paid LLM tokens for the offline transformations. The original three Sonnet seed runs cost about $0.140 per task attempt. Local compute and API usage were recorded separately. Per task–seed pair, replacement took 3.40 GPU-seconds for snowball, 1.18 for co-citation, 3.02 for lineage, and 0.27 for rerank (0.24 on its own pool). The API-only keyword baseline used one fresh OpenAlex call per task. These exclude any dollar valuation of local GPU time. In the invalid first Stage 2 wave, recorded Claude costs per attempt were $0.142 for snowball, $0.138 for co-citation, $0.119 for full-text and $0.126 for rerank. There is no end-to-end v2 task price for snowball or lineage. The per-call Luna estimates were $0.144 for snowball on its six final canaries and $0.163 for lineage on one development smoke. [Stage 1 baseline](../BASELINE.md) · [First wave costs](th11x_stage2_run.md) · [Canary costs](tool_canary.md) · [Lineage smoke](bakeoff_summary.md)
+
+## Open questions and follow-up runs
+
+Q4-M14-REPO-MOVE completed the move into the research repository. The plan places the experimental follow-ups in Q4-M15 through Q4-M17. Each needs its own preregistration, interleaved control and analyst-only scoring. The following are backlog items.
+
+1. **Can an agent select useful papers from an author tree?** Q4-M15-TH113-ARM / Q4-T45-PULL-TH113-WAVE compares Sonnet + lineage with plain Sonnet. Count missed gold that reached the printed candidates, what the agent submitted, and the Deep and Wide effects. This would distinguish a weak candidate pool from poor final selection.
+2. **Does the Opus Deep advantage replicate, and does parallel research pay off on Wide tasks?** Q4-M16-MODEL-RETEST / Q4-T46-PULL-RETEST-WAVE would interleave Sonnet, Opus and parallel Sonnet at N ≥ 6 per arm on 20 tasks (360 sessions at N=6). Prespecify the cross-model contrast, task-type intervals, cost per solve and useful effect. If MGR’s proposed README item 5 is adopted, this supplies one benchmark/model-family cell. Acceptance also requires a second powered cell differing in benchmark or model family, a pooled lower bound above the minimum and the applicable compute-matched comparison for an expensive workflow. [Proposed status rule](../../../README.md#measurement-standard)
+3. **Can verification recover candidates the agent already saw?** Q4-M17-VERIFY-PROMPT / Q4-T47-PULL-VERIFY-WAVE would compare the same search workflow with and without a prompt to check candidates before submitting “none.” In the v1 audit the tool arms selected visible Deep gold in 3 of 12 such sessions. Measure omissions, correct abstentions on answerless tasks, Deep solves and cost. Separately, a full-text Deep-only replication with a completed canary could test the one-solve v2 difference. [V1 failure analysis](stage2_failure_analysis.md) · [V2 split intervals](q4_stage2v2.md)
+
+The present evidence supports a low-cost default for this task mix and a provisional Deep-specific upgrade. Generalization to new questions, post-cutoff topics and other model families remains open.

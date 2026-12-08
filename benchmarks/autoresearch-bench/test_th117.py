@@ -440,6 +440,7 @@ class LedgerRecordingTests(unittest.TestCase):
             fake = self.Fake()
             rec = th117.record_group(fake, arm, 2, self.GROUP, self.OUT, expected=2)
             start = fake.calls[0][1]
+            self.assertEqual((start["question"], start["stage"]), ("Q4", "scored"))
             self.assertEqual((start["arm"], start["theory_id"], start["model"], start["benchmark_id"]),
                              (la, tid, model, "autoresearch-bench-s42"))
             self.assertEqual(rec["status"], "ok")
@@ -474,6 +475,36 @@ class LedgerRecordingTests(unittest.TestCase):
     def test_ledger_failure_is_reported_not_raised(self) -> None:
         rec = th117.record_group(self.Fake(boom=True), "SONNET", 1, self.GROUP, self.OUT, expected=2)
         self.assertIn("ledger down", rec["error"])
+
+    def test_cli_stages_and_refusal_keep_paid_sessions(self) -> None:
+        ids = th117.smoke_task_ids(th117.load_subset(), TASKS)
+
+        def session(arm, task, sample, work_dir, timeout_s):
+            return {"arm": arm, "sample": sample, "task_id": task["task_id"], "tokens": 10,
+                    "cost_usd": 0.1, "num_turns": 1, "wall_s": 1, "error": None,
+                    "submission": {"task_id": task["task_id"], "state": "empty", "papers": []}}
+
+        for smoke in (False, True):
+            with self.subTest(smoke=smoke), tempfile.TemporaryDirectory() as td:
+                out = Path(td) / "sessions.json"
+                fake = self.Fake()
+                refusal = th117.LedgerRefusal("POST", "/outcomes", {"code": "closed", "reason": "run closed"})
+                with mock.patch.object(th117, "LedgerClient", return_value=fake), \
+                     mock.patch.object(fake, "append_outcomes", side_effect=refusal), \
+                     mock.patch.object(th117, "run_session", side_effect=session), \
+                     mock.patch.object(th117, "launch_preflight"), \
+                     mock.patch.object(th117, "load_subset", return_value=ids):
+                    args = ["--wave", "smoke", "--arms", "SONNET", "--samples", "1", "--max-usd", "10",
+                            "--prior-usd", "0", "--work-dir", td, "--out", str(out)]
+                    with self.assertRaisesRegex(RuntimeError, "closed.*run closed"):
+                        th117.main(args + (["--smoke"] if smoke else []))
+                start, = fake.calls
+                self.assertEqual((start[1]["question"], start[1]["stage"]), ("Q4", "smoke" if smoke else "scored"))
+                saved = json.loads(out.read_text())
+                self.assertEqual(saved["spent_usd"], 0.2)
+                self.assertEqual({s["task_id"] for s in saved["sessions"]}, set(ids))
+                self.assertEqual(saved["ledger"]["SONNET-s1"]["status"], "refused")
+                self.assertEqual(saved["ledger"]["SONNET-s1"]["error"], str(refusal))
 
 
 class SpendGuardTests(unittest.TestCase):

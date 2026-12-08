@@ -67,7 +67,7 @@ from agent_cli import (  # noqa: E402
     parse_cli_usage,
     sum_usage,
 )
-from emcp_ledger_client import LedgerClient  # noqa: E402
+from emcp_ledger_client import LedgerClient, LedgerRefusal  # noqa: E402
 import mechanisms  # noqa: E402
 from mechanisms import trace as mech_trace  # noqa: E402
 
@@ -494,6 +494,8 @@ def run_sample(
         theory_id=ledger_tid,
         model=model,
         wave=wave,
+        question="Q4",
+        stage="scored",
     )
 
     t0 = time.time()
@@ -546,9 +548,6 @@ def run_sample(
     (sample_dir / "eval_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     outcomes = report["outcomes"]
-    if outcomes:
-        ledger.append_outcomes(ledger_run_id, outcomes)
-
     compliance, noncompliant = protocol_summary(arm, proto_checks)
     if outages:
         # The agents measured an API outage, not the strategy: never score this run.
@@ -563,13 +562,6 @@ def run_sample(
         run_status, reason = "failed", f"every task failed: {sorted(set(errors.values()))[:3]}"
     else:
         run_status, reason = "ok", None
-    ledger.complete_run(
-        ledger_run_id,
-        status=run_status,
-        tokens=total_tokens,
-        agent_time_s=wall_s,
-        failure_reason=reason,
-    )
 
     m = report["metrics"]
     executed = {k: v.get("executed") for k, v in mech.items() if v.get("mechanism")}
@@ -602,9 +594,27 @@ def run_sample(
         "per_task_score": per_task_scores(outcomes),
     }
 
+    refusal = None
+    try:
+        if outcomes:
+            ledger.append_outcomes(ledger_run_id, outcomes)
+        ledger.complete_run(
+            ledger_run_id,
+            status=run_status,
+            tokens=total_tokens,
+            agent_time_s=wall_s,
+            failure_reason=reason,
+        )
+    except LedgerRefusal as exc:
+        rec["status"] = "failed"
+        rec["ledger_error"] = str(exc)
+        refusal = exc
+
     with LOCK:
         upsert_result(results, rec)
         out_path.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if refusal is not None:
+        raise refusal
 
     print(
         f"[{run_id:<22}] composite={m['composite_score']:.4f} "
@@ -680,6 +690,10 @@ def run_wave(
     block_costs: list[float] = []
     for b in range(1, blocks + 1):
         order = block_order(arms, b, seed_base)
+        for rec in results:
+            if (rec.get("wave") == wave and rec.get("model") == model and rec.get("sample") == b
+                    and rec.get("arm") in arms and rec.get("ledger_error")):
+                raise RuntimeError(f"Saved run {rec['ledger_run_id']} needs ledger recording: {rec['ledger_error']}")
         if block_done(results, wave, model, arms, b):
             cost = round(sum(float(r.get("cost_usd") or 0.0) for r in results
                              if r.get("wave") == wave and r.get("model") == model and r.get("sample") == b), 6)
@@ -801,7 +815,7 @@ def main() -> int:
                   "(set OPENALEX_API_KEY, add credits, or wait for the reset).", file=sys.stderr)
             return 3
 
-    ledger = LedgerClient(fail_open=True)
+    ledger = LedgerClient(fail_open=True, raise_on_refusal=True)
     args.work_dir.mkdir(parents=True, exist_ok=True)
 
     results: list[dict[str, Any]] = []

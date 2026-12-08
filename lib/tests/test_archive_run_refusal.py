@@ -3,6 +3,8 @@ import sys
 import types
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import archive_run  # noqa: E402
 
@@ -21,18 +23,23 @@ def _fake_client(result):
     return mod
 
 
-def _run(monkeypatch, tmp_path, result):
+def _run(monkeypatch, tmp_path, result, copy=True):
     src = tmp_path / "work"
     src.mkdir(parents=True)
     (src / "x.txt").write_text("x")
     monkeypatch.setitem(sys.modules, "emcp_ledger_client", _fake_client(result))
-    return archive_run.main(["bench", "run-1", str(src), "--archive-root", str(tmp_path / "arch"), "--copy", "--record"])
+    args = ["bench", "run-1", str(src), "--archive-root", str(tmp_path / "arch"), "--record"]
+    return archive_run.main(args + (["--copy"] if copy else []))
 
 
-def test_refusal_exits_nonzero(monkeypatch, tmp_path, capsys):
-    rc = _run(monkeypatch, tmp_path, {"ok": False, "applied": False, "code": "unknown_run", "reason": "no such run"})
+@pytest.mark.parametrize("copy", [False, True])
+def test_refusal_preserves_archive_and_exits_nonzero(monkeypatch, tmp_path, capsys, copy):
+    refusal = {"ok": False, "applied": False, "code": "unknown_run", "reason": "no such run"}
+    rc = _run(monkeypatch, tmp_path, refusal, copy)
     assert rc == 3
-    assert "ledger refused evidence_path for run-1: unknown_run: no such run" in capsys.readouterr().err
+    output = capsys.readouterr()
+    assert "ledger refused evidence_path for run-1: unknown_run: no such run" in output.err
+    assert (Path(output.out.strip()) / "x.txt").read_text() == "x"
 
 
 def test_ok_and_unreachable_exit_zero(monkeypatch, tmp_path, capsys):

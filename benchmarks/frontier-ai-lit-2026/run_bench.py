@@ -64,7 +64,7 @@ from agent_cli import (  # noqa: E402
     parse_cli_usage,
     sum_usage,
 )
-from emcp_ledger_client import LedgerClient  # noqa: E402
+from emcp_ledger_client import LedgerClient, LedgerRefusal  # noqa: E402
 
 LIT_SEARCH_PY = ROOT.parent / "autoresearch-bench" / "lit_search.py"
 # Gold-bearing files an agent under test must never read (zero-leakage audit).
@@ -334,9 +334,6 @@ def run_one(
     ledger_run_id = ledger_run_id_for(arm, sample, model, wave)
     ledger_arm, ledger_tid = ARM_TO_LEDGER[arm]
     run_dir = work_dir / run_id
-    if run_dir.exists():
-        shutil.rmtree(run_dir)
-    run_dir.mkdir(parents=True)
 
     ledger.start_run(
         run_id=ledger_run_id,
@@ -345,7 +342,13 @@ def run_one(
         theory_id=ledger_tid,
         model=model,
         wave=wave,
+        question="Q4",
+        stage="scored",
     )
+
+    if run_dir.exists():
+        shutil.rmtree(run_dir)
+    run_dir.mkdir(parents=True)
 
     t0 = time.time()
     topic_results: list[dict[str, Any]] = []
@@ -412,9 +415,6 @@ def run_one(
             if isinstance(t, dict) and t.get("task_id"):
                 per_task[t["task_id"]] = t
 
-    if outcomes:
-        ledger.append_outcomes(ledger_run_id, outcomes)
-
     if outages:
         # The agents measured an API outage, not the strategy: never score this run.
         run_status = "failed"
@@ -431,14 +431,6 @@ def run_one(
         failure_reason = f"every topic failed: {sorted(set(topic_errors.values()))[:3]}"
     else:
         run_status = "ok"
-
-    ledger.complete_run(
-        ledger_run_id,
-        status=run_status,
-        tokens=usage["tokens"],
-        agent_time_s=wall_s,
-        failure_reason=failure_reason if run_status != "ok" else None,
-    )
 
     rec = {
         "run_id": run_id,
@@ -463,9 +455,27 @@ def run_one(
         "error": failure_reason,
     }
 
+    refusal = None
+    try:
+        if outcomes:
+            ledger.append_outcomes(ledger_run_id, outcomes)
+        ledger.complete_run(
+            ledger_run_id,
+            status=run_status,
+            tokens=usage["tokens"],
+            agent_time_s=wall_s,
+            failure_reason=failure_reason if run_status != "ok" else None,
+        )
+    except LedgerRefusal as exc:
+        rec["status"] = "failed"
+        rec["ledger_error"] = str(exc)
+        refusal = exc
+
     with LOCK:
         upsert_result(results, rec)
         out_path.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
+    if refusal is not None:
+        raise refusal
 
     print(
         f"[{run_id:<24}] pass={rec['passed']:2d}/{rec['total_tasks']} "
@@ -527,7 +537,7 @@ def main() -> int:
     arms = normalize_arms(args.arms)
     sample_ids = parse_samples(args.samples)
     tasks = load_tasks(args.limit)
-    ledger = LedgerClient(fail_open=True)
+    ledger = LedgerClient(fail_open=True, raise_on_refusal=True)
 
     args.work_dir.mkdir(parents=True, exist_ok=True)
     # The gold-bearing eval copy lives in a private directory outside the sandbox tree.
@@ -554,31 +564,32 @@ def main() -> int:
         flush=True,
     )
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
-        futs = [
-            ex.submit(
-                run_one,
-                arm,
-                s,
-                args.runner,
-                args.model,
-                tasks,
-                eval_tasks_path,
-                args.work_dir,
-                args.timeout,
-                args.topic_workers,
-                args.offline_eval,
-                results,
-                args.out,
-                ledger,
-                args.wave,
-            )
-            for arm, s in jobs
-        ]
-        for f in concurrent.futures.as_completed(futs):
-            f.result()
-
-    shutil.rmtree(eval_dir, ignore_errors=True)
+    try:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
+            futs = [
+                ex.submit(
+                    run_one,
+                    arm,
+                    s,
+                    args.runner,
+                    args.model,
+                    tasks,
+                    eval_tasks_path,
+                    args.work_dir,
+                    args.timeout,
+                    args.topic_workers,
+                    args.offline_eval,
+                    results,
+                    args.out,
+                    ledger,
+                    args.wave,
+                )
+                for arm, s in jobs
+            ]
+            for f in concurrent.futures.as_completed(futs):
+                f.result()
+    finally:
+        shutil.rmtree(eval_dir, ignore_errors=True)
     print_summary([r for r in results if r.get("model") == args.model and r.get("wave") == args.wave], arms)
     print(f"\nSaved results to {args.out}")
     return 0
