@@ -490,3 +490,14 @@ def test_launch_script_uses_explicit_sample_lists_and_gates_scored_stages(tmp_pa
     b = _launch(["batch", "2", "4"], go, tmp_path)
     assert b.stdout.count("--samples 2-4 ") == 2
     assert _launch(["batch", "2"], go, tmp_path).returncode != 0
+
+
+def test_manifest_screener_decision_follows_the_prereg_rule():
+    m = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
+    sc = m["screener"]
+    assert len(sc["rounds"]) <= 2 and all(len(r["runs"]) == 2 for r in sc["rounds"])
+    last = [r["s_test"] for r in sc["rounds"][-1]["runs"]]
+    go = all(s <= 0.80 for s in last)
+    assert sc["decision"] == ("GO" if go else ("RESCREEN" if len(sc["rounds"]) == 1 else "NO-GO"))
+    assert m["frozen"]["control_round"] == (len(sc["rounds"]) if go else None)
+    assert all(not r["leak"] and not r["timed_out"] for rd in sc["rounds"] for r in rd["runs"])
