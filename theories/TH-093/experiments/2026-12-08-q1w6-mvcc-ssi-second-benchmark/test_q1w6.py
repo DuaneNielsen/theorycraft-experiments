@@ -497,7 +497,8 @@ def test_manifest_screener_decision_follows_the_prereg_rule():
     sc = m["screener"]
     assert len(sc["rounds"]) <= 2 and all(len(r["runs"]) == 2 for r in sc["rounds"])
     last = [r["s_test"] for r in sc["rounds"][-1]["runs"]]
-    go = all(s <= 0.80 for s in last)
-    assert sc["decision"] == ("GO" if go else ("RESCREEN" if len(sc["rounds"]) == 1 else "NO-GO"))
+    floor = m["floor_ceiling"]["floor"]
+    go = all(floor < s <= 0.80 for s in last)  # at or below the floor is a no-go, not a go
+    assert sc["decision"].startswith("GO" if go else ("RESCREEN" if len(sc["rounds"]) == 1 else "NO-GO"))
     assert m["frozen"]["control_round"] == (len(sc["rounds"]) if go else None)
     assert all(not r["leak"] and not r["timed_out"] for rd in sc["rounds"] for r in rd["runs"])

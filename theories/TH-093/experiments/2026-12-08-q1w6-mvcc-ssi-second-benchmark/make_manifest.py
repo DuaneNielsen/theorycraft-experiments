@@ -81,9 +81,12 @@ def main() -> int:
             rounds.append({"round": i, "runs": [{k: r.get(k) for k in ("ledger_run_id", "model", "s_test", "s_val", "hidden_passed", "hidden_total", "tokens", "wall_s",
                                                                        "timed_out", "leak", "error")} for r in rows]})
         last = rounds[-1]["runs"]
-        go = len(last) == 2 and all(r["s_test"] is not None and r["s_test"] <= 0.80 for r in last)
+        # a score at or below the floor (naive-SI 0.4308) is not a GO: the cell cannot discriminate (PREREG smoke rules)
+        floor = m["floor_ceiling"]["floor"]
+        at_floor = any(r["s_test"] is not None and r["s_test"] <= floor for r in last)
+        go = len(last) == 2 and all(r["s_test"] is not None and r["s_test"] <= 0.80 for r in last) and not at_floor
         m["screener"] = {"gate": "GO only if both Sonnet CONTROL screener runs score <= 0.80 hidden", "rounds": rounds,
-                         "decision": "GO" if go else ("RESCREEN" if len(rounds) == 1 else "NO-GO"),
+                         "decision": "GO" if go else ("RESCREEN" if len(rounds) == 1 else ("NO-GO: floor" if at_floor else "NO-GO")),
                          "scores_hidden_last_round": [r["s_test"] for r in last]}
         m["frozen"]["control_round"] = len(rounds) if go else None
         if last and all(r["s_val"] is not None for r in last):
