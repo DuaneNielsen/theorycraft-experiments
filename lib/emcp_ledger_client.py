@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -27,6 +28,17 @@ from typing import Any
 
 
 RUN_STAGES = ("screener", "pilot", "smoke", "scored")
+
+
+class LedgerRefusal(RuntimeError):
+    """The ledger understood the request and did not apply it: HTTP 200 with {"ok": false, "applied": false, "code", "reason", "details"}."""
+
+    def __init__(self, method: str, path: str, body: dict[str, Any]) -> None:
+        self.code = body.get("code")
+        self.reason = body.get("reason")
+        self.details = body.get("details")
+        self.body = body
+        super().__init__(f"{method} {path} refused: [{self.code}] {self.reason}")
 
 
 class LedgerClient:
@@ -57,7 +69,13 @@ class LedgerClient:
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                 raw = resp.read().decode("utf-8")
-                return json.loads(raw) if raw else {}
+                out = json.loads(raw) if raw else {}
+            if isinstance(out, dict) and out.get("ok") is False:
+                if self.fail_open:
+                    print(f"emcp-ledger: {method} {path} refused: [{out.get('code')}] {out.get('reason')}", file=sys.stderr)
+                    return out
+                raise LedgerRefusal(method, path, out)
+            return out
         except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as exc:
             if self.fail_open:
                 return None
