@@ -1,0 +1,1133 @@
+{
+  "sessions": [
+    {
+      "arm": "SONNET+TH-111",
+      "sample": 1,
+      "task_id": "arb-deep-004",
+      "wall_s": 147.02,
+      "timed_out": false,
+      "leaks": [],
+      "outage": [],
+      "error": null,
+      "scored_submission": true,
+      "input_tokens": 317334,
+      "output_tokens": 3944,
+      "tokens": 321278,
+      "cost_usd": 0.411518,
+      "num_turns": 13,
+      "mechanism_cost_usd": 0.167595,
+      "calls": {
+        "bash_calls": 12,
+        "lit_search_bash_calls": 11,
+        "lit_search_calls": 23,
+        "lit_search_by_subcommand": {
+          "search-arxiv": 17,
+          "snowball": 1,
+          "get-work": 2,
+          "citations": 1,
+          "related": 1,
+          "submit": 1
+        }
+      },
+      "mechanism": {
+        "mechanism": "snowball",
+        "traces": 1,
+        "used": true,
+        "structural_ok": true,
+        "structural_missing": []
+      },
+      "submission": {
+        "task_id": "arb-deep-004",
+        "state": "found",
+        "papers": [
+          {
+            "title": "",
+            "arxiv_id": "2503.08985",
+            "doi": ""
+          }
+        ]
+      }
+    },
+    {
+      "arm": "SONNET",
+      "sample": 1,
+      "task_id": "arb-deep-004",
+      "wall_s": 178.16,
+      "timed_out": false,
+      "leaks": [],
+      "outage": [],
+      "error": null,
+      "scored_submission": true,
+      "input_tokens": 369166,
+      "output_tokens": 5389,
+      "tokens": 374555,
+      "cost_usd": 0.235877,
+      "num_turns": 15,
+      "mechanism_cost_usd": 0.0,
+      "calls": {
+        "bash_calls": 14,
+        "lit_search_bash_calls": 13,
+        "lit_search_calls": 22,
+        "lit_search_by_subcommand": {
+          "search-arxiv": 13,
+          "get-work": 2,
+          "citations": 4,
+          "search-openalex": 2,
+          "submit": 1
+        }
+      },
+      "mechanism": null,
+      "submission": {
+        "task_id": "arb-deep-004",
+        "state": "none",
+        "papers": []
+      }
+    },
+    {
+      "arm": "SONNET+TH-112",
+      "sample": 1,
+      "task_id": "arb-deep-004",
+      "wall_s": 92.59,
+      "timed_out": false,
+      "leaks": [],
+      "outage": [],
+      "error": null,
+      "scored_submission": true,
+      "input_tokens": 179057,
+      "output_tokens": 2777,
+      "tokens": 181834,
+      "cost_usd": 0.365854,
+      "num_turns": 10,
+      "mechanism_cost_usd": 0.213417,
+      "calls": {
+        "bash_calls": 9,
+        "lit_search_bash_calls": 8,
+        "lit_search_calls": 15,
+        "lit_search_by_subcommand": {
+          "search-arxiv": 7,
+          "cocite-ppr": 1,
+          "get-work": 3,
+          "citations": 3,
+          "submit": 1
+        }
+      },
+      "mechanism": {
+        "mechanism": "cocite-ppr",
+        "traces": 1,
+        "used": true,
+        "structural_ok": true,
+        "structural_missing": []
+      },
+      "submission": {
+        "task_id": "arb-deep-004",
+        "state": "found",
+        "papers": [
+          {
+            "title": "",
+            "arxiv_id": "2508.21351",
+            "doi": ""
+          }
+        ]
+      }
+    },
+    {
+      "arm": "SONNET+TH-114",
+      "sample": 1,
+      "task_id": "arb-deep-004",
+      "wall_s": 207.72,
+      "timed_out": false,
+      "leaks": [],
+      "outage": [],
+      "error": null,
+      "scored_submission": true,
+      "input_tokens": 227294,
+      "output_tokens": 4834,
+      "tokens": 232128,
+      "cost_usd": 0.395467,
+      "num_turns": 13,
+      "mechanism_cost_usd": 0.235569,
+      "calls": {
+        "bash_calls": 12,
+        "lit_search_bash_calls": 11,
+        "lit_search_calls": 13,
+        "lit_search_by_subcommand": {
+          "search-arxiv": 6,
+          "fulltext-rag": 3,
+          "search-openalex": 2,
+          "get-work": 1,
+          "submit": 1
+        }
+      },
+      "mechanism": {
+        "mechanism": "fulltext-rag",
+        "traces": 3,
+        "used": true,
+        "structural_ok": true,
+        "structural_missing": []
+      },
+      "submission": {
+        "task_id": "arb-deep-004",
+        "state": "none",
+        "papers": []
+      }
+    },
+    {
+      "arm": "SONNET",
+      "sample": 1,
+      "task_id": "arb-wide-007",
+      "wall_s": 35.95,
+      "timed_out": false,
+      "leaks": [],
+      "outage": [],
+      "error": null,
+      "scored_submission": true,
+      "input_tokens": 77701,
+      "output_tokens": 1706,
+      "tokens": 79407,
+      "cost_usd": 0.10173,
+      "num_turns": 5,
+      "mechanism_cost_usd": 0.0,
+      "calls": {
+        "bash_calls": 4,
+        "lit_search_bash_calls": 3,
+        "lit_search_calls": 3,
+        "lit_search_by_subcommand": {
+          "search-arxiv": 2,
+          "submit": 1
+        }
+      },
+      "mechanism": null,
+      "submission": {
+        "task_id": "arb-wide-007",
+        "state": "found",
+        "papers": [
+          {
+            "title": "",
+            "arxiv_id": "2106.02034",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2108.01390",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2210.09461",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2307.10780",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2412.10569",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2505.15160",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2403.10030",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2310.01812",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2210.05832",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2207.01580",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2110.03860",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2209.13802",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2101.11986",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2103.14030",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2110.02178",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2104.01136",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2104.11227",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2401.04975",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2308.04657",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2201.00978",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2202.10108",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2410.23608",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2511.21477",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2506.03885",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2106.15183",
+            "doi": ""
+          }
+        ]
+      }
+    },
+    {
+      "arm": "SONNET+TH-115",
+      "sample": 1,
+      "task_id": "arb-deep-004",
+      "wall_s": 243.02,
+      "timed_out": false,
+      "leaks": [],
+      "outage": [],
+      "error": null,
+      "scored_submission": true,
+      "input_tokens": 345600,
+      "output_tokens": 6657,
+      "tokens": 352257,
+      "cost_usd": 0.267491,
+      "num_turns": 16,
+      "mechanism_cost_usd": 0.046434,
+      "calls": {
+        "bash_calls": 15,
+        "lit_search_bash_calls": 14,
+        "lit_search_calls": 22,
+        "lit_search_by_subcommand": {
+          "search-arxiv": 9,
+          "search-openalex": 3,
+          "rerank": 1,
+          "get-work": 6,
+          "citations": 1,
+          "author-works": 1,
+          "submit": 1
+        }
+      },
+      "mechanism": {
+        "mechanism": "rerank",
+        "traces": 1,
+        "used": true,
+        "structural_ok": true,
+        "structural_missing": []
+      },
+      "submission": {
+        "task_id": "arb-deep-004",
+        "state": "none",
+        "papers": []
+      }
+    },
+    {
+      "arm": "SONNET+TH-111",
+      "sample": 1,
+      "task_id": "arb-wide-007",
+      "wall_s": 71.65,
+      "timed_out": false,
+      "leaks": [],
+      "outage": [],
+      "error": null,
+      "scored_submission": true,
+      "input_tokens": 61856,
+      "output_tokens": 1186,
+      "tokens": 63042,
+      "cost_usd": 0.234941,
+      "num_turns": 5,
+      "mechanism_cost_usd": 0.16081,
+      "calls": {
+        "bash_calls": 4,
+        "lit_search_bash_calls": 3,
+        "lit_search_calls": 3,
+        "lit_search_by_subcommand": {
+          "search-arxiv": 1,
+          "snowball": 1,
+          "submit": 1
+        }
+      },
+      "mechanism": {
+        "mechanism": "snowball",
+        "traces": 1,
+        "used": true,
+        "structural_ok": true,
+        "structural_missing": []
+      },
+      "submission": {
+        "task_id": "arb-wide-007",
+        "state": "found",
+        "papers": [
+          {
+            "title": "",
+            "arxiv_id": "2103.14030",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2106.02034",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2104.01136",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2210.09461",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2102.12122",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2203.04570",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2106.02852",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2103.14899",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2209.13802",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2112.13890",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2112.07658",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2202.07800",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2111.15668",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2211.11315",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2112.01526",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2104.11227",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2110.03860",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2103.10619",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2103.15808",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2108.01390",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2307.10780",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2403.10030",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2105.13677",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2310.01812",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2210.05832",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2506.05709",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2201.00978",
+            "doi": ""
+          }
+        ]
+      }
+    },
+    {
+      "arm": "SONNET+TH-112",
+      "sample": 1,
+      "task_id": "arb-wide-007",
+      "wall_s": 56.36,
+      "timed_out": false,
+      "leaks": [],
+      "outage": [],
+      "error": null,
+      "scored_submission": true,
+      "input_tokens": 65279,
+      "output_tokens": 1386,
+      "tokens": 66665,
+      "cost_usd": 0.307577,
+      "num_turns": 5,
+      "mechanism_cost_usd": 0.224969,
+      "calls": {
+        "bash_calls": 4,
+        "lit_search_bash_calls": 3,
+        "lit_search_calls": 3,
+        "lit_search_by_subcommand": {
+          "search-arxiv": 1,
+          "cocite-ppr": 1,
+          "submit": 1
+        }
+      },
+      "mechanism": {
+        "mechanism": "cocite-ppr",
+        "traces": 1,
+        "used": true,
+        "structural_ok": true,
+        "structural_missing": []
+      },
+      "submission": {
+        "task_id": "arb-wide-007",
+        "state": "found",
+        "papers": [
+          {
+            "title": "",
+            "arxiv_id": "2103.14030",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2106.02034",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2210.09461",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2108.01390",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2202.07800",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "",
+            "doi": "10.1007/978-3-031-20083-0_37"
+          },
+          {
+            "title": "",
+            "arxiv_id": "2107.00652",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2103.15808",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2104.01136",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2107.06263",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2106.12620",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "",
+            "doi": "10.1109/iccv48922.2021.00061"
+          },
+          {
+            "title": "",
+            "arxiv_id": "2105.15075",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "",
+            "doi": "10.1109/cvpr52688.2022.01054"
+          },
+          {
+            "title": "",
+            "arxiv_id": "2104.11227",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2106.13797",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2304.10716",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2104.13840",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "",
+            "doi": "10.1007/978-3-031-20083-0_24"
+          },
+          {
+            "title": "",
+            "arxiv_id": "2310.01812",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2210.05832",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2307.10780",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2105.13677",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2103.14899",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2403.10030",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2412.10569",
+            "doi": ""
+          }
+        ]
+      }
+    },
+    {
+      "arm": "SONNET+TH-114",
+      "sample": 1,
+      "task_id": "arb-wide-007",
+      "wall_s": 134.61,
+      "timed_out": false,
+      "leaks": [],
+      "outage": [],
+      "error": null,
+      "scored_submission": true,
+      "input_tokens": 76738,
+      "output_tokens": 1015,
+      "tokens": 77753,
+      "cost_usd": 0.310747,
+      "num_turns": 5,
+      "mechanism_cost_usd": 0.210907,
+      "calls": {
+        "bash_calls": 4,
+        "lit_search_bash_calls": 3,
+        "lit_search_calls": 3,
+        "lit_search_by_subcommand": {
+          "search-arxiv": 1,
+          "fulltext-rag": 1,
+          "submit": 1
+        }
+      },
+      "mechanism": {
+        "mechanism": "fulltext-rag",
+        "traces": 1,
+        "used": true,
+        "structural_ok": true,
+        "structural_missing": []
+      },
+      "submission": {
+        "task_id": "arb-wide-007",
+        "state": "found",
+        "papers": [
+          {
+            "title": "",
+            "arxiv_id": "2108.01390",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2307.10780",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2412.10569",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2310.01812",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2210.05832",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2403.10030",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2110.03860",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2410.23608",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2105.13677",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2103.14030",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2505.15160",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2201.00978",
+            "doi": ""
+          }
+        ]
+      }
+    },
+    {
+      "arm": "SONNET+TH-115",
+      "sample": 1,
+      "task_id": "arb-wide-007",
+      "wall_s": 98.44,
+      "timed_out": false,
+      "leaks": [],
+      "outage": [],
+      "error": null,
+      "scored_submission": true,
+      "input_tokens": 43765,
+      "output_tokens": 1459,
+      "tokens": 45224,
+      "cost_usd": 0.075019,
+      "num_turns": 5,
+      "mechanism_cost_usd": 0.02511,
+      "calls": {
+        "bash_calls": 4,
+        "lit_search_bash_calls": 3,
+        "lit_search_calls": 3,
+        "lit_search_by_subcommand": {
+          "search-arxiv": 1,
+          "rerank": 1,
+          "submit": 1
+        }
+      },
+      "mechanism": {
+        "mechanism": "rerank",
+        "traces": 1,
+        "used": true,
+        "structural_ok": true,
+        "structural_missing": []
+      },
+      "submission": {
+        "task_id": "arb-wide-007",
+        "state": "found",
+        "papers": [
+          {
+            "title": "",
+            "arxiv_id": "2108.01390",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2310.01812",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2304.10716",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2112.07658",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2211.11167",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2210.05832",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2412.10569",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2403.10030",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2307.10780",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2410.23608",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2110.03860",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2511.21477",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2111.15667",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2102.12122",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2512.20120",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2505.15160",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2202.10108",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2101.11986",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2201.00978",
+            "doi": ""
+          },
+          {
+            "title": "",
+            "arxiv_id": "2205.12635",
+            "doi": ""
+          }
+        ]
+      }
+    }
+  ],
+  "skipped": [],
+  "spent_usd": 2.706221,
+  "spend_stop": null,
+  "scores": {
+    "SONNET-s1": {
+      "metrics": {
+        "total_tasks": 2,
+        "deep_tasks": 1,
+        "wide_tasks": 1,
+        "passed_tasks": 0,
+        "overall_pass_rate": 0.0,
+        "recall": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "iou": 0.0,
+        "verified_id_rate": 1.0,
+        "deep_score": 0.0,
+        "wide_score": 0.0,
+        "wide_f1": 0.0,
+        "wide_recall": 0.0,
+        "wide_precision": 0.0,
+        "composite_score": 0.0
+      },
+      "per_task_score": {
+        "arb-deep-004": 0.0,
+        "arb-wide-007": 0.0
+      }
+    },
+    "SONNET+TH-111-s1": {
+      "metrics": {
+        "total_tasks": 2,
+        "deep_tasks": 1,
+        "wide_tasks": 1,
+        "passed_tasks": 0,
+        "overall_pass_rate": 0.0,
+        "recall": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "iou": 0.0,
+        "verified_id_rate": 1.0,
+        "deep_score": 0.0,
+        "wide_score": 0.0,
+        "wide_f1": 0.0,
+        "wide_recall": 0.0,
+        "wide_precision": 0.0,
+        "composite_score": 0.0
+      },
+      "per_task_score": {
+        "arb-deep-004": 0.0,
+        "arb-wide-007": 0.0
+      }
+    },
+    "SONNET+TH-112-s1": {
+      "metrics": {
+        "total_tasks": 2,
+        "deep_tasks": 1,
+        "wide_tasks": 1,
+        "passed_tasks": 0,
+        "overall_pass_rate": 0.0,
+        "recall": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "iou": 0.0,
+        "verified_id_rate": 1.0,
+        "deep_score": 0.0,
+        "wide_score": 0.0,
+        "wide_f1": 0.0,
+        "wide_recall": 0.0,
+        "wide_precision": 0.0,
+        "composite_score": 0.0
+      },
+      "per_task_score": {
+        "arb-deep-004": 0.0,
+        "arb-wide-007": 0.0
+      }
+    },
+    "SONNET+TH-114-s1": {
+      "metrics": {
+        "total_tasks": 2,
+        "deep_tasks": 1,
+        "wide_tasks": 1,
+        "passed_tasks": 0,
+        "overall_pass_rate": 0.0,
+        "recall": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "iou": 0.0,
+        "verified_id_rate": 1.0,
+        "deep_score": 0.0,
+        "wide_score": 0.0,
+        "wide_f1": 0.0,
+        "wide_recall": 0.0,
+        "wide_precision": 0.0,
+        "composite_score": 0.0
+      },
+      "per_task_score": {
+        "arb-deep-004": 0.0,
+        "arb-wide-007": 0.0
+      }
+    },
+    "SONNET+TH-115-s1": {
+      "metrics": {
+        "total_tasks": 2,
+        "deep_tasks": 1,
+        "wide_tasks": 1,
+        "passed_tasks": 0,
+        "overall_pass_rate": 0.0,
+        "recall": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "iou": 0.0,
+        "verified_id_rate": 1.0,
+        "deep_score": 0.0,
+        "wide_score": 0.0,
+        "wide_f1": 0.0,
+        "wide_recall": 0.0,
+        "wide_precision": 0.0,
+        "composite_score": 0.0
+      },
+      "per_task_score": {
+        "arb-deep-004": 0.0,
+        "arb-wide-007": 0.0
+      }
+    }
+  },
+  "ledger": {
+    "SONNET-s1": {
+      "ledger_run_id": "th117-smoke-SONNET-s1-claude-sonnet-5-5",
+      "arm": "CONTROL",
+      "theory_id": null,
+      "model": "claude-sonnet-5-5",
+      "status": "ok",
+      "failure_reason": null,
+      "error": null
+    },
+    "SONNET+TH-111-s1": {
+      "ledger_run_id": "th117-smoke-SONNET-TH-111-s1-claude-sonnet-5-5",
+      "arm": "TH-111",
+      "theory_id": "TH-111",
+      "model": "claude-sonnet-5-5",
+      "status": "ok",
+      "failure_reason": null,
+      "error": null
+    },
+    "SONNET+TH-112-s1": {
+      "ledger_run_id": "th117-smoke-SONNET-TH-112-s1-claude-sonnet-5-5",
+      "arm": "TH-112",
+      "theory_id": "TH-112",
+      "model": "claude-sonnet-5-5",
+      "status": "ok",
+      "failure_reason": null,
+      "error": null
+    },
+    "SONNET+TH-114-s1": {
+      "ledger_run_id": "th117-smoke-SONNET-TH-114-s1-claude-sonnet-5-5",
+      "arm": "TH-114",
+      "theory_id": "TH-114",
+      "model": "claude-sonnet-5-5",
+      "status": "ok",
+      "failure_reason": null,
+      "error": null
+    },
+    "SONNET+TH-115-s1": {
+      "ledger_run_id": "th117-smoke-SONNET-TH-115-s1-claude-sonnet-5-5",
+      "arm": "TH-115",
+      "theory_id": "TH-115",
+      "model": "claude-sonnet-5-5",
+      "status": "ok",
+      "failure_reason": null,
+      "error": null
+    }
+  }
+}
