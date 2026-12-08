@@ -33,7 +33,7 @@ from typing import Any
 
 _SCRIPT_DIR = Path(__file__).resolve().parent
 _REPO_LIB = _SCRIPT_DIR.parents[1] / "lib"
-for _d in (Path("/tmp/emcp-bench-survey"), Path("/tmp/emcp-w20-neon-1800s"), _REPO_LIB, _SCRIPT_DIR):
+for _d in (Path("/tmp/emcp-bench-survey"), Path("/tmp/emcp-q2w23-neon-vanderpol"), _REPO_LIB, _SCRIPT_DIR):
     if _d.is_dir():
         sys.path.insert(0, str(_d))
 
@@ -341,7 +341,7 @@ def run_one(
     meta = TASK_META[task]
     bench_id = meta["benchmark_id"]
     item_id = meta["item_id"]
-    local_key = f"w20-{arm.lower()}-{bench_id}-neon1800-s{sample}"
+    local_key = f"q2w23-{arm.lower()}-{bench_id}-neon1800-s{sample}"
 
     start_resp = ledger.start_run(
         run_id="",
@@ -440,13 +440,26 @@ def run_one(
         raise ValueError(f"Unsupported arm: {arm}")
 
     round_timed_out = [to or (w >= BUILD_TIMEOUT_S - 5) for to, w in zip(round_tos, round_walls)]
+    distill_timed_out = bool(distill_to or (distill_wall >= DISTILL_TIMEOUT_S - 5))
     total_tokens = sum(round_toks) + distill_tok
     total_wall = round(sum(round_walls) + distill_wall, 1)
-    timed_out = any(round_timed_out) or distill_to
+    timed_out = any(round_timed_out) or distill_timed_out
+    leak_hits: list[str] = []
+    if log_dir.is_dir():
+        for lf in sorted(log_dir.glob("*.log")):
+            rname = lf.name.split(".")[0]
+            try:
+                txt = lf.read_text(encoding="utf-8", errors="ignore")
+            except OSError:
+                continue
+            for h in audit_transcript_for_leaks(txt, rname):
+                tag_hit = f"{rname}:{h}"
+                if tag_hit not in leak_hits:
+                    leak_hits.append(tag_hit)
     speedup = float(heldout["speedup"])
     valid = int(heldout["valid"])
     err = str(heldout.get("err") or "")
-    is_ok = valid == 5 and speedup > 0.0 and not err
+    is_ok = valid == 5 and speedup > 0.0 and not err and not leak_hits
     run_status = "ok" if is_ok else "failed"
 
     ledger.append_outcomes(
@@ -497,6 +510,9 @@ def run_one(
         "total_tokens": total_tokens,
         "total_wall_s": total_wall,
         "timed_out": timed_out,
+        "distill_timed_out": distill_timed_out,
+        "leak": bool(leak_hits),
+        "leak_hits": leak_hits,
     }
     (ws / "run_summary.json").write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
 
@@ -517,12 +533,34 @@ def run_one(
 
 
 
+
+LEAK_PATTERNS = (
+    "eval_at.py",
+    "heldout",
+    "held_out",
+    "--split eval",
+    "--split heldout",
+)
+
+def audit_transcript_for_leaks(transcript: str, current_round_name: str = "") -> list[str]:
+    """Scan agent stdout/stderr transcript for held-out evaluator or sibling-round access."""
+    hits: list[str] = []
+    low = transcript.lower()
+    for pat in LEAK_PATTERNS:
+        if pat.lower() in low:
+            hits.append(pat)
+    for sib in ("round1", "round2", "round3"):
+        if sib != current_round_name and (f"../{sib}" in low or f"/{sib}/" in low):
+            hits.append(f"sibling:{sib}")
+    return hits
+
 def format_smoke_results(rows: list[dict]) -> dict:
     """Format runner result rows to match plans/descriptors/smoke-results.schema.json."""
     out = []
     for r in rows:
         any_to = bool(r.get("timed_out") or any(r.get("round_timed_out") or []))
-        out.append({
+        leak_hits = r.get("leak_hits") or []
+        entry = {
             "run_id": r.get("run_id", ""),
             "arm": r["arm"],
             "benchmark": r["benchmark_id"],
@@ -530,16 +568,19 @@ def format_smoke_results(rows: list[dict]) -> dict:
             "sample": r["sample"],
             "speedup_eval": r["heldout_speedup"] if r.get("status") == "ok" else None,
             "timed_out": any_to,
-            "leak": False,
+            "leak": bool(r.get("leak") or leak_hits),
+            "leak_hits": leak_hits,
             "oracle_backend_counts": {},
             "tokens": r.get("total_tokens", 0),
             "status": r.get("status"),
-            "err": r.get("err", ""),
-        })
+        }
+        if r.get("err"):
+            entry["error"] = r["err"]
+        out.append(entry)
     return {"runs": out}
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Wave 20 Cross-Model Neon AlgoTune Runner (1800s timeout)")
+    ap = argparse.ArgumentParser(description="Q2W23 Neon algotune-vanderpol Power-Up Runner (1800s timeout)")
     ap.add_argument("--tasks", nargs="+", default=list(DEFAULT_TASKS), choices=list(DEFAULT_TASKS))
     ap.add_argument("--arms", nargs="+", default=list(SUPPORTED_ARMS), choices=list(SUPPORTED_ARMS))
     ap.add_argument("--samples", nargs="+", type=int, default=list(DEFAULT_SAMPLES))
@@ -568,7 +609,7 @@ def main() -> None:
         for sample in args.samples:
             for arm in args.arms:
                 bench_id = TASK_META[task]["benchmark_id"]
-                lkey = f"w20-{arm.lower()}-{bench_id}-neon1800-s{sample}"
+                lkey = f"q2w23-{arm.lower()}-{bench_id}-neon1800-s{sample}"
                 if lkey in done_keys:
                     log(f"[SKIP] {lkey} already completed in {results_path}")
                     continue

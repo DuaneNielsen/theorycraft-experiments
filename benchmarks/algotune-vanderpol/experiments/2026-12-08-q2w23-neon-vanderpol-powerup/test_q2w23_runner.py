@@ -13,9 +13,21 @@ def test_defaults_match_prereg():
     assert mod.WAVE == "wave23-neon-vanderpol-1800s"
     assert mod.DEFAULT_MODEL == "gemini-4-neon-medium"
     assert mod.BUILD_TIMEOUT_S == 1800
+    assert mod.DISTILL_TIMEOUT_S == 300
     assert tuple(mod.DEFAULT_TASKS) == ("ode_stiff_vanderpol",)
     assert tuple(mod.DEFAULT_SAMPLES) == (5, 6, 7)
     assert set(mod.SUPPORTED_ARMS) == {"CONTROL", "TH-120", "TH-097"}
+    assert "w20-" not in RUNNER_PATH.read_text(encoding="utf-8")
+
+
+def test_audit_transcript_for_leaks():
+    assert mod.audit_transcript_for_leaks("ran public_eval.py cleanly in round2", "round2") == []
+    hits_eval = mod.audit_transcript_for_leaks("cat /tmp/emcp-bench-survey/eval_at.py", "round1")
+    assert "eval_at.py" in hits_eval
+    hits_sib = mod.audit_transcript_for_leaks("diff ../round1/solver.py solver.py", "round2")
+    assert "sibling:round1" in hits_sib
+    # Own round dir mention is not a sibling leak
+    assert mod.audit_transcript_for_leaks("cwd /tmp/ws/round2/solver.py", "round2") == []
 
 
 def test_format_smoke_results_schema():
@@ -30,6 +42,8 @@ def test_format_smoke_results_schema():
             "status": "ok",
             "timed_out": False,
             "round_timed_out": [False],
+            "leak": False,
+            "leak_hits": [],
             "total_tokens": 200000,
             "err": "",
         },
@@ -39,12 +53,14 @@ def test_format_smoke_results_schema():
             "benchmark_id": "algotune-vanderpol",
             "model": "gemini-4-neon-medium",
             "sample": 5,
-            "heldout_speedup": 15000.0,
-            "status": "ok",
-            "timed_out": False,
+            "heldout_speedup": 0.0,
+            "status": "failed",
+            "timed_out": True,
             "round_timed_out": [False, True],
+            "leak": True,
+            "leak_hits": ["round2:eval_at.py"],
             "total_tokens": 550000,
-            "err": "",
+            "err": "NO solver.py",
         },
     ]
     res = mod.format_smoke_results(rows)
@@ -53,4 +69,7 @@ def test_format_smoke_results_schema():
     assert r0["speedup_eval"] == 5300.0
     assert r0["timed_out"] is False
     assert r0["leak"] is False
-    assert r1["timed_out"] is True  # any round timeout surfaces to smoke gate
+    assert "error" not in r0
+    assert r1["timed_out"] is True
+    assert r1["leak"] is True
+    assert r1["error"] == "NO solver.py"
