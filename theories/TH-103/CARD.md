@@ -1,7 +1,7 @@
 # TH-103: Budgeted Structured ask_oracle (Upfront Ambiguity Triage, Q=3)
 
 - **Theory ID:** `TH-103`
-- **Status:** `inconclusive`
+- **Status:** `testing`
 - **Relevant Benchmarks:** `frontier-spec-ab`
 - **Benchmarks Tested (Theorycraft):** `frontier-spec-ab`
 
@@ -17,19 +17,20 @@ _Not specified._
 
 **Summary:** Start from degraded Prose plus an ask_oracle tool capped at Q=3 questions, requiring upfront ranked ambiguity triage before coding.
 
-## Status 2026-12-08: inconclusive after the scorer change to jeffreys_net_bits
+## Status 2026-12-08: testing, after the scorer change to jeffreys_net_bits (hidden split)
 
-THEORYCRAFT changed frontier-spec-ab's official scorer from raw pass rate to `jeffreys_net_bits` (Duane, TH-077 directive). delta_min was restated from 0.05 pass rate to **12.9 bits**. The runs and data are unchanged. Under README item 5 (Theorycraft theory log, 37 run ids):
+THEORYCRAFT changed frontier-spec-ab's official scorer from pass rate to `jeffreys_net_bits` (Duane, TH-077 directive). The scorer counts the hidden split only, as `hidden_s_test` did. delta_min was restated from 0.05 pass rate to **8.4 bits** (0.05 × 34 hidden items × 4.956 bits). The runs are unchanged. Under README item 5 (Theorycraft theory log, 37 run ids):
 
 | Cell | Δ bits | CI90 | MW-U p | Verdict |
 |---|---|---|---|---|
-| claude, N 6 vs 7 | +15.4 | [7.6, 23.3] | 0.0012 | INCONCLUSIVE |
-| gemini, N 4 vs 6 | +11.1 | [8.3, 13.9] | 0.0095 | INCONCLUSIVE |
-| pooled (DL, Hedges g) | 3.13 | [1.14, 5.12] | — | INCONCLUSIVE |
+| claude, N 6 vs 7 | +15.57 | [8.79, 22.35] | 0.0012 | ACCEPT |
+| gemini, N 4 vs 6 | +11.11 | [8.33, 13.89] | 0.0095 | INCONCLUSIVE |
+| pooled (DerSimonian-Laird) | — | — | — | ACCEPT |
 
-- Both cells are significant gains over CONTROL, but neither CI90 clears delta_min, so the status drops from `accepted` to `inconclusive`.
+- `accepted` needs ACCEPT in 2 cells. Gemini misses delta_min by 0.07 bits at the CI90 lower bound, so the status is `testing`, down from `accepted`.
+- An earlier log the same day set `inconclusive` using an all-items scorer with delta_min 12.9 bits. THEORYCRAFT corrected that scorer, and this entry supersedes the log.
 - Both cells are flagged reused-control, legacy-ungated and unversioned (pre-cutoff, so they are flagged, not voided).
-- Re-test `Q1-RETEST-TH-103-FSAB-CLAUDE` runs with an interleaved CONTROL, pre-registered in bits.
+- Re-test `Q1-RETEST-TH-103-FSAB-CLAUDE` runs with an interleaved CONTROL, pre-registered at 8.4 bits.
 
 ## Q1W3 (frontier-spec-ab, Sonnet 5.5, N=6, sandboxed, `agy` oracle, cap Q=3)
 
