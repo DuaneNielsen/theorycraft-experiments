@@ -1,0 +1,11 @@
+{
+  "wave": "wave18-adaptive-gate",
+  "theory_id": "TH-121",
+  "protocol_version": "TH-121-v2",
+  "gate_mode": "adaptive",
+  "runner": "../2026-12-07-wave17-gated-repoaudit/run_w17_gated.py",
+  "unit_test": "../2026-12-07-wave17-gated-repoaudit/test_gate.py",
+  "smoke_runs": [],
+  "adaptive_runs": [],
+  "theorycraft_run_ids": []
+}

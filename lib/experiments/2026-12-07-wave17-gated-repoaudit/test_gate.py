@@ -14,6 +14,7 @@ from run_w17_gated import (
     SelfTestGateResult,
     evaluate_regression_gate,
     run_stage1_self_tests,
+    select_adaptive_gate_regime,
     select_bon2_winner,
     verify_reproducer_and_diff,
 )
@@ -291,3 +292,47 @@ def test_filesystem_reproducer_verification_end_to_end(tmp_path: Path) -> None:
     assert repro_bad.code_modified is True
     assert repro_bad.fails_on_stage1 is False
     assert repro_bad.valid_reproducer is False
+
+
+def test_adaptive_gate_router_regimes() -> None:
+    # Saturated discrete public checks -> strict_reproducer_gate
+    sat_disc = PublicCheckResult(valid=True, score=1.0, passed_items=frozenset({"c1", "c2"}), total_items=2, lower_is_better=False)
+    assert select_adaptive_gate_regime(sat_disc) == "strict_reproducer_gate"
+
+    # Non-saturated discrete public checks -> monotonic_public_gate
+    nonsat_disc = PublicCheckResult(valid=True, score=0.75, passed_items=frozenset({"c1", "c2", "c3"}), total_items=4, lower_is_better=False)
+    assert select_adaptive_gate_regime(nonsat_disc) == "monotonic_public_gate"
+
+    # Invalid Stage 1 -> monotonic_public_gate
+    invalid_s1 = PublicCheckResult(valid=False, score=0.0, total_items=4, lower_is_better=False, error="crash")
+    assert select_adaptive_gate_regime(invalid_s1) == "monotonic_public_gate"
+
+    # Continuous objective (lossy-dna bpb) -> monotonic_public_gate
+    cont = PublicCheckResult(valid=True, score=1.22, passed_items=frozenset({"public_valid"}), total_items=1, lower_is_better=True)
+    assert select_adaptive_gate_regime(cont) == "monotonic_public_gate"
+
+
+def test_monotonic_public_gate_accepts_edit_without_reproducer_but_still_blocks_regressions() -> None:
+    s1 = PublicCheckResult(valid=True, score=0.75, passed_items=frozenset({"p1", "p2", "p3"}), total_items=4)
+    s2 = PublicCheckResult(valid=True, score=0.75, passed_items=frozenset({"p1", "p2", "p3"}), total_items=4)
+    st_ok = SelfTestGateResult(
+        test_files=["test_app.py"],
+        stage1_passed=frozenset({"test_app.py::test_a"}),
+        stage2_passed=frozenset({"test_app.py::test_a"}),
+    )
+    st_reg = SelfTestGateResult(
+        test_files=["test_app.py"],
+        stage1_passed=frozenset({"test_app.py::test_a"}),
+        stage2_passed=frozenset(),
+    )
+    no_repro = ReproducerCheckResult(code_modified=True, modified_files=["app.py"], reproducer_file=None)
+
+    # Under require_reproducer=False (monotonic_public_gate), edit with zero regressions is accepted
+    res_ok = evaluate_regression_gate(s1, s2, self_tests=st_ok, reproducer=no_repro, require_reproducer=False)
+    assert res_ok.decision == "accepted_stage2"
+    assert res_ok.winner_stage == 2
+
+    # Self-test regression is STILL blocked even under monotonic_public_gate!
+    res_reg = evaluate_regression_gate(s1, s2, self_tests=st_reg, reproducer=no_repro, require_reproducer=False)
+    assert res_reg.decision == "reverted_to_stage1"
+    assert res_reg.winner_stage == 1

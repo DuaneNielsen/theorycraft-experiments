@@ -239,11 +239,30 @@ class GateDecision:
         return dataclasses.asdict(self)
 
 
+def select_adaptive_gate_regime(stage1: PublicCheckResult) -> str:
+    """TH-121 v2 Pre-Registered Adaptive Gate Router (decided strictly before Stage 2).
+
+    Returns:
+      - "monotonic_public_gate": continuous objective (`lower_is_better=True`), invalid Stage 1,
+        or non-saturated discrete public checks (`score < 1.0`).
+      - "strict_reproducer_gate": valid, discrete (`lower_is_better=False`), saturated (`score >= 1.0`).
+    """
+    if stage1.lower_is_better:
+        return "monotonic_public_gate"
+    if not stage1.valid or not math.isfinite(float(stage1.score)):
+        return "monotonic_public_gate"
+    if float(stage1.score) < 1.0:
+        return "monotonic_public_gate"
+    return "strict_reproducer_gate"
+
+
 def evaluate_regression_gate(
     stage1: PublicCheckResult,
     stage2: PublicCheckResult,
     self_tests: SelfTestGateResult | None = None,
     reproducer: ReproducerCheckResult | None = None,
+    *,
+    require_reproducer: bool = True,
 ) -> GateDecision:
     """Tightened Regression Gate for TH-121 (ZERO held-out leakage).
 
@@ -385,7 +404,7 @@ def evaluate_regression_gate(
                 code_modified=False,
                 valid_reproducer=valid_repro,
             )
-        if not strictly_improved and not reproducer.valid_reproducer:
+        if require_reproducer and not strictly_improved and not reproducer.valid_reproducer:
             detail = reproducer.error or (
                 "no _th121_reproducer file"
                 if not reproducer.reproducer_file
@@ -976,6 +995,14 @@ def verify_reproducer_and_diff(
         stage2_rc=rc2,
         error=err,
     )
+
+
+MONOTONIC_PUBLIC_ADDENDUM = (
+    "\n\n[TH-121 v2 MONOTONIC PUBLIC-GATE DISCIPLINE]\n"
+    "- Your Stage-1 public signal is non-saturated or continuous, so fix concrete defects and optimize performance/correctness aggressively.\n"
+    "- Do NOT delete or weaken Stage 1's existing unit tests (`test_*.py` / `*_test.py` / `*.test.mjs`): the harness will re-run Stage 1's unmodified test suite against your Stage-2 code and revert on ANY regression.\n"
+    "- Before finishing, re-run the public verification / scoring checks to confirm your Stage-2 score improves or maintains Stage 1 with ZERO regressions.\n"
+)
 
 
 # ---------------------------------------------------------------------------
@@ -1573,26 +1600,29 @@ def eval_public_scb_file_backup(cand_dir: Path) -> PublicCheckResult:
             total_items=0,
             error="NO backup_scheduler.py",
         )
-    w15_path = REPO_ROOT / "experiments" / "2026-12-06-wave15-scb-file-backup" / "run_w15_scb_file_backup.py"
-    if w15_path.is_file():
-        spec = importlib.util.spec_from_file_location("_w15_fb_pub", str(w15_path))
-        if spec and spec.loader:
-            mod = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(mod)
-            res = mod.eval_public_checks(cand_dir)
-            checks = res.get("checks") or {}
-            passed_items = frozenset(k for k, v in checks.items() if v)
-            total = int(res.get("total") or len(checks))
-            score = round(len(passed_items) / total, 6) if total > 0 else 0.0
-            return PublicCheckResult(
-                valid=True,
-                score=score,
-                passed_items=passed_items,
-                total_items=total,
-                lower_is_better=False,
-                error=None,
-                details={"checks": checks, "err": res.get("err", "")},
-            )
+    for cand_w15 in (
+        _SCRIPT_DIR / "run_w15_scb_file_backup.py",
+        REPO_ROOT / "experiments" / "2026-12-06-wave15-scb-file-backup" / "run_w15_scb_file_backup.py",
+    ):
+        if cand_w15.is_file():
+            spec = importlib.util.spec_from_file_location("_w15_fb_pub", str(cand_w15))
+            if spec and spec.loader:
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+                res = mod.eval_public_checks(cand_dir)
+                checks = res.get("checks") or {}
+                passed_items = frozenset(k for k, v in checks.items() if v)
+                total = int(res.get("total") or len(checks))
+                score = round(len(passed_items) / total, 6) if total > 0 else 0.0
+                return PublicCheckResult(
+                    valid=True,
+                    score=score,
+                    passed_items=passed_items,
+                    total_items=total,
+                    lower_is_better=False,
+                    error=None,
+                    details={"checks": checks, "err": res.get("err", "")},
+                )
     # Fallback syntax/help check if running standalone without wave15 script
     py = _pick_python(cand_dir)
     rc, _, stderr = _run_scb_cli(py, cand_dir, "backup_scheduler.py", ["--help"])
@@ -1898,6 +1928,7 @@ def execute_one_run(
     ledger: LedgerClient | None,
     do_archive: bool,
     archive_root: Path,
+    gate_mode: str = "strict",
 ) -> dict[str, Any]:
     benchmark_rev = "v1"
     run_id = allocate_run_id(
@@ -1923,6 +1954,7 @@ def execute_one_run(
     self_test_res: SelfTestGateResult | None = None
     repro_res: ReproducerCheckResult | None = None
     gate_res: GateDecision | None = None
+    gate_regime: str | None = None
     winner_round: int | None = None
     timed_out = False
 
@@ -1938,13 +1970,13 @@ def execute_one_run(
         def run_stage1_build(ws: Path, ldir: Path, prefix: str = "") -> tuple[list[dict[str, Any]], bool]:
             return run_scb_build_stages(ws=ws, prompt_texts=prompt_texts, log_dir=ldir, runner=runner, model=model)
 
-        def run_stage2_audit(ws: Path, ldir: Path, proof_gated: bool) -> dict[str, Any]:
+        def run_stage2_audit(ws: Path, ldir: Path, proof_gated: bool, extra_addendum: str = "") -> dict[str, Any]:
             (ws / "SPEC.md").write_text(full_spec, encoding="utf-8")
             try:
                 return run_agent_pass(
                     ws=ws,
-                    prompt_text=repoaudit_prompt_fn(proof_gated),
-                    prompt_filename="PROMPT_TH121_REPOAUDIT.md" if proof_gated else "PROMPT_TH106_REPOAUDIT.md",
+                    prompt_text=repoaudit_prompt_fn(proof_gated) + extra_addendum,
+                    prompt_filename="PROMPT_TH121_REPOAUDIT.md" if (proof_gated or extra_addendum) else "PROMPT_TH106_REPOAUDIT.md",
                     log_dir=ldir,
                     pass_name="stage2_repoaudit",
                     runner=runner,
@@ -1968,13 +2000,13 @@ def execute_one_run(
         def run_stage1_build(ws: Path, ldir: Path, prefix: str = "") -> tuple[list[dict[str, Any]], bool]:
             return run_scb_build_stages(ws=ws, prompt_texts=prompt_texts, log_dir=ldir, runner=runner, model=model)
 
-        def run_stage2_audit(ws: Path, ldir: Path, proof_gated: bool) -> dict[str, Any]:
+        def run_stage2_audit(ws: Path, ldir: Path, proof_gated: bool, extra_addendum: str = "") -> dict[str, Any]:
             (ws / "SPEC.md").write_text(full_spec, encoding="utf-8")
             try:
                 return run_agent_pass(
                     ws=ws,
-                    prompt_text=repoaudit_prompt_fn(proof_gated),
-                    prompt_filename="PROMPT_TH121_REPOAUDIT.md" if proof_gated else "PROMPT_TH106_REPOAUDIT.md",
+                    prompt_text=repoaudit_prompt_fn(proof_gated) + extra_addendum,
+                    prompt_filename="PROMPT_TH121_REPOAUDIT.md" if (proof_gated or extra_addendum) else "PROMPT_TH106_REPOAUDIT.md",
                     log_dir=ldir,
                     pass_name="stage2_repoaudit",
                     runner=runner,
@@ -2010,12 +2042,12 @@ def execute_one_run(
             )
             return [res], bool(res["timed_out"])
 
-        def run_stage2_audit(ws: Path, ldir: Path, proof_gated: bool) -> dict[str, Any]:
+        def run_stage2_audit(ws: Path, ldir: Path, proof_gated: bool, extra_addendum: str = "") -> dict[str, Any]:
             shutil.copy2(FRONTIER_CONTROL_SPEC, ws / "SPEC.md")
             return run_agent_pass(
                 ws=ws,
-                prompt_text=get_frontier_repoaudit_prompt(proof_gated),
-                prompt_filename="PROMPT_TH121_REPOAUDIT.md" if proof_gated else "PROMPT_TH106_REPOAUDIT.md",
+                prompt_text=get_frontier_repoaudit_prompt(proof_gated) + extra_addendum,
+                prompt_filename="PROMPT_TH121_REPOAUDIT.md" if (proof_gated or extra_addendum) else "PROMPT_TH106_REPOAUDIT.md",
                 log_dir=ldir,
                 pass_name="stage2_repoaudit",
                 runner=runner,
@@ -2044,11 +2076,11 @@ def execute_one_run(
             )
             return [res], bool(res["timed_out"])
 
-        def run_stage2_audit(ws: Path, ldir: Path, proof_gated: bool) -> dict[str, Any]:
+        def run_stage2_audit(ws: Path, ldir: Path, proof_gated: bool, extra_addendum: str = "") -> dict[str, Any]:
             return run_agent_pass(
                 ws=ws,
-                prompt_text=get_lossy_dna_repoaudit_prompt(proof_gated),
-                prompt_filename="PROMPT_TH121_REPOAUDIT.md" if proof_gated else "PROMPT_TH106_REPOAUDIT.md",
+                prompt_text=get_lossy_dna_repoaudit_prompt(proof_gated) + extra_addendum,
+                prompt_filename="PROMPT_TH121_REPOAUDIT.md" if (proof_gated or extra_addendum) else "PROMPT_TH106_REPOAUDIT.md",
                 log_dir=ldir,
                 pass_name="stage2_repoaudit",
                 runner=runner,
@@ -2074,7 +2106,18 @@ def execute_one_run(
             f"score={stage1_pub.score} ({len(stage1_pub.passed_items)}/{stage1_pub.total_items})"
         )
 
-        # Stage 2: copy stage1/ -> stage2/, run Proof-Gated RepoAudit in stage2/
+        # Pre-Stage-2 adaptive routing (TH-121 v2) vs always-strict (TH-121 v1)
+        if gate_mode == "adaptive":
+            gate_regime = select_adaptive_gate_regime(stage1_pub)
+        else:
+            gate_regime = "strict_reproducer_gate"
+        use_strict_repro = gate_regime == "strict_reproducer_gate"
+        log(
+            f"  [{run_id}] TH-121 router (mode={gate_mode}): regime={gate_regime} "
+            f"(lower_is_better={stage1_pub.lower_is_better}, valid={stage1_pub.valid}, score={stage1_pub.score})"
+        )
+
+        # Stage 2: copy stage1/ -> stage2/, run routed RepoAudit in stage2/
         s2_dir = run_root / "stage2"
         copy_clean_tree(s1_dir, s2_dir)
         if benchmark_id == "frontier-spec-ab":
@@ -2087,7 +2130,12 @@ def execute_one_run(
                     encoding="utf-8",
                 )
 
-        s2_pass = run_stage2_audit(s2_dir, log_dir / "stage2", proof_gated=True)
+        s2_pass = run_stage2_audit(
+            s2_dir,
+            log_dir / "stage2",
+            proof_gated=use_strict_repro,
+            extra_addendum=("" if use_strict_repro else MONOTONIC_PUBLIC_ADDENDUM),
+        )
         all_passes.append(s2_pass)
         if s2_pass["timed_out"]:
             timed_out = True
@@ -2097,7 +2145,7 @@ def execute_one_run(
             f"score={stage2_pub.score} ({len(stage2_pub.passed_items)}/{stage2_pub.total_items})"
         )
 
-        # Tightened TH-121 Gate: public checks + Stage-1 self-tests + executable reproducer (ZERO held-out leakage!)
+        # Tightened TH-121 Gate: public checks + Stage-1 self-tests + (regime-routed) reproducer (ZERO held-out leakage!)
         self_test_res = run_stage1_self_tests(s1_dir, s2_dir, benchmark_id)
         repro_res = verify_reproducer_and_diff(s1_dir, s2_dir, benchmark_id)
         log(
@@ -2127,6 +2175,7 @@ def execute_one_run(
             stage2_pub,
             self_tests=self_test_res,
             reproducer=repro_res,
+            require_reproducer=use_strict_repro,
         )
         eval_target = s2_dir if gate_res.winner_stage == 2 else s1_dir
         log(
@@ -2276,6 +2325,8 @@ def execute_one_run(
         "stage2_public": stage2_pub.to_dict() if stage2_pub else None,
         "self_tests": self_test_res.to_dict() if self_test_res else None,
         "reproducer": repro_res.to_dict() if repro_res else None,
+        "gate_mode": gate_mode if arm == "TH-121" else None,
+        "gate_regime": gate_regime,
         "gate_decision": gate_res.to_dict() if gate_res else None,
         "winner_round": winner_round,
         "heldout": heldout_summary,
@@ -2336,6 +2387,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--samples", default="1", help="Count (e.g. '4') or list/range (e.g. '1,2' or '1-4')")
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--wave", default=DEFAULT_WAVE)
+    ap.add_argument("--gate-mode", default="strict", choices=["strict", "adaptive"], help="TH-121 gate mode: strict (v1) or adaptive (v2)")
     ap.add_argument("--work-dir", type=Path, default=None)
     ap.add_argument("--ledger-url", default=os.environ.get("EMCP_LEDGER_URL") or "http://127.0.0.1:4190")
     ap.add_argument("--no-ledger", action="store_true")
@@ -2369,6 +2421,7 @@ def main(argv: list[str] | None = None) -> int:
                 ledger=ledger,
                 do_archive=not args.no_archive,
                 archive_root=args.archive_root,
+                gate_mode=args.gate_mode,
             )
             for s in samples
         ]
