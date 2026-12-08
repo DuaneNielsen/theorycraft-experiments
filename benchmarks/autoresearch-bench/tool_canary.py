@@ -328,7 +328,7 @@ def run_task(tid: str, rec: dict[str, Any], tools: tuple[str, ...]) -> list[dict
             argv = ["--seeds" if tool == "snowball" else "--anchors", ",".join(sd["seeds"])]
         call = run_call(tool, ws, argv, env)
         stdout, trace = call["stdout"], call["trace"]
-        r = {"task_id": tid, "tool": tool, "wall_s": call["wall_s"], "exit": call["exit"], "timed_out": call["timed_out"],
+        r = {"task_id": tid, "tool": tool, "code_rev": code_rev(), "wall_s": call["wall_s"], "exit": call["exit"], "timed_out": call["timed_out"],
              "over_120s": call["wall_s"] > SLOW_S, "over_bash_timeout": call["wall_s"] > BASH_TIMEOUT_S or call["timed_out"],
              "ok": call["exit"] == 0 and trace is not None, "stderr_tail": call["stderr_tail"],
              "cost_usd": float(((trace or {}).get("result") or {}).get("cost_usd") or 0.0),
@@ -356,10 +356,16 @@ def run_task(tid: str, rec: dict[str, Any], tools: tuple[str, ...]) -> list[dict
                       "best_distractor_score": max(dscores) if dscores else None,
                       "gold_rank": g["rank"] if g else None,
                       "statuses": {s: sum(1 for x in ranked if x["status"] == s) for s in ("scored", "no_support", "not_judged")},
+                      "papers_time_limited": counts.get("papers_time_limited"),   # Q4N2-02 deadline (None: older trace)
+                      "gold_time_limited": bool(g and g.get("time_limited")),
                       "failed": counts.get("failed")})
         else:
             r["gold_rank"] = printed_rank_json(trace, [extra["seed_info"]["gold_wid"], rec["gold_arxiv"]], rec["gold_title"])
             r.update(graph_pool_stats(res, [extra["seed_info"]["gold_wid"]]))  # full pool, not the printed rows
+            c = res.get("counts") or {}
+            r.update({k: c.get(k) for k in ("top_tie_fraction", "cut_tie", "pool_unscored_time", "sim_unscored_time",
+                                            "hop2_expansions", "hop2_frontier_planned")})
+            r["note"] = res.get("note")
             if tool == "cocite-ppr":
                 r["graph_candidates"] = len(res.get("ranked_ids") or [])
         pth.write_text(json.dumps(r, indent=1, ensure_ascii=False))
@@ -368,6 +374,22 @@ def run_task(tid: str, rec: dict[str, Any], tools: tuple[str, ...]) -> list[dict
 
 
 # ---------------------------------------------------------------------------------------------- report
+
+def code_rev() -> str:
+    """The checkout's HEAD (short sha) the call ran at, for traceability of the records."""
+    try:
+        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    except OSError:
+        return ""
+
+
+def pct(xs: list[float], q: float) -> float | None:
+    """Nearest-rank percentile q (0-100) of xs."""
+    if not xs:
+        return None
+    s = sorted(xs)
+    return s[max(0, min(len(s) - 1, -(-len(s) * q // 100) - 1))]
+
 
 def evaluate(calls: list[dict[str, Any]], n_tasks: int = 0) -> dict[str, Any]:
     by = {t: [c for c in calls if c["tool"] == t and not c.get("skipped")] for t in TOOLS}
@@ -422,6 +444,9 @@ def write_report(sets: dict[str, Any]) -> dict[str, Any]:
         walls = sorted(c["wall_s"] for c in cs)
         per_tool[t] = {"calls": len(cs), "skipped": sum(1 for c in calls if c["tool"] == t and c.get("skipped")),
                        "wall_mean_s": round(sum(walls) / len(walls), 1) if walls else None, "wall_max_s": walls[-1] if walls else None,
+                       "wall_median_s": pct(walls, 50), "wall_p90_s": pct(walls, 90), "walls_s": walls,
+                       "time_limited_papers": sum(int(c.get("papers_time_limited") or c.get("pool_unscored_time") or 0) for c in cs),
+                       "code_revs": sorted({str(c.get("code_rev") or "fcb82ca or earlier") for c in cs}),
                        "over_120s": sum(1 for c in cs if c["over_120s"]), "gold_shown": sum(1 for c in cs if c["ok"] and c["gold_shown"]),
                        "cost_usd": round(sum(c["cost_usd"] for c in cs), 4)}
     usd = round(sum(c.get("cost_usd", 0) for c in calls), 4)
@@ -446,9 +471,28 @@ def write_report(sets: dict[str, Any]) -> dict[str, Any]:
           "says how much of the paper was read and that it is not evidence against the paper.",
           f"- snowball: gold in the full pool in {ip.get('k', 0)} of {ip.get('n', 0)} calls whose trace carries the full pool "
           "(ranked_ids; traces before Q4SR3-02 do not, so those calls are not measured)."]
-    L += ["", "## Per tool", "", "| tool | calls | gold shown | mean s | max s | over 120 s | USD |", "| --- | --- | --- | --- | --- | --- | --- |"]
+    L += ["", "## Per tool", "", "| tool | calls | gold shown | mean s | median s | p90 s | max s | over 120 s | USD | code |",
+          "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for t, s in per_tool.items():
-        L.append(f"| {t} | {s['calls']} | {s['gold_shown']} | {s['wall_mean_s']} | {s['wall_max_s']} | {s['over_120s']} | {s['cost_usd']} |")
+        L.append(f"| {t} | {s['calls']} | {s['gold_shown']} | {s['wall_mean_s']} | {s['wall_median_s']} | {s['wall_p90_s']} | "
+                 f"{s['wall_max_s']} | {s['over_120s']} | {s['cost_usd']} | {', '.join(s['code_revs'])} |")
+    ftc = [c for c in calls if c["tool"] == "fulltext-rag" and not c.get("skipped")]
+    if ftc:
+        L += ["", "## fulltext-rag timing and the deadline (Q4N2-02)", "",
+              f"- Call wall times (s), sorted: {', '.join(f'{w:g}' for w in per_tool['fulltext-rag']['walls_s'])}.",
+              f"- Papers not judged because of the call's time limit: {per_tool['fulltext-rag']['time_limited_papers']} of "
+              f"{sum(sum((c.get('statuses') or {}).values()) for c in ftc)} requested, in "
+              f"{sum(1 for c in ftc if c.get('papers_time_limited'))} of {len(ftc)} calls; the gold was time-limited in "
+              f"{sum(1 for c in ftc if c.get('gold_time_limited'))} (a tool failure under prereg section 7)."]
+    sbc = [c for c in calls if c["tool"] == "snowball" and not c.get("skipped")]
+    if sbc:
+        L += ["", "## snowball tie order (Q4N2-01)", "", "| task | gold printed | printed rank | full-pool rank | top tie | cut inside a tie | unscored for time |",
+              "| --- | --- | --- | --- | --- | --- | --- |"]
+        for c in sorted(sbc, key=lambda x: x["task_id"]):
+            ct = c.get("cut_tie")
+            L.append(f"| {c['task_id']} | {'yes' if c.get('gold_shown') else 'no'} | {c.get('gold_rank')} | {c.get('gold_rank_full')} | "
+                     f"{c.get('top_tie_fraction')} | {(str(ct['unprinted']) + ' more at ' + format(ct['score'], 'g')) if ct else 'no'} | "
+                     f"{c.get('pool_unscored_time')} |")
     L += ["", "## Per task", "", "| task | rerank rank | rerank gold score | ft status | ft gold / best other | snowball rank | cocite rank |", "| --- | --- | --- | --- | --- | --- | --- |"]
     idx = {(c["task_id"], c["tool"]): c for c in calls}
     full_rows: list[str] = []
@@ -483,7 +527,12 @@ def write_report(sets: dict[str, Any]) -> dict[str, Any]:
           "papers (title + abstract; used by rerank, snowball and cocite-ppr scoring) and a separate wording for full-text excerpts (fulltext-rag); "
           "rerank orders tied scores by word overlap with the question and prints a WARNING when over half the pool ties at the top score.",
           "- This run is the re-run with the fix: rerank and fulltext-rag on all 18 Deep tasks, snowball and cocite-ppr on 6 tasks drawn with "
-          "random.Random(26).sample(sorted task ids, 6) before running."]
+          "random.Random(26).sample(sorted task ids, 6) before running.",
+          "- Q4N2 fix (Q4-SMOKE-REVIEW-REVIEW-N2-FIX-1): snowball orders equal scores by word overlap with the question and notes "
+          "tie blocks (Q4N2-01); fulltext-rag, snowball and cocite-ppr run under a 240 s whole-call deadline (Q4N2-02). The fcb82ca "
+          "run is kept as results/tool_canary_fix1.{json,md} and data/tool_canary_calls_fix1/. The re-run after the fix repeats "
+          "snowball (the same 6 tasks) and fulltext-rag only, with new Luna spend stopped at 2.50 USD; rerank and cocite-ppr rows "
+          "are the fcb82ca records (column 'code' in the per-tool table)."]
     if ev["tool_errors"]:
         L += ["", "## Tool errors", ""] + [f"- {e['task_id']} {e['tool']} exit {e['exit']}: {e['stderr']!r}" for e in ev["tool_errors"]]
     L += ["", "Gold is read by this checker only; no workspace or tool saw it as gold (TASK.json is the public question). "
@@ -512,8 +561,13 @@ def main() -> int:
         graph_ids = set(random.Random(SEED).sample(sorted(sets), GRAPH_TASKS_N))
         tools_all = tuple(a.tools.split(","))
 
-        def spent() -> float:
+        def spent_all() -> float:
             return sum(json.loads(p.read_text()).get("cost_usd", 0) for p in RECORDS.glob("*.json")) if RECORDS.exists() else 0.0
+
+        base = spent_all()  # records kept from earlier runs do not count against this run's --max-usd
+
+        def spent() -> float:
+            return spent_all() - base
 
         def one(tid: str) -> str:
             if spent() >= a.max_usd:
