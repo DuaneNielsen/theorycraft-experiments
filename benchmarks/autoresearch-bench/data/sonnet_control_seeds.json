@@ -1,0 +1,3771 @@
+{
+ "meta": {
+  "source": "Sonnet 5.5 agent CONTROL answers (Q4 runs control-s2..s4, ledger CONTROL on the superseded autoresearch-bench; s1 excluded, outage-classification bug). Produced blind to gold. Used as Stage 1 seeds (Q4-M6).",
+  "model": "claude-sonnet-5-5",
+  "runs": [
+   "control-s2",
+   "control-s3",
+   "control-s4"
+  ]
+ },
+ "submissions": [
+  {
+   "task_id": "arb-deep-001",
+   "state": "found",
+   "papers": [
+    {
+     "title": "LINe: Out-of-Distribution Detection by Leveraging Important Neurons",
+     "arxiv_id": "2303.13995",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 33390.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-deep-002",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Dropout-Based Rashomon Set Exploration for Efficient Predictive Multiplicity Estimation",
+     "arxiv_id": "2402.00728",
+     "doi": "10.48550/arxiv.2402.00728"
+    }
+   ],
+   "duration_ms": 101190.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-deep-003",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 102880.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-deep-004",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 98730.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-deep-005",
+   "state": "found",
+   "papers": [
+    {
+     "title": "V2VNet: Vehicle-to-Vehicle Communication for Joint Perception and Prediction",
+     "arxiv_id": "2008.07519",
+     "doi": "10.1007/978-3-030-58536-5_36"
+    }
+   ],
+   "duration_ms": 20570.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-deep-006",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Object-Aware Distillation Pyramid for Open-Vocabulary Object Detection",
+     "arxiv_id": "2303.05892",
+     "doi": "10.1109/cvpr52729.2023.01076"
+    }
+   ],
+   "duration_ms": 82480.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-deep-007",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Tri-MipRF: Tri-Mip Representation for Efficient Anti-Aliasing Neural Radiance Fields",
+     "arxiv_id": "2307.11335",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 46980.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-deep-008",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 185890.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-deep-009",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 182380.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-deep-010",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Conformal Contextual Robust Optimization",
+     "arxiv_id": "2310.10003",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 208230.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-deep-011",
+   "state": "found",
+   "papers": [
+    {
+     "title": "The Unreasonable Effectiveness of Structured Random Orthogonal Embeddings",
+     "arxiv_id": "1703.00864",
+     "doi": "10.48550/arxiv.1703.00864"
+    }
+   ],
+   "duration_ms": 34200.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-deep-012",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 149570.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-deep-013",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Playing the lottery with rewards and multiple languages: lottery tickets in RL and NLP",
+     "arxiv_id": "1906.02768",
+     "doi": "10.48550/arxiv.1906.02768"
+    }
+   ],
+   "duration_ms": 56610.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-deep-014",
+   "state": "found",
+   "papers": [
+    {
+     "title": "OpenViDial: A Large-Scale, Open-Domain Dialogue Dataset with Visual Contexts",
+     "arxiv_id": "2012.15015",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 183750.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-deep-015",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Generating Sentences from Disentangled Syntactic and Semantic Spaces",
+     "arxiv_id": "1907.05789",
+     "doi": "10.18653/v1/p19-1602"
+    }
+   ],
+   "duration_ms": 40080.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-deep-016",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 110730.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-deep-017",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Guaranteed Discovery of Control-Endogenous Latent States with Multi-Step Inverse Models",
+     "arxiv_id": "2207.08229",
+     "doi": "10.48550/arxiv.2207.08229"
+    }
+   ],
+   "duration_ms": 52610.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-deep-018",
+   "state": "found",
+   "papers": [
+    {
+     "title": "REI-Bench: Can Embodied Agents Understand Vague Human Instructions in Task Planning?",
+     "arxiv_id": "2505.10872",
+     "doi": "10.48550/arxiv.2505.10872"
+    }
+   ],
+   "duration_ms": 51800.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-deep-019",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 187850.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-deep-020",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 124760.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-wide-001",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Root Cause Analysis of Outliers with Missing Structural Knowledge",
+     "arxiv_id": "2406.05014",
+     "doi": ""
+    },
+    {
+     "title": "Causal-discovery-based root-cause analysis and its application in time-series prediction error diagnosis",
+     "arxiv_id": "2411.06990",
+     "doi": ""
+    },
+    {
+     "title": "Causal explanations of outliers in systems with lagged time-dependencies",
+     "arxiv_id": "2602.04667",
+     "doi": ""
+    },
+    {
+     "title": "Root Cause Explanation of Outliers under Noisy Mechanisms",
+     "arxiv_id": "2312.11818",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 50830.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-wide-002",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Metadata Systems for Data Lakes: Models and Features",
+     "arxiv_id": "1909.09377",
+     "doi": ""
+    },
+    {
+     "title": "On data lake architectures and metadata management",
+     "arxiv_id": "2107.11152",
+     "doi": ""
+    },
+    {
+     "title": "The Impact of Modern AI in Metadata Management",
+     "arxiv_id": "2501.16605",
+     "doi": ""
+    },
+    {
+     "title": "Metadata Management for AI-Augmented Data Workflows",
+     "arxiv_id": "2508.06814",
+     "doi": ""
+    },
+    {
+     "title": "Atlas: A Framework for ML Lifecycle Provenance & Transparency",
+     "arxiv_id": "2502.19567",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 23890.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-wide-003",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Active Learning for Neural PDE Solvers",
+     "arxiv_id": "2408.01536",
+     "doi": ""
+    },
+    {
+     "title": "Active learning of molecular data for task-specific objectives",
+     "arxiv_id": "2408.11191",
+     "doi": ""
+    },
+    {
+     "title": "Active deep kernel learning of molecular properties from structural embeddings",
+     "arxiv_id": "2403.01234",
+     "doi": ""
+    },
+    {
+     "title": "Multi-Fidelity Active Learning with GFlowNets",
+     "arxiv_id": "2306.11715",
+     "doi": ""
+    },
+    {
+     "title": "Disentangled Multi-Fidelity Deep Bayesian Active Learning",
+     "arxiv_id": "2305.04392",
+     "doi": ""
+    },
+    {
+     "title": "Active learning and molecular dynamics simulations to find high melting temperature alloys",
+     "arxiv_id": "2110.08136",
+     "doi": ""
+    },
+    {
+     "title": "On-the-fly autonomous control of neutron diffraction via physics-informed Bayesian active learning",
+     "arxiv_id": "2108.08918",
+     "doi": ""
+    },
+    {
+     "title": "Experimental discovery of structure\u2013property relationships in ferroelectric materials via active learning",
+     "arxiv_id": "2108.06037",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 58920.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-wide-004",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Managing large-scale scientific hypotheses as uncertain and probabilistic data",
+     "arxiv_id": "1501.05290",
+     "doi": ""
+    },
+    {
+     "title": "Generalized Bayesian Record Linkage and Regression with Exact Error Propagation",
+     "arxiv_id": "1810.04808",
+     "doi": ""
+    },
+    {
+     "title": "A Bayesian Approach to Linking Data Without Unique Identifiers",
+     "arxiv_id": "2012.00601",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 20220.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-wide-005",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Privacy-Preserving Synthetic Data Generation for Recommendation Systems",
+     "arxiv_id": "2209.13133",
+     "doi": ""
+    },
+    {
+     "title": "AIM: an adaptive and iterative mechanism for differentially private synthetic data",
+     "arxiv_id": "2201.12677",
+     "doi": ""
+    },
+    {
+     "title": "OptimShare: A Unified Framework for Privacy Preserving Data Sharing -- Towards the Practical Utility of Data with Privacy",
+     "arxiv_id": "2306.03379",
+     "doi": ""
+    },
+    {
+     "title": "Privacy- and Utility-Preserving NLP with Anonymized data: A case study of Pseudonymization",
+     "arxiv_id": "2306.05561",
+     "doi": ""
+    },
+    {
+     "title": "Large Language Models are Advanced Anonymizers",
+     "arxiv_id": "2402.13846",
+     "doi": ""
+    },
+    {
+     "title": "Differentially Private Synthetic Data via Foundation Model APIs 2: Text",
+     "arxiv_id": "2403.01749",
+     "doi": ""
+    },
+    {
+     "title": "IncogniText: Privacy-enhancing Conditional Text Anonymization via LLM-based Private Attribute Randomization",
+     "arxiv_id": "2407.02956",
+     "doi": ""
+    },
+    {
+     "title": "Synthetic data: revisiting the privacy-utility trade-off",
+     "arxiv_id": "2407.07926",
+     "doi": ""
+    },
+    {
+     "title": "Robust Utility-Preserving Text Anonymization Based on Large Language Models",
+     "arxiv_id": "2407.11770",
+     "doi": ""
+    },
+    {
+     "title": "Private Synthetic Text Generation with Diffusion Models",
+     "arxiv_id": "2410.22971",
+     "doi": ""
+    },
+    {
+     "title": "SMOTE-DP: Improving Privacy-Utility Tradeoff with Synthetic Data",
+     "arxiv_id": "2506.01907",
+     "doi": ""
+    },
+    {
+     "title": "Differentially private data augmentation via LLM generation with discriminative and distribution-aligned filtering",
+     "arxiv_id": "2402.16515",
+     "doi": ""
+    },
+    {
+     "title": "Differentially Private Knowledge Distillation via Synthetic Text Generation",
+     "arxiv_id": "2403.00932",
+     "doi": ""
+    },
+    {
+     "title": "Is API Access to LLMs Useful for Generating Private Synthetic Tabular Data?",
+     "arxiv_id": "2502.06555",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 22230.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-wide-006",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Blind Image Restoration via Fast Diffusion Inversion",
+     "arxiv_id": "2405.19572",
+     "doi": ""
+    },
+    {
+     "title": "Generative Diffusion Prior for Unified Image Restoration and Enhancement",
+     "arxiv_id": "2304.01247",
+     "doi": ""
+    },
+    {
+     "title": "Parallel Diffusion Models of Operator and Image for Blind Inverse Problems",
+     "arxiv_id": "2211.10656",
+     "doi": ""
+    },
+    {
+     "title": "Fast Diffusion EM: a diffusion model for blind inverse problems with application to deconvolution",
+     "arxiv_id": "2309.00287",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 33690.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-wide-007",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Token Merging: Your ViT But Faster",
+     "arxiv_id": "2210.09461",
+     "doi": ""
+    },
+    {
+     "title": "DynamicViT: Efficient Vision Transformers with Dynamic Token Sparsification",
+     "arxiv_id": "2106.02034",
+     "doi": ""
+    },
+    {
+     "title": "Learned Thresholds Token Merging and Pruning for Vision Transformers",
+     "arxiv_id": "2307.10780",
+     "doi": ""
+    },
+    {
+     "title": "Evo-ViT: Slow-Fast Token Evolution for Dynamic Vision Transformer",
+     "arxiv_id": "2108.01390",
+     "doi": ""
+    },
+    {
+     "title": "Token Pooling in Vision Transformers",
+     "arxiv_id": "2110.03860",
+     "doi": ""
+    },
+    {
+     "title": "Which Tokens to Use? Investigating Token Reduction in Vision Transformers",
+     "arxiv_id": "2308.04657",
+     "doi": ""
+    },
+    {
+     "title": "Adaptive Token Sampling For Efficient Vision Transformers",
+     "arxiv_id": "2111.15667",
+     "doi": ""
+    },
+    {
+     "title": "A-ViT: Adaptive Tokens for Efficient Vision Transformer",
+     "arxiv_id": "2112.07658",
+     "doi": ""
+    },
+    {
+     "title": "Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions",
+     "arxiv_id": "2102.12122",
+     "doi": ""
+    },
+    {
+     "title": "PVT v2: Improved baselines with pyramid vision transformer",
+     "arxiv_id": "2106.13797",
+     "doi": ""
+    },
+    {
+     "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+     "arxiv_id": "2103.14030",
+     "doi": ""
+    },
+    {
+     "title": "Tokens-to-Token ViT: Training Vision Transformers from Scratch on ImageNet",
+     "arxiv_id": "2101.11986",
+     "doi": ""
+    },
+    {
+     "title": "Vision Transformer with Progressive Sampling",
+     "arxiv_id": "2108.01684",
+     "doi": ""
+    },
+    {
+     "title": "Shunted Self-Attention via Multi-Scale Token Aggregation",
+     "arxiv_id": "2111.15193",
+     "doi": ""
+    },
+    {
+     "title": "Vision Transformers with Hierarchical Attention",
+     "arxiv_id": "2106.03180",
+     "doi": ""
+    },
+    {
+     "title": "Efficient Video Transformers with Spatial-Temporal Token Selection",
+     "arxiv_id": "2111.11591",
+     "doi": ""
+    },
+    {
+     "title": "PPT: Token Pruning and Pooling for Efficient Vision Transformers",
+     "arxiv_id": "2310.01812",
+     "doi": ""
+    },
+    {
+     "title": "GTP-ViT: Efficient Vision Transformers via Graph-based Token Propagation",
+     "arxiv_id": "2311.03035",
+     "doi": ""
+    },
+    {
+     "title": "Token Fusion: Bridging the Gap between Token Pruning and Token Merging",
+     "arxiv_id": "2312.01026",
+     "doi": ""
+    },
+    {
+     "title": "TPC-ViT: Token Propagation Controller for Efficient Vision Transformer",
+     "arxiv_id": "2401.01470",
+     "doi": ""
+    },
+    {
+     "title": "LF-ViT: Reducing Spatial Redundancy in Vision Transformer for Efficient Image Recognition",
+     "arxiv_id": "2402.00033",
+     "doi": ""
+    },
+    {
+     "title": "Multi-Scale And Token Mergence: Make Your ViT More Efficient",
+     "arxiv_id": "2306.04897",
+     "doi": ""
+    },
+    {
+     "title": "HaltingVT: Adaptive Token Halting Transformer for Efficient Video Recognition",
+     "arxiv_id": "2401.04975",
+     "doi": ""
+    },
+    {
+     "title": "Learning to Merge Tokens via Decoupled Embedding for Efficient Vision Transformers",
+     "arxiv_id": "2412.10569",
+     "doi": ""
+    },
+    {
+     "title": "Training-Free Acceleration of ViTs with Delayed Spatial Merging",
+     "arxiv_id": "2303.02331",
+     "doi": ""
+    },
+    {
+     "title": "Vision Transformer with Super Token Sampling",
+     "arxiv_id": "2211.11167",
+     "doi": ""
+    },
+    {
+     "title": "Don't Look Twice: Faster Video Transformers with Run-Length Tokenization",
+     "arxiv_id": "2411.05222",
+     "doi": ""
+    },
+    {
+     "title": "Vision Transformers with Mixed-Resolution Tokenization",
+     "arxiv_id": "2304.00287",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 46080.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-wide-008",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Position: Topological Deep Learning is the New Frontier for Relational Learning",
+     "arxiv_id": "2402.08871",
+     "doi": ""
+    },
+    {
+     "title": "Topological deep learning: a review of an emerging paradigm",
+     "arxiv_id": "2302.03836",
+     "doi": ""
+    },
+    {
+     "title": "Topological data analysis and topological deep learning beyond persistent homology: a review",
+     "arxiv_id": "2507.19504",
+     "doi": ""
+    },
+    {
+     "title": "A Survey on Hypergraph Neural Networks: An In-Depth and Step-By-Step Guide",
+     "arxiv_id": "2404.01039",
+     "doi": ""
+    },
+    {
+     "title": "A survey of geometric graph neural networks: data structures, models and applications",
+     "arxiv_id": "2403.00485",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 40310.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-wide-009",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Node-Level Differentially Private Graph Neural Networks",
+     "arxiv_id": "2111.15521",
+     "doi": ""
+    },
+    {
+     "title": "GAP: Differentially Private Graph Neural Networks with Aggregation Perturbation",
+     "arxiv_id": "2203.00949",
+     "doi": ""
+    },
+    {
+     "title": "ProGAP: Progressive Graph Neural Networks with Differential Privacy Guarantees",
+     "arxiv_id": "2304.08928",
+     "doi": ""
+    },
+    {
+     "title": "DPAR: Decoupled Graph Neural Networks with Node-Level Differential Privacy",
+     "arxiv_id": "2210.04442",
+     "doi": ""
+    },
+    {
+     "title": "Preserving Node-level Privacy in Graph Neural Networks",
+     "arxiv_id": "2311.06888",
+     "doi": ""
+    },
+    {
+     "title": "Locally Private Graph Neural Networks",
+     "arxiv_id": "2006.05535",
+     "doi": ""
+    },
+    {
+     "title": "Towards Private Learning on Decentralized Graphs With Local Differential Privacy",
+     "arxiv_id": "2201.09398",
+     "doi": ""
+    },
+    {
+     "title": "Degree-Preserving Randomized Response for Graph Neural Networks under Local Differential Privacy",
+     "arxiv_id": "2202.10209",
+     "doi": ""
+    },
+    {
+     "title": "Differentially Private Graph Learning Via Sensitivity-Bounded Personalized PageRank",
+     "arxiv_id": "2207.06944",
+     "doi": ""
+    },
+    {
+     "title": "Training Differentially Private Graph Neural Networks with Random Walk Sampling",
+     "arxiv_id": "2301.00738",
+     "doi": ""
+    },
+    {
+     "title": "Differentially Private Decoupled Graph Convolutions for Multigranular Topology Protection",
+     "arxiv_id": "2307.06422",
+     "doi": ""
+    },
+    {
+     "title": "Releasing Graph Neural Networks with Differential Privacy Guarantees",
+     "arxiv_id": "2109.08907",
+     "doi": ""
+    },
+    {
+     "title": "Heterogeneous Randomized Response for Differential Privacy in Graph Neural Networks",
+     "arxiv_id": "2211.05766",
+     "doi": ""
+    },
+    {
+     "title": "Blink: Link Local Differential Privacy in Graph Neural Networks via Bayesian Estimation",
+     "arxiv_id": "2309.03190",
+     "doi": ""
+    },
+    {
+     "title": "LPGNet: Link Private Graph Networks for Node Classification",
+     "arxiv_id": "2205.03105",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 36860.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-wide-010",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Vision transformers on the edge: A comprehensive survey of model compression and acceleration strategies",
+     "arxiv_id": "2503.02891",
+     "doi": "10.1016/j.neucom.2025.130417"
+    },
+    {
+     "title": "Model Quantization and Hardware Acceleration for Vision Transformers: A Comprehensive Survey",
+     "arxiv_id": "2405.00314",
+     "doi": ""
+    },
+    {
+     "title": "A Survey on Efficient Vision Transformers: Algorithms, Techniques, and Performance Benchmarking",
+     "arxiv_id": "2309.02031",
+     "doi": "10.1109/tpami.2024.3392941"
+    },
+    {
+     "title": "ME- ViT: A Single-Load Memory-Efficient FPGA Accelerator for Vision Transformers",
+     "arxiv_id": "2402.09709",
+     "doi": ""
+    },
+    {
+     "title": "Full Stack Optimization of Transformer Inference: a Survey",
+     "arxiv_id": "2302.14017",
+     "doi": ""
+    },
+    {
+     "title": "Efficient training of large language models on distributed infrastructures: a survey",
+     "arxiv_id": "2407.20018",
+     "doi": ""
+    },
+    {
+     "title": "A Survey on Hardware Accelerators for Large Language Models",
+     "arxiv_id": "2401.09890",
+     "doi": ""
+    },
+    {
+     "title": "Compiler Technologies in Deep Learning Co-Design: A Survey",
+     "arxiv_id": "",
+     "doi": "10.34133/icomputing.0040"
+    },
+    {
+     "title": "A Survey on Auto-Parallelism of Large-Scale Deep Learning Training",
+     "arxiv_id": "",
+     "doi": "10.1109/tpds.2023.3281931"
+    }
+   ],
+   "duration_ms": 19650.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-wide-011",
+   "state": "found",
+   "papers": [
+    {
+     "title": "LACY: A Vision-Language Model-based Language-Action Cycle for Self-Improving Robotic Manipulation",
+     "arxiv_id": "2511.02239",
+     "doi": "10.1109/icra57385.2026.11697276"
+    },
+    {
+     "title": "RoVer: Robot Reward Model as Test-Time Verifier for Vision-Language-Action Model",
+     "arxiv_id": "2510.10975",
+     "doi": "10.48550/arxiv.2510.10975"
+    }
+   ],
+   "duration_ms": 50030.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-wide-012",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Tango 2: Aligning Diffusion-based Text-to-Audio Generations through Direct Preference Optimization",
+     "arxiv_id": "2404.09956",
+     "doi": "10.1145/3664647.3681688"
+    },
+    {
+     "title": "TangoFlux: Super Fast and Faithful Text to Audio Generation with Flow Matching and Clap-Ranked Preference Optimization",
+     "arxiv_id": "2412.21037",
+     "doi": ""
+    },
+    {
+     "title": "Advancing Zero-shot Text-to-Speech Intelligibility across Diverse Domains via Preference Alignment",
+     "arxiv_id": "2505.04113",
+     "doi": "10.18653/v1/2025.acl-long.598"
+    },
+    {
+     "title": "Preference Alignment Improves Language Model-Based TTS",
+     "arxiv_id": "2409.12403",
+     "doi": "10.1109/icassp49660.2025.10890510"
+    },
+    {
+     "title": "Emo-DPO: Controllable Emotional Speech Synthesis through Direct Preference Optimization",
+     "arxiv_id": "2409.10157",
+     "doi": "10.1109/icassp49660.2025.10888737"
+    },
+    {
+     "title": "CLIP-DPO: Vision-Language Models as a Source of Preference for Fixing Hallucinations in LVLMs",
+     "arxiv_id": "2408.10433",
+     "doi": "10.1007/978-3-031-73116-7_23"
+    },
+    {
+     "title": "V-DPO: Mitigating Hallucination in Large Vision Language Models via Vision-Guided Direct Preference Optimization",
+     "arxiv_id": "2411.02712",
+     "doi": "10.18653/v1/2024.findings-emnlp.775"
+    },
+    {
+     "title": "Mitigating Hallucinations in Large Vision-Language Models via DPO: On-Policy Data Hold the Key",
+     "arxiv_id": "2501.09695",
+     "doi": "10.1109/cvpr52734.2025.00992"
+    }
+   ],
+   "duration_ms": 16100.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-wide-013",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Agentic Reasoning and Tool Integration for LLMs via Reinforcement Learning",
+     "arxiv_id": "2505.01441",
+     "doi": ""
+    },
+    {
+     "title": "Tool-Star: Empowering LLM-Brained Multi-Tool Reasoner via Reinforcement Learning",
+     "arxiv_id": "2505.16410",
+     "doi": ""
+    },
+    {
+     "title": "ReTool: Reinforcement Learning for Strategic Tool Use in LLMs",
+     "arxiv_id": "2504.11536",
+     "doi": ""
+    },
+    {
+     "title": "StepTool: Enhancing Multi-Step Tool Usage in LLMs via Step-Grained Reinforcement Learning",
+     "arxiv_id": "2410.07745",
+     "doi": ""
+    },
+    {
+     "title": "Nemotron-Research-Tool-N1: Exploring Tool-Using Language Models with Reinforced Reasoning",
+     "arxiv_id": "2505.00024",
+     "doi": ""
+    },
+    {
+     "title": "Reasoning through Exploration: A Reinforcement Learning Framework for Robust Function Calling",
+     "arxiv_id": "2508.05118",
+     "doi": ""
+    },
+    {
+     "title": "ToolExpander: Extending the Frontiers of Tool-Using Reinforcement Learning to Weak LLMs",
+     "arxiv_id": "2510.07737",
+     "doi": ""
+    },
+    {
+     "title": "Iterative Tool Usage Exploration for Multimodal Agents via Step-wise Preference Tuning",
+     "arxiv_id": "2504.21561",
+     "doi": ""
+    },
+    {
+     "title": "In-the-Flow Agentic System Optimization for Effective Planning and Tool Use",
+     "arxiv_id": "2510.05592",
+     "doi": ""
+    },
+    {
+     "title": "SFR-DeepResearch: Towards Effective Reinforcement Learning for Autonomously Reasoning Single Agents",
+     "arxiv_id": "2509.06283",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 23630.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-wide-014",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Uncertainty-Based Abstention in LLMs Improves Safety and Reduces Hallucinations",
+     "arxiv_id": "2404.10960",
+     "doi": ""
+    },
+    {
+     "title": "Mitigating LLM Hallucinations via Conformal Abstention",
+     "arxiv_id": "2405.01563",
+     "doi": ""
+    },
+    {
+     "title": "Mitigating Hallucinations in Large Language Models via Causal Reasoning",
+     "arxiv_id": "2508.12495",
+     "doi": ""
+    },
+    {
+     "title": "Semantic Entropy Probes: Robust and Cheap Hallucination Detection in LLMs",
+     "arxiv_id": "2406.15927",
+     "doi": ""
+    },
+    {
+     "title": "Estimating LLM Uncertainty with Evidence",
+     "arxiv_id": "2502.00290",
+     "doi": ""
+    },
+    {
+     "title": "Steer LLM Latents for Hallucination Detection",
+     "arxiv_id": "2503.01917",
+     "doi": ""
+    },
+    {
+     "title": "Revisiting Hallucination Detection with Effective Rank-based Uncertainty",
+     "arxiv_id": "2510.08389",
+     "doi": ""
+    },
+    {
+     "title": "On Epistemic Uncertainty of Visual Tokens for Object Hallucinations in Large Vision-Language Models",
+     "arxiv_id": "2510.09008",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 25220.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-wide-015",
+   "state": "found",
+   "papers": [
+    {
+     "title": "MemLong: Memory-Augmented Retrieval for Long Text Modeling",
+     "arxiv_id": "2408.16967",
+     "doi": ""
+    },
+    {
+     "title": "HMT: Hierarchical Memory Transformer for Efficient Long Context Language Processing",
+     "arxiv_id": "2405.06067",
+     "doi": ""
+    },
+    {
+     "title": "Landmark Attention: Random-Access Infinite Context Length for Transformers",
+     "arxiv_id": "2305.16300",
+     "doi": ""
+    },
+    {
+     "title": "Focused Transformer: Contrastive Training for Context Scaling",
+     "arxiv_id": "2307.03170",
+     "doi": ""
+    },
+    {
+     "title": "Adapting Language Models to Compress Contexts",
+     "arxiv_id": "2305.14788",
+     "doi": ""
+    },
+    {
+     "title": "Long Context Modeling with Ranked Memory-Augmented Retrieval",
+     "arxiv_id": "2503.14800",
+     "doi": ""
+    },
+    {
+     "title": "Long-Context Language Modeling with Parallel Context Encoding",
+     "arxiv_id": "2402.16617",
+     "doi": ""
+    },
+    {
+     "title": "Augmenting Language Models with Long-Term Memory",
+     "arxiv_id": "2306.07174",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 38260.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-wide-016",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Synthetic Data Powers Product Retrieval for Long-tail Knowledge-Intensive Queries in E-commerce Search",
+     "arxiv_id": "2602.23620",
+     "doi": ""
+    },
+    {
+     "title": "LegalMALR: multi-agent query understanding and LLM-based reranking for Chinese statute retrieval",
+     "arxiv_id": "2601.17692",
+     "doi": "10.1007/s10506-026-09541-6"
+    },
+    {
+     "title": "QBD-RankedDataGen: Generating Custom Ranked Datasets for Improving Query-By-Document Search Using LLM-Reranking with Reduced Human Effort",
+     "arxiv_id": "2505.04732",
+     "doi": ""
+    },
+    {
+     "title": "Aug2Search: Enhancing Facebook Marketplace Search with LLM-Generated Synthetic Data Augmentation",
+     "arxiv_id": "2505.16065",
+     "doi": ""
+    },
+    {
+     "title": "Beyond Retrieval: Ensembling Cross-Encoders and GPT Rerankers with LLMs for Biomedical QA",
+     "arxiv_id": "2507.05577",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 17970.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-wide-017",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Learned Hardware/Software Co-Design of Neural Accelerators",
+     "arxiv_id": "2010.02075",
+     "doi": ""
+    },
+    {
+     "title": "ViTCoD: Vision Transformer Acceleration via Dedicated Algorithm and Accelerator Co-Design",
+     "arxiv_id": "2210.09573",
+     "doi": "10.1109/hpca56546.2023.10071027"
+    },
+    {
+     "title": "ZigZag: Enlarging Joint Architecture-Mapping Design Space Exploration for DNN Accelerators",
+     "arxiv_id": "2007.11360",
+     "doi": "10.1109/tc.2021.3059962"
+    },
+    {
+     "title": "Gemini: Mapping and Architecture Co-exploration for Large-scale DNN Chiplet Accelerators",
+     "arxiv_id": "2312.16436",
+     "doi": "10.1109/hpca57654.2024.00022"
+    },
+    {
+     "title": "CODEBench: A Neural Architecture and Hardware Accelerator Co-Design Framework",
+     "arxiv_id": "2212.03965",
+     "doi": "10.1145/3575798"
+    },
+    {
+     "title": "TransCODE: Co-Design of Transformers and Accelerators for Efficient Training and Inference",
+     "arxiv_id": "2303.14882",
+     "doi": "10.1109/tcad.2023.3283443"
+    }
+   ],
+   "duration_ms": 14250.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-wide-018",
+   "state": "found",
+   "papers": [
+    {
+     "title": "A Theoretical and Empirical Comparison of Gradient Approximations in Derivative-Free Optimization",
+     "arxiv_id": "1905.01332",
+     "doi": ""
+    },
+    {
+     "title": "Gradientless Descent: High-Dimensional Zeroth-Order Optimization",
+     "arxiv_id": "1911.06317",
+     "doi": ""
+    },
+    {
+     "title": "A Novel Evolution Strategy with Directional Gaussian Smoothing for Blackbox Optimization",
+     "arxiv_id": "2002.03001",
+     "doi": ""
+    },
+    {
+     "title": "TREGO: a trust-region framework for efficient global optimization",
+     "arxiv_id": "2101.06808",
+     "doi": ""
+    },
+    {
+     "title": "Revisiting Bayesian optimization in the light of the COCO benchmark",
+     "arxiv_id": "2103.16649",
+     "doi": ""
+    },
+    {
+     "title": "Scalable subspace methods for derivative-free nonlinear least-squares optimization",
+     "arxiv_id": "2102.12016",
+     "doi": ""
+    },
+    {
+     "title": "Global optimization via inverse distance weighting and radial basis functions",
+     "arxiv_id": "1906.06498",
+     "doi": ""
+    },
+    {
+     "title": "Generalizing Gaussian Smoothing for Random Search",
+     "arxiv_id": "2211.14721",
+     "doi": ""
+    },
+    {
+     "title": "Zeroth-order optimization with orthogonal random directions",
+     "arxiv_id": "2107.03941",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 49630.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-wide-019",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Kernelization Lower Bounds by Cross-Composition",
+     "arxiv_id": "1206.5941",
+     "doi": "10.1137/120880240"
+    },
+    {
+     "title": "Kernel Bounds for Structural Parameterizations of Pathwidth",
+     "arxiv_id": "1207.4900",
+     "doi": ""
+    },
+    {
+     "title": "On Sparsification for Computing Treewidth",
+     "arxiv_id": "1308.3665",
+     "doi": ""
+    },
+    {
+     "title": "Preprocessing for Treewidth: A Combinatorial Analysis through Kernelization",
+     "arxiv_id": "1104.4217",
+     "doi": ""
+    },
+    {
+     "title": "Planar Disjoint Paths, Treewidth, and Kernels",
+     "arxiv_id": "2307.06792",
+     "doi": ""
+    },
+    {
+     "title": "Polynomial kernels for hitting forbidden minors under structural parameterizations",
+     "arxiv_id": "1804.08885",
+     "doi": ""
+    },
+    {
+     "title": "Uniform Kernelization Complexity of Hitting Forbidden Minors",
+     "arxiv_id": "1502.03965",
+     "doi": ""
+    },
+    {
+     "title": "Kernelization for Treewidth-2 Vertex Deletion",
+     "arxiv_id": "2203.10070",
+     "doi": ""
+    },
+    {
+     "title": "Approximate Turing Kernelization for Problems Parameterized by Treewidth",
+     "arxiv_id": "2004.12683",
+     "doi": ""
+    },
+    {
+     "title": "A Structural Approach to Kernels for ILPs: Treewidth and Total Unimodularity",
+     "arxiv_id": "1506.07729",
+     "doi": ""
+    },
+    {
+     "title": "Kernelization Dichotomies for Hitting Minors Under Structural Parameterizations",
+     "arxiv_id": "2512.13210",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 41440.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-wide-020",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Settling the complexity of computing two-player Nash equilibria",
+     "arxiv_id": "0704.1678",
+     "doi": ""
+    },
+    {
+     "title": "Settling the Complexity of Arrow-Debreu Equilibria in Markets with Additively Separable Utilities",
+     "arxiv_id": "0904.0644",
+     "doi": ""
+    },
+    {
+     "title": "A Survey of PPAD-Completeness for Computing Nash Equilibria",
+     "arxiv_id": "1103.2709",
+     "doi": ""
+    },
+    {
+     "title": "The Complexity of Non-Monotone Markets",
+     "arxiv_id": "1211.4918",
+     "doi": ""
+    },
+    {
+     "title": "Inapproximability of Nash Equilibrium",
+     "arxiv_id": "1405.3322",
+     "doi": ""
+    },
+    {
+     "title": "Settling the Complexity of Arrow-Debreu Markets under Leontief and PLC Utilities, using the Classes FIXP and \\Exists-R",
+     "arxiv_id": "1411.5060",
+     "doi": ""
+    },
+    {
+     "title": "On the Complexity of Nash Equilibria in Anonymous Games",
+     "arxiv_id": "1412.5681",
+     "doi": ""
+    },
+    {
+     "title": "Settling the Complexity of Computing Approximate Two-Player Nash Equilibria",
+     "arxiv_id": "1606.04550",
+     "doi": ""
+    },
+    {
+     "title": "The Hairy Ball Problem is PPAD-Complete",
+     "arxiv_id": "1902.07657",
+     "doi": ""
+    },
+    {
+     "title": "Path Polymatrix Games are PPAD-hard",
+     "arxiv_id": "2002.12119",
+     "doi": ""
+    },
+    {
+     "title": "Settling the Complexity of Nash Equilibrium in Congestion Games",
+     "arxiv_id": "2012.04327",
+     "doi": ""
+    },
+    {
+     "title": "The Complexity of Pacing for Second-Price Auctions",
+     "arxiv_id": "2103.13969",
+     "doi": ""
+    },
+    {
+     "title": "On the complexity of computing Markov perfect equilibrium in general-sum stochastic games",
+     "arxiv_id": "2109.01795",
+     "doi": ""
+    },
+    {
+     "title": "The Complexity of Markov Equilibrium in Stochastic Games",
+     "arxiv_id": "2204.03991",
+     "doi": ""
+    },
+    {
+     "title": "PPAD-Complete Pure Approximate Nash Equilibria in Lipschitz Games",
+     "arxiv_id": "2207.09962",
+     "doi": ""
+    },
+    {
+     "title": "Pure-Circuit: Tight Inapproximability for PPAD",
+     "arxiv_id": "2209.15149",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 95770.0,
+   "seed_run": "control-s2"
+  },
+  {
+   "task_id": "arb-deep-001",
+   "state": "found",
+   "papers": [
+    {
+     "title": "LINe: Out-of-Distribution Detection by Leveraging Important Neurons",
+     "arxiv_id": "2303.13995",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 73970.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-deep-002",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 153140.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-deep-003",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 153190.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-deep-004",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 161460.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-deep-005",
+   "state": "found",
+   "papers": [
+    {
+     "title": "V2VNet: Vehicle-to-Vehicle Communication for Joint Perception and Prediction",
+     "arxiv_id": "2008.07519",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 31030.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-deep-006",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 176530.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-deep-007",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Tri-MipRF: Tri-Mip Representation for Efficient Anti-Aliasing Neural Radiance Fields",
+     "arxiv_id": "2307.11335",
+     "doi": "10.1109/iccv51070.2023.01811"
+    }
+   ],
+   "duration_ms": 98410.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-deep-008",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 198570.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-deep-009",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 232940.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-deep-010",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Conformal Contextual Robust Optimization",
+     "arxiv_id": "2310.10003",
+     "doi": "10.48550/arxiv.2310.10003"
+    }
+   ],
+   "duration_ms": 150240.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-deep-011",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 137590.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-deep-012",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 191930.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-deep-013",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Playing the lottery with rewards and multiple languages: lottery tickets in RL and NLP",
+     "arxiv_id": "1906.02768",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 73150.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-deep-014",
+   "state": "found",
+   "papers": [
+    {
+     "title": "OpenViDial: A Large-Scale, Open-Domain Dialogue Dataset with Visual Contexts",
+     "arxiv_id": "2012.15015",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 205040.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-deep-015",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Generating Sentences from Disentangled Syntactic and Semantic Spaces",
+     "arxiv_id": "1907.05789",
+     "doi": "10.18653/v1/p19-1602"
+    }
+   ],
+   "duration_ms": 101060.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-deep-016",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 168860.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-deep-017",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Guaranteed Discovery of Control-Endogenous Latent States with Multi-Step Inverse Models",
+     "arxiv_id": "2207.08229",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 243480.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-deep-018",
+   "state": "found",
+   "papers": [
+    {
+     "title": "REI-Bench: Can Embodied Agents Understand Vague Human Instructions in Task Planning?",
+     "arxiv_id": "2505.10872",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 77440.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-deep-019",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 110460.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-deep-020",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 179140.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-wide-001",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Causal Agent Replay: Counterfactual Attribution for LLM-Agent Failures",
+     "arxiv_id": "2606.08275",
+     "doi": ""
+    },
+    {
+     "title": "CausalFlow: Causal Attribution and Counterfactual Repair for LLM Agent Failures",
+     "arxiv_id": "2605.25338",
+     "doi": ""
+    },
+    {
+     "title": "Causal Label Recovery in Payment Networks",
+     "arxiv_id": "2605.29272",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 179710.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-wide-002",
+   "state": "found",
+   "papers": [
+    {
+     "title": "On data lake architectures and metadata management",
+     "arxiv_id": "2107.11152",
+     "doi": "10.1007/s10844-020-00608-7"
+    },
+    {
+     "title": "The Impact of Modern AI in Metadata Management",
+     "arxiv_id": "2501.16605",
+     "doi": "10.1007/s44230-025-00106-5"
+    },
+    {
+     "title": "Metadata Lineage Frameworks for Data Governance",
+     "arxiv_id": "",
+     "doi": "10.56975/ijcrt.v13i9.293801"
+    },
+    {
+     "title": "A Unified Framework for Metadata Automation and Intelligent Enterprise Data Cataloging",
+     "arxiv_id": "",
+     "doi": "10.5281/zenodo.22226306"
+    },
+    {
+     "title": "Exploring Metadata Catalogs in Health Care Data Ecosystems: Taxonomy Development Study",
+     "arxiv_id": "",
+     "doi": "10.2196/63396"
+    },
+    {
+     "title": "Metadata Automation in Cloud Data Lakes: Discovery, Lineage, and Governance",
+     "arxiv_id": "",
+     "doi": "10.48047/jocaaa.2025.34.10.17"
+    },
+    {
+     "title": "Predictive Data Lineage Using Knowledge Graphs: A Semantic Framework for Intelligent Enterprise Data Provenance",
+     "arxiv_id": "",
+     "doi": "10.32628/ijsrset2613142"
+    },
+    {
+     "title": "Modeling metadata in data lakes\u2014A generic model",
+     "arxiv_id": "",
+     "doi": "10.1016/j.datak.2021.101931"
+    },
+    {
+     "title": "Metadata Intelligence for Automated Data Lineage in Distributed Enterprise Systems",
+     "arxiv_id": "",
+     "doi": "10.5281/zenodo.17986784"
+    },
+    {
+     "title": "Metadata Management in Data Mesh: Toward Federated Discovery and Governance",
+     "arxiv_id": "",
+     "doi": "10.5753/sbbd.2025.247722"
+    },
+    {
+     "title": "Implementing a Blockchain-Powered Metadata Catalog in Data Mesh Architecture",
+     "arxiv_id": "",
+     "doi": "10.1007/978-3-031-45155-3_35"
+    }
+   ],
+   "duration_ms": 49920.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-wide-003",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Benchmarking active learning strategies for materials optimization and discovery",
+     "arxiv_id": "2204.05838",
+     "doi": ""
+    },
+    {
+     "title": "GeneDisco: A Benchmark for Experimental Design in Drug Discovery",
+     "arxiv_id": "2110.11875",
+     "doi": ""
+    },
+    {
+     "title": "A Framework and Benchmark for Deep Batch Active Learning for Regression",
+     "arxiv_id": "2203.09410",
+     "doi": ""
+    },
+    {
+     "title": "Active Learning for Neural PDE Solvers",
+     "arxiv_id": "2408.01536",
+     "doi": ""
+    },
+    {
+     "title": "Polymer sequence design via molecular simulation-based active learning",
+     "arxiv_id": "2111.09659",
+     "doi": ""
+    },
+    {
+     "title": "Active learning-assisted neutron spectroscopy with log-Gaussian processes",
+     "arxiv_id": "2209.00980",
+     "doi": ""
+    },
+    {
+     "title": "Bayesian Active Learning for Scanning Probe Microscopy: From Gaussian Processes to Hypothesis Learning",
+     "arxiv_id": "2205.15458",
+     "doi": ""
+    },
+    {
+     "title": "Accelerating material discovery with a threshold-driven hybrid acquisition policy-based Bayesian optimization",
+     "arxiv_id": "2311.09591",
+     "doi": ""
+    },
+    {
+     "title": "Best practices for multi-fidelity Bayesian optimization in materials and molecular research",
+     "arxiv_id": "2410.00544",
+     "doi": ""
+    },
+    {
+     "title": "OL\u00c9 \u2014 Online Learning Emulation in cosmology",
+     "arxiv_id": "2503.13183",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 64000.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-wide-004",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Managing large-scale scientific hypotheses as uncertain and probabilistic data",
+     "arxiv_id": "1501.05290",
+     "doi": "10.48550/arxiv.1501.05290"
+    },
+    {
+     "title": "Managing Scientific Hypotheses as Data with Support for Predictive Analytics",
+     "arxiv_id": "1405.5905",
+     "doi": ""
+    },
+    {
+     "title": "Scaling Bayesian Probabilistic Record Linkage with Post-Hoc Blocking: An Application to the California Great Registers",
+     "arxiv_id": "1905.05337",
+     "doi": ""
+    },
+    {
+     "title": "Answering meta-analytic questions on heterogeneous and uncertain neuroscientific data with probabilistic logic programming",
+     "arxiv_id": "",
+     "doi": "10.70675/c2e94202z62a5z46a9za974ze8a3dd52db1d"
+    },
+    {
+     "title": "Meta-analysis of the functional neuroimaging literature with probabilistic logic programming",
+     "arxiv_id": "",
+     "doi": "10.1038/s41598-022-21801-4"
+    }
+   ],
+   "duration_ms": 122350.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-wide-005",
+   "state": "found",
+   "papers": [
+    {
+     "title": "AIM: an adaptive and iterative mechanism for differentially private synthetic data",
+     "arxiv_id": "2201.12677",
+     "doi": ""
+    },
+    {
+     "title": "dpart: Differentially Private Autoregressive Tabular, a General Framework for Synthetic Data Generation",
+     "arxiv_id": "2207.05810",
+     "doi": ""
+    },
+    {
+     "title": "Differentially Private Diffusion Models",
+     "arxiv_id": "2210.09929",
+     "doi": ""
+    },
+    {
+     "title": "Synthetic Text Generation with Differential Privacy: A Simple and Practical Recipe",
+     "arxiv_id": "2210.14348",
+     "doi": ""
+    },
+    {
+     "title": "Differentially Private Diffusion Models Generate Useful Synthetic Images",
+     "arxiv_id": "2302.13861",
+     "doi": ""
+    },
+    {
+     "title": "Differentially Private Synthetic Data via Foundation Model APIs 1: Images",
+     "arxiv_id": "2305.15560",
+     "doi": ""
+    },
+    {
+     "title": "PrivImage: Differentially Private Synthetic Image Generation using Diffusion Models with Semantic-Aware Pretraining",
+     "arxiv_id": "2311.12850",
+     "doi": ""
+    },
+    {
+     "title": "Reliable generation of privacy-preserving synthetic electronic health record time series via diffusion models",
+     "arxiv_id": "2310.15290",
+     "doi": ""
+    },
+    {
+     "title": "Differentially Private Synthetic Data via Foundation Model APIs 2: Text",
+     "arxiv_id": "2403.01749",
+     "doi": ""
+    },
+    {
+     "title": "Large Language Models are Advanced Anonymizers",
+     "arxiv_id": "2402.13846",
+     "doi": ""
+    },
+    {
+     "title": "IncogniText: Privacy-enhancing Conditional Text Anonymization via LLM-based Private Attribute Randomization",
+     "arxiv_id": "2407.02956",
+     "doi": ""
+    },
+    {
+     "title": "Robust Utility-Preserving Text Anonymization Based on Large Language Models",
+     "arxiv_id": "2407.11770",
+     "doi": ""
+    },
+    {
+     "title": "Private prediction for large-scale synthetic text generation",
+     "arxiv_id": "2407.12108",
+     "doi": ""
+    },
+    {
+     "title": "Real-Time Trajectory Synthesis with Local Differential Privacy",
+     "arxiv_id": "2404.11450",
+     "doi": ""
+    },
+    {
+     "title": "Differentially Private Synthetic High-dimensional Tabular Stream",
+     "arxiv_id": "2409.00322",
+     "doi": ""
+    },
+    {
+     "title": "Private Synthetic Text Generation with Diffusion Models",
+     "arxiv_id": "2410.22971",
+     "doi": ""
+    },
+    {
+     "title": "Cluster-guided LLM-Based Anonymization of Software Analytics Data: Studying Privacy-Utility Trade-offs in JIT Defect Prediction",
+     "arxiv_id": "2512.12224",
+     "doi": ""
+    },
+    {
+     "title": "Differentially Private Synthetic Data Release for Topics API Outputs",
+     "arxiv_id": "2506.23855",
+     "doi": ""
+    },
+    {
+     "title": "Privacy-preserving generative framework for images against membership inference attacks",
+     "arxiv_id": "2202.05469",
+     "doi": ""
+    },
+    {
+     "title": "Leveraging programmatically generated synthetic data for differentially private diffusion",
+     "arxiv_id": "2412.09842",
+     "doi": ""
+    },
+    {
+     "title": "Differentially Private Knowledge Distillation via Synthetic Text Generation",
+     "arxiv_id": "2403.00932",
+     "doi": ""
+    },
+    {
+     "title": "Efficient Differentially Private Fine-Tuning of Diffusion Models",
+     "arxiv_id": "2406.05257",
+     "doi": ""
+    },
+    {
+     "title": "Protect and Extend - Using GANs for Synthetic Data Generation of Time-Series Medical Records",
+     "arxiv_id": "2402.14042",
+     "doi": ""
+    },
+    {
+     "title": "Differentially Private Synthetic Text Generation for Retrieval-Augmented Generation (RAG)",
+     "arxiv_id": "2510.06719",
+     "doi": ""
+    },
+    {
+     "title": "dpmm: Differentially Private Marginal Models, a Library for Synthetic Tabular Data Generation",
+     "arxiv_id": "2506.00322",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 62370.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-wide-006",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Generative Diffusion Prior for Unified Image Restoration and Enhancement",
+     "arxiv_id": "2304.01247",
+     "doi": ""
+    },
+    {
+     "title": "Blind Image Restoration via Fast Diffusion Inversion",
+     "arxiv_id": "2405.19572",
+     "doi": ""
+    },
+    {
+     "title": "Parallel Diffusion Models of Operator and Image for Blind Inverse Problems",
+     "arxiv_id": "2211.10656",
+     "doi": ""
+    },
+    {
+     "title": "Blind Inverse Problem Solving Made Easy by Text-to-Image Latent Diffusion",
+     "arxiv_id": "2412.00557",
+     "doi": ""
+    },
+    {
+     "title": "GibbsDDRM: A Partially Collapsed Gibbs Sampler for Solving Blind Inverse Problems with Denoising Diffusion Restoration",
+     "arxiv_id": "2301.12686",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 53940.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-wide-007",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Learned Thresholds Token Merging and Pruning for Vision Transformers",
+     "arxiv_id": "2307.10780",
+     "doi": ""
+    },
+    {
+     "title": "Token Merging: Your ViT But Faster",
+     "arxiv_id": "2210.09461",
+     "doi": ""
+    },
+    {
+     "title": "GTP-ViT: Efficient Vision Transformers via Graph-based Token Propagation",
+     "arxiv_id": "2311.03035",
+     "doi": ""
+    },
+    {
+     "title": "Learning to Merge Tokens via Decoupled Embedding for Efficient Vision Transformers",
+     "arxiv_id": "2412.10569",
+     "doi": ""
+    },
+    {
+     "title": "Beyond Attentive Tokens: Incorporating Token Importance and Diversity for Efficient Vision Transformers",
+     "arxiv_id": "2211.11315",
+     "doi": ""
+    },
+    {
+     "title": "DynamicViT: Efficient Vision Transformers with Dynamic Token Sparsification",
+     "arxiv_id": "2106.02034",
+     "doi": ""
+    },
+    {
+     "title": "HeatViT: Hardware-Efficient Adaptive Token Pruning for Vision Transformers",
+     "arxiv_id": "2211.08110",
+     "doi": ""
+    },
+    {
+     "title": "AdaViT: Adaptive Tokens for Efficient Vision Transformer",
+     "arxiv_id": "2112.07658",
+     "doi": ""
+    },
+    {
+     "title": "PPT: Token Pruning and Pooling for Efficient Vision Transformers",
+     "arxiv_id": "2310.01812",
+     "doi": ""
+    },
+    {
+     "title": "Adaptive Token Sampling For Efficient Vision Transformers",
+     "arxiv_id": "2111.15667",
+     "doi": ""
+    },
+    {
+     "title": "Vote & Mix: Plug-and-Play Token Reduction for Efficient Vision Transformer",
+     "arxiv_id": "2408.17062",
+     "doi": ""
+    },
+    {
+     "title": "Token Pooling in Vision Transformers",
+     "arxiv_id": "2110.03860",
+     "doi": ""
+    },
+    {
+     "title": "Which Tokens to Use? Investigating Token Reduction in Vision Transformers",
+     "arxiv_id": "2308.04657",
+     "doi": ""
+    },
+    {
+     "title": "Evo-ViT: Slow-Fast Token Evolution for Dynamic Vision Transformer",
+     "arxiv_id": "2108.01390",
+     "doi": ""
+    },
+    {
+     "title": "Efficient Video Transformers with Spatial-Temporal Token Selection",
+     "arxiv_id": "2111.11591",
+     "doi": ""
+    },
+    {
+     "title": "Not All Patches are What You Need: Expediting Vision Transformers via Token Reorganizations",
+     "arxiv_id": "2202.07800",
+     "doi": ""
+    },
+    {
+     "title": "Joint Token Pruning and Squeezing Towards More Aggressive Compression of Vision Transformers",
+     "arxiv_id": "2304.10716",
+     "doi": ""
+    },
+    {
+     "title": "SPViT: Enabling Faster Vision Transformers via Soft Token Pruning",
+     "arxiv_id": "2112.13890",
+     "doi": ""
+    },
+    {
+     "title": "PVT v2: Improved baselines with pyramid vision transformer",
+     "arxiv_id": "2106.13797",
+     "doi": ""
+    },
+    {
+     "title": "Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions",
+     "arxiv_id": "2102.12122",
+     "doi": ""
+    },
+    {
+     "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+     "arxiv_id": "2103.14030",
+     "doi": ""
+    },
+    {
+     "title": "Rethinking Vision Transformers for MobileNet Size and Speed",
+     "arxiv_id": "2212.08059",
+     "doi": ""
+    },
+    {
+     "title": "EdgeNeXt: Efficiently Amalgamated CNN-Transformer Architecture for Mobile Vision Applications",
+     "arxiv_id": "2206.10589",
+     "doi": ""
+    },
+    {
+     "title": "MobileViT: Light-weight, General-purpose, and Mobile-friendly Vision Transformer",
+     "arxiv_id": "2110.02178",
+     "doi": ""
+    },
+    {
+     "title": "Vision Transformers with Mixed-Resolution Tokenization",
+     "arxiv_id": "2304.00287",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 42250.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-wide-008",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Position: Topological Deep Learning is the New Frontier for Relational Learning",
+     "arxiv_id": "2402.08871",
+     "doi": ""
+    },
+    {
+     "title": "Topological deep learning: a review of an emerging paradigm",
+     "arxiv_id": "2302.03836",
+     "doi": ""
+    },
+    {
+     "title": "Topological Methods in Machine Learning: A Tutorial for Practitioners",
+     "arxiv_id": "2409.02901",
+     "doi": ""
+    },
+    {
+     "title": "Topological data analysis and topological deep learning beyond persistent homology: a review",
+     "arxiv_id": "2507.19504",
+     "doi": "10.1007/s10462-025-11462-w"
+    },
+    {
+     "title": "Persistent Topological Laplacians\u2014A Survey",
+     "arxiv_id": "2312.07563",
+     "doi": ""
+    },
+    {
+     "title": "Topological Data Analysis in Graph Neural Networks: Surveys and Perspectives",
+     "arxiv_id": "",
+     "doi": "10.1109/tnnls.2024.3520147"
+    },
+    {
+     "title": "Topological Blindspots: Understanding and Extending Topological Deep Learning Through the Lens of Expressivity",
+     "arxiv_id": "2408.05486",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 95680.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-wide-009",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Node-Level Differentially Private Graph Neural Networks",
+     "arxiv_id": "2111.15521",
+     "doi": ""
+    },
+    {
+     "title": "GAP: Differentially Private Graph Neural Networks with Aggregation Perturbation",
+     "arxiv_id": "2203.00949",
+     "doi": ""
+    },
+    {
+     "title": "DPAR: Decoupled Graph Neural Networks with Node-Level Differential Privacy",
+     "arxiv_id": "2210.04442",
+     "doi": ""
+    },
+    {
+     "title": "Preserving Node-level Privacy in Graph Neural Networks",
+     "arxiv_id": "2311.06888",
+     "doi": ""
+    },
+    {
+     "title": "ProGAP: Progressive Graph Neural Networks with Differential Privacy Guarantees",
+     "arxiv_id": "2304.08928",
+     "doi": ""
+    },
+    {
+     "title": "Locally Private Graph Neural Networks",
+     "arxiv_id": "2006.05535",
+     "doi": ""
+    },
+    {
+     "title": "LPGNet: Link Private Graph Networks for Node Classification",
+     "arxiv_id": "2205.03105",
+     "doi": ""
+    },
+    {
+     "title": "Towards Private Learning on Decentralized Graphs With Local Differential Privacy",
+     "arxiv_id": "2201.09398",
+     "doi": ""
+    },
+    {
+     "title": "Releasing Graph Neural Networks with Differential Privacy Guarantees",
+     "arxiv_id": "2109.08907",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 63500.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-wide-010",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Vision transformers on the edge: A comprehensive survey of model compression and acceleration strategies",
+     "arxiv_id": "2503.02891",
+     "doi": ""
+    },
+    {
+     "title": "Model Quantization and Hardware Acceleration for Vision Transformers: A Comprehensive Survey",
+     "arxiv_id": "2405.00314",
+     "doi": ""
+    },
+    {
+     "title": "A Survey on Efficient Vision Transformers: Algorithms, Techniques, and Performance Benchmarking",
+     "arxiv_id": "2309.02031",
+     "doi": ""
+    },
+    {
+     "title": "ME- ViT: A Single-Load Memory-Efficient FPGA Accelerator for Vision Transformers",
+     "arxiv_id": "2402.09709",
+     "doi": ""
+    },
+    {
+     "title": "Energy-Efficient Vision Transformer Inference for Edge-AI Deployment",
+     "arxiv_id": "2511.23166",
+     "doi": ""
+    },
+    {
+     "title": "PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel",
+     "arxiv_id": "2304.11277",
+     "doi": ""
+    },
+    {
+     "title": "ROAM: memory-efficient large DNN training via optimized operator ordering and memory layout",
+     "arxiv_id": "2310.19295",
+     "doi": ""
+    },
+    {
+     "title": "Refining Datapath for Microscaling ViTs",
+     "arxiv_id": "2505.22194",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 33990.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-wide-011",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Can Large Vision-Language Models Correct Semantic Grounding Errors By Themselves?",
+     "arxiv_id": "2404.06510",
+     "doi": ""
+    },
+    {
+     "title": "RoVer: Robot Reward Model as Test-Time Verifier for Vision-Language-Action Model",
+     "arxiv_id": "2510.10975",
+     "doi": ""
+    },
+    {
+     "title": "SC-Tune: Unleashing Self-Consistent Referential Comprehension in Large Vision Language Models",
+     "arxiv_id": "2403.13263",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 86770.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-wide-012",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Emo-DPO: Controllable Emotional Speech Synthesis through Direct Preference Optimization",
+     "arxiv_id": "2409.10157",
+     "doi": "10.1109/icassp49660.2025.10888737"
+    },
+    {
+     "title": "Advancing Zero-shot Text-to-Speech Intelligibility across Diverse Domains via Preference Alignment",
+     "arxiv_id": "2505.04113",
+     "doi": "10.18653/v1/2025.acl-long.598"
+    },
+    {
+     "title": "Tango 2: Aligning Diffusion-based Text-to-Audio Generations through Direct Preference Optimization",
+     "arxiv_id": "2404.09956",
+     "doi": "10.1145/3664647.3681688"
+    },
+    {
+     "title": "CLIP-DPO: Vision-Language Models as a Source of Preference for Fixing Hallucinations in LVLMs",
+     "arxiv_id": "2408.10433",
+     "doi": "10.1007/978-3-031-73116-7_23"
+    },
+    {
+     "title": "V-DPO: Mitigating Hallucination in Large Vision Language Models via Vision-Guided Direct Preference Optimization",
+     "arxiv_id": "2411.02712",
+     "doi": "10.18653/v1/2024.findings-emnlp.775"
+    },
+    {
+     "title": "Mitigating Hallucinations in Large Vision-Language Models via DPO: On-Policy Data Hold the Key",
+     "arxiv_id": "2501.09695",
+     "doi": "10.1109/cvpr52734.2025.00992"
+    },
+    {
+     "title": "Enhancing Zero-shot Text-to-Speech Synthesis with Human Feedback",
+     "arxiv_id": "2406.00654",
+     "doi": "10.48550/arxiv.2406.00654"
+    }
+   ],
+   "duration_ms": 16390.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-wide-013",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Agentic Reasoning and Tool Integration for LLMs via Reinforcement Learning",
+     "arxiv_id": "2505.01441",
+     "doi": "10.48550/arxiv.2505.01441"
+    },
+    {
+     "title": "ReTool: Reinforcement Learning for Strategic Tool Use in LLMs",
+     "arxiv_id": "2504.11536",
+     "doi": "10.48550/arxiv.2504.11536"
+    },
+    {
+     "title": "Tool-Star: Empowering LLM-Brained Multi-Tool Reasoner via Reinforcement Learning",
+     "arxiv_id": "2505.16410",
+     "doi": "10.48550/arxiv.2505.16410"
+    },
+    {
+     "title": "Nemotron-Research-Tool-N1: Exploring Tool-Using Language Models with Reinforced Reasoning",
+     "arxiv_id": "2505.00024",
+     "doi": "10.48550/arxiv.2505.00024"
+    },
+    {
+     "title": "Agent Q: Advanced Reasoning and Learning for Autonomous AI Agents",
+     "arxiv_id": "2408.07199",
+     "doi": "10.48550/arxiv.2408.07199"
+    },
+    {
+     "title": "ToolPlanner: A Tool Augmented LLM for Multi Granularity Instructions with Path Planning and Feedback",
+     "arxiv_id": "2409.14826",
+     "doi": "10.48550/arxiv.2409.14826"
+    },
+    {
+     "title": "Reasoning through Exploration: A Reinforcement Learning Framework for Robust Function Calling",
+     "arxiv_id": "2508.05118",
+     "doi": "10.48550/arxiv.2508.05118"
+    },
+    {
+     "title": "AgentGym-RL: Training LLM Agents for Long-Horizon Decision Making through Multi-Turn Reinforcement Learning",
+     "arxiv_id": "2509.08755",
+     "doi": "10.48550/arxiv.2509.08755"
+    },
+    {
+     "title": "AGILE: A Novel Reinforcement Learning Framework of LLM Agents",
+     "arxiv_id": "2405.14751",
+     "doi": "10.48550/arxiv.2405.14751"
+    },
+    {
+     "title": "Tool-integrated Reinforcement Learning for Repo Deep Search",
+     "arxiv_id": "2508.03012",
+     "doi": "10.48550/arxiv.2508.03012"
+    },
+    {
+     "title": "RAGEN: Understanding Self-Evolution in LLM Agents via Multi-Turn Reinforcement Learning",
+     "arxiv_id": "2504.20073",
+     "doi": "10.48550/arxiv.2504.20073"
+    }
+   ],
+   "duration_ms": 31750.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-wide-014",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Language Models with Conformal Factuality Guarantees",
+     "arxiv_id": "2402.10978",
+     "doi": ""
+    },
+    {
+     "title": "GrAInS: Gradient-based Attribution for Inference-Time Steering of LLMs and VLMs",
+     "arxiv_id": "2507.18043",
+     "doi": ""
+    },
+    {
+     "title": "Semantic Entropy Probes: Robust and Cheap Hallucination Detection in LLMs",
+     "arxiv_id": "2406.15927",
+     "doi": ""
+    },
+    {
+     "title": "Beyond Logit Lens: Contextual Embeddings for Robust Hallucination Detection & Grounding in VLMs",
+     "arxiv_id": "2411.19187",
+     "doi": ""
+    },
+    {
+     "title": "MTRE: Multi-Token Reliability Estimation for Hallucination Detection in VLMs",
+     "arxiv_id": "2505.11741",
+     "doi": ""
+    },
+    {
+     "title": "Causal-LLaVA: Causal Disentanglement for Mitigating Hallucination in Multimodal Large Language Models",
+     "arxiv_id": "2505.19474",
+     "doi": ""
+    },
+    {
+     "title": "Online Safety Analysis for LLMs: A Benchmark, an Assessment, and a Path Forward",
+     "arxiv_id": "2404.08517",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 71460.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-wide-015",
+   "state": "found",
+   "papers": [
+    {
+     "title": "MemLong: Memory-Augmented Retrieval for Long Text Modeling",
+     "arxiv_id": "2408.16967",
+     "doi": ""
+    },
+    {
+     "title": "Landmark Attention: Random-Access Infinite Context Length for Transformers",
+     "arxiv_id": "2305.16300",
+     "doi": ""
+    },
+    {
+     "title": "Leave No Context Behind: Efficient Infinite Context Transformers with Infini-attention",
+     "arxiv_id": "2404.07143",
+     "doi": ""
+    },
+    {
+     "title": "Adapting Language Models to Compress Contexts",
+     "arxiv_id": "2305.14788",
+     "doi": ""
+    },
+    {
+     "title": "HMT: Hierarchical Memory Transformer for Efficient Long Context Language Processing",
+     "arxiv_id": "2405.06067",
+     "doi": ""
+    },
+    {
+     "title": "Augmenting Language Models with Long-Term Memory",
+     "arxiv_id": "2306.07174",
+     "doi": ""
+    },
+    {
+     "title": "MELODI: Exploring Memory Compression for Long Contexts",
+     "arxiv_id": "2410.03156",
+     "doi": ""
+    },
+    {
+     "title": "Long-Context Language Modeling with Parallel Context Encoding",
+     "arxiv_id": "2402.16617",
+     "doi": ""
+    },
+    {
+     "title": "Compressed Context Memory For Online Language Model Interaction",
+     "arxiv_id": "2312.03414",
+     "doi": ""
+    },
+    {
+     "title": "TransformerFAM: Feedback attention is working memory",
+     "arxiv_id": "2404.09173",
+     "doi": ""
+    },
+    {
+     "title": "EdgeInfinite: A Memory-Efficient Infinite-Context Transformer for Edge Devices",
+     "arxiv_id": "2503.22196",
+     "doi": ""
+    },
+    {
+     "title": "Long Context Compression with Activation Beacon",
+     "arxiv_id": "2401.03462",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 63960.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-wide-016",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Enhancing Transformer-Based Rerankers with Synthetic Data and LLM-Based Supervision",
+     "arxiv_id": "2510.01229",
+     "doi": ""
+    },
+    {
+     "title": "UDAPDR: Unsupervised Domain Adaptation via LLM Prompting and Distillation of Rerankers",
+     "arxiv_id": "2303.00807",
+     "doi": ""
+    },
+    {
+     "title": "Hint-Augmented Re-ranking: Efficient Product Search using LLM-Based Query Decomposition",
+     "arxiv_id": "2511.13994",
+     "doi": ""
+    },
+    {
+     "title": "LLM-based Semantic Search for Conversational Queries in E-commerce",
+     "arxiv_id": "2601.16492",
+     "doi": ""
+    },
+    {
+     "title": "Modernizing Facebook Scoped Search: Keyword and Embedding Hybrid Retrieval with LLM Evaluation",
+     "arxiv_id": "2509.13603",
+     "doi": ""
+    },
+    {
+     "title": "LLMs as Sparse Retrievers: A Framework for First-Stage Product Search",
+     "arxiv_id": "2510.18527",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 44670.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-wide-017",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Learned Hardware/Software Co-Design of Neural Accelerators",
+     "arxiv_id": "2010.02075",
+     "doi": ""
+    },
+    {
+     "title": "ViTCoD: Vision Transformer Acceleration via Dedicated Algorithm and Accelerator Co-Design",
+     "arxiv_id": "2210.09573",
+     "doi": ""
+    },
+    {
+     "title": "ZigZag: Enlarging Joint Architecture-Mapping Design Space Exploration for DNN Accelerators",
+     "arxiv_id": "2007.11360",
+     "doi": ""
+    },
+    {
+     "title": "Gemini: Mapping and Architecture Co-exploration for Large-scale DNN Chiplet Accelerators",
+     "arxiv_id": "2312.16436",
+     "doi": ""
+    },
+    {
+     "title": "NAAS: Neural Accelerator Architecture Search",
+     "arxiv_id": "2105.13258",
+     "doi": ""
+    },
+    {
+     "title": "Rethinking Co-design of Neural Architectures and Hardware Accelerators",
+     "arxiv_id": "2102.08619",
+     "doi": ""
+    },
+    {
+     "title": "CODEBench: A Neural Architecture and Hardware Accelerator Co-Design Framework",
+     "arxiv_id": "2212.03965",
+     "doi": ""
+    },
+    {
+     "title": "Co-Exploration of Neural Architectures and Heterogeneous ASIC Accelerator Designs Targeting Multiple Tasks",
+     "arxiv_id": "2002.04116",
+     "doi": ""
+    },
+    {
+     "title": "Optimized Spatial Architecture Mapping Flow for Transformer Accelerators",
+     "arxiv_id": "2410.07407",
+     "doi": ""
+    },
+    {
+     "title": "Compass: Co-Exploration of Mapping and Hardware for Heterogeneous Multi-Chiplet Accelerators Targeting LLM Inference Service Workloads",
+     "arxiv_id": "2512.06093",
+     "doi": ""
+    },
+    {
+     "title": "Stream: Design Space Exploration of Layer-Fused DNNs on Heterogeneous Dataflow Accelerators",
+     "arxiv_id": "2212.10612",
+     "doi": ""
+    },
+    {
+     "title": "DiGamma: Domain-aware Genetic Algorithm for HW-Mapping Co-optimization for DNN Accelerators",
+     "arxiv_id": "2201.11220",
+     "doi": ""
+    },
+    {
+     "title": "Adaptable Butterfly Accelerator for Attention-based NNs via Hardware and Algorithm Co-design",
+     "arxiv_id": "2209.09570",
+     "doi": ""
+    },
+    {
+     "title": "HASS: Hardware-Aware Sparsity Search for Dataflow DNN Accelerator",
+     "arxiv_id": "2406.03088",
+     "doi": ""
+    },
+    {
+     "title": "DCP: Learning Accelerator Dataflow for Neural Networks via Propagation",
+     "arxiv_id": "2410.06553",
+     "doi": ""
+    },
+    {
+     "title": "SECDA: Efficient Hardware/Software Co-Design of FPGA-based DNN Accelerators for Edge Inference",
+     "arxiv_id": "2110.00478",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 65770.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-wide-018",
+   "state": "found",
+   "papers": [
+    {
+     "title": "A Theoretical and Empirical Comparison of Gradient Approximations in Derivative-Free Optimization",
+     "arxiv_id": "1905.01332",
+     "doi": ""
+    },
+    {
+     "title": "On the numerical performance of finite-difference-based methods for derivative-free optimization",
+     "arxiv_id": "2102.09762",
+     "doi": ""
+    },
+    {
+     "title": "Revisiting Bayesian optimization in the light of the COCO benchmark",
+     "arxiv_id": "2103.16649",
+     "doi": ""
+    },
+    {
+     "title": "Scalable subspace methods for derivative-free nonlinear least-squares optimization",
+     "arxiv_id": "2102.12016",
+     "doi": ""
+    },
+    {
+     "title": "Optimization by moving ridge functions: derivative-free optimization for computationally intensive functions",
+     "arxiv_id": "2007.04893",
+     "doi": ""
+    },
+    {
+     "title": "Gradientless Descent: High-Dimensional Zeroth-Order Optimization",
+     "arxiv_id": "1911.06317",
+     "doi": ""
+    },
+    {
+     "title": "Zeroth-order optimization with orthogonal random directions",
+     "arxiv_id": "2107.03941",
+     "doi": ""
+    },
+    {
+     "title": "Model-Based Derivative-Free Optimization Methods and Software",
+     "arxiv_id": "2210.12018",
+     "doi": ""
+    },
+    {
+     "title": "A stochastic subspace approach to gradient-free optimization in high dimensions",
+     "arxiv_id": "1904.01145",
+     "doi": ""
+    },
+    {
+     "title": "Olympus: a benchmarking framework for noisy optimization and experiment planning",
+     "arxiv_id": "2010.04153",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 42950.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-wide-019",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Cross-Composition: A New Technique for Kernelization Lower Bounds",
+     "arxiv_id": "1011.4224",
+     "doi": ""
+    },
+    {
+     "title": "Kernelization Lower Bounds by Cross-Composition",
+     "arxiv_id": "1206.5941",
+     "doi": ""
+    },
+    {
+     "title": "Kernel Bounds for Structural Parameterizations of Pathwidth",
+     "arxiv_id": "1207.4900",
+     "doi": ""
+    },
+    {
+     "title": "Preprocessing for Treewidth: A Combinatorial Analysis through Kernelization",
+     "arxiv_id": "1104.4217",
+     "doi": ""
+    },
+    {
+     "title": "Vertex Cover Kernelization Revisited: Upper and Lower Bounds for a Refined Parameter",
+     "arxiv_id": "1012.4701",
+     "doi": ""
+    },
+    {
+     "title": "On Polynomial Kernels for Structural Parameterizations of Odd Cycle Transversal",
+     "arxiv_id": "1107.3658",
+     "doi": ""
+    },
+    {
+     "title": "Planar Disjoint Paths, Treewidth, and Kernels",
+     "arxiv_id": "2307.06792",
+     "doi": ""
+    },
+    {
+     "title": "On Sparsification for Computing Treewidth",
+     "arxiv_id": "1308.3665",
+     "doi": ""
+    },
+    {
+     "title": "How Much Does a Treedepth Modulator Help to Obtain Polynomial Kernels Beyond Sparse Graphs?",
+     "arxiv_id": "1609.08095",
+     "doi": ""
+    },
+    {
+     "title": "Bridge-Depth Characterizes which Structural Parameterizations of Vertex Cover Admit a Polynomial Kernel",
+     "arxiv_id": "2004.12865",
+     "doi": ""
+    },
+    {
+     "title": "Smaller Parameters for Vertex Cover Kernelization",
+     "arxiv_id": "1711.04604",
+     "doi": ""
+    },
+    {
+     "title": "Kernelization Dichotomies for Hitting Subgraphs Under Structural Parameterizations",
+     "arxiv_id": "2404.16695",
+     "doi": ""
+    },
+    {
+     "title": "Approximate Turing Kernelization for Problems Parameterized by Treewidth",
+     "arxiv_id": "2004.12683",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 86290.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-wide-020",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Settling the Complexity of Arrow-Debreu Equilibria in Markets with Additively Separable Utilities",
+     "arxiv_id": "0904.0644",
+     "doi": ""
+    },
+    {
+     "title": "Spending is not Easier than Trading: On the Computational Equivalence of Fisher and Arrow-Debreu Equilibria",
+     "arxiv_id": "0907.4130",
+     "doi": ""
+    },
+    {
+     "title": "A Survey of PPAD-Completeness for Computing Nash Equilibria",
+     "arxiv_id": "1103.2709",
+     "doi": ""
+    },
+    {
+     "title": "Constant Rank Bimatrix Games are PPAD-hard",
+     "arxiv_id": "1402.3350",
+     "doi": ""
+    },
+    {
+     "title": "Inapproximability of Nash Equilibrium",
+     "arxiv_id": "1405.3322",
+     "doi": ""
+    },
+    {
+     "title": "Path Polymatrix Games are PPAD-hard",
+     "arxiv_id": "2002.12119",
+     "doi": ""
+    },
+    {
+     "title": "PPAD-Complete Pure Approximate Nash Equilibria in Lipschitz Games",
+     "arxiv_id": "2207.09962",
+     "doi": ""
+    },
+    {
+     "title": "Pure-Circuit: Tight Inapproximability for PPAD",
+     "arxiv_id": "2209.15149",
+     "doi": ""
+    },
+    {
+     "title": "The Complexity of the Homotopy Method, Equilibrium Selection, and Lemke-Howson Solutions",
+     "arxiv_id": "1006.5352",
+     "doi": ""
+    },
+    {
+     "title": "The Complexity of Non-Monotone Markets",
+     "arxiv_id": "1211.4918",
+     "doi": ""
+    },
+    {
+     "title": "Settling the complexity of computing approximate two-player Nash equilibria",
+     "arxiv_id": "1606.04550",
+     "doi": ""
+    },
+    {
+     "title": "Smoothed Complexity of 2-player Nash Equilibria",
+     "arxiv_id": "2007.10857",
+     "doi": ""
+    },
+    {
+     "title": "The Complexity of Pacing for Second-Price Auctions",
+     "arxiv_id": "2103.13969",
+     "doi": ""
+    },
+    {
+     "title": "Complexity of Equilibria in First-Price Auctions under General Tie-Breaking Rules",
+     "arxiv_id": "2303.16388",
+     "doi": ""
+    },
+    {
+     "title": "Competitive Equilibrium with Chores: Combinatorial Algorithm and Hardness",
+     "arxiv_id": "2205.11363",
+     "doi": ""
+    },
+    {
+     "title": "Computational Complexity of Computing a Quasi-Proper Equilibrium",
+     "arxiv_id": "2107.04300",
+     "doi": ""
+    },
+    {
+     "title": "The Complexity of Nash Equilibria in Limit-Average Games",
+     "arxiv_id": "1109.6220",
+     "doi": ""
+    },
+    {
+     "title": "On the complexity of Nash dynamics and Sink Equilibria",
+     "arxiv_id": "0902.0382",
+     "doi": ""
+    },
+    {
+     "title": "Smooth Nash Equilibria: Algorithms and Complexity",
+     "arxiv_id": "2309.12226",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 193540.0,
+   "seed_run": "control-s3"
+  },
+  {
+   "task_id": "arb-deep-001",
+   "state": "found",
+   "papers": [
+    {
+     "title": "LINe: Out-of-Distribution Detection by Leveraging Important Neurons",
+     "arxiv_id": "2303.13995",
+     "doi": "10.1109/cvpr52729.2023.01901"
+    }
+   ],
+   "duration_ms": 35380.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-deep-002",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 164870.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-deep-003",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 197950.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-deep-004",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 162140.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-deep-005",
+   "state": "found",
+   "papers": [
+    {
+     "title": "V2VNet: Vehicle-to-Vehicle Communication for Joint Perception and Prediction",
+     "arxiv_id": "2008.07519",
+     "doi": "10.1007/978-3-030-58536-5_36"
+    }
+   ],
+   "duration_ms": 15550.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-deep-006",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Object-Aware Distillation Pyramid for Open-Vocabulary Object Detection",
+     "arxiv_id": "2303.05892",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 121470.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-deep-007",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Tri-MipRF: Tri-Mip Representation for Efficient Anti-Aliasing Neural Radiance Fields",
+     "arxiv_id": "2307.11335",
+     "doi": "10.1109/iccv51070.2023.01811"
+    }
+   ],
+   "duration_ms": 43760.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-deep-008",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 224810.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-deep-009",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Fast Point Cloud Generation with Straight Flows",
+     "arxiv_id": "2212.01747",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 103380.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-deep-010",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Conformal Contextual Robust Optimization",
+     "arxiv_id": "2310.10003",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 14520.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-deep-011",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 141630.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-deep-012",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Investigating Robustness and Interpretability of Link Prediction via Adversarial Modifications",
+     "arxiv_id": "1905.00563",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 63300.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-deep-013",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 224610.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-deep-014",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Invizo: Arabic Handwritten Document Optical Character Recognition Solution",
+     "arxiv_id": "2502.05277",
+     "doi": "10.48550/arxiv.2502.05277"
+    }
+   ],
+   "duration_ms": 37200.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-deep-015",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Generating Sentences from Disentangled Syntactic and Semantic Spaces",
+     "arxiv_id": "1907.05789",
+     "doi": "10.18653/v1/p19-1602"
+    }
+   ],
+   "duration_ms": 39780.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-deep-016",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 175690.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-deep-017",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Guaranteed Discovery of Control-Endogenous Latent States with Multi-Step Inverse Models",
+     "arxiv_id": "2207.08229",
+     "doi": "10.48550/arxiv.2207.08229"
+    }
+   ],
+   "duration_ms": 129490.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-deep-018",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Exploratory, Communicative, and Deployable: Vision-Driven Embodied Agents for Open-World Mobile Manipulation",
+     "arxiv_id": "2607.13653",
+     "doi": "10.1007/978-3-032-37422-6_36"
+    }
+   ],
+   "duration_ms": 143060.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-deep-019",
+   "state": "found",
+   "papers": [
+    {
+     "title": "A Short and Unified Convergence Analysis of the SAG, SAGA, and IAG Algorithms",
+     "arxiv_id": "2602.05304",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 159600.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-deep-020",
+   "state": "none",
+   "papers": [],
+   "duration_ms": 191660.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-wide-001",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Root Cause Analysis of Measurement and Mechanistic Anomalies",
+     "arxiv_id": "2601.23026",
+     "doi": "10.48550/arxiv.2601.23026"
+    }
+   ],
+   "duration_ms": 45550.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-wide-002",
+   "state": "found",
+   "papers": [
+    {
+     "title": "On data lake architectures and metadata management",
+     "arxiv_id": "2107.11152",
+     "doi": "10.1007/s10844-020-00608-7"
+    },
+    {
+     "title": "Coining goldMEDAL: A New Contribution to Data Lake Generic Metadata Modeling",
+     "arxiv_id": "2103.13155",
+     "doi": ""
+    },
+    {
+     "title": "The Impact of Modern AI in Metadata Management",
+     "arxiv_id": "2501.16605",
+     "doi": "10.1007/s44230-025-00106-5"
+    },
+    {
+     "title": "FAIR data pipeline: provenance-driven data management for traceable scientific workflows",
+     "arxiv_id": "2110.07117",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 31210.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-wide-003",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Active Learning for Neural PDE Solvers",
+     "arxiv_id": "2408.01536",
+     "doi": ""
+    },
+    {
+     "title": "GeneDisco: A Benchmark for Experimental Design in Drug Discovery",
+     "arxiv_id": "2110.11875",
+     "doi": ""
+    },
+    {
+     "title": "CA-SMART: An active learning framework for accelerating materials discovery under resource constraints",
+     "arxiv_id": "2503.21095",
+     "doi": ""
+    },
+    {
+     "title": "Active Learning on Synthons for Molecular Design",
+     "arxiv_id": "2505.12913",
+     "doi": ""
+    },
+    {
+     "title": "Feasibility Study on Active Learning of Smart Surrogates for Scientific Simulations",
+     "arxiv_id": "2407.07674",
+     "doi": ""
+    },
+    {
+     "title": "Sample Efficiency Matters: A Benchmark for Practical Molecular Optimization",
+     "arxiv_id": "2206.12411",
+     "doi": ""
+    },
+    {
+     "title": "Fink: Early supernovae Ia classification using active learning",
+     "arxiv_id": "2111.11438",
+     "doi": ""
+    },
+    {
+     "title": "FAIR: Fair Collaborative Active Learning with Individual Rationality for Scientific Discovery",
+     "arxiv_id": "",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 40530.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-wide-004",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Managing large-scale scientific hypotheses as uncertain and probabilistic data",
+     "arxiv_id": "1501.05290",
+     "doi": "10.48550/arxiv.1501.05290"
+    },
+    {
+     "title": "SPUX Framework: a Scalable Package for Bayesian Uncertainty Quantification and Propagation",
+     "arxiv_id": "2105.05969",
+     "doi": "10.48550/arxiv.2105.05969"
+    }
+   ],
+   "duration_ms": 41360.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-wide-005",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Privacy-Preserving Synthetic Data Generation for Recommendation Systems",
+     "arxiv_id": "2209.13133",
+     "doi": "10.1145/3477495.3532044"
+    },
+    {
+     "title": "Synthetic data: revisiting the privacy-utility trade-off",
+     "arxiv_id": "2407.07926",
+     "doi": "10.1007/s10207-025-01072-6"
+    },
+    {
+     "title": "Privacy-Preserving Tabular Synthetic Data Generation Using TabularARGN",
+     "arxiv_id": "2508.06647",
+     "doi": ""
+    },
+    {
+     "title": "Adaptive Text Anonymization: Learning Privacy-Utility Trade-offs via Prompt Optimization",
+     "arxiv_id": "2602.20743",
+     "doi": ""
+    },
+    {
+     "title": "Cluster-guided LLM-Based Anonymization of Software Analytics Data: Studying Privacy-Utility Trade-offs in JIT Defect Prediction",
+     "arxiv_id": "2512.12224",
+     "doi": ""
+    },
+    {
+     "title": "IncogniText: Privacy-enhancing Conditional Text Anonymization via LLM-based Private Attribute Randomization",
+     "arxiv_id": "2407.02956",
+     "doi": ""
+    },
+    {
+     "title": "Reliable generation of privacy-preserving synthetic electronic health record time series via diffusion models",
+     "arxiv_id": "2310.15290",
+     "doi": ""
+    },
+    {
+     "title": "Synthetic Text Generation with Differential Privacy: A Simple and Practical Recipe",
+     "arxiv_id": "2210.14348",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 49100.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-wide-006",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Generative Diffusion Prior for Unified Image Restoration and Enhancement",
+     "arxiv_id": "2304.01247",
+     "doi": ""
+    },
+    {
+     "title": "Blind Image Restoration via Fast Diffusion Inversion",
+     "arxiv_id": "2405.19572",
+     "doi": ""
+    },
+    {
+     "title": "Parallel Diffusion Models of Operator and Image for Blind Inverse Problems",
+     "arxiv_id": "2211.10656",
+     "doi": ""
+    },
+    {
+     "title": "Blind Inverse Problem Solving Made Easy by Text-to-Image Latent Diffusion",
+     "arxiv_id": "2412.00557",
+     "doi": ""
+    },
+    {
+     "title": "GibbsDDRM: A Partially Collapsed Gibbs Sampler for Solving Blind Inverse Problems with Denoising Diffusion Restoration",
+     "arxiv_id": "2301.12686",
+     "doi": ""
+    },
+    {
+     "title": "Fast Diffusion EM: a diffusion model for blind inverse problems with application to deconvolution",
+     "arxiv_id": "2309.00287",
+     "doi": ""
+    },
+    {
+     "title": "INDIGO+: A Unified INN-Guided Probabilistic Diffusion Algorithm for Blind and Non-Blind Image Restoration",
+     "arxiv_id": "2501.14014",
+     "doi": ""
+    },
+    {
+     "title": "DMPlug: A Plug-in Method for Solving Inverse Problems with Diffusion Models",
+     "arxiv_id": "2405.16749",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 34270.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-wide-007",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Learning to Merge Tokens in Vision Transformers",
+     "arxiv_id": "2202.12015",
+     "doi": ""
+    },
+    {
+     "title": "Learned Thresholds Token Merging and Pruning for Vision Transformers",
+     "arxiv_id": "2307.10780",
+     "doi": ""
+    },
+    {
+     "title": "Token Pooling in Vision Transformers",
+     "arxiv_id": "2110.03860",
+     "doi": ""
+    },
+    {
+     "title": "Which Tokens to Use? Investigating Token Reduction in Vision Transformers",
+     "arxiv_id": "2308.04657",
+     "doi": ""
+    },
+    {
+     "title": "Evo-ViT: Slow-Fast Token Evolution for Dynamic Vision Transformer",
+     "arxiv_id": "2108.01390",
+     "doi": ""
+    },
+    {
+     "title": "Vision Transformers with Hierarchical Attention",
+     "arxiv_id": "2106.03180",
+     "doi": ""
+    },
+    {
+     "title": "Vision Transformers with Mixed-Resolution Tokenization",
+     "arxiv_id": "2304.00287",
+     "doi": ""
+    },
+    {
+     "title": "MambaVision: A Hybrid Mamba-Transformer Vision Backbone",
+     "arxiv_id": "2407.08083",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 15820.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-wide-008",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Position: Topological Deep Learning is the New Frontier for Relational Learning",
+     "arxiv_id": "2402.08871",
+     "doi": ""
+    },
+    {
+     "title": "Topological deep learning: a review of an emerging paradigm",
+     "arxiv_id": "2302.03836",
+     "doi": ""
+    },
+    {
+     "title": "Topological data analysis and topological deep learning beyond persistent homology: a review",
+     "arxiv_id": "2507.19504",
+     "doi": ""
+    },
+    {
+     "title": "Persistent Topological Laplacians\u2014A Survey",
+     "arxiv_id": "2312.07563",
+     "doi": ""
+    },
+    {
+     "title": "Topological Methods in Machine Learning: A Tutorial for Practitioners",
+     "arxiv_id": "2409.02901",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 45720.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-wide-009",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Locally Private Graph Neural Networks",
+     "arxiv_id": "2006.05535",
+     "doi": ""
+    },
+    {
+     "title": "Releasing Graph Neural Networks with Differential Privacy Guarantees",
+     "arxiv_id": "2109.08907",
+     "doi": ""
+    },
+    {
+     "title": "Node-Level Differentially Private Graph Neural Networks",
+     "arxiv_id": "2111.15521",
+     "doi": ""
+    },
+    {
+     "title": "Towards Private Learning on Decentralized Graphs With Local Differential Privacy",
+     "arxiv_id": "2201.09398",
+     "doi": ""
+    },
+    {
+     "title": "Degree-Preserving Randomized Response for Graph Neural Networks under Local Differential Privacy",
+     "arxiv_id": "2202.10209",
+     "doi": ""
+    },
+    {
+     "title": "GAP: Differentially Private Graph Neural Networks with Aggregation Perturbation",
+     "arxiv_id": "2203.00949",
+     "doi": ""
+    },
+    {
+     "title": "DPAR: Decoupled Graph Neural Networks with Node-Level Differential Privacy",
+     "arxiv_id": "2210.04442",
+     "doi": ""
+    },
+    {
+     "title": "Heterogeneous Randomized Response for Differential Privacy in Graph Neural Networks",
+     "arxiv_id": "2211.05766",
+     "doi": ""
+    },
+    {
+     "title": "Training Differentially Private Graph Neural Networks with Random Walk Sampling",
+     "arxiv_id": "2301.00738",
+     "doi": ""
+    },
+    {
+     "title": "ProGAP: Progressive Graph Neural Networks with Differential Privacy Guarantees",
+     "arxiv_id": "2304.08928",
+     "doi": ""
+    },
+    {
+     "title": "Differentially Private Decoupled Graph Convolutions for Multigranular Topology Protection",
+     "arxiv_id": "2307.06422",
+     "doi": ""
+    },
+    {
+     "title": "Differentially Private Graph Neural Network With Importance-Grained Noise Adaption",
+     "arxiv_id": "2308.04943",
+     "doi": ""
+    },
+    {
+     "title": "Preserving Node-level Privacy in Graph Neural Networks",
+     "arxiv_id": "2311.06888",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 27210.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-wide-010",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Vision transformers on the edge: A comprehensive survey of model compression and acceleration strategies",
+     "arxiv_id": "2503.02891",
+     "doi": ""
+    },
+    {
+     "title": "Model Quantization and Hardware Acceleration for Vision Transformers: A Comprehensive Survey",
+     "arxiv_id": "2405.00314",
+     "doi": ""
+    },
+    {
+     "title": "A Survey on Efficient Vision Transformers: Algorithms, Techniques, and Performance Benchmarking",
+     "arxiv_id": "2309.02031",
+     "doi": ""
+    },
+    {
+     "title": "Full Stack Optimization of Transformer Inference: a Survey",
+     "arxiv_id": "2302.14017",
+     "doi": ""
+    },
+    {
+     "title": "A survey of techniques for optimizing transformer inference",
+     "arxiv_id": "2307.07982",
+     "doi": ""
+    },
+    {
+     "title": "A survey on FPGA-based accelerator for ML models",
+     "arxiv_id": "2412.15666",
+     "doi": ""
+    },
+    {
+     "title": "ViTCoD: Vision Transformer Acceleration via Dedicated Algorithm and Accelerator Co-Design",
+     "arxiv_id": "2210.09573",
+     "doi": ""
+    },
+    {
+     "title": "Efficient training of large language models on distributed infrastructures: a survey",
+     "arxiv_id": "2407.20018",
+     "doi": ""
+    },
+    {
+     "title": "PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel",
+     "arxiv_id": "2304.11277",
+     "doi": ""
+    },
+    {
+     "title": "An Efficient FPGA-Based Accelerator for Swin Transformer",
+     "arxiv_id": "2308.13922",
+     "doi": ""
+    },
+    {
+     "title": "Model Parallelism on Distributed Infrastructure: A Literature Review from Theory to LLM Case-Studies",
+     "arxiv_id": "2403.03699",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 38070.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-wide-011",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Towards Self-Refinement of Vision-Language Models with Triangular Consistency",
+     "arxiv_id": "2510.10487",
+     "doi": ""
+    },
+    {
+     "title": "RoVer: Robot Reward Model as Test-Time Verifier for Vision-Language-Action Model",
+     "arxiv_id": "2510.10975",
+     "doi": ""
+    },
+    {
+     "title": "Self-Correction is More than Refinement: A Learning Framework for Visual and Language Reasoning Tasks",
+     "arxiv_id": "2410.04055",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 58540.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-wide-012",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Tango 2: Aligning Diffusion-based Text-to-Audio Generations through Direct Preference Optimization",
+     "arxiv_id": "2404.09956",
+     "doi": "10.1145/3664647.3681688"
+    },
+    {
+     "title": "TangoFlux: Super Fast and Faithful Text to Audio Generation with Flow Matching and Clap-Ranked Preference Optimization",
+     "arxiv_id": "2412.21037",
+     "doi": ""
+    },
+    {
+     "title": "Emo-DPO: Controllable Emotional Speech Synthesis through Direct Preference Optimization",
+     "arxiv_id": "2409.10157",
+     "doi": "10.1109/icassp49660.2025.10888737"
+    },
+    {
+     "title": "MPO: Multidimensional Preference Optimization for Language Model-based Text-to-Speech",
+     "arxiv_id": "2509.00685",
+     "doi": ""
+    },
+    {
+     "title": "Re-Align: Aligning Vision Language Models via Retrieval-Augmented Direct Preference Optimization",
+     "arxiv_id": "2502.13146",
+     "doi": "10.18653/v1/2025.emnlp-main.121"
+    },
+    {
+     "title": "Synth-Align: Improving Trustworthiness in Vision-Language Model with Synthetic Preference Data Alignment",
+     "arxiv_id": "2412.17417",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 32090.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-wide-013",
+   "state": "found",
+   "papers": [
+    {
+     "title": "ReTool: Reinforcement Learning for Strategic Tool Use in LLMs",
+     "arxiv_id": "2504.11536",
+     "doi": ""
+    },
+    {
+     "title": "Agentic Reasoning and Tool Integration for LLMs via Reinforcement Learning",
+     "arxiv_id": "2505.01441",
+     "doi": ""
+    },
+    {
+     "title": "THOR: Tool-Integrated Hierarchical Optimization via RL for Mathematical Reasoning",
+     "arxiv_id": "2509.13761",
+     "doi": ""
+    },
+    {
+     "title": "Agent Q: Advanced Reasoning and Learning for Autonomous AI Agents",
+     "arxiv_id": "2408.07199",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 27450.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-wide-014",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Mitigating Hallucinations in Large Language Models via Causal Reasoning",
+     "arxiv_id": "2508.12495",
+     "doi": "10.48550/arxiv.2508.12495"
+    },
+    {
+     "title": "SafeSwitch: Steering Unsafe LLM Behavior via Internal Activation Signals",
+     "arxiv_id": "2502.01042",
+     "doi": "10.18653/v1/2025.findings-emnlp.366"
+    },
+    {
+     "title": "THaMES: An End-to-End Tool for Hallucination Mitigation and Evaluation in Large Language Models",
+     "arxiv_id": "2409.11353",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 19180.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-wide-015",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Adapting Language Models to Compress Contexts",
+     "arxiv_id": "2305.14788",
+     "doi": ""
+    },
+    {
+     "title": "Landmark Attention: Random-Access Infinite Context Length for Transformers",
+     "arxiv_id": "2305.16300",
+     "doi": ""
+    },
+    {
+     "title": "HMT: Hierarchical Memory Transformer for Efficient Long Context Language Processing",
+     "arxiv_id": "2405.06067",
+     "doi": ""
+    },
+    {
+     "title": "Focused Transformer: Contrastive Training for Context Scaling",
+     "arxiv_id": "2307.03170",
+     "doi": ""
+    },
+    {
+     "title": "Long Context Compression with Activation Beacon",
+     "arxiv_id": "2401.03462",
+     "doi": ""
+    },
+    {
+     "title": "MemLong: Memory-Augmented Retrieval for Long Text Modeling",
+     "arxiv_id": "2408.16967",
+     "doi": ""
+    },
+    {
+     "title": "Compressed Context Memory For Online Language Model Interaction",
+     "arxiv_id": "2312.03414",
+     "doi": ""
+    },
+    {
+     "title": "MELODI: Exploring Memory Compression for Long Contexts",
+     "arxiv_id": "2410.03156",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 24640.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-wide-016",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Enhancing Transformer-Based Rerankers with Synthetic Data and LLM-Based Supervision",
+     "arxiv_id": "2510.01229",
+     "doi": ""
+    },
+    {
+     "title": "LegalMALR: multi-agent query understanding and LLM-based reranking for Chinese statute retrieval",
+     "arxiv_id": "2601.17692",
+     "doi": "10.1007/s10506-026-09541-6"
+    },
+    {
+     "title": "Synthetic Data Powers Product Retrieval for Long-tail Knowledge-Intensive Queries in E-commerce Search",
+     "arxiv_id": "2602.23620",
+     "doi": ""
+    },
+    {
+     "title": "Aug2Search: Enhancing Facebook Marketplace Search with LLM-Generated Synthetic Data Augmentation",
+     "arxiv_id": "2505.16065",
+     "doi": ""
+    },
+    {
+     "title": "R2MED: A Benchmark for Reasoning-Driven Medical Retrieval",
+     "arxiv_id": "2505.14558",
+     "doi": ""
+    },
+    {
+     "title": "SciRerankBench: Benchmarking Rerankers Towards Scientific Retrieval-Augmented Generation with LLMs",
+     "arxiv_id": "2508.08742",
+     "doi": ""
+    },
+    {
+     "title": "CoRank: LLM-Based Compact Reranking with Document Features for Scientific Retrieval",
+     "arxiv_id": "2505.13757",
+     "doi": "10.1145/3770855.3818844"
+    }
+   ],
+   "duration_ms": 43540.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-wide-017",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Learned Hardware/Software Co-Design of Neural Accelerators",
+     "arxiv_id": "2010.02075",
+     "doi": ""
+    },
+    {
+     "title": "ViTCoD: Vision Transformer Acceleration via Dedicated Algorithm and Accelerator Co-Design",
+     "arxiv_id": "2210.09573",
+     "doi": ""
+    },
+    {
+     "title": "ZigZag: Enlarging Joint Architecture-Mapping Design Space Exploration for DNN Accelerators",
+     "arxiv_id": "2007.11360",
+     "doi": ""
+    },
+    {
+     "title": "Gemini: Mapping and Architecture Co-exploration for Large-scale DNN Chiplet Accelerators",
+     "arxiv_id": "2312.16436",
+     "doi": ""
+    },
+    {
+     "title": "CODEBench: A Neural Architecture and Hardware Accelerator Co-Design Framework",
+     "arxiv_id": "2212.03965",
+     "doi": ""
+    },
+    {
+     "title": "Adaptable Butterfly Accelerator for Attention-based NNs via Hardware and Algorithm Co-design",
+     "arxiv_id": "2209.09570",
+     "doi": ""
+    },
+    {
+     "title": "TransCODE: Co-Design of Transformers and Accelerators for Efficient Training and Inference",
+     "arxiv_id": "2303.14882",
+     "doi": ""
+    },
+    {
+     "title": "NAAS: Neural Accelerator Architecture Search",
+     "arxiv_id": "2105.13258",
+     "doi": ""
+    },
+    {
+     "title": "Rethinking Co-design of Neural Architectures and Hardware Accelerators",
+     "arxiv_id": "2102.08619",
+     "doi": ""
+    },
+    {
+     "title": "DiGamma: Domain-aware Genetic Algorithm for HW-Mapping Co-optimization for DNN Accelerators",
+     "arxiv_id": "2201.11220",
+     "doi": ""
+    },
+    {
+     "title": "M3ViT: Mixture-Of-Experts Vision Transformer for Efficient Multi-Task Learning with Model-Accelerator Co-Design",
+     "arxiv_id": "2210.14793",
+     "doi": ""
+    },
+    {
+     "title": "HASS: Hardware-Aware Sparsity Search for Dataflow DNN Accelerator",
+     "arxiv_id": "2406.03088",
+     "doi": ""
+    },
+    {
+     "title": "Stream: Design Space Exploration of Layer-Fused DNNs on Heterogeneous Dataflow Accelerators",
+     "arxiv_id": "2212.10612",
+     "doi": ""
+    },
+    {
+     "title": "HAO: Hardware-aware Neural Architecture Optimization for Efficient Inference",
+     "arxiv_id": "2104.12766",
+     "doi": ""
+    },
+    {
+     "title": "Co-Exploration of Neural Architectures and Heterogeneous ASIC Accelerator Designs Targeting Multiple Tasks",
+     "arxiv_id": "2002.04116",
+     "doi": ""
+    },
+    {
+     "title": "HASTILY: Hardware-Software Co-Design for Accelerating Transformer Inference Leveraging Compute-in-Memory",
+     "arxiv_id": "2502.12344",
+     "doi": ""
+    },
+    {
+     "title": "Hardware-Software Co-design for 3D-DRAM-based LLM Serving Accelerator",
+     "arxiv_id": "2603.04797",
+     "doi": ""
+    },
+    {
+     "title": "Towards Efficient IMC Accelerator Design Through Joint Hardware-Workload Co-optimization",
+     "arxiv_id": "2410.16759",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 33050.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-wide-018",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Escaping local minima with local derivative-free methods: a numerical investigation",
+     "arxiv_id": "1812.11343",
+     "doi": ""
+    },
+    {
+     "title": "A Theoretical and Empirical Comparison of Gradient Approximations in Derivative-Free Optimization",
+     "arxiv_id": "1905.01332",
+     "doi": ""
+    },
+    {
+     "title": "On the numerical performance of finite-difference-based methods for derivative-free optimization",
+     "arxiv_id": "2102.09762",
+     "doi": ""
+    },
+    {
+     "title": "Scalable subspace methods for derivative-free nonlinear least-squares optimization",
+     "arxiv_id": "2102.12016",
+     "doi": ""
+    },
+    {
+     "title": "Revisiting Bayesian optimization in the light of the COCO benchmark",
+     "arxiv_id": "2103.16649",
+     "doi": ""
+    },
+    {
+     "title": "EXPObench: Benchmarking Surrogate-based Optimisation Algorithms on Expensive Black-box Functions",
+     "arxiv_id": "2106.04618",
+     "doi": ""
+    },
+    {
+     "title": "Zeroth-order optimization with orthogonal random directions",
+     "arxiv_id": "2107.03941",
+     "doi": ""
+    },
+    {
+     "title": "Generalizing Gaussian Smoothing for Random Search",
+     "arxiv_id": "2211.14721",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 40320.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-wide-019",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Kernelization Lower Bounds By Cross-Composition",
+     "arxiv_id": "1206.5941",
+     "doi": ""
+    },
+    {
+     "title": "Cross-Composition: A New Technique for Kernelization Lower Bounds",
+     "arxiv_id": "1011.4224",
+     "doi": ""
+    },
+    {
+     "title": "Kernel Bounds for Structural Parameterizations of Pathwidth",
+     "arxiv_id": "1207.4900",
+     "doi": ""
+    },
+    {
+     "title": "On Polynomial Kernels for Structural Parameterizations of Odd Cycle Transversal",
+     "arxiv_id": "1107.3658",
+     "doi": ""
+    },
+    {
+     "title": "Tight Kernel Bounds for Problems on Graphs with Small Degeneracy",
+     "arxiv_id": "1305.4914",
+     "doi": ""
+    },
+    {
+     "title": "Preprocessing for Treewidth: A Combinatorial Analysis through Kernelization",
+     "arxiv_id": "1104.4217",
+     "doi": ""
+    },
+    {
+     "title": "Fractals for Kernelization Lower Bounds",
+     "arxiv_id": "1512.00333",
+     "doi": ""
+    },
+    {
+     "title": "On Polynomial Kernels for Traveling Salesperson Problem and Its Generalizations",
+     "arxiv_id": "2207.01109",
+     "doi": ""
+    },
+    {
+     "title": "Planar Disjoint Paths, Treewidth, and Kernels",
+     "arxiv_id": "2307.06792",
+     "doi": ""
+    },
+    {
+     "title": "Kernel bounds for path and cycle problems",
+     "arxiv_id": "1106.4141",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 69980.0,
+   "seed_run": "control-s4"
+  },
+  {
+   "task_id": "arb-wide-020",
+   "state": "found",
+   "papers": [
+    {
+     "title": "Inapproximability of Nash Equilibrium",
+     "arxiv_id": "1405.3322",
+     "doi": ""
+    },
+    {
+     "title": "Pure-Circuit: Tight Inapproximability for PPAD",
+     "arxiv_id": "2209.15149",
+     "doi": ""
+    },
+    {
+     "title": "Path Polymatrix Games are PPAD-hard",
+     "arxiv_id": "2002.12119",
+     "doi": ""
+    },
+    {
+     "title": "Constant Rank Bimatrix Games are PPAD-hard",
+     "arxiv_id": "1402.3350",
+     "doi": ""
+    },
+    {
+     "title": "A Survey of PPAD-Completeness for Computing Nash Equilibria",
+     "arxiv_id": "1103.2709",
+     "doi": ""
+    },
+    {
+     "title": "Competitive Equilibrium with Chores: Combinatorial Algorithm and Hardness",
+     "arxiv_id": "2205.11363",
+     "doi": ""
+    },
+    {
+     "title": "The complexity of equilibria for risk-modeling valuations",
+     "arxiv_id": "1510.08980",
+     "doi": ""
+    }
+   ],
+   "duration_ms": 120220.0,
+   "seed_run": "control-s4"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "dataset": "bakeoff-v1",
+ "benchmark_id": "autoresearch-bench-s42",
+ "task": "Q4-T19-BAKEOFF",
+ "builder": "build_bakeoff_data.py",
+ "builder_git_head": "c79b7743f89ee86bfc6277aec3dfcb69d6ac7974",
+ "inputs_sha256": {
+  "tasks.jsonl": "4ae358fc5b6b195133bc3ccbc20f9e8ac81d7b652114a7ce191f6410a97f2e3b",
+  "data/sonnet_control_seeds.json": "ae373a18df12f9cdda07bcb7d05ab8e83d771de132c681d2de55e2fee203c85c",
+  "data/mechbench_seeds.json": "347dcfa12594e106d58c192af63d44ec2ceb69c85d0f48bee6975a14dad98b95",
+  "results/stage1_cocite_ppr_submissions.json": "ab33285f9d2def9628da627eea33ce47f22c2b9643dbdfdebc3ada729c4ff5e7",
+  "results/stage1_lineage_submissions.json": "7ab0b1110e8203e5e641de62f77bf6fd35aebd835aecb97cbb58c152545db786",
+  "data/mechbench_cache/snowball_stage1_rows.json": "559dc1141183786b0c2cd8fe0138bc036a23a8c76a7f0714f2c1f5a0069242fa"
+ },
+ "files": {
+  "pools.json": {
+   "bytes": 40909327,
+   "sha256": "dce9c09b363dc1624c7eddb2bf8970eefcf06f7d70d1ca0ede1c896decd1091c"
+  },
+  "judge_chunks.json": {
+   "bytes": 4353509,
+   "sha256": "887749d603eda7e2c9a08754866fbecae0ff900aa1b9daf38e347acdb71f69a3"
+  },
+  "labels.json": {
+   "bytes": 42898,
+   "sha256": "382b1474cfd26ca65891713ef92ecd1c50657326aa5717afb0a0f9f0bb7c609f"
+  },
+  "pool_sources.json": {
+   "bytes": 1094618,
+   "sha256": "9bca4e3f7644167a0eaa91e750e36b9f867fa39ee203656f398d20a90229a455"
+  }
+ },
+ "pools": {
+  "tasks": 40,
+  "papers_total": 39250,
+  "papers_without_abstract": 6741,
+  "abstract_chars": 1200,
+  "rows_by_source": {
+   "snowball": 35414,
+   "keyword_seed": 3810,
+   "lineage": 340,
+   "sonnet_seed": 362,
+   "cocite_ppr": 724,
+   "added": 139,
+   "arxiv_query": 10
+  },
+  "tasks_with_gold_injected": 29,
+  "gold_rows_injected": 139,
+  "gold_rows_injected_unresolved_no_abstract": 17
+ },
+ "judge_chunks": {
+  "deep_tasks_with_judge_set": 18,
+  "excluded": {
+   "arb-deep-005": "is_none: no gold paper",
+   "arb-deep-010": "is_none: no gold paper"
+  },
+  "papers_per_set": 5,
+  "chunks_per_paper": 10,
+  "embedder": "nomic-ai/nomic-embed-text-v1.5",
+  "chunker": "paper-qa Docs.aadd via mechanisms.fulltext_rag (same Settings)",
+  "negative_tiers": {
+   "keyword_rank": 35,
+   "sonnet_submitted": 5,
+   "arxiv_query_search": 10,
+   "embedder_rank": 22
+  }
+ },
+ "notes": [
+  "pools.json and judge_chunks.json carry no gold marker and are shuffled by a fixed hash; gold and hard-negative ids are in labels.json (scoring harness only)",
+  "the benchmark's answer and arxiv_id lists are not always index-aligned, so both identities of a gold are injected (the scorer accepts either)",
+  "not recorded in Theorycraft: this is tool selection, not a test of TH-111..115"
+ ]
+}

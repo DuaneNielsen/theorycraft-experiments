@@ -1,0 +1,70 @@
+{
+  "id": "th117-subset-v1",
+  "rule": "see th117.py module docstring: per type, non-None, one task per domain by sha256 of the task id, five domains ranked by sha256 of the domain; chosen before any TH-117 run",
+  "salt": "th117-v1:",
+  "per_type": 5,
+  "task_ids": [
+    "arb-deep-004",
+    "arb-deep-007",
+    "arb-deep-012",
+    "arb-deep-019",
+    "arb-deep-014",
+    "arb-wide-007",
+    "arb-wide-005",
+    "arb-wide-017",
+    "arb-wide-001",
+    "arb-wide-008"
+  ],
+  "tasks": [
+    {
+      "task_id": "arb-deep-004",
+      "type": "deep",
+      "category": "AI for Science & Society"
+    },
+    {
+      "task_id": "arb-deep-007",
+      "type": "deep",
+      "category": "Computer Vision"
+    },
+    {
+      "task_id": "arb-deep-012",
+      "type": "deep",
+      "category": "Machine Learning"
+    },
+    {
+      "task_id": "arb-deep-019",
+      "type": "deep",
+      "category": "Theory & Algorithms"
+    },
+    {
+      "task_id": "arb-deep-014",
+      "type": "deep",
+      "category": "Multimodal & Cross-modal"
+    },
+    {
+      "task_id": "arb-wide-007",
+      "type": "wide",
+      "category": "Computer Vision"
+    },
+    {
+      "task_id": "arb-wide-005",
+      "type": "wide",
+      "category": "AI for Science & Society"
+    },
+    {
+      "task_id": "arb-wide-017",
+      "type": "wide",
+      "category": "Robotics & AI Systems"
+    },
+    {
+      "task_id": "arb-wide-001",
+      "type": "wide",
+      "category": "AI Safety & Trustworthy AI"
+    },
+    {
+      "task_id": "arb-wide-008",
+      "type": "wide",
+      "category": "Machine Learning"
+    }
+  ]
+}

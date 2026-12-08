@@ -1,0 +1,5 @@
+# Benchmark venv (sentence-transformers, paper-qa, pypdf, networkx): rebuild with
+#   uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements-mechanisms.txt
+.venv/
+data/mechbench_cache*/
+data/bakeoff/emb_cache/

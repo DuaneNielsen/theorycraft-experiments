@@ -1,0 +1,268 @@
+"""TH-111: `lit_search.py snowball` (Q4_FAIR_DESIGN.md section 4): 2-hop citation snowball with embedding rerank,
+after Sahu et al. (arXiv 2605.29234) with the LLM reranker replaced by relevance scoring (Haiku listwise under Q4_MECH_MODELS=v2, nomic-embed-text-v1.5 under v1).
+
+  Hop 1: references plus forward citations (newest first) of each seed, up to 50 each.
+  Embed title + abstract of every hop-1 node, score by cosine similarity to the task question, keep the top 10
+  as the hop-2 frontier.
+  Hop 2: references plus citations of those 10, up to 50 each.
+  Pool = hop 1 + hop 2 minus the seeds, ranked by similarity; the top 25 are printed.
+
+Hops and widths are constants, so an agent cannot run a shallower version. About 3 OpenAlex calls per seed plus 2
+per frontier node; every response goes through lit_search's shared cache.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import time
+import urllib.parse
+from pathlib import Path
+from typing import Any, Callable
+
+NAME = "snowball"
+ARM = "th111_snowball"
+THEORY = "TH-111"
+KEEP_LEGACY_RULE = False
+RULE = "snowball on >= 2 seeds with >= 8 hop-2 expansions (or every hop-1 node) and a non-empty hop-2 pool"
+PROMPT = (
+    "Run `python3 lit_search.py snowball --seeds <id,...>` on 2-5 seed papers from your searches (2-hop citation expansion ranked against the question) and use its ranked output."
+)
+
+MIN_SEEDS = 2
+MAX_SEEDS = 5
+HOP1_WIDTH = 50        # references and forward citations kept per seed
+HOP2_FRONTIER = 10     # hop-1 nodes (by similarity) expanded in hop 2
+HOP2_WIDTH = 50        # references and forward citations kept per frontier node
+TOP_PRINT = 25
+HOP1_CALLS = 2         # v2: model calls to score hop 1 ...
+HOP2_CALLS = 3         # ... and hop 2, so one snowball call makes at most 5
+BATCH = 50             # OpenAlex ids per filter request
+REQUEST_GAP_S = 0.25   # pause after each uncached OpenAlex call (<= 4 req/s; the key is shared)
+MIN_HOP2_EXPANSIONS = 8
+ABSTRACT_CHARS = 1200
+SELECT = ("id,doi,display_name,title,publication_year,ids,locations,abstract_inverted_index,"
+          "referenced_works,cited_by_count")
+
+Embedder = Callable[[str, list[str]], "tuple[list[float], float]"]
+
+
+def add_arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--seeds", required=True, help="2-5 comma-separated seed ids (arXiv id, DOI or OpenAlex W-id)")
+
+
+def _wid(work: dict[str, Any]) -> str:
+    return str(work.get("id") or "").rsplit("/", 1)[-1]
+
+
+def _doc(api: Any, work: dict[str, Any]) -> str:
+    title = str(work.get("display_name") or work.get("title") or "").strip()
+    abstract = api._reconstruct_abstract(work.get("abstract_inverted_index"))[:ABSTRACT_CHARS]
+    return f"{title}. {abstract}".strip()
+
+
+def _norm_title(t: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", (t or "").lower()).strip()
+
+
+class Client:
+    """OpenAlex reads through lit_search's cached _http_get, paced after every uncached call."""
+
+    def __init__(self, api: Any, gap_s: float = REQUEST_GAP_S) -> None:
+        self.api = api
+        self.gap_s = gap_s
+
+    def _paced(self, fn: Callable[[], Any]) -> Any:
+        before = self.api.HTTP_STATS["openalex_calls"]
+        try:
+            return fn()
+        finally:
+            if self.api.HTTP_STATS["openalex_calls"] > before and self.gap_s > 0:
+                time.sleep(self.gap_s)
+
+    def json(self, url: str) -> dict[str, Any]:
+        return json.loads(self._paced(lambda: self.api._http_get(url)))
+
+    def resolve(self, ident: str) -> dict[str, Any] | None:
+        return self._paced(lambda: self.api.resolve_work(ident))
+
+    def works_by_ids(self, ids: list[str]) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
+        for i in range(0, len(ids), BATCH):
+            chunk = ids[i:i + BATCH]
+            url = (f"{self.api.OPENALEX_API}/works?filter=openalex:{urllib.parse.quote('|'.join(chunk))}"
+                   f"&per-page={len(chunk)}&select={SELECT}")
+            out.extend(self.json(url).get("results") or [])
+        return out
+
+    def references(self, work: dict[str, Any], width: int) -> list[dict[str, Any]]:
+        ids = [r.rsplit("/", 1)[-1] for r in (work.get("referenced_works") or [])[:width]]
+        return self.works_by_ids(ids) if ids else []
+
+    def citers(self, work: dict[str, Any], width: int) -> list[dict[str, Any]]:
+        """Forward citations, newest first (not by cited_by_count)."""
+        url = (f"{self.api.OPENALEX_API}/works?filter=cites:{_wid(work)}&sort=publication_date:desc"
+               f"&per-page={width}&select={SELECT}")
+        return self.json(url).get("results") or []
+
+
+def resolve_seed(client: Client, paper: dict[str, Any] | str) -> dict[str, Any] | None:
+    """An OpenAlex work for a seed given as an id string or a {arxiv_id, doi, openalex_id, title} dict.
+    Falls back to a title search accepted only on a near-exact title match."""
+    if isinstance(paper, str):
+        return client.resolve(paper)
+    for key in ("openalex_id", "arxiv_id", "doi"):
+        val = str(paper.get(key) or "").strip()
+        if val:
+            w = client.resolve(val)
+            if w:
+                return w
+    title = str(paper.get("title") or "").strip()
+    if title:
+        url = (f"{client.api.OPENALEX_API}/works?search={urllib.parse.quote(title)}&per-page=3&select={SELECT}")
+        for w in client.json(url).get("results") or []:
+            if _norm_title(str(w.get("display_name") or "")) == _norm_title(title):
+                return w
+    return None
+
+
+def _row(api: Any, work: dict[str, Any], hop: int, score: float) -> dict[str, Any]:
+    s = api._summarize_openalex_work(work, include_abstract=False)
+    return {"openalex_id": s["openalex_id"], "arxiv_id": s["arxiv_id"], "doi": s["doi"], "title": s["title"],
+            "year": s["year"], "hop": hop, "score": round(float(score), 4)}
+
+
+def _embedder_id() -> str:
+    from mechanisms import embed  # noqa: PLC0415
+
+    return embed.model_id()
+
+
+def snowball(api: Any, seeds: list[dict[str, Any]], question: str, *, embed: Embedder | None = None,
+             client: Client | None = None, pinned: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    """Run the 2-hop snowball from resolved seed works. Returns the trace pieces plus the FULL ranked pool.
+
+    pinned: extra works (e.g. the agent's own answer beyond the seeds) that are excluded from the pool like the
+    seeds; their similarity to the question comes back as "pinned_rows" (hop 0)."""
+    if embed is None:
+        from mechanisms import embed as _embed  # noqa: PLC0415
+        embed = _embed.similarity
+    client = client or Client(api)
+    gpu_s = 0.0
+    seed_ids = {_wid(s) for s in seeds}
+    excluded = set(seed_ids) | {_wid(p) for p in (pinned or [])}
+
+    nodes: dict[str, dict[str, Any]] = {}   # openalex id -> {"work", "hop"}
+
+    def add(works: list[dict[str, Any]], hop: int) -> list[str]:
+        new: list[str] = []
+        for w in works:
+            wid = _wid(w)
+            if wid and wid not in excluded and wid not in nodes:
+                nodes[wid] = {"work": w, "hop": hop}
+                new.append(wid)
+        return new
+
+    for s in seeds:
+        add(client.references(s, HOP1_WIDTH), 1)
+        add(client.citers(s, HOP1_WIDTH), 1)
+    hop1 = list(nodes)
+
+    scores: dict[str, float] = {}
+
+    def score(ids: list[str], max_calls: int) -> None:
+        nonlocal gpu_s
+        if not ids:
+            return
+        from mechanisms import llm as _llm  # noqa: PLC0415
+
+        _llm.progress(f"snowball: scoring {len(ids)} candidates")
+        with _llm.call_budget(max_calls):  # v2: hop 1 + hop 2 together make at most 5 model calls
+            sims, secs = embed(question, [_doc(api, nodes[i]["work"]) for i in ids])
+        gpu_s += secs
+        scores.update(zip(ids, sims))
+
+    from mechanisms import llm as _llm0  # noqa: PLC0415
+
+    _llm0.progress(f"snowball: hop 1 has {len(hop1)} papers from {len(seeds)} seeds")
+    score(hop1, HOP1_CALLS)
+    frontier = sorted(hop1, key=lambda i: (-scores[i], i))[:HOP2_FRONTIER]
+    hop2_new: list[str] = []
+    for fid in frontier:
+        w = nodes[fid]["work"]
+        hop2_new += add(client.references(w, HOP2_WIDTH), 2)
+        hop2_new += add(client.citers(w, HOP2_WIDTH), 2)
+    _llm0.progress(f"snowball: hop 2 added {len(hop2_new)} papers")
+    score(hop2_new, HOP2_CALLS)
+
+    ranked_ids = sorted(nodes, key=lambda i: (-scores[i], i))
+    ranked = [_row(api, nodes[i]["work"], nodes[i]["hop"], scores[i]) for i in ranked_ids]
+
+    pin_rows: list[dict[str, Any]] = []
+    if pinned:
+        sims, secs = embed(question, [_doc(api, w) for w in pinned])
+        gpu_s += secs
+        pin_rows = [_row(api, w, 0, s) for w, s in zip(pinned, sims)]
+
+    return {
+        "seed_ids": sorted(seed_ids),
+        "counts": {"seeds": len(seeds), "hop1_nodes": len(hop1), "hop2_expansions": len(frontier),
+                   "hop2_nodes": len(hop2_new), "pool": len(nodes)},
+        "ranked_full": ranked,
+        "pinned_rows": pin_rows,
+        "gpu_s": round(gpu_s, 3),
+    }
+
+
+def run(args: argparse.Namespace, ctx: Any) -> dict[str, Any]:
+    api = ctx.api
+    ids = [x.strip() for x in str(args.seeds).split(",") if x.strip()]
+    if not MIN_SEEDS <= len(ids) <= MAX_SEEDS:
+        raise api.BadRequest(f"snowball takes {MIN_SEEDS}-{MAX_SEEDS} seeds, got {len(ids)}")
+    if not (ctx.question or "").strip():
+        raise api.BadRequest("snowball ranks against TASK.json 'question', which is missing or empty here")
+    client = Client(api)
+    seeds: list[dict[str, Any]] = []
+    unresolved: list[str] = []
+    for ident in ids:
+        w = resolve_seed(client, ident)
+        if w and _wid(w) not in {_wid(s) for s in seeds}:
+            seeds.append(w)
+        elif not w:
+            unresolved.append(ident)
+    if len(seeds) < MIN_SEEDS:
+        raise api.BadRequest(f"only {len(seeds)} distinct seed(s) resolved in OpenAlex (unresolved: {unresolved}); need {MIN_SEEDS}")
+    res = snowball(api, seeds, ctx.question, client=client)
+    return {
+        "inputs": {"seeds": ids, "seed_openalex_ids": res["seed_ids"], "unresolved": unresolved,
+                   "question": ctx.question},
+        "params": {"hop1_width": HOP1_WIDTH, "hop2_frontier": HOP2_FRONTIER, "hop2_width": HOP2_WIDTH,
+                   "embedder": _embedder_id()},
+        "counts": res["counts"],
+        "ranked": res["ranked_full"][:TOP_PRINT],
+        "gpu_s": res["gpu_s"],
+    }
+
+
+def structural_check(traces: list[dict[str, Any]], workdir: Path) -> list[str]:
+    """Missing structural steps over this task's snowball traces (empty = ok): at least one snowball call
+    with >= 2 seeds, >= 8 hop-2 expansions (or every hop-1 node when fewer exist) and a non-empty hop-2 pool."""
+    mine = [t for t in traces if t.get("cmd", t.get("mechanism")) == NAME]
+    if not mine:
+        return ["no snowball call (run: python3 lit_search.py snowball --seeds <id,...>)"]
+    best: list[str] | None = None
+    for t in mine:
+        c = (t.get("result") or {}).get("counts") or {}
+        problems: list[str] = []
+        if int(c.get("seeds") or 0) < MIN_SEEDS:
+            problems.append(f"needs >= {MIN_SEEDS} seeds (got {c.get('seeds', 0)})")
+        need = max(min(MIN_HOP2_EXPANSIONS, int(c.get("hop1_nodes") or 0)), 1)
+        if int(c.get("hop2_expansions") or 0) < need:
+            problems.append(f"needs >= {need} hop-2 expansions (got {c.get('hop2_expansions', 0)})")
+        if int(c.get("hop2_nodes") or 0) < 1:
+            problems.append("hop-2 pool is empty")
+        if not problems:
+            return []
+        if best is None or len(problems) < len(best):
+            best = problems
+    return best or []
