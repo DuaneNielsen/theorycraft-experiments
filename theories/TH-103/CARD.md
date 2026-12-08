@@ -25,4 +25,4 @@ Full analysis: [`experiments/2026-12-07-q1w3-frontier-spec-ab-recovery/RESULTS.m
 - Cost: 0.87x tokens, 1.26x wall. Best efficiency of the oracle arms: 4.08 pp per question (3 questions).
 - Gap tests: 18 of 42 fixed (hid_14 6/6; hid_08 never fixed in 6 runs; hid_24 1/6). High variance (SD 6.9 pp): runs 3 and 6 stayed at 0.7647 (= CONTROL level).
 - Audit D4 (cap 3): all 6 runs asked exactly 3 questions in the transcript and in the log; counters 2, 1, 0; no fourth attempt; no `--reset`, no log edit, no cap overrun; no leak flags. One of the 18 answers (s2 question 1) came from the local-facts fallback, not agy.
-- The status in the Q1 doc moves from `testing` to `confirmed` as a partial-recovery process (about half of the gap for 3 questions), consistent with the earlier Wave 11 Track B result (N=4, +10.1 pp).
+- The Q1 doc status stays `testing`, the same as TH-096 and TH-122: no written rule for `confirmed` exists, and Q1W3 is one benchmark and one model (see the status note in the Q1W3 RESULTS.md). Q1W4 adds a second model family.
