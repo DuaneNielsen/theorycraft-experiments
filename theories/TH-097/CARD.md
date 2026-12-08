@@ -11,8 +11,8 @@
 
 - **Beats compute-matched baselines (`TH-120` `BoN-3`):** `algotune-burgers` (`371.2×` vs `274.7×` BoN-3, `δ=+1.00`, `p=0.0159`) and `algotune-vanderpol` (`4,454×` vs `2,821×` BoN-3 at `0.94×` tokens, `δ=+0.68`, `p=0.0952`).
 - **Beats `CONTROL` but ties `TH-116` (`BoN-2`) — gain attributable to compute, not distillation:** `fcs-207` (`41.716` vs `40.760` CONTROL, `δ=+1.00`, `p=0.0159`, `R2` 4/4 wins at `3.24×` tok; ties `BoN-2` `41.859` med, `δ=-0.25`, `p=0.69`, with `BoN-2` at `0.87×` tokens) and `algotune-vertex-cover` (`1,181×` vs `529×` CONTROL; ties `BoN-2` `1,068×`, `δ=0.00`, with `BoN-2` at `0.62×` tokens).
-- **`NOISE`:** `lossy-dna` (`1.4200` vs `1.4199` bpb), `fcs-189` (`53.7` vs `53.5` med, `2.41×` tok), `scb-file_backup` (`70.2%` vs `71.9%` med, `2.41×` tok).
-- **Record:** `TH-097` beats compute-matched baselines on `algotune-burgers` and `algotune-vanderpol` (vs `BoN-3`); on `fcs-207` and `algotune-vertex-cover`, it helps only as much as `BoN-2` does.
+- **`NOISE`:** `lossy-dna` (`1.4200` vs `1.4199` bpb), `fcs-189` (`53.7` vs `53.5` med, `2.41×` tok), `scb-file_backup` (`70.2%` vs `71.9%` med, `2.41×` tok), and **Neon (`gemini-4-neon-medium`) AlgoTune** (Wave 19, `900s` timeout): `algotune-burgers` (`364.8×` vs `367.6×` CONTROL, `δ=-0.25`, `NOISE`) and `algotune-vanderpol` (`n=3/4 ok` med `12,516×` vs `5,885×` CONTROL, `CI90=[-1,112, +14,634]`, `NOISE` — all 3 `ok` winners came from Round 1 rather than Round 2 distillation; `8/14` `TH-097` rounds hit `900s`; `TH-120` `BoN-3` was the sole `SIGNIFICANT_GAIN` on Neon vanderpol at `8,228×`).
+- **Record:** `TH-097` beats compute-matched baselines (`TH-120` `BoN-3`) on Hydrogen `algotune-burgers` and `algotune-vanderpol`; on `fcs-207` and `algotune-vertex-cover`, it helps only as much as `BoN-2` does; on Neon (`gemini-4-neon-medium`), distillation lift did **not** replicate (`NOISE` on both `burgers` and `vanderpol`).
 
 ## Hypothesis
 

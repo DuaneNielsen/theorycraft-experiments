@@ -1,0 +1,44 @@
+{
+  "wave": "wave19",
+  "benchmark_id": [
+    "algotune-burgers",
+    "algotune-vanderpol"
+  ],
+  "model": "gemini-4-neon-medium",
+  "arms": [
+    "CONTROL",
+    "TH-120",
+    "TH-097"
+  ],
+  "runner": "run_w19_neon_algotune.py",
+  "timeout_s": 900,
+  "theorycraft_run_ids": [
+    "run-000988-algotune-burgers-control",
+    "run-000989-algotune-burgers-control",
+    "run-000996-algotune-burgers-control",
+    "run-001011-algotune-burgers-control",
+    "run-000987-algotune-burgers-th-097",
+    "run-000994-algotune-burgers-th-097",
+    "run-001003-algotune-burgers-th-097",
+    "run-001022-algotune-burgers-th-097",
+    "run-000986-algotune-burgers-th-120",
+    "run-000990-algotune-burgers-th-120",
+    "run-001000-algotune-burgers-th-120",
+    "run-001020-algotune-burgers-th-120",
+    "run-000991-algotune-vanderpol-control",
+    "run-000995-algotune-vanderpol-control",
+    "run-001002-algotune-vanderpol-control",
+    "run-001021-algotune-vanderpol-control",
+    "run-000992-algotune-vanderpol-th-097",
+    "run-001001-algotune-vanderpol-th-097",
+    "run-001018-algotune-vanderpol-th-097",
+    "run-001024-algotune-vanderpol-th-097",
+    "run-000993-algotune-vanderpol-th-120",
+    "run-000999-algotune-vanderpol-th-120",
+    "run-001010-algotune-vanderpol-th-120",
+    "run-001023-algotune-vanderpol-th-120"
+  ],
+  "superseded_600s_control_run_id": "run-000985-algotune-burgers-control",
+  "archive_archive_prefix": "/data/archive/research-evidence",
+  "total_tokens": 10633454
+}
