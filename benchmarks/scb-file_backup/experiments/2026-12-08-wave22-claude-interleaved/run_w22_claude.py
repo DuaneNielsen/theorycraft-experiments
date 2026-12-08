@@ -96,14 +96,18 @@ def execute_control_run(
         prompts, _spec_text = w17.load_scb_prompts("file_backup", expected_count=4)
         passes, timed_out = w17.run_scb_build_stages(
             ws=ws,
-            prompts=prompts,
+            prompt_texts=prompts,
             log_dir=log_dir,
             runner="claude",
             model=model,
-            timeout_s=w17.CP_TIMEOUT_S,
-            stage_prefix="stage1",
         )
-        sc = w17.eval_heldout_scb(ws, problem="file_backup", pinned_total=89)
+        sc = w17.eval_heldout_scb(
+            ws=ws,
+            eval_root=run_root / "heldout_eval",
+            problem="file_backup",
+            checkpoint_name="checkpoint_4",
+            pinned_total=89,
+        )
         passed = int(sc.get("passed", 0))
         total = int(sc.get("total", 89))
         outcomes = w17.make_scb_outcomes("scb-file_backup", passed, total)
