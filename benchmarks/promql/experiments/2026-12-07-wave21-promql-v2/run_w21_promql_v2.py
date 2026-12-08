@@ -389,10 +389,11 @@ def execute_one_run(
 
     if bin_path.is_file() and os.access(bin_path, os.X_OK):
         heldout = score_promql_binary(bin_path, bench_dir, score_json)
-        cases = heldout.get("cases") or []
+        sblock = heldout.get("summary") if isinstance(heldout.get("summary"), dict) else heldout
+        cases = sblock.get("cases") or []
         outcomes = cases_to_outcomes(cases)
-        passed = int(heldout.get("passed", sum(1 for o in outcomes if o["status"] == "passed")))
-        total = int(heldout.get("total", len(outcomes) or PINNED_TOTAL))
+        passed = int(sblock.get("passed", sum(1 for o in outcomes if o["status"] == "passed")))
+        total = int(sblock.get("total", len(outcomes) or PINNED_TOTAL))
         status = "ok" if len(outcomes) == PINNED_TOTAL else "error"
         if status != "ok":
             failure_reason = heldout.get("error") or f"unexpected outcome count {len(outcomes)}"
