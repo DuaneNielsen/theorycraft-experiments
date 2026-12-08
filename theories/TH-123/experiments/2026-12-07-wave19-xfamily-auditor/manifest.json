@@ -1,0 +1,11 @@
+{
+  "wave": "wave19-xfamily-auditor",
+  "theory_id": "TH-123",
+  "stage1_model": "gemini-4-hydrogen-medium",
+  "stage2_model": "claude-sonnet-5-5",
+  "runner": "../2026-12-07-wave17-gated-repoaudit/run_w17_gated.py",
+  "unit_test": "../2026-12-07-wave17-gated-repoaudit/test_gate.py",
+  "smoke_runs": [],
+  "batch_runs": [],
+  "theorycraft_run_ids": []
+}

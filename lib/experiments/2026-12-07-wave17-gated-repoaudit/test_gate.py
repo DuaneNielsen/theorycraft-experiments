@@ -14,6 +14,7 @@ from run_w17_gated import (
     SelfTestGateResult,
     evaluate_regression_gate,
     parse_agent_usage,
+    resolve_stage2_config,
     run_stage1_self_tests,
     select_adaptive_gate_regime,
     select_bon2_winner,
@@ -344,3 +345,16 @@ def test_parse_agent_usage_detects_agy_print_timeout() -> None:
     done = '{"event":"result","result":{"status":"OK","finished_reason":"stop","usage":{"input_tokens":10,"output_tokens":5,"total_tokens":15}}}'
     assert parse_agent_usage(cut, "agy")["finished_reason"] == "print_timeout"
     assert parse_agent_usage(done, "agy")["finished_reason"] == "stop"
+
+
+def test_resolve_stage2_config_cross_family_and_fallback() -> None:
+    assert resolve_stage2_config(stage1_runner="agy", stage1_model="gemini-4-hydrogen-medium") == (
+        "agy",
+        "gemini-4-hydrogen-medium",
+    )
+    assert resolve_stage2_config(
+        stage1_runner="agy",
+        stage1_model="gemini-4-hydrogen-medium",
+        stage2_runner="claude",
+        stage2_model="claude-sonnet-5-5",
+    ) == ("claude", "claude-sonnet-5-5")
