@@ -1,0 +1,130 @@
+{
+  "id": "th117-subset-v2",
+  "rule": "results/stage2v2_prereg.md section 2: extends th117-subset-v1 per type (non-None Deep, all Wide): original 5 domain picks kept, picks of ranked domains 6-8, then 2 fill tasks by sha256('th117-v1:fill:' + task_id); chosen before any Stage 2 v2 run",
+  "salt": "th117-v1:",
+  "per_type": 10,
+  "task_ids": [
+    "arb-deep-004",
+    "arb-deep-007",
+    "arb-deep-012",
+    "arb-deep-019",
+    "arb-deep-014",
+    "arb-deep-015",
+    "arb-deep-018",
+    "arb-deep-001",
+    "arb-deep-006",
+    "arb-deep-002",
+    "arb-wide-007",
+    "arb-wide-005",
+    "arb-wide-017",
+    "arb-wide-001",
+    "arb-wide-008",
+    "arb-wide-018",
+    "arb-wide-016",
+    "arb-wide-011",
+    "arb-wide-020",
+    "arb-wide-012"
+  ],
+  "tasks": [
+    {
+      "task_id": "arb-deep-004",
+      "type": "deep",
+      "category": "AI for Science & Society"
+    },
+    {
+      "task_id": "arb-deep-007",
+      "type": "deep",
+      "category": "Computer Vision"
+    },
+    {
+      "task_id": "arb-deep-012",
+      "type": "deep",
+      "category": "Machine Learning"
+    },
+    {
+      "task_id": "arb-deep-019",
+      "type": "deep",
+      "category": "Theory & Algorithms"
+    },
+    {
+      "task_id": "arb-deep-014",
+      "type": "deep",
+      "category": "Multimodal & Cross-modal"
+    },
+    {
+      "task_id": "arb-deep-015",
+      "type": "deep",
+      "category": "NLP & Language Models"
+    },
+    {
+      "task_id": "arb-deep-018",
+      "type": "deep",
+      "category": "Robotics & AI Systems"
+    },
+    {
+      "task_id": "arb-deep-001",
+      "type": "deep",
+      "category": "AI Safety & Trustworthy AI"
+    },
+    {
+      "task_id": "arb-deep-006",
+      "type": "deep",
+      "category": "Computer Vision"
+    },
+    {
+      "task_id": "arb-deep-002",
+      "type": "deep",
+      "category": "AI Safety & Trustworthy AI"
+    },
+    {
+      "task_id": "arb-wide-007",
+      "type": "wide",
+      "category": "Computer Vision"
+    },
+    {
+      "task_id": "arb-wide-005",
+      "type": "wide",
+      "category": "AI for Science & Society"
+    },
+    {
+      "task_id": "arb-wide-017",
+      "type": "wide",
+      "category": "Robotics & AI Systems"
+    },
+    {
+      "task_id": "arb-wide-001",
+      "type": "wide",
+      "category": "AI Safety & Trustworthy AI"
+    },
+    {
+      "task_id": "arb-wide-008",
+      "type": "wide",
+      "category": "Machine Learning"
+    },
+    {
+      "task_id": "arb-wide-018",
+      "type": "wide",
+      "category": "Theory & Algorithms"
+    },
+    {
+      "task_id": "arb-wide-016",
+      "type": "wide",
+      "category": "NLP & Language Models"
+    },
+    {
+      "task_id": "arb-wide-011",
+      "type": "wide",
+      "category": "Multimodal & Cross-modal"
+    },
+    {
+      "task_id": "arb-wide-020",
+      "type": "wide",
+      "category": "Theory & Algorithms"
+    },
+    {
+      "task_id": "arb-wide-012",
+      "type": "wide",
+      "category": "Multimodal & Cross-modal"
+    }
+  ]
+}

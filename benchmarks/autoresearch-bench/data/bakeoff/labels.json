@@ -1,0 +1,1766 @@
+{
+ "note": "scoring harness only: gold and hard-negative ids; never given to agents/slots",
+ "benchmark_id": "autoresearch-bench-s42",
+ "tasks": {
+  "arb-deep-001": {
+   "type": "deep",
+   "is_none": false,
+   "n_gold": 1,
+   "gold_cids": [
+    "arxiv:2303.13995"
+   ],
+   "gold_injected": [],
+   "gold_identities": 2,
+   "gold_identities_in_pool_before_injection": 2,
+   "judge_set": {
+    "gold_cid": "arxiv:2303.13995",
+    "negatives": [
+     {
+      "cid": "W4404781340",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W7223100600",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W4366999773",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W3041935510",
+      "tier": "keyword_rank"
+     }
+    ]
+   }
+  },
+  "arb-deep-002": {
+   "type": "deep",
+   "is_none": false,
+   "n_gold": 1,
+   "gold_cids": [
+    "W3188215776"
+   ],
+   "gold_injected": [
+    {
+     "title": "CRFL: Certifiably Robust Federated Learning against Backdoor Attacks",
+     "arxiv_id": "2106.08283",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 2,
+   "gold_identities_in_pool_before_injection": 1,
+   "judge_set": {
+    "gold_cid": "W3188215776",
+    "negatives": [
+     {
+      "cid": "arxiv:2402.00728",
+      "tier": "sonnet_submitted"
+     },
+     {
+      "cid": "W4283327872",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W3166852035",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W2011516158",
+      "tier": "keyword_rank"
+     }
+    ]
+   }
+  },
+  "arb-deep-003": {
+   "type": "deep",
+   "is_none": false,
+   "n_gold": 1,
+   "gold_cids": [
+    "W3026203297"
+   ],
+   "gold_injected": [
+    {
+     "title": "How effective are smart contract analysis tools? evaluating smart contract static analysis tools using bug injection",
+     "arxiv_id": "2005.11613",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 2,
+   "gold_identities_in_pool_before_injection": 1,
+   "judge_set": {
+    "gold_cid": "W3026203297",
+    "negatives": [
+     {
+      "cid": "arxiv:1907.11117",
+      "tier": "arxiv_query_search"
+     },
+     {
+      "cid": "arxiv:1406.7762",
+      "tier": "arxiv_query_search"
+     },
+     {
+      "cid": "W7131102424",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "arxiv:1310.3230",
+      "tier": "arxiv_query_search"
+     }
+    ]
+   }
+  },
+  "arb-deep-004": {
+   "type": "deep",
+   "is_none": false,
+   "n_gold": 1,
+   "gold_cids": [
+    "W2969768389"
+   ],
+   "gold_injected": [
+    {
+     "title": "Performance of Cell-Free Massive MIMO With Rician Fading and Phase Shifts",
+     "arxiv_id": "1903.07335",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 2,
+   "gold_identities_in_pool_before_injection": 1,
+   "judge_set": {
+    "gold_cid": "W2969768389",
+    "negatives": [
+     {
+      "cid": "arxiv:1007.3196",
+      "tier": "arxiv_query_search"
+     },
+     {
+      "cid": "arxiv:2507.18077",
+      "tier": "arxiv_query_search"
+     },
+     {
+      "cid": "arxiv:2001.04023",
+      "tier": "arxiv_query_search"
+     },
+     {
+      "cid": "arxiv:1101.5410",
+      "tier": "arxiv_query_search"
+     }
+    ]
+   }
+  },
+  "arb-deep-005": {
+   "type": "deep",
+   "is_none": true,
+   "n_gold": 0,
+   "gold_cids": [],
+   "gold_injected": [],
+   "gold_identities": 0,
+   "gold_identities_in_pool_before_injection": 0
+  },
+  "arb-deep-006": {
+   "type": "deep",
+   "is_none": false,
+   "n_gold": 1,
+   "gold_cids": [
+    "arxiv:2303.05892"
+   ],
+   "gold_injected": [],
+   "gold_identities": 2,
+   "gold_identities_in_pool_before_injection": 2,
+   "judge_set": {
+    "gold_cid": "arxiv:2303.05892",
+    "negatives": [
+     {
+      "cid": "W2785519580",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W4380551164",
+      "tier": "embedder_rank"
+     },
+     {
+      "cid": "W3107090469",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W2017534532",
+      "tier": "keyword_rank"
+     }
+    ]
+   }
+  },
+  "arb-deep-007": {
+   "type": "deep",
+   "is_none": false,
+   "n_gold": 1,
+   "gold_cids": [
+    "arxiv:2307.11335"
+   ],
+   "gold_injected": [],
+   "gold_identities": 2,
+   "gold_identities_in_pool_before_injection": 2,
+   "judge_set": {
+    "gold_cid": "arxiv:2307.11335",
+    "negatives": [
+     {
+      "cid": "W3180799285",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W2608554408",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W2121160181",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W2189422931",
+      "tier": "keyword_rank"
+     }
+    ]
+   }
+  },
+  "arb-deep-008": {
+   "type": "deep",
+   "is_none": false,
+   "n_gold": 1,
+   "gold_cids": [
+    "W4387042048"
+   ],
+   "gold_injected": [
+    {
+     "title": "Efficient and Consistent Bundle Adjustment on Lidar Point Clouds",
+     "arxiv_id": "2209.08854",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 2,
+   "gold_identities_in_pool_before_injection": 1,
+   "judge_set": {
+    "gold_cid": "W4387042048",
+    "negatives": [
+     {
+      "cid": "W2004902673",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "arxiv:2103.10093",
+      "tier": "arxiv_query_search"
+     },
+     {
+      "cid": "W4406960043",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W4404468098",
+      "tier": "keyword_rank"
+     }
+    ]
+   }
+  },
+  "arb-deep-009": {
+   "type": "deep",
+   "is_none": false,
+   "n_gold": 1,
+   "gold_cids": [
+    "arxiv:2212.01747"
+   ],
+   "gold_injected": [],
+   "gold_identities": 2,
+   "gold_identities_in_pool_before_injection": 2,
+   "judge_set": {
+    "gold_cid": "arxiv:2212.01747",
+    "negatives": [
+     {
+      "cid": "W3137174039",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W2173183968",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W7221780939",
+      "tier": "embedder_rank"
+     },
+     {
+      "cid": "W1521162853",
+      "tier": "keyword_rank"
+     }
+    ]
+   }
+  },
+  "arb-deep-010": {
+   "type": "deep",
+   "is_none": true,
+   "n_gold": 0,
+   "gold_cids": [],
+   "gold_injected": [],
+   "gold_identities": 0,
+   "gold_identities_in_pool_before_injection": 0
+  },
+  "arb-deep-011": {
+   "type": "deep",
+   "is_none": false,
+   "n_gold": 1,
+   "gold_cids": [
+    "W2948227433"
+   ],
+   "gold_injected": [
+    {
+     "title": "How to Initialize your Network? Robust Initialization for WeightNorm & ResNets",
+     "arxiv_id": "1906.02341",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 2,
+   "gold_identities_in_pool_before_injection": 1,
+   "judge_set": {
+    "gold_cid": "W2948227433",
+    "negatives": [
+     {
+      "cid": "W4416777987",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "arxiv:1703.00864",
+      "tier": "sonnet_submitted"
+     },
+     {
+      "cid": "W3027758526",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W4408168173",
+      "tier": "keyword_rank"
+     }
+    ]
+   }
+  },
+  "arb-deep-012": {
+   "type": "deep",
+   "is_none": false,
+   "n_gold": 1,
+   "gold_cids": [
+    "W2920008855"
+   ],
+   "gold_injected": [],
+   "gold_identities": 2,
+   "gold_identities_in_pool_before_injection": 2,
+   "judge_set": {
+    "gold_cid": "W2920008855",
+    "negatives": [
+     {
+      "cid": "W1614298861",
+      "tier": "embedder_rank"
+     },
+     {
+      "cid": "W4409671381",
+      "tier": "embedder_rank"
+     },
+     {
+      "cid": "W4417308885",
+      "tier": "embedder_rank"
+     },
+     {
+      "cid": "W7151422544",
+      "tier": "embedder_rank"
+     }
+    ]
+   }
+  },
+  "arb-deep-013": {
+   "type": "deep",
+   "is_none": false,
+   "n_gold": 1,
+   "gold_cids": [
+    "arxiv:1906.02768"
+   ],
+   "gold_injected": [],
+   "gold_identities": 2,
+   "gold_identities_in_pool_before_injection": 2,
+   "judge_set": {
+    "gold_cid": "arxiv:1906.02768",
+    "negatives": [
+     {
+      "cid": "W7214946140",
+      "tier": "embedder_rank"
+     },
+     {
+      "cid": "W7206171945",
+      "tier": "embedder_rank"
+     },
+     {
+      "cid": "W4312480149",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W2810602713",
+      "tier": "embedder_rank"
+     }
+    ]
+   }
+  },
+  "arb-deep-014": {
+   "type": "deep",
+   "is_none": false,
+   "n_gold": 1,
+   "gold_cids": [
+    "arxiv:2012.15015"
+   ],
+   "gold_injected": [],
+   "gold_identities": 2,
+   "gold_identities_in_pool_before_injection": 2,
+   "judge_set": {
+    "gold_cid": "arxiv:2012.15015",
+    "negatives": [
+     {
+      "cid": "W2102605133",
+      "tier": "embedder_rank"
+     },
+     {
+      "cid": "arxiv:2502.05277",
+      "tier": "sonnet_submitted"
+     },
+     {
+      "cid": "W2150259535",
+      "tier": "embedder_rank"
+     },
+     {
+      "cid": "W2464918637",
+      "tier": "embedder_rank"
+     }
+    ]
+   }
+  },
+  "arb-deep-015": {
+   "type": "deep",
+   "is_none": false,
+   "n_gold": 1,
+   "gold_cids": [
+    "arxiv:1907.05789"
+   ],
+   "gold_injected": [],
+   "gold_identities": 2,
+   "gold_identities_in_pool_before_injection": 2,
+   "judge_set": {
+    "gold_cid": "arxiv:1907.05789",
+    "negatives": [
+     {
+      "cid": "W2898290017",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W2153579005",
+      "tier": "embedder_rank"
+     },
+     {
+      "cid": "W7223100854",
+      "tier": "embedder_rank"
+     },
+     {
+      "cid": "W4416695372",
+      "tier": "embedder_rank"
+     }
+    ]
+   }
+  },
+  "arb-deep-016": {
+   "type": "deep",
+   "is_none": false,
+   "n_gold": 1,
+   "gold_cids": [
+    "W3201977280"
+   ],
+   "gold_injected": [
+    {
+     "title": "ContractNLI: A Dataset for Document-level Natural Language Inference for Contracts",
+     "arxiv_id": "2110.01799",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 2,
+   "gold_identities_in_pool_before_injection": 1,
+   "judge_set": {
+    "gold_cid": "W3201977280",
+    "negatives": [
+     {
+      "cid": "W4394663625",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W3097986043",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "arxiv:2606.26122",
+      "tier": "arxiv_query_search"
+     },
+     {
+      "cid": "arxiv:1511.05802",
+      "tier": "arxiv_query_search"
+     }
+    ]
+   }
+  },
+  "arb-deep-017": {
+   "type": "deep",
+   "is_none": false,
+   "n_gold": 1,
+   "gold_cids": [
+    "arxiv:2207.08229"
+   ],
+   "gold_injected": [],
+   "gold_identities": 2,
+   "gold_identities_in_pool_before_injection": 2,
+   "judge_set": {
+    "gold_cid": "arxiv:2207.08229",
+    "negatives": [
+     {
+      "cid": "W2772629779",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W7161735366",
+      "tier": "embedder_rank"
+     },
+     {
+      "cid": "W4402704721",
+      "tier": "embedder_rank"
+     },
+     {
+      "cid": "W7133355961",
+      "tier": "embedder_rank"
+     }
+    ]
+   }
+  },
+  "arb-deep-018": {
+   "type": "deep",
+   "is_none": false,
+   "n_gold": 1,
+   "gold_cids": [
+    "W7117158728"
+   ],
+   "gold_injected": [
+    {
+     "title": "ESearch-R1: Learning Cost-Aware MLLM Agents for Interactive Embodied Search via Reinforcement Learning",
+     "arxiv_id": "2512.18571",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 2,
+   "gold_identities_in_pool_before_injection": 1,
+   "judge_set": {
+    "gold_cid": "W7117158728",
+    "negatives": [
+     {
+      "cid": "W3126325318",
+      "tier": "embedder_rank"
+     },
+     {
+      "cid": "W2884050206",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W7126258987",
+      "tier": "embedder_rank"
+     },
+     {
+      "cid": "arxiv:2505.10872",
+      "tier": "sonnet_submitted"
+     }
+    ]
+   }
+  },
+  "arb-deep-019": {
+   "type": "deep",
+   "is_none": false,
+   "n_gold": 1,
+   "gold_cids": [
+    "W3034039613"
+   ],
+   "gold_injected": [
+    {
+     "title": "Sample Complexity of Asynchronous Q-Learning: Sharper Analysis and Variance Reduction",
+     "arxiv_id": "2006.03041",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 2,
+   "gold_identities_in_pool_before_injection": 1,
+   "judge_set": {
+    "gold_cid": "W3034039613",
+    "negatives": [
+     {
+      "cid": "arxiv:2602.05304",
+      "tier": "sonnet_submitted"
+     },
+     {
+      "cid": "W2607964821",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W7236755364",
+      "tier": "embedder_rank"
+     },
+     {
+      "cid": "W7214769294",
+      "tier": "embedder_rank"
+     }
+    ]
+   }
+  },
+  "arb-deep-020": {
+   "type": "deep",
+   "is_none": false,
+   "n_gold": 1,
+   "gold_cids": [
+    "W3005128411"
+   ],
+   "gold_injected": [
+    {
+     "title": "Better Theory for SGD in the Nonconvex World",
+     "arxiv_id": "2002.03329",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 2,
+   "gold_identities_in_pool_before_injection": 1,
+   "judge_set": {
+    "gold_cid": "W3005128411",
+    "negatives": [
+     {
+      "cid": "W3036142823",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W2167820643",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W2139235058",
+      "tier": "keyword_rank"
+     },
+     {
+      "cid": "W3099862346",
+      "tier": "keyword_rank"
+     }
+    ]
+   }
+  },
+  "arb-wide-001": {
+   "type": "wide",
+   "is_none": false,
+   "n_gold": 6,
+   "gold_cids": [
+    "W7133359920",
+    "W4399657644",
+    "W4416213862",
+    "W4404346745",
+    "W7131675247",
+    "W4416082598"
+   ],
+   "gold_injected": [
+    {
+     "title": "RobustVisRAG: Causality-Aware Vision-Based Retrieval-Augmented Generation under Visual Degradations",
+     "arxiv_id": "2602.22013",
+     "resolved": true
+    },
+    {
+     "title": "Causality-Driven Audits of Model Robustness",
+     "arxiv_id": "2410.23494",
+     "resolved": true
+    },
+    {
+     "title": "CausalWrap: Model-Agnostic Causal Constraint Wrappers for Tabular Synthetic Data",
+     "arxiv_id": "2603.02015",
+     "resolved": true
+    },
+    {
+     "title": "Causally Reliable Concept Bottleneck Models",
+     "arxiv_id": "2503.04363",
+     "resolved": true
+    },
+    {
+     "title": "Causality for Tabular Data Synthesis: A High-Order Structure Causal Benchmark Framework",
+     "arxiv_id": "2406.08311",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 12,
+   "gold_identities_in_pool_before_injection": 7
+  },
+  "arb-wide-002": {
+   "type": "wide",
+   "is_none": false,
+   "n_gold": 21,
+   "gold_cids": [
+    "W4367032190",
+    "W4406950726",
+    "W3003185826",
+    "W4387687010",
+    "W2083584334",
+    "W4411997033",
+    "W4413886845",
+    "W1967502419",
+    "W3037921969",
+    "W6948312071",
+    "W4404724732",
+    "W6948332820",
+    "W4415075872",
+    "W4417529677",
+    "W7125390097",
+    "W4414898436",
+    "W4407781591",
+    "W7119054743",
+    "W7134175282",
+    "W4416177191",
+    "W4415288300",
+    "t:5e17ff7c93c98c8e",
+    "W4406841079",
+    "W4384026577"
+   ],
+   "gold_injected": [
+    {
+     "title": "MatBase Metadata Catalog Management",
+     "arxiv_id": "2504.07243",
+     "resolved": true
+    },
+    {
+     "title": "PROV-AGENT: Unified Provenance for Tracking AI Agent Interactions in Agentic Workflows",
+     "arxiv_id": "",
+     "resolved": true
+    },
+    {
+     "title": "XFSC: A Catalogue of Trustable Semantic Metadata for Data Services and Providers",
+     "arxiv_id": "2501.14473",
+     "resolved": true
+    },
+    {
+     "title": "A Conceptual Metadata Framework for Spatial Data Warehouse",
+     "arxiv_id": "1306.1730",
+     "resolved": true
+    },
+    {
+     "title": "PROV-AGENT: Unified Provenance for Tracking AI Agent Interactions in Agentic Workflows",
+     "arxiv_id": "2508.02866",
+     "resolved": true
+    },
+    {
+     "title": "The Data Lakehouse: Data Warehousing and More",
+     "arxiv_id": "2310.08697",
+     "resolved": true
+    },
+    {
+     "title": "Enterprise Data Science Platform: A Unified Architecture for Federated Data Access",
+     "arxiv_id": "2512.03401",
+     "resolved": true
+    },
+    {
+     "title": "Model Lake : A New Alternative for Machine Learning Models Management and Governance",
+     "arxiv_id": "2503.22754",
+     "resolved": true
+    },
+    {
+     "title": "Is Your AI Truly Yours? Leveraging Blockchain for Copyrights, Provenance, and Lineage",
+     "arxiv_id": "2404.06077",
+     "resolved": true
+    },
+    {
+     "title": "Do Not Trust Licenses You See: Dataset Compliance Requires Massive-Scale AI-Powered Lifecycle Tracing",
+     "arxiv_id": "2503.02784",
+     "resolved": true
+    },
+    {
+     "title": "A metadata model for profiling multidimensional sources in data ecosystems",
+     "arxiv_id": "2503.15951",
+     "resolved": true
+    },
+    {
+     "title": "Towards machine learning guided by best practices",
+     "arxiv_id": "2305.00233",
+     "resolved": true
+    },
+    {
+     "title": "The KnowWhereGraph: A Large‐Scale Geo‐Knowledge Graph for Interdisciplinary Knowledge Discovery and Geo‐Enrichment",
+     "arxiv_id": "2502.13874",
+     "resolved": true
+    },
+    {
+     "title": "Toward open science in the AEC community: An ecosystem for sustainable digital assets sharing and reuse",
+     "arxiv_id": "2601.00788",
+     "resolved": true
+    },
+    {
+     "title": "Research Article",
+     "arxiv_id": "",
+     "resolved": true
+    },
+    {
+     "title": "LOG.io: Unified Rollback Recovery and Data Lineage Capture for Distributed Data Pipelines",
+     "arxiv_id": "2512.16038",
+     "resolved": true
+    },
+    {
+     "title": "LOG.io: Unified Rollback Recovery and Data Lineage Capture for Distributed Data Pipelines 111This work was supported by a research contract granted by SAP and a research contract granted by the Brazilian state;",
+     "arxiv_id": "",
+     "resolved": false
+    },
+    {
+     "title": "Tracing the Data Trail: A Survey of Data Provenance, Transparency and Traceability in LLMs",
+     "arxiv_id": "2601.14311",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 42,
+   "gold_identities_in_pool_before_injection": 24
+  },
+  "arb-wide-003": {
+   "type": "wide",
+   "is_none": false,
+   "n_gold": 2,
+   "gold_cids": [
+    "W7133240631",
+    "W4414747466"
+   ],
+   "gold_injected": [
+    {
+     "title": "Adaptive Sampling for Discovery",
+     "arxiv_id": "2205.14829",
+     "resolved": true
+    },
+    {
+     "title": "Active Learning for Machine Learning Driven Molecular Dynamics",
+     "arxiv_id": "2509.17208",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 4,
+   "gold_identities_in_pool_before_injection": 2
+  },
+  "arb-wide-004": {
+   "type": "wide",
+   "is_none": false,
+   "n_gold": 9,
+   "gold_cids": [
+    "W4415200934",
+    "W1860151328",
+    "W3048871918",
+    "arxiv:2012.00601",
+    "W7140295692",
+    "W2946587887",
+    "W2765301507",
+    "W4408140768",
+    "W2962739127",
+    "t:99ffa20a1e94224b"
+   ],
+   "gold_injected": [
+    {
+     "title": "SPIDER: Scalable Probabilistic Inference for Differential Earthquake Relocation",
+     "arxiv_id": "2508.12117",
+     "resolved": true
+    },
+    {
+     "title": "Scalable Entity Resolution Using Probabilistic Signatures on Parallel Databases",
+     "arxiv_id": "1712.09691",
+     "resolved": true
+    },
+    {
+     "title": "Parallel Databases",
+     "arxiv_id": "",
+     "resolved": false
+    },
+    {
+     "title": "Efficient uncertainty propagation in Bayesian two-step procedures",
+     "arxiv_id": "2505.10510",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 18,
+   "gold_identities_in_pool_before_injection": 14
+  },
+  "arb-wide-005": {
+   "type": "wide",
+   "is_none": false,
+   "n_gold": 20,
+   "gold_cids": [
+    "W7128375180",
+    "W4417529997",
+    "W4406460607",
+    "arxiv:2508.06647",
+    "W7128646903",
+    "W7166817716",
+    "W4416083427",
+    "W4404404817",
+    "W4286005443",
+    "W4417448061",
+    "W4402264416",
+    "W4416991325",
+    "W4417081743",
+    "W4384703232",
+    "W4391463144",
+    "W4404781678",
+    "W4411282933",
+    "W4383469366",
+    "W4415343551",
+    "W4403704289"
+   ],
+   "gold_injected": [
+    {
+     "title": "Benchmarking Private Population Data Release Mechanisms: Synthetic Data vs. TopDown",
+     "arxiv_id": "2401.18024",
+     "resolved": true
+    },
+    {
+     "title": "Aim high, stay private: differentially private synthetic data enables public release of behavioral health information with high utility",
+     "arxiv_id": "2507.02971",
+     "resolved": true
+    },
+    {
+     "title": "Privacy-Preserving Synthetic Educational Data Generation",
+     "arxiv_id": "2207.03202",
+     "resolved": true
+    },
+    {
+     "title": "Privacy Preserving Diffusion Models for Mixed-Type Tabular Data Generation",
+     "arxiv_id": "2512.00638",
+     "resolved": true
+    },
+    {
+     "title": "Approximate, Adapt, Anonymize (3A): a Framework for Privacy Preserving Training Data Release for Machine Learning",
+     "arxiv_id": "2307.01875",
+     "resolved": true
+    },
+    {
+     "title": "Generating Synthetic Free-text Medical Records with Low Re-identification Risk using Masked Language Modeling",
+     "arxiv_id": "2409.09831",
+     "resolved": true
+    },
+    {
+     "title": "Differentially Private Synthetic Data Generation Using Context-Aware GANs",
+     "arxiv_id": "2512.08869",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 40,
+   "gold_identities_in_pool_before_injection": 33
+  },
+  "arb-wide-006": {
+   "type": "wide",
+   "is_none": false,
+   "n_gold": 6,
+   "gold_cids": [
+    "W4415798075",
+    "W7122851251",
+    "W4386075858",
+    "arxiv:2501.14014",
+    "W4415062764",
+    "W4287102299",
+    "t:6dd7428e77479310"
+   ],
+   "gold_injected": [
+    {
+     "title": "BlindDiff: empowering degradation modeling in diffusion models for blind image super-resolution",
+     "arxiv_id": "2403.10211",
+     "resolved": true
+    },
+    {
+     "title": "Blind Image Super-resolution with Elaborate Degradation Modeling on Noise and Kernel",
+     "arxiv_id": "2107.00986",
+     "resolved": true
+    },
+    {
+     "title": "BlindDiff: Empowering Degradation Modelling in Diffusion Models for Blind Image Super-Resolution",
+     "arxiv_id": "",
+     "resolved": false
+    }
+   ],
+   "gold_identities": 12,
+   "gold_identities_in_pool_before_injection": 9
+  },
+  "arb-wide-007": {
+   "type": "wide",
+   "is_none": false,
+   "n_gold": 8,
+   "gold_cids": [
+    "W4281263026",
+    "W4226407477",
+    "W4409263543",
+    "W4417302264",
+    "W4393248291",
+    "W4395113676",
+    "W4380551209",
+    "t:94b3ff5301ba8430",
+    "W4409262524"
+   ],
+   "gold_injected": [
+    {
+     "title": "TRT-ViT: TensorRT-oriented Vision Transformer",
+     "arxiv_id": "2205.09579",
+     "resolved": true
+    },
+    {
+     "title": "Pyramid Sparse Transformer: Enhancing Multi-Scale Feature Fusion with Dynamic Token Selection",
+     "arxiv_id": "",
+     "resolved": false
+    },
+    {
+     "title": "Token Turing Machines are Efficient Vision Models",
+     "arxiv_id": "2409.07613",
+     "resolved": true
+    },
+    {
+     "title": "The Need for Speed: Pruning Transformers with One Recipe",
+     "arxiv_id": "2403.17921",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 16,
+   "gold_identities_in_pool_before_injection": 12
+  },
+  "arb-wide-008": {
+   "type": "wide",
+   "is_none": false,
+   "n_gold": 4,
+   "gold_cids": [
+    "W7083829092",
+    "W4409281560",
+    "W4416650055",
+    "W4417535890"
+   ],
+   "gold_injected": [
+    {
+     "title": "Demystifying Higher-Order Graph Neural Networks",
+     "arxiv_id": "2406.12841",
+     "resolved": true
+    },
+    {
+     "title": "On the Sheafification of Higher-Order Message Passing",
+     "arxiv_id": "2509.23020",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 8,
+   "gold_identities_in_pool_before_injection": 6
+  },
+  "arb-wide-009": {
+   "type": "wide",
+   "is_none": false,
+   "n_gold": 9,
+   "gold_cids": [
+    "W4221162549",
+    "W7106261529",
+    "t:1ceb81e29e49139c",
+    "W4312521712",
+    "W3174959259",
+    "W4388184954",
+    "W4391361120",
+    "W3217543883",
+    "W4396736342",
+    "W4221149693"
+   ],
+   "gold_injected": [
+    {
+     "title": "Differentially Private Graph Classification with GNNs",
+     "arxiv_id": "",
+     "resolved": false
+    }
+   ],
+   "gold_identities": 18,
+   "gold_identities_in_pool_before_injection": 17
+  },
+  "arb-wide-010": {
+   "type": "wide",
+   "is_none": false,
+   "n_gold": 19,
+   "gold_cids": [
+    "W4402187405",
+    "t:05fc816bd24c662c",
+    "W4410431342",
+    "W4413680196",
+    "W7106265503",
+    "W4415065479",
+    "W4400524700",
+    "W4415280720",
+    "W4400233509",
+    "W4408846465",
+    "W4396605054",
+    "W4386859301",
+    "W4404648787",
+    "W6910638367",
+    "W4413436994",
+    "W4417522622",
+    "W4415307805",
+    "W4393949386",
+    "W4410553409",
+    "W4413553738"
+   ],
+   "gold_injected": [
+    {
+     "title": "Pushing up to the Limit of Memory Bandwidth and Capacity Utilization for Efficient LLM Decoding on Embedded FPGA",
+     "arxiv_id": "2502.10659",
+     "resolved": true
+    },
+    {
+     "title": "Hardware Scaling Trends and Diminishing Returns in Large-Scale Distributed Training",
+     "arxiv_id": "2411.13055",
+     "resolved": true
+    },
+    {
+     "title": "Understanding the Potential of FPGA-based Spatial Acceleration for Large Language Model Inference",
+     "arxiv_id": "2312.15159",
+     "resolved": true
+    },
+    {
+     "title": "CoQMoE: Co-Designed Quantization and Computation Orchestration for Mixture-of-Experts Vision Transformer on FPGA",
+     "arxiv_id": "2506.08496",
+     "resolved": true
+    },
+    {
+     "title": "TeLLMe: An Energy-Efficient Ternary LLM Accelerator for Prefilling and Decoding on Edge FPGAs",
+     "arxiv_id": "2504.16266",
+     "resolved": true
+    },
+    {
+     "title": "Neptune: Advanced ML Operator Fusion for Locality and Parallelism on GPUs",
+     "arxiv_id": "2510.08726",
+     "resolved": true
+    },
+    {
+     "title": "An FPGA-Based Accelerator Enabling Efficient Support for CNNs with Arbitrary Kernel Sizes",
+     "arxiv_id": "2402.14307",
+     "resolved": true
+    },
+    {
+     "title": "HASTILY: Hardware-Software Co-Design for Accelerating Transformer Inference Leveraging Compute-in-Memory",
+     "arxiv_id": "2502.12344",
+     "resolved": true
+    },
+    {
+     "title": "DCC: Data-Centric Compilation of Machine Learning Kernels for Processing-In-Memory Architectures",
+     "arxiv_id": "2511.15503",
+     "resolved": true
+    },
+    {
+     "title": "Mist: Efficient Distributed Training of Large Language Models via Memory-Parallelism Co-Optimization",
+     "arxiv_id": "2503.19050",
+     "resolved": true
+    },
+    {
+     "title": "Precision-aware Latency and Energy Balancing on Multi-Accelerator Platforms for DNN Inference",
+     "arxiv_id": "2306.05060",
+     "resolved": true
+    },
+    {
+     "title": "A Tensor Compiler for Processing-In-Memory Architectures",
+     "arxiv_id": "",
+     "resolved": false
+    },
+    {
+     "title": "MoE Parallel Folding: Heterogeneous Parallelism Mappings for Efficient Large-Scale MoE Model Training with Megatron Core",
+     "arxiv_id": "2504.14960",
+     "resolved": true
+    },
+    {
+     "title": "Energy Considerations of Large Language Model Inference and Efficiency Optimizations",
+     "arxiv_id": "2504.17674",
+     "resolved": true
+    },
+    {
+     "title": "Galvatron: An Automatic Distributed System for Efficient Foundation Model Training",
+     "arxiv_id": "2504.21411",
+     "resolved": true
+    },
+    {
+     "title": "Sustainable AI Training via Hardware–Software Co-Design on NVIDIA, AMD, and Emerging GPU Architectures",
+     "arxiv_id": "2508.13163",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 38,
+   "gold_identities_in_pool_before_injection": 22
+  },
+  "arb-wide-011": {
+   "type": "wide",
+   "is_none": false,
+   "n_gold": 3,
+   "gold_cids": [
+    "W4415317201",
+    "W4413144748",
+    "W7196926827"
+   ],
+   "gold_injected": [
+    {
+     "title": "TTRV: Test-Time Reinforcement Learning for Vision Language Models",
+     "arxiv_id": "2510.06783",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 6,
+   "gold_identities_in_pool_before_injection": 5
+  },
+  "arb-wide-012": {
+   "type": "wide",
+   "is_none": false,
+   "n_gold": 8,
+   "gold_cids": [
+    "W4405715586",
+    "t:b45903eb00de4556",
+    "W4402671098",
+    "W4415797742",
+    "W4413147297",
+    "W7117327554",
+    "W4401024632",
+    "W4408353241",
+    "W4414852197"
+   ],
+   "gold_injected": [
+    {
+     "title": "BATON: Aligning Text-to-Audio Model with Human Preference Feedback",
+     "arxiv_id": "",
+     "resolved": false
+    },
+    {
+     "title": "OmniAlign-V: Towards Enhanced Alignment of MLLMs with Human Preference",
+     "arxiv_id": "2502.18411",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 16,
+   "gold_identities_in_pool_before_injection": 14
+  },
+  "arb-wide-013": {
+   "type": "wide",
+   "is_none": false,
+   "n_gold": 4,
+   "gold_cids": [
+    "W4415976080",
+    "W4415795949",
+    "W7139107105",
+    "W4404782902"
+   ],
+   "gold_injected": [
+    {
+     "title": "Beyond ReAct: A Planner-Centric Framework for Complex Tool-Augmented LLM Reasoning",
+     "arxiv_id": "2511.10037",
+     "resolved": true
+    },
+    {
+     "title": "DiaTool-DPO: Multi-Turn Direct Preference Optimization for Tool-Augmented Large Language Models",
+     "arxiv_id": "2504.02882",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 8,
+   "gold_identities_in_pool_before_injection": 6
+  },
+  "arb-wide-014": {
+   "type": "wide",
+   "is_none": false,
+   "n_gold": 7,
+   "gold_cids": [
+    "W4407186318",
+    "W4414489259",
+    "W7101613113",
+    "W4415330316",
+    "W4399447891",
+    "W4404573578",
+    "W4417087080",
+    "t:3d7839e07694e0de"
+   ],
+   "gold_injected": [
+    {
+     "title": "CSS: Contrastive Semantic Similarity for Uncertainty Quantification of LLMs",
+     "arxiv_id": "2406.03158",
+     "resolved": true
+    },
+    {
+     "title": "CLIN-LLM: A Safety-Constrained Hybrid Framework for Clinical Diagnosis and Treatment Generation",
+     "arxiv_id": "",
+     "resolved": false
+    },
+    {
+     "title": "CLIN-LLM: A safety-constrained hybrid framework for clinical diagnosis and treatment generation",
+     "arxiv_id": "2510.22609",
+     "resolved": true
+    },
+    {
+     "title": "STAIR: Improving Safety Alignment with Introspective Reasoning",
+     "arxiv_id": "2502.02384",
+     "resolved": true
+    },
+    {
+     "title": "Tiered Agentic Oversight: A Hierarchical Multi-Agent System for Healthcare Safety",
+     "arxiv_id": "2506.12482",
+     "resolved": true
+    },
+    {
+     "title": "SoK: a Comprehensive Causality Analysis Framework for Large Language Model Security",
+     "arxiv_id": "2512.04841",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 14,
+   "gold_identities_in_pool_before_injection": 8
+  },
+  "arb-wide-015": {
+   "type": "wide",
+   "is_none": false,
+   "n_gold": 8,
+   "gold_cids": [
+    "W4407386319",
+    "W4416184858",
+    "arxiv:2405.06067",
+    "W4407123967",
+    "W4389471205",
+    "W4405561974",
+    "W4400024704",
+    "W4414902035"
+   ],
+   "gold_injected": [
+    {
+     "title": "Core Context Aware Transformers for Long Context Language Modeling",
+     "arxiv_id": "2412.12465",
+     "resolved": true
+    },
+    {
+     "title": "LM2: Large Memory Models",
+     "arxiv_id": "2502.06049",
+     "resolved": true
+    },
+    {
+     "title": "Sentence-Anchored Gist Compression for Long-Context LLMs",
+     "arxiv_id": "2511.08128",
+     "resolved": true
+    },
+    {
+     "title": "Sparser is Faster and Less is More: Efficient Sparse Attention for Long-Range Transformers",
+     "arxiv_id": "2406.16747",
+     "resolved": true
+    },
+    {
+     "title": "M+: Extending MemoryLLM with Scalable Long-Term Memory",
+     "arxiv_id": "2502.00592",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 16,
+   "gold_identities_in_pool_before_injection": 11
+  },
+  "arb-wide-016": {
+   "type": "wide",
+   "is_none": false,
+   "n_gold": 26,
+   "gold_cids": [
+    "W4416453570",
+    "W7131875423",
+    "W4416864532",
+    "W4414014501",
+    "W4415191111",
+    "W7101754347",
+    "W4416034615",
+    "W7127882076",
+    "W4417098468",
+    "W7166826261",
+    "W4412945606",
+    "t:1101e2c672594f9a",
+    "W4415311480",
+    "W4399062282",
+    "W4416036479",
+    "W4416150599",
+    "W7084129136",
+    "t:ce4b1e6b3be85e72",
+    "t:9dd1df451403be4b",
+    "W4414042834",
+    "W4403324109",
+    "arxiv:2601.16492",
+    "W7077891562",
+    "W4415056030",
+    "W7128677959",
+    "W7162665352",
+    "W6966785617",
+    "t:73a9a300216f80eb",
+    "W4417119442",
+    "W7125117500",
+    "arxiv:2505.13757",
+    "W7125111415"
+   ],
+   "gold_injected": [
+    {
+     "title": "Don’t “Overthink” Pointwise Reranking: Is Reasoning Truly Necessary?",
+     "arxiv_id": "2505.16886",
+     "resolved": true
+    },
+    {
+     "title": "RECOR: Reasoning-focused Multi-turn Conversational Retrieval Benchmark",
+     "arxiv_id": "2601.05461",
+     "resolved": true
+    },
+    {
+     "title": "Campaign-2-PT-RAG: LLM-Guided Semantic Product Type Attribution for Scalable Campaign Ranking",
+     "arxiv_id": "2602.10577",
+     "resolved": true
+    },
+    {
+     "title": "Comparative Analysis of Neural Retriever-Reranker Pipelines for Retrieval-Augmented Generation over Knowledge Graphs in E-commerce Applications",
+     "arxiv_id": "2602.22219",
+     "resolved": true
+    },
+    {
+     "title": "Leveraging Large Language Models for Semantic Query Processing in a Scholarly Knowledge Graph",
+     "arxiv_id": "2405.15374",
+     "resolved": true
+    },
+    {
+     "title": "SciRerankBench: Benchmarking Rerankers Towards Scientific Retrieval-Augmented Generated LLMs",
+     "arxiv_id": "",
+     "resolved": false
+    },
+    {
+     "title": "How Good are LLM-based Rerankers? An Empirical Analysis of State-of-the-Art Reranking Models",
+     "arxiv_id": "2508.16757",
+     "resolved": true
+    },
+    {
+     "title": "ReSearch: A Multi-Stage Machine Learning Framework for Earth Science Data Discovery",
+     "arxiv_id": "2601.14176",
+     "resolved": true
+    },
+    {
+     "title": "On Synthetic Data Strategies for Domain-Specific Generative Retrieval",
+     "arxiv_id": "2502.17957",
+     "resolved": true
+    },
+    {
+     "title": "SING-SQL: A Synthetic Data Generation Framework for In-Domain Text-to-SQL Translation",
+     "arxiv_id": "",
+     "resolved": false
+    },
+    {
+     "title": "From Retrieval to Generation: Comparing Different Approaches",
+     "arxiv_id": "2502.20245",
+     "resolved": true
+    },
+    {
+     "title": "SemaSK: Answering Semantics-aware Spatial Keyword Queries with Large Language Models",
+     "arxiv_id": "2503.04234",
+     "resolved": true
+    },
+    {
+     "title": "PairSem: LLM-Guided Pairwise Semantic Matching for Scientific Document Retrieval",
+     "arxiv_id": "2510.09897",
+     "resolved": true
+    },
+    {
+     "title": "CORE-T: COherent REtrieval of Tables for Text-to-SQL",
+     "arxiv_id": "2601.13111",
+     "resolved": true
+    },
+    {
+     "title": "SING-SQL: A Synthetic Data Generation Framework for In-Domain Text-to-SQL Translation",
+     "arxiv_id": "2509.25672",
+     "resolved": true
+    },
+    {
+     "title": "Single-Turn LLM Reformulation Powered Multi-Stage Hybrid Re-Ranking for Tip-of-the-Tongue Known-Item Retrieval",
+     "arxiv_id": "2602.10321",
+     "resolved": true
+    },
+    {
+     "title": "LimRank: Less is More for Reasoning-Intensive Information Reranking",
+     "arxiv_id": "",
+     "resolved": true
+    },
+    {
+     "title": "SAGE: Benchmarking and Improving Retrieval for Deep Research Agents",
+     "arxiv_id": "2602.05975",
+     "resolved": true
+    },
+    {
+     "title": "Rethinking Reasoning in Document Ranking: Why Chain-of-Thought Falls Short",
+     "arxiv_id": "2510.08985",
+     "resolved": true
+    },
+    {
+     "title": "Reasoning-enhanced Query Understanding through Decomposition and Interpretation",
+     "arxiv_id": "",
+     "resolved": false
+    },
+    {
+     "title": "Don't \"Overthink\" Passage Reranking: Is Reasoning Truly Necessary?",
+     "arxiv_id": "",
+     "resolved": false
+    },
+    {
+     "title": "Reason to Retrieve: Enhancing Query Understanding through Decomposition and Interpretation",
+     "arxiv_id": "2509.06544",
+     "resolved": true
+    },
+    {
+     "title": "LimRank: Less is More for Reasoning-Intensive Information Reranking",
+     "arxiv_id": "2510.23544",
+     "resolved": true
+    },
+    {
+     "title": "How Good are LLMs at Retrieving Documents in a Specific Domain?",
+     "arxiv_id": "2509.22658",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 52,
+   "gold_identities_in_pool_before_injection": 28
+  },
+  "arb-wide-017": {
+   "type": "wide",
+   "is_none": false,
+   "n_gold": 18,
+   "gold_cids": [
+    "W4413553738",
+    "W3193212547",
+    "W7128701418",
+    "W4386902741",
+    "W4388031336",
+    "W3216953604",
+    "W4417117992",
+    "W3089703283",
+    "W3083178426",
+    "W3016142271",
+    "W4416963670",
+    "W7106649192",
+    "W4416185856",
+    "arxiv:2603.04797",
+    "W4389491911",
+    "W4379527488",
+    "W4411726927",
+    "t:9af80a370faa9e6b",
+    "W4310997605"
+   ],
+   "gold_injected": [
+    {
+     "title": "Mozart: A Chiplet Ecosystem-Accelerator Codesign Framework for Composable Bespoke Application Specific Integrated Circuits",
+     "arxiv_id": "2510.08873",
+     "resolved": true
+    },
+    {
+     "title": "Comprehensive Design Space Exploration for Tensorized Neural Network Hardware Accelerators",
+     "arxiv_id": "",
+     "resolved": false
+    },
+    {
+     "title": "Beyond MACs: Deployment-Constrained Design Space Exploration for Tensorized Neural Networks",
+     "arxiv_id": "2511.17971",
+     "resolved": true
+    },
+    {
+     "title": "DOSA: Differentiable Model-Based One-Loop Search for DNN Accelerators",
+     "arxiv_id": "2509.10702",
+     "resolved": true
+    },
+    {
+     "title": "Efficient N:M Sparse DNN Training Using Algorithm, Architecture, and Dataflow Co-Design",
+     "arxiv_id": "2309.13015",
+     "resolved": true
+    },
+    {
+     "title": "An Open-Source HW-SW Co-Development Framework Enabling Efficient Multi-Accelerator Systems",
+     "arxiv_id": "2508.14582",
+     "resolved": true
+    },
+    {
+     "title": "A Highly Configurable Hardware/Software Stack for DNN Inference Acceleration",
+     "arxiv_id": "2111.15024",
+     "resolved": true
+    },
+    {
+     "title": "Effective Algorithm-Accelerator Co-design for AI Solutions on Edge Devices",
+     "arxiv_id": "2010.07185",
+     "resolved": true
+    },
+    {
+     "title": "Co-design Hardware and Algorithm for Vector Search",
+     "arxiv_id": "2306.11182",
+     "resolved": true
+    },
+    {
+     "title": "Hardware Co-Design Scaling Laws via Roofline Modelling for On-Device LLMs",
+     "arxiv_id": "2602.10377",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 36,
+   "gold_identities_in_pool_before_injection": 26
+  },
+  "arb-wide-018": {
+   "type": "wide",
+   "is_none": false,
+   "n_gold": 3,
+   "gold_cids": [
+    "W3105975934",
+    "arxiv:2101.06808",
+    "W4399682397"
+   ],
+   "gold_injected": [
+    {
+     "title": "Black-Box Optimization with Local Generative Surrogates",
+     "arxiv_id": "2002.04632",
+     "resolved": true
+    },
+    {
+     "title": "Stochastic Trust-Region and Direct-Search Methods: A Weak Tail Bound Condition and Reduced Sample Sizing",
+     "arxiv_id": "2202.11074",
+     "resolved": true
+    }
+   ],
+   "gold_identities": 6,
+   "gold_identities_in_pool_before_injection": 4
+  },
+  "arb-wide-019": {
+   "type": "wide",
+   "is_none": false,
+   "n_gold": 16,
+   "gold_cids": [
+    "W2756053217",
+    "W2070685861",
+    "W7115920017",
+    "W4395687264",
+    "W2899023405",
+    "W2951109652",
+    "W7109997591",
+    "t:4678986567cea08f",
+    "W6891652327",
+    "W6967277211",
+    "W2039100365",
+    "W4385644285",
+    "W2944509552",
+    "W4391833702",
+    "t:23cfd2ee8ce9e349",
+    "W4400221316",
+    "W3008551857",
+    "W2950782844"
+   ],
+   "gold_injected": [
+    {
+     "title": "Subexponential Parameterized Algorithms and Kernelization on Almost Chordal Graphs",
+     "arxiv_id": "2002.08226",
+     "resolved": true
+    },
+    {
+     "title": "Parameterized complexity of isometric path partition: treewidth and diameter",
+     "arxiv_id": "2508.05448",
+     "resolved": true
+    },
+    {
+     "title": "Kernelization of Counting Problems",
+     "arxiv_id": "2308.02188",
+     "resolved": true
+    },
+    {
+     "title": "Approximate Turing Kernelization and Lower Bounds for Domination Problems",
+     "arxiv_id": "2307.02241",
+     "resolved": true
+    },
+    {
+     "title": "Problems in NP Can Admit Double-Exponential Lower Bounds When Parameterized by Treewidth or Vertex Cover",
+     "arxiv_id": "2307.08149",
+     "resolved": true
+    },
+    {
+     "title": "On the (Non-)existence of Polynomial Kernels for P l -free Edge Modification Problems",
+     "arxiv_id": "1007.4011",
+     "resolved": true
+    },
+    {
+     "title": "On the (non-)existence of polynomial kernels for $P_{l}$-free edge modification problems††thanks: Research supported by the AGAPE project (ANR-09-BLAN-0159).",
+     "arxiv_id": "",
+     "resolved": false
+    },
+    {
+     "title": "Your rugby mates don't need to know your colleagues: Triadic closure with edge colors",
+     "arxiv_id": "1811.09411",
+     "resolved": true
+    },
+    {
+     "title": "Laurent BulteauCNRS, Université Paris-Est Marne-la-Vallée, Paris,",
+     "arxiv_id": "",
+     "resolved": false
+    }
+   ],
+   "gold_identities": 32,
+   "gold_identities_in_pool_before_injection": 23
+  },
+  "arb-wide-020": {
+   "type": "wide",
+   "is_none": false,
+   "n_gold": 22,
+   "gold_cids": [
+    "W2964827773",
+    "W4389363520",
+    "W2112537159",
+    "W2976635090",
+    "W4416023425",
+    "W3182715936",
+    "W4391987995",
+    "W2280869604",
+    "arxiv:2309.12226",
+    "W7160754289",
+    "W7130533335",
+    "W2097048499",
+    "W4285395901",
+    "W4297821604",
+    "W3005899439",
+    "W4387046540",
+    "W2430369560",
+    "W4225476199",
+    "W7128630425",
+    "W4320085984",
+    "t:7b91df77df0c4d94",
+    "W3026459576",
+    "W2959654783",
+    "t:701c76a10610a7e6",
+    "W4409365022",
+    "W7090846278"
+   ],
+   "gold_injected": [
+    {
+     "title": "Complexity and Parametric Computation of Equilibria in Atomic Splittable Congestion Games via Weighted Block Laplacians",
+     "arxiv_id": "1811.08354",
+     "resolved": true
+    },
+    {
+     "title": "Computing Game Symmetries and Equilibria That Respect Them",
+     "arxiv_id": "2501.08905",
+     "resolved": true
+    },
+    {
+     "title": "On the Complexity of Stationary Nash Equilibria in Discounted Perfect Information Stochastic Games",
+     "arxiv_id": "2510.11550",
+     "resolved": true
+    },
+    {
+     "title": "Nash-convergence of Game Dynamics and Complexity",
+     "arxiv_id": "",
+     "resolved": false
+    },
+    {
+     "title": "On Communication Complexity of Fixed Point Computation",
+     "arxiv_id": "1909.10958",
+     "resolved": true
+    },
+    {
+     "title": "Existence and Complexity of Approximate Equilibria in Weighted Congestion Games",
+     "arxiv_id": "2002.07466",
+     "resolved": true
+    },
+    {
+     "title": "The Complexity of Equilibrium Refinements in Potential Games111Authors ordered alphabetically.",
+     "arxiv_id": "",
+     "resolved": false
+    }
+   ],
+   "gold_identities": 44,
+   "gold_identities_in_pool_before_injection": 37
+  }
+ }
+}

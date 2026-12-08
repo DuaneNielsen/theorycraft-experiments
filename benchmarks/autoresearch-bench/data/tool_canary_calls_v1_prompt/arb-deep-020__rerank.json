@@ -1,0 +1,21 @@
+{
+ "task_id": "arb-deep-020",
+ "tool": "rerank",
+ "wall_s": 10.1,
+ "exit": 0,
+ "timed_out": false,
+ "over_120s": false,
+ "over_bash_timeout": false,
+ "ok": true,
+ "stderr_tail": "[lit_search] rerank: pool of 103 candidates from 0 logged search calls\n[lit_search] scoring 103 of 103 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 9s\n[lit_search] mechanism: model call 2 done in 10s\n",
+ "cost_usd": 0.027957,
+ "gold_shown": false,
+ "argv": [],
+ "gold_rank": null,
+ "gold_rank_full": 71,
+ "pool_size": 103,
+ "gold_score": 0.0,
+ "n_scored_above_0": 0,
+ "top_score": 0.0,
+ "distinct_scores": 1
+}

@@ -1,0 +1,34 @@
+{
+ "task_id": "arb-deep-011",
+ "tool": "cocite-ppr",
+ "wall_s": 108.8,
+ "exit": 0,
+ "timed_out": false,
+ "over_120s": false,
+ "over_bash_timeout": false,
+ "ok": true,
+ "stderr_tail": "[lit_search] scoring 340 of 340 candidates in 5 model call(s)\n[lit_search] mechanism: model call 1 done in 47s\n[lit_search] mechanism: model call 2 done in 47s\n[lit_search] mechanism: model call 3 done in 47s\n[lit_search] mechanism: model call 4 done in 50s\n[lit_search] mechanism: model call 5 done in 61s\n",
+ "cost_usd": 0.118336,
+ "gold_shown": false,
+ "argv": [
+  "--anchors",
+  "W4393160482,W4387996879,W1677182931"
+ ],
+ "seed_info": {
+  "seeds": [
+   "W4393160482",
+   "W4387996879",
+   "W1677182931"
+  ],
+  "gold_wid": "W2948227433",
+  "n_citers_seen": 30,
+  "n_refs": 37
+ },
+ "gold_rank": null,
+ "gold_in_pool": true,
+ "gold_rank_full": 80,
+ "gold_scored": true,
+ "pool_size": 342,
+ "pool_unscored": 0,
+ "graph_candidates": 342
+}

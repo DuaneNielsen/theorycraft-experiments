@@ -1,0 +1,45 @@
+{
+ "task_id": "arb-deep-016",
+ "tool": "snowball",
+ "code_rev": "f0ed1bf",
+ "wall_s": 118.3,
+ "exit": 0,
+ "timed_out": false,
+ "over_120s": false,
+ "over_bash_timeout": false,
+ "ok": true,
+ "stderr_tail": "[lit_search] snowball: hop 1 has 217 papers from 3 seeds\n[lit_search] snowball: scoring 217 candidates\n[lit_search] scoring 160 of 216 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 57s\n[lit_search] mechanism: model call 2 done in 57s\n[lit_search] snowball: hop 2 added 534 papers\n[lit_search] snowball: scoring 534 candidates\n[lit_search] scoring 240 of 533 candidates in 3 model call(s)\n[lit_search] mechanism: model call 3 done in 49s\n[lit_search] mechanism: model call 4 done in 49s\n[lit_search] mechanism: model call 5 done in 50s\n",
+ "cost_usd": 0.131745,
+ "gold_shown": false,
+ "argv": [
+  "--seeds",
+  "W4416033570,W4403006857,W2789566302"
+ ],
+ "seed_info": {
+  "seeds": [
+   "W4416033570",
+   "W4403006857",
+   "W2789566302"
+  ],
+  "gold_wid": "W3201977280",
+  "n_citers_seen": 30,
+  "n_refs": 16
+ },
+ "gold_rank": null,
+ "gold_in_pool": true,
+ "gold_rank_full": 236,
+ "gold_scored": true,
+ "pool_size": 751,
+ "pool_unscored": 350,
+ "top_tie_fraction": 0.002,
+ "cut_tie": {
+  "score": 0.1,
+  "first_row": 16,
+  "unprinted": 11
+ },
+ "pool_unscored_time": 0,
+ "sim_unscored_time": null,
+ "hop2_expansions": 10,
+ "hop2_frontier_planned": 10,
+ "note": "Pool: 751 papers (hop 1: 217, hop 2: 534). The model scored 401 of them; 350 were NOT scored by the model (its budget only covers the papers sharing the most words with the question) and rank below every scored paper by word overlap alone, so a good paper can be among them. Showing the top 25 of 751. Note: rows 16-25 share score 0.1 with 11 more scored papers that are NOT printed; within a tie, papers are ordered by word overlap with the question, so the cut between printed and unprinted is not a relevance judgement."
+}
