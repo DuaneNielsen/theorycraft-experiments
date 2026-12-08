@@ -1,7 +1,7 @@
 # TH-093: Typed Schema + Invariants TOML
 
 - **Theory ID:** `TH-093`
-- **Status:** `accepted`
+- **Status:** `testing` (relabelled from `accepted` on 2026-12-08 under the adopted status rule: powered ACCEPTs on frontier-spec-ab only, Claude and Gemini; bitemp-policy is a REJECT; minimail needs runs. Re-evaluate after Q1W6, the mvcc-ssi replication.)
 - **Relevant Benchmarks:** `frontier-spec-ab`, `minimail-spec-ab`, `bitemp-policy`
 - **Benchmarks Tested (Theorycraft):** `frontier-spec-ab`, `minimail-spec-ab`, `bitemp-policy`
 
