@@ -209,3 +209,20 @@ after them is a check, not a fit.
   launch (exit 5) and no session starts; the probes' Luna spend counts against `--max-usd`. `--latency-check-only`
   runs the check alone. **Not chosen:** a load-average threshold (load is reported, not gated: the probe measures what
   the agent would wait for).
+
+
+## Amendment 2026-12-08 (3), before the wave: TH-111 (snowball) retired, 4 arms, 240 sessions (Q4-T24-STAGE2-RERUN)
+
+Written before any wave session runs. Sections 1-9 and the two earlier amendments are unchanged except where this section says so.
+
+- **Ruling Duane, Q4-ASK-SNOWBALL-DISCLOSE-R2 (2026-12-08):** "scrap TH-111 unless a better snowball theory follows from our data." None does.
+  TH-111 is retired and the snowball arm is dropped from this wave. TH-113 (lineage) was already not in the wave.
+- **Arms (replaces the arm list in section 1):** SONNET (interleaved control), SONNET+TH-112 (cocite-ppr), SONNET+TH-114 (fulltext-rag),
+  SONNET+TH-115 (rerank). Three treatment comparisons instead of four; the "no multiplicity correction" statement in section 3 stands.
+- **Size (replaces "300 sessions"):** 20 tasks x 4 arms x N=3 = **240 sessions**. The task list, rule, N, metrics, delta_min, exclusions and the
+  decision rule are unchanged. Launch: `th117.py --arms SONNET,SONNET+TH-112,SONNET+TH-114,SONNET+TH-115 --samples 3 --wave stage2-v2 --max-usd 90`.
+  The cap stays $90 including the $2.71 smoke (amendment 1).
+- **Snowball canary findings** (Q4N2-01 not resolved by the tie-break) are no longer a launch condition because the arm is not run.
+- **Disclosures required in the write-up (not changes to the design):** the Q4-T26 rerank canary scored the gold 13/18 = 72% against its 90% gate
+  (FAILS); the fulltext-rag canary of the last targeted re-run is partial (11 of 18 tasks, spend stop; gold >= best distractor 6/11, gate not
+  evaluated; Q4N3-01). Both tools run in the wave as they stand, and any result is read with these two facts beside it.
