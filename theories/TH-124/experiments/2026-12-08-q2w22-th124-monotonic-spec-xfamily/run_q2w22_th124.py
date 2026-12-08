@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Q2W22 Runner: TH-124 (Monotonic Compiled Spec TH-101 v2 + Cross-Family Stage-2 Auditor TH-123).
+"""Q2W22 Runner: Interleaved CONTROL + TH-124 (Monotonic Compiled Spec TH-101 v2 + Cross-Family Stage-2 Auditor TH-123).
 
-Combines:
-  - Stage 1 (Q2): Append-only monotonic `SPEC_cp{k}.toml` compilation + checkpoint build
-    using `agy` / `gemini-4-hydrogen-medium`. Prior `SPEC_cp1..cp{k-1}.toml` files are
-    frozen read-only (0o444) so later checkpoints cannot drop earlier-checkpoint invariants
-    (fixing TH-101 v1's 74% regression failure on scb-file_backup).
-  - Stage 2 (reusing Q3's frozen `run_w17_gated.py` TH-123): Cross-family RepoAudit by
-    `claude` / `claude-sonnet-5-5` gated on public checks + unmodified Stage-1 self-test
-    overlay (`cross_family_monotonic_gate`, zero held-out leakage).
+Runs interleaved CONTROL and TH-124 per README 2026-12-08 Measurement Standard:
+  - CONTROL: Standard multi-checkpoint SlopCodeBench build via `agy` / `gemini-4-hydrogen-medium`.
+  - TH-124:
+    * Stage 1 (Q2): Append-only monotonic `SPEC_cp{k}.toml` compilation + checkpoint build
+      using `agy` / `gemini-4-hydrogen-medium`. Prior `SPEC_cp1..cp{k-1}.toml` files are
+      frozen read-only (0o444) so later checkpoints cannot drop earlier-checkpoint invariants.
+    * Stage 2 (reusing Q3's frozen `run_w17_gated.py` TH-123): Cross-family RepoAudit by
+      `claude` / `claude-sonnet-5-5` gated on public checks + unmodified Stage-1 self-test
+      overlay (`cross_family_monotonic_gate`, zero held-out leakage).
 
-Benchmarks (N=6 per benchmark = 12 runs total, sample IDs 1..6):
+Benchmarks (N=6 interleaved per arm per benchmark = 24 runs total, sample IDs 1..6):
   - scb-file_backup   (4 checkpoints, checkpoint_4, pinned_total=89, delta_min=0.03)
   - scb-dag_execution (3 checkpoints, checkpoint_3, pinned_total=51, delta_min=0.03)
 
@@ -45,6 +46,7 @@ for _p in (_REPO_ROOT / "lib", _SCRIPT_DIR):
 from emcp_ledger_client import LedgerClient  # noqa: E402
 
 THEORY_ID = "TH-124"
+SUPPORTED_ARMS = ("CONTROL", "TH-124")
 WAVE = "wave22-th124-monotonic-spec-xfamily"
 BENCHMARK_REV = "v1"
 DEFAULT_STAGE1_RUNNER = "agy"
@@ -94,7 +96,7 @@ def load_w17_module() -> Any:
             mod = importlib.util.module_from_spec(spec)
             sys.modules["run_w17_gated"] = mod
             spec.loader.exec_module(mod)
-            # Q3 note #3: exclude SPEC_cp*.toml from find_modified_code_files()
+            # Q3 note #3: exclude SPEC_cp*.toml from find_modified_code_files() and eval_heldout_scb()
             for name in SPEC_TOML_NAMES:
                 mod.IGNORE_NAMES.add(name)
             return mod
@@ -118,6 +120,20 @@ def unfreeze_spec_files(ws: Path) -> None:
         p = ws / name
         if p.is_file():
             os.chmod(p, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+
+
+def copy_spec_files(src_dir: Path, dst_dir: Path) -> list[str]:
+    """Explicitly copy SPEC_cp*.toml from src_dir to dst_dir (since IGNORE_NAMES skips them in copy_clean_tree)."""
+    copied: list[str] = []
+    for name in SPEC_TOML_NAMES:
+        src = src_dir / name
+        if src.is_file():
+            dst = dst_dir / name
+            if dst.exists():
+                os.chmod(dst, stat.S_IRUSR | stat.S_IWUSR)
+            shutil.copy2(src, dst)
+            copied.append(name)
+    return copied
 
 
 def monotonic_spec_compile_prompt(cp_idx: int, raw_prompt: str, prior_specs: list[str]) -> str:
@@ -173,12 +189,16 @@ def audit_transcript_for_leaks(transcript: str) -> list[str]:
 
 
 def scan_log_dir_for_leaks(log_dir: Path) -> list[str]:
-    """Scan all agent logs under log_dir (recursively) for held-out leaks."""
+    """Scan all agent logs under log_dir (matching w17 *_stream.jsonl & *_stderr.txt) for held-out leaks."""
     hits: list[str] = []
     if not log_dir.is_dir():
         return hits
-    for ext in ("*.jsonl", "*.stdout.txt", "*.stderr.txt"):
+    seen_files: set[Path] = set()
+    for ext in ("*.jsonl", "*_stderr.txt", "*_stdout.txt", "*.stderr.txt", "*.stdout.txt"):
         for lf in sorted(log_dir.rglob(ext)):
+            if lf in seen_files:
+                continue
+            seen_files.add(lf)
             try:
                 txt = lf.read_text(encoding="utf-8", errors="ignore")
             except OSError:
@@ -278,6 +298,7 @@ def execute_one_run(
     *,
     w17: Any,
     benchmark_id: str,
+    arm: str,
     sample: int,
     stage1_runner: str,
     stage1_model: str,
@@ -287,12 +308,14 @@ def execute_one_run(
     work_dir: Path,
     ledger: LedgerClient | None,
 ) -> dict[str, Any]:
+    if arm not in SUPPORTED_ARMS:
+        raise ValueError(f"Unsupported arm: {arm}")
     meta = BENCH_META[benchmark_id]
     run_id = w17.allocate_run_id(
         ledger,
         benchmark_id=benchmark_id,
         benchmark_rev=BENCHMARK_REV,
-        arm=THEORY_ID,
+        arm=arm,
         model=stage1_model,
         wave=wave,
         sample=sample,
@@ -306,95 +329,126 @@ def execute_one_run(
     log_dir = run_root / "logs"
 
     prompt_texts, full_spec = w17.load_scb_prompts(meta["problem"], meta["checkpoints"])
-    eval_public_fn = (
-        w17.eval_public_scb_file_backup
-        if benchmark_id == "scb-file_backup"
-        else w17.eval_public_scb_dag_execution
-    )
-    repoaudit_prompt_fn = (
-        w17.get_scb_file_backup_repoaudit_prompt
-        if benchmark_id == "scb-file_backup"
-        else w17.get_scb_dag_repoaudit_prompt
-    )
-
     s1_dir = run_root / "stage1"
     s1_dir.mkdir(parents=True, exist_ok=True)
-    s1_passes, round_tos, created_specs = run_monotonic_stage1(
-        w17=w17,
-        ws=s1_dir,
-        prompt_texts=prompt_texts,
-        log_dir=log_dir / "stage1",
-        runner=stage1_runner,
-        model=stage1_model,
-    )
-    all_passes = list(s1_passes)
-    stage1_pub = eval_public_fn(s1_dir)
 
-    s2_dir = run_root / "stage2"
-    unfreeze_spec_files(s1_dir)
-    w17.copy_clean_tree(s1_dir, s2_dir)
-    freeze_spec_files(s1_dir, meta["checkpoints"])
-    freeze_spec_files(s2_dir, meta["checkpoints"])
-    (s2_dir / "SPEC.md").write_text(full_spec, encoding="utf-8")
+    created_specs: list[str] = []
+    gate_decision = "control_single_stage"
+    gate_winner_stage = 1
+    gate_reason = "control"
 
-    s2_prompt = (
-        repoaudit_prompt_fn(proof_gated=False)
-        + "\n"
-        + w17.MONOTONIC_PUBLIC_ADDENDUM
-        + stage2_spec_addendum(created_specs)
-    )
-    s2_pass = w17.run_agent_pass(
-        ws=s2_dir,
-        prompt_text=s2_prompt,
-        prompt_filename="PROMPT.md",
-        log_dir=log_dir / "stage2",
-        pass_name="stage2_xfamily_repoaudit",
-        runner=stage2_runner,
-        model=stage2_model,
-        timeout_s=w17.REVIEW_TIMEOUT_S,
-        remove_prompt_after=True,
-    )
-    all_passes.append(s2_pass)
-    s2_to = bool(s2_pass["timed_out"] or s2_pass.get("wall_s", 0.0) >= w17.REVIEW_TIMEOUT_S - 5)
-    round_tos.append(s2_to)
-    try:
-        (s2_dir / "SPEC.md").unlink()
-    except OSError:
-        pass
+    if arm == "CONTROL":
+        all_passes, s1_to = w17.run_scb_build_stages(
+            ws=s1_dir,
+            prompt_texts=prompt_texts,
+            log_dir=log_dir / "stage1",
+            runner=stage1_runner,
+            model=stage1_model,
+        )
+        round_tos = [bool(p["timed_out"] or p.get("wall_s", 0.0) >= w17.CP_TIMEOUT_S - 5) for p in all_passes]
+        if s1_to and not any(round_tos):
+            round_tos.append(True)
+        eval_target = s1_dir
+    else:
+        eval_public_fn = (
+            w17.eval_public_scb_file_backup
+            if benchmark_id == "scb-file_backup"
+            else w17.eval_public_scb_dag_execution
+        )
+        repoaudit_prompt_fn = (
+            w17.get_scb_file_backup_repoaudit_prompt
+            if benchmark_id == "scb-file_backup"
+            else w17.get_scb_dag_repoaudit_prompt
+        )
 
-    stage2_pub = eval_public_fn(s2_dir)
-    self_test_res = w17.run_stage1_self_tests(s1_dir, s2_dir, benchmark_id)
-    repro_res = w17.verify_reproducer_and_diff(s1_dir, s2_dir, benchmark_id)
-    gate_res = w17.evaluate_regression_gate(
-        stage1_pub,
-        stage2_pub,
-        self_tests=self_test_res,
-        reproducer=repro_res,
-        require_reproducer=False,
-    )
-    eval_target = s2_dir if gate_res.winner_stage == 2 else s1_dir
-    unfreeze_spec_files(eval_target)
+        s1_passes, round_tos, created_specs = run_monotonic_stage1(
+            w17=w17,
+            ws=s1_dir,
+            prompt_texts=prompt_texts,
+            log_dir=log_dir / "stage1",
+            runner=stage1_runner,
+            model=stage1_model,
+        )
+        all_passes = list(s1_passes)
+        stage1_pub = eval_public_fn(s1_dir)
 
+        s2_dir = run_root / "stage2"
+        unfreeze_spec_files(s1_dir)
+        w17.copy_clean_tree(s1_dir, s2_dir)
+        # D2 fix: copy SPEC_cp*.toml explicitly since IGNORE_NAMES skips them in copy_clean_tree
+        copy_spec_files(s1_dir, s2_dir)
+        freeze_spec_files(s1_dir, meta["checkpoints"])
+        freeze_spec_files(s2_dir, meta["checkpoints"])
+        (s2_dir / "SPEC.md").write_text(full_spec, encoding="utf-8")
+
+        s2_prompt = (
+            repoaudit_prompt_fn(proof_gated=False)
+            + "\n"
+            + w17.MONOTONIC_PUBLIC_ADDENDUM
+            + stage2_spec_addendum(created_specs)
+        )
+        s2_pass = w17.run_agent_pass(
+            ws=s2_dir,
+            prompt_text=s2_prompt,
+            prompt_filename="PROMPT.md",
+            log_dir=log_dir / "stage2",
+            pass_name="stage2_xfamily_repoaudit",
+            runner=stage2_runner,
+            model=stage2_model,
+            timeout_s=w17.REVIEW_TIMEOUT_S,
+            remove_prompt_after=True,
+        )
+        all_passes.append(s2_pass)
+        s2_to = bool(s2_pass["timed_out"] or s2_pass.get("wall_s", 0.0) >= w17.REVIEW_TIMEOUT_S - 5)
+        round_tos.append(s2_to)
+        try:
+            (s2_dir / "SPEC.md").unlink()
+        except OSError:
+            pass
+
+        stage2_pub = eval_public_fn(s2_dir)
+        self_test_res = w17.run_stage1_self_tests(s1_dir, s2_dir, benchmark_id)
+        repro_res = w17.verify_reproducer_and_diff(s1_dir, s2_dir, benchmark_id)
+        gate_res = w17.evaluate_regression_gate(
+            stage1_pub,
+            stage2_pub,
+            self_tests=self_test_res,
+            reproducer=repro_res,
+            require_reproducer=False,
+        )
+        gate_decision = gate_res.decision
+        gate_winner_stage = gate_res.winner_stage
+        gate_reason = gate_res.reason
+        eval_target = s2_dir if gate_res.winner_stage == 2 else s1_dir
+        unfreeze_spec_files(eval_target)
+
+    # D1 fix: exact eval_heldout_scb signature & eval_root outside log_dir
     heldout = w17.eval_heldout_scb(
-        cand_dir=eval_target,
+        ws=eval_target,
+        eval_root=run_root / "official_eval",
         problem=meta["problem"],
         checkpoint_name=meta["checkpoint_name"],
         pinned_total=meta["pinned_total"],
-        log_dir=log_dir / "eval",
     )
-    passed = int(heldout["passed"])
+    passed = int(heldout.get("passed", 0))
     pinned_total = int(meta["pinned_total"])
     pass_rate = round(passed / pinned_total, 6) if pinned_total > 0 else 0.0
+    infra_fail = bool(heldout.get("infrastructure_failure", False))
 
-    total_tokens = sum(int(p.get("tokens", 0)) for p in all_passes)
+    # D3 fix: run_agent_pass returns 'total_tokens'
+    total_tokens = sum(int(p.get("total_tokens", p.get("tokens", 0))) for p in all_passes)
     total_wall = round(sum(float(p.get("wall_s", 0.0)) for p in all_passes), 1)
     timed_out = any(round_tos)
     leak_hits = scan_log_dir_for_leaks(log_dir)
-    err = str(heldout.get("error") or "")
+
+    err_parts: list[str] = []
+    if infra_fail:
+        err_parts.append(str(heldout.get("failure_reason") or "official evaluator infrastructure failure"))
     if leak_hits:
-        leak_msg = f"leak detected: {', '.join(leak_hits)}"
-        err = f"{err}; {leak_msg}" if err else leak_msg
-    is_ok = not err and not timed_out and not leak_hits and heldout.get("ok", False)
+        err_parts.append(f"leak detected: {', '.join(leak_hits)}")
+    err = "; ".join(err_parts)
+
+    is_ok = not infra_fail and not timed_out and not leak_hits
     status = "ok" if is_ok else "failed"
 
     if ledger is not None:
@@ -411,16 +465,18 @@ def execute_one_run(
     summary = {
         "run_id": run_id,
         "benchmark_id": benchmark_id,
-        "arm": THEORY_ID,
-        "theory_id": THEORY_ID,
+        "arm": arm,
+        "theory_id": arm,
         "wave": wave,
         "model": stage1_model,
-        "stage2_runner": stage2_runner,
-        "stage2_model": stage2_model,
+        "stage2_runner": stage2_runner if arm == THEORY_ID else None,
+        "stage2_model": stage2_model if arm == THEORY_ID else None,
         "sample": sample,
         "passed": passed,
         "pinned_total": pinned_total,
         "overall_pass_rate": pass_rate,
+        "pass_counts": heldout.get("pass_counts", {}),
+        "total_counts": heldout.get("total_counts", {}),
         "status": status,
         "error": err,
         "timed_out": timed_out,
@@ -428,9 +484,9 @@ def execute_one_run(
         "leak": bool(leak_hits),
         "leak_hits": leak_hits,
         "created_specs": created_specs,
-        "gate_decision": gate_res.decision,
-        "gate_winner_stage": gate_res.winner_stage,
-        "gate_reason": gate_res.reason,
+        "gate_decision": gate_decision,
+        "gate_winner_stage": gate_winner_stage,
+        "gate_reason": gate_reason,
         "total_tokens": total_tokens,
         "total_wall_s": total_wall,
     }
@@ -439,8 +495,9 @@ def execute_one_run(
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Q2W22 TH-124 (Monotonic Spec + Cross-Family Auditor) Runner")
+    ap = argparse.ArgumentParser(description="Q2W22 Interleaved CONTROL + TH-124 Runner")
     ap.add_argument("--benchmarks", nargs="+", default=list(SUPPORTED_BENCHMARKS), choices=list(SUPPORTED_BENCHMARKS))
+    ap.add_argument("--arms", nargs="+", default=list(SUPPORTED_ARMS), choices=list(SUPPORTED_ARMS))
     ap.add_argument("--samples", nargs="+", type=int, default=list(DEFAULT_SAMPLES))
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--model", default=DEFAULT_STAGE1_MODEL)
@@ -459,7 +516,8 @@ def main() -> int:
     if ledger is not None:
         print(f"Ledger {args.ledger_url} health: {ledger.health()}", flush=True)
 
-    jobs = [(b, s) for b in args.benchmarks for s in args.samples]
+    # Interleave (sample, benchmark, arm) so CONTROL and TH-124 run interleaved
+    jobs = [(b, a, s) for s in args.samples for b in args.benchmarks for a in args.arms]
     results: list[dict[str, Any]] = []
     t0 = time.monotonic()
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
@@ -468,6 +526,7 @@ def main() -> int:
                 execute_one_run,
                 w17=w17,
                 benchmark_id=b,
+                arm=a,
                 sample=s,
                 stage1_runner=args.runner,
                 stage1_model=args.model,
@@ -476,14 +535,14 @@ def main() -> int:
                 wave=args.wave,
                 work_dir=args.work_dir,
                 ledger=ledger,
-            ): (b, s)
-            for b, s in jobs
+            ): (b, a, s)
+            for b, a, s in jobs
         }
         for fut in concurrent.futures.as_completed(futs):
             rec = fut.result()
             results.append(rec)
             print(
-                f"[{rec['run_id']}] {rec['benchmark_id']} s{rec['sample']} "
+                f"[{rec['run_id']}] {rec['benchmark_id']} {rec['arm']} s{rec['sample']} "
                 f"pass={rec['passed']}/{rec['pinned_total']} ({100*rec['overall_pass_rate']:.2f}%) "
                 f"gate={rec['gate_decision']} status={rec['status']} "
                 f"to={rec['timed_out']} leak={rec['leak']} tok={rec['total_tokens']}",

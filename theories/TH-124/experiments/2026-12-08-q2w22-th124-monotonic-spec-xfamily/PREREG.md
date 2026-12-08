@@ -16,12 +16,13 @@ Does **`TH-124`** (append-only monotonic compiled `SPEC_cp{k}.toml` in Stage 1 p
   - `scb-file_backup` (`v1`, 4 checkpoints, `checkpoint_4`, 89 held-out tests; `delta_min = 0.03`)
   - `scb-dag_execution` (`v1`, 3 checkpoints, `checkpoint_3`, 51 held-out tests; `delta_min = 0.03`)
 - **Primary Model (recorded in Theorycraft):** `gemini-4-hydrogen-medium` (`agy`) for Stage 1 build + monotonic `SPEC_cp{k}.toml` compilation; `claude-sonnet-5-5` (`claude`) for Stage 2 cross-family RepoAudit (recorded as `stage2_model` in `run_summary.json` and `manifest.json`, matching `TH-123`).
-- **Newly Run Arm (`N = 6` per benchmark = 12 runs total, sample IDs `s1..s6`):**
-  - `TH-124` (`scb-file_backup`: `s1..s6`; `scb-dag_execution`: `s1..s6`)
-- **Reused Arms (existing Theorycraft runs on Hydrogen, pooled in `ANALYSE` and ignored by `SMOKE-GATE`):**
-  - `CONTROL` (`gemini-4-hydrogen-medium`): `N=20` on `scb-file_backup` (med `71.91%`, mean `66.24%`), `N=10` on `scb-dag_execution` (med `94.12%`, mean `92.75%`).
+- **Newly Run Arms (`N = 6` interleaved per benchmark across `CONTROL` and `TH-124` = 24 runs total, sample IDs `s1..s6`, per README 2026-12-08 interleaved-control rule):**
+  - `CONTROL` (interleaved in the same launch: `scb-file_backup` `s1..s6`; `scb-dag_execution` `s1..s6`)
+  - `TH-124` (`scb-file_backup` `s1..s6`; `scb-dag_execution` `s1..s6`)
+- **Reused Arms (existing Theorycraft runs on Hydrogen, used in `ANALYSE` as compute-matched / ablation baselines and ignored by `SMOKE-GATE`):**
   - `TH-116` (`BoN-2`, compute-matched baseline): `N=4` on `scb-file_backup` (med `69.66%`), `N=4` on `scb-dag_execution` (med `92.65%`).
   - `TH-123` (Cross-Family RepoAudit without monotonic compiled specs, Q3 Wave 19): `N=6` on `scb-file_backup` (med `73.03%`, mean `69.48%`), `N=6` on `scb-dag_execution` (med/mean `95.10%`).
+  - Historical `CONTROL` (`N=20` / `N=10`) reported for reference only; status-advancing cell verdicts use the interleaved `CONTROL` runs from this wave.
 - **Compute-Matched Baseline:** `TH-116` (`BoN-2`) AND `TH-123` (direct ablation baseline isolating the marginal effect of Stage-1 monotonic `SPEC_cp{k}.toml` compilation on top of the identical Stage-2 cross-family auditor).
 
 ## 3. Metric, `delta_min`, and Classification Rule
@@ -39,8 +40,8 @@ Does **`TH-124`** (append-only monotonic compiled `SPEC_cp{k}.toml` in Stage 1 p
 
 ## 5. Smoke Rules & Smoke Gate
 
-- **Smoke Design:** `N=1` per benchmark (`s1` on `scb-file_backup` + `s1` on `scb-dag_execution` = 2 runs) on `ledger-host`, archived to archive-disk via `lib/archive_run.py --record`.
-- **Gate Parameters:** `metric: overall_pass_rate`, `direction: higher`, `floor: 0`, `ceiling: 1`, `cells: none` (2 cells: `scb-file_backup` × `TH-124`, `scb-dag_execution` × `TH-124`), `allow-budget-timeout: false`.
+- **Smoke Design:** `N=1` per newly run arm per benchmark (`s1` for `CONTROL` and `TH-124` on `scb-file_backup` and `scb-dag_execution` = 4 runs interleaved) on `ledger-host`, archived to archive-disk via `lib/archive_run.py --record`.
+- **Gate Parameters:** `metric: overall_pass_rate`, `direction: higher`, `floor: 0`, `ceiling: 1`, `cells: none` (4 cells: 2 benchmarks × 2 arms), `allow-budget-timeout: false`.
 - **Smoke Gate Failure Conditions:** Any fatal or budget-capped timeout, harness/runtime error, missing score or fallback, score at `floor` (`<= 0`) or `ceiling` (`>= 1`), any oracle leak (`leak: true`), or missing cell fails the gate.
-- **N-Counting Rule:** A clean smoke run counts toward `N=6`, so `BATCH` runs the remaining `N-1 = 5` samples per benchmark (`s2..s6` = 10 runs). If the smoke gate fails or the protocol changes, the smoke is archived as a pilot and `BATCH` runs full `N=6`.
+- **N-Counting Rule:** A clean smoke run counts toward `N=6`, so `BATCH` runs the remaining `N-1 = 5` samples per arm per benchmark (`s2..s6` = 20 runs interleaved). If the smoke gate fails or the protocol changes, the smoke is archived as a pilot and `BATCH` runs full `N=6`.
 - **Budget Policy:** No spend asks and no token gates; single plan-approval checkpoint on `Q2W22-APPROVE` after smoke gate passes.
