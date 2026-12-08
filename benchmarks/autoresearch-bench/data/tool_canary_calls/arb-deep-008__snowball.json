@@ -1,14 +1,14 @@
 {
  "task_id": "arb-deep-008",
  "tool": "snowball",
- "wall_s": 46.3,
+ "wall_s": 184.3,
  "exit": 0,
  "timed_out": false,
- "over_120s": false,
+ "over_120s": true,
  "over_bash_timeout": false,
  "ok": true,
- "stderr_tail": "[lit_search] snowball: hop 1 has 208 papers from 3 seeds\n[lit_search] snowball: scoring 208 candidates\n[lit_search] scoring 160 of 208 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 11s\n[lit_search] mechanism: model call 2 done in 14s\n[lit_search] snowball: hop 2 added 554 papers\n[lit_search] snowball: scoring 554 candidates\n[lit_search] scoring 240 of 554 candidates in 3 model call(s)\n[lit_search] mechanism: model call 3 done in 11s\n[lit_search] mechanism: model call 4 done in 11s\n[lit_search] mechanism: model call 5 done in 11s\n",
- "cost_usd": 0.163047,
+ "stderr_tail": "[lit_search] snowball: hop 1 has 208 papers from 3 seeds\n[lit_search] snowball: scoring 208 candidates\n[lit_search] scoring 160 of 208 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 19s\n[lit_search] mechanism: model call 2 done in 64s\n[lit_search] snowball: hop 2 added 517 papers\n[lit_search] snowball: scoring 517 candidates\n[lit_search] scoring 240 of 517 candidates in 3 model call(s)\n[lit_search] mechanism: model call 3 done in 54s\n[lit_search] mechanism: model call 4 done in 115s\n[lit_search] mechanism: model call 5 done in 116s\n",
+ "cost_usd": 0.163072,
  "gold_shown": false,
  "argv": [
   "--seeds",
@@ -24,5 +24,10 @@
   "n_citers_seen": 30,
   "n_refs": 77
  },
- "gold_rank": null
+ "gold_rank": null,
+ "gold_in_pool": true,
+ "gold_rank_full": 115,
+ "gold_scored": true,
+ "pool_size": 725,
+ "pool_unscored": 325
 }

@@ -1,0 +1,28 @@
+{
+ "task_id": "arb-deep-016",
+ "tool": "snowball",
+ "wall_s": 44.1,
+ "exit": 0,
+ "timed_out": false,
+ "over_120s": false,
+ "over_bash_timeout": false,
+ "ok": true,
+ "stderr_tail": "[lit_search] snowball: hop 1 has 217 papers from 3 seeds\n[lit_search] snowball: scoring 217 candidates\n[lit_search] scoring 160 of 216 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 11s\n[lit_search] mechanism: model call 2 done in 12s\n[lit_search] snowball: hop 2 added 410 papers\n[lit_search] snowball: scoring 410 candidates\n[lit_search] scoring 240 of 410 candidates in 3 model call(s)\n[lit_search] mechanism: model call 3 done in 11s\n[lit_search] mechanism: model call 4 done in 11s\n[lit_search] mechanism: model call 5 done in 11s\n",
+ "cost_usd": 0.127735,
+ "gold_shown": false,
+ "argv": [
+  "--seeds",
+  "W4416033570,W4403006857,W2789566302"
+ ],
+ "seed_info": {
+  "seeds": [
+   "W4416033570",
+   "W4403006857",
+   "W2789566302"
+  ],
+  "gold_wid": "W3201977280",
+  "n_citers_seen": 30,
+  "n_refs": 16
+ },
+ "gold_rank": null
+}

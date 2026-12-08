@@ -1,0 +1,1397 @@
+{
+ "task": "Q4-T26-TOOL-CANARY",
+ "tasks": 18,
+ "seed": 26,
+ "luna_usd_est": 5.9911,
+ "gates_passed": false,
+ "gates": {
+  "rerank_gold_shown": {
+   "value": 0.7222222222222222,
+   "n": 18,
+   "k": 13,
+   "need": 0.9,
+   "passed": false
+  },
+  "fulltext_gold_judged": {
+   "value": 1.0,
+   "n": 18,
+   "k": 18,
+   "need": 1.0,
+   "calls": 18,
+   "pdf_not_fetched": 0,
+   "passed": true
+  },
+  "fulltext_gold_ge_best": {
+   "value": 0.6111111111111112,
+   "n": 18,
+   "k": 11,
+   "need": 0.6,
+   "passed": true
+  },
+  "snowball_gold_scored_in_pool": {
+   "value": 0.0,
+   "n": 0,
+   "k": 0,
+   "need": 0.9,
+   "measured_calls": 0,
+   "calls": 6,
+   "passed": null,
+   "incomplete": "0 of 6 snowball calls carry the full pool (older traces predate Q4SR3-02); gold in pool in 0; not evaluated"
+  },
+  "no_call_over_bash_timeout": {
+   "value": 0,
+   "need": 0,
+   "passed": true
+  }
+ },
+ "failed_gates": [
+  "rerank_gold_shown"
+ ],
+ "reported": {
+  "fulltext_gold_no_support": {
+   "k": 7,
+   "n": 18,
+   "value": 0.3888888888888889,
+   "tasks": [
+    "arb-deep-003",
+    "arb-deep-007",
+    "arb-deep-008",
+    "arb-deep-009",
+    "arb-deep-012",
+    "arb-deep-014",
+    "arb-deep-019"
+   ]
+  },
+  "snowball_gold_in_pool": {
+   "k": 0,
+   "n": 0
+  }
+ },
+ "tool_errors": [],
+ "per_tool": {
+  "rerank": {
+   "calls": 18,
+   "skipped": 0,
+   "wall_mean_s": 11.3,
+   "wall_max_s": 26.9,
+   "over_120s": 0,
+   "gold_shown": 13,
+   "cost_usd": 0.8131
+  },
+  "fulltext-rag": {
+   "calls": 18,
+   "skipped": 0,
+   "wall_mean_s": 73.2,
+   "wall_max_s": 112.2,
+   "over_120s": 0,
+   "gold_shown": 18,
+   "cost_usd": 3.3086
+  },
+  "snowball": {
+   "calls": 6,
+   "skipped": 0,
+   "wall_mean_s": 43.6,
+   "wall_max_s": 46.3,
+   "over_120s": 0,
+   "gold_shown": 1,
+   "cost_usd": 0.8592
+  },
+  "cocite-ppr": {
+   "calls": 6,
+   "skipped": 0,
+   "wall_mean_s": 33.7,
+   "wall_max_s": 53.5,
+   "over_120s": 0,
+   "gold_shown": 3,
+   "cost_usd": 1.0102
+  }
+ },
+ "calls": [
+  {
+   "task_id": "arb-deep-001",
+   "tool": "cocite-ppr",
+   "wall_s": 53.5,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] scoring 406 of 406 candidates in 5 model call(s)\n[lit_search] mechanism: model call 1 done in 11s\n[lit_search] mechanism: model call 2 done in 11s\n[lit_search] mechanism: model call 3 done in 12s\n[lit_search] mechanism: model call 4 done in 12s\n[lit_search] mechanism: model call 5 done in 46s\n",
+   "cost_usd": 0.37773,
+   "gold_shown": false,
+   "argv": [
+    "--anchors",
+    "W7148817900,W4405179192,W2732026016"
+   ],
+   "seed_info": {
+    "seeds": [
+     "W7148817900",
+     "W4405179192",
+     "W2732026016"
+    ],
+    "gold_wid": "W4386076566",
+    "n_citers_seen": 30,
+    "n_refs": 59
+   },
+   "gold_rank": null,
+   "gold_rank_full": 37,
+   "graph_candidates": 411
+  },
+  {
+   "task_id": "arb-deep-001",
+   "tool": "fulltext-rag",
+   "wall_s": 84.4,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "odel call 7 done in 6s\n[lit_search] fulltext-rag: judged 2007.04178: no support\n[lit_search] mechanism: model call 8 done in 6s\n[lit_search] fulltext-rag: judged 1802.10171: scored\n[lit_search] mechanism: model call 9 done in 6s\n[lit_search] fulltext-rag: judged 2311.01477: no support\n[lit_search] mechanism: model call 10 done in 6s\n[lit_search] fulltext-rag: judged 2304.11633: no support\n[lit_search] mechanism: model call 11 done in 6s\n[lit_search] fulltext-rag: judged 2512.05880: no support\n[lit_search] mechanism: model call 12 done in 6s\n[lit_search] fulltext-rag: judged 2303.13995: scored\n",
+   "cost_usd": 0.199526,
+   "gold_shown": true,
+   "argv": [
+    "--papers",
+    "1609.03499,1312.6199,1612.01474,2306.00826,2610.28051,2408.10107,2007.04178,1802.10171,2311.01477,2304.11633,2512.05880,2303.13995",
+    "--question-file",
+    "TASK.json"
+   ],
+   "gold_status": "scored",
+   "gold_score": 3.0,
+   "gold_pdf_fetched": true,
+   "best_distractor_score": 9.0,
+   "gold_rank": 4,
+   "statuses": {
+    "scored": 4,
+    "no_support": 8,
+    "not_judged": 0
+   },
+   "failed": {}
+  },
+  {
+   "task_id": "arb-deep-001",
+   "tool": "rerank",
+   "wall_s": 15.4,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] rerank: pool of 112 candidates from 0 logged search calls\n[lit_search] scoring 112 of 112 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 11s\n[lit_search] mechanism: model call 2 done in 15s\n",
+   "cost_usd": 0.051452,
+   "gold_shown": true,
+   "argv": [],
+   "gold_rank": 2,
+   "gold_rank_full": 2,
+   "pool_size": 112,
+   "top_tie_fraction": 0.054,
+   "gold_score": 8.0,
+   "n_scored_above_0": 21,
+   "top_score": 8.0,
+   "distinct_scores": 9
+  },
+  {
+   "task_id": "arb-deep-001",
+   "tool": "snowball",
+   "wall_s": 42.7,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] snowball: hop 1 has 199 papers from 3 seeds\n[lit_search] snowball: scoring 199 candidates\n[lit_search] scoring 160 of 199 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 11s\n[lit_search] mechanism: model call 2 done in 12s\n[lit_search] snowball: hop 2 added 618 papers\n[lit_search] snowball: scoring 618 candidates\n[lit_search] scoring 240 of 617 candidates in 3 model call(s)\n[lit_search] mechanism: model call 3 done in 11s\n[lit_search] mechanism: model call 4 done in 11s\n[lit_search] mechanism: model call 5 done in 11s\n",
+   "cost_usd": 0.15785,
+   "gold_shown": false,
+   "argv": [
+    "--seeds",
+    "W7148817900,W4405179192,W2732026016"
+   ],
+   "seed_info": {
+    "seeds": [
+     "W7148817900",
+     "W4405179192",
+     "W2732026016"
+    ],
+    "gold_wid": "W4386076566",
+    "n_citers_seen": 30,
+    "n_refs": 59
+   },
+   "gold_rank": null
+  },
+  {
+   "task_id": "arb-deep-002",
+   "tool": "fulltext-rag",
+   "wall_s": 85.6,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "el call 7 done in 7s\n[lit_search] fulltext-rag: judged 2206.09907: no support\n[lit_search] mechanism: model call 8 done in 8s\n[lit_search] fulltext-rag: judged 2402.00728: scored\n[lit_search] mechanism: model call 9 done in 6s\n[lit_search] fulltext-rag: judged 1412.6572: no support\n[lit_search] mechanism: model call 10 done in 6s\n[lit_search] fulltext-rag: judged 2112.02918: no support\n[lit_search] mechanism: model call 11 done in 7s\n[lit_search] fulltext-rag: judged 1908.08984: no support\n[lit_search] mechanism: model call 12 done in 8s\n[lit_search] fulltext-rag: judged 1112.0698: no support\n",
+   "cost_usd": 0.140746,
+   "gold_shown": true,
+   "argv": [
+    "--papers",
+    "2106.08283,2106.05681,2106.06946,2602.18550,2302.04525,1102.1643,2402.00728,2206.09907,1412.6572,2112.02918,1112.0698,1908.08984",
+    "--question-file",
+    "TASK.json"
+   ],
+   "gold_status": "scored",
+   "gold_score": 10.0,
+   "gold_pdf_fetched": true,
+   "best_distractor_score": 8.0,
+   "gold_rank": 1,
+   "statuses": {
+    "scored": 2,
+    "no_support": 10,
+    "not_judged": 0
+   },
+   "failed": {}
+  },
+  {
+   "task_id": "arb-deep-002",
+   "tool": "rerank",
+   "wall_s": 9.4,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] rerank: pool of 111 candidates from 0 logged search calls\n[lit_search] scoring 111 of 111 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 8s\n[lit_search] mechanism: model call 2 done in 9s\n",
+   "cost_usd": 0.064192,
+   "gold_shown": false,
+   "argv": [],
+   "gold_rank": null,
+   "gold_rank_full": 81,
+   "pool_size": 111,
+   "top_tie_fraction": 0.036,
+   "gold_score": 0.0,
+   "n_scored_above_0": 13,
+   "top_score": 8.0,
+   "distinct_scores": 8
+  },
+  {
+   "task_id": "arb-deep-003",
+   "tool": "fulltext-rag",
+   "wall_s": 47.0,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "call 7 done in 7s\n[lit_search] fulltext-rag: judged 2602.18033: no support\n[lit_search] mechanism: model call 8 done in 7s\n[lit_search] fulltext-rag: judged 2005.11613: no support\n[lit_search] mechanism: model call 9 done in 6s\n[lit_search] fulltext-rag: judged 1406.7762: no support\n[lit_search] mechanism: model call 10 done in 6s\n[lit_search] fulltext-rag: judged 1709.06158: no support\n[lit_search] mechanism: model call 11 done in 6s\n[lit_search] fulltext-rag: judged 1310.3230: no support\n[lit_search] mechanism: model call 12 done in 7s\n[lit_search] fulltext-rag: judged 1312.6114: no support\n",
+   "cost_usd": 0.122063,
+   "gold_shown": true,
+   "argv": [
+    "--papers",
+    "1101.5410,1907.11117,2001.04023,2507.18077,1007.3196,2602.18033,1903.07335,2005.11613,1709.06158,1406.7762,1312.6114,1310.3230",
+    "--question-file",
+    "TASK.json"
+   ],
+   "gold_status": "no_support",
+   "gold_score": 0.0,
+   "gold_pdf_fetched": true,
+   "best_distractor_score": 0.0,
+   "gold_rank": 8,
+   "statuses": {
+    "scored": 0,
+    "no_support": 12,
+    "not_judged": 0
+   },
+   "failed": {}
+  },
+  {
+   "task_id": "arb-deep-003",
+   "tool": "rerank",
+   "wall_s": 9.6,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] rerank: pool of 106 candidates from 0 logged search calls\n[lit_search] scoring 106 of 106 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 9s\n[lit_search] mechanism: model call 2 done in 9s\n",
+   "cost_usd": 0.058865,
+   "gold_shown": true,
+   "argv": [],
+   "gold_rank": 1,
+   "gold_rank_full": 1,
+   "pool_size": 106,
+   "top_tie_fraction": 0.009,
+   "gold_score": 7.0,
+   "n_scored_above_0": 1,
+   "top_score": 7.0,
+   "distinct_scores": 2
+  },
+  {
+   "task_id": "arb-deep-004",
+   "tool": "fulltext-rag",
+   "wall_s": 49.6,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "el call 7 done in 6s\n[lit_search] fulltext-rag: judged 1101.5410: no support\n[lit_search] mechanism: model call 8 done in 6s\n[lit_search] fulltext-rag: judged 1903.07335: scored\n[lit_search] mechanism: model call 9 done in 5s\n[lit_search] fulltext-rag: judged 2610.41651: no support\n[lit_search] mechanism: model call 10 done in 6s\n[lit_search] fulltext-rag: judged 1007.3196: no support\n[lit_search] mechanism: model call 11 done in 6s\n[lit_search] fulltext-rag: judged 1702.06832: no support\n[lit_search] mechanism: model call 12 done in 5s\n[lit_search] fulltext-rag: judged 2005.11613: no support\n",
+   "cost_usd": 0.1984,
+   "gold_shown": true,
+   "argv": [
+    "--papers",
+    "2602.18033,2507.18077,1406.7762,1907.11117,1310.3230,2001.04023,1101.5410,1903.07335,2610.41651,1007.3196,1702.06832,2005.11613",
+    "--question-file",
+    "TASK.json"
+   ],
+   "gold_status": "scored",
+   "gold_score": 10.0,
+   "gold_pdf_fetched": true,
+   "best_distractor_score": 0.0,
+   "gold_rank": 1,
+   "statuses": {
+    "scored": 1,
+    "no_support": 11,
+    "not_judged": 0
+   },
+   "failed": {}
+  },
+  {
+   "task_id": "arb-deep-004",
+   "tool": "rerank",
+   "wall_s": 9.6,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] rerank: pool of 104 candidates from 0 logged search calls\n[lit_search] scoring 104 of 104 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 8s\n[lit_search] mechanism: model call 2 done in 9s\n",
+   "cost_usd": 0.027873,
+   "gold_shown": true,
+   "argv": [],
+   "gold_rank": 1,
+   "gold_rank_full": 1,
+   "pool_size": 104,
+   "top_tie_fraction": 0.01,
+   "gold_score": 8.0,
+   "n_scored_above_0": 3,
+   "top_score": 8.0,
+   "distinct_scores": 3
+  },
+  {
+   "task_id": "arb-deep-006",
+   "tool": "fulltext-rag",
+   "wall_s": 65.0,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "l call 7 done in 6s\n[lit_search] fulltext-rag: judged 2303.05892: scored\n[lit_search] mechanism: model call 8 done in 7s\n[lit_search] fulltext-rag: judged 0901.3780: no support\n[lit_search] mechanism: model call 9 done in 5s\n[lit_search] fulltext-rag: judged 2109.02227: no support\n[lit_search] mechanism: model call 10 done in 6s\n[lit_search] fulltext-rag: judged 2605.13047: no support\n[lit_search] mechanism: model call 11 done in 6s\n[lit_search] fulltext-rag: judged 2104.13921: no support\n[lit_search] mechanism: model call 12 done in 6s\n[lit_search] fulltext-rag: judged 2306.06149: no support\n",
+   "cost_usd": 0.12345,
+   "gold_shown": true,
+   "argv": [
+    "--papers",
+    "2310.12152,1512.06974,2106.13445,1505.01554,2003.12943,1802.05983,2303.05892,0901.3780,2605.13047,2109.02227,2104.13921,2306.06149",
+    "--question-file",
+    "TASK.json"
+   ],
+   "gold_status": "scored",
+   "gold_score": 9.0,
+   "gold_pdf_fetched": true,
+   "best_distractor_score": 2.0,
+   "gold_rank": 1,
+   "statuses": {
+    "scored": 1,
+    "no_support": 11,
+    "not_judged": 0
+   },
+   "failed": {}
+  },
+  {
+   "task_id": "arb-deep-006",
+   "tool": "rerank",
+   "wall_s": 9.7,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] rerank: pool of 112 candidates from 0 logged search calls\n[lit_search] scoring 112 of 112 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 9s\n[lit_search] mechanism: model call 2 done in 10s\n",
+   "cost_usd": 0.0332,
+   "gold_shown": true,
+   "argv": [],
+   "gold_rank": 4,
+   "gold_rank_full": 4,
+   "pool_size": 112,
+   "top_tie_fraction": 0.009,
+   "gold_score": 3.0,
+   "n_scored_above_0": 30,
+   "top_score": 9.0,
+   "distinct_scores": 6
+  },
+  {
+   "task_id": "arb-deep-007",
+   "tool": "fulltext-rag",
+   "wall_s": 43.2,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "l 7 done in 6s\n[lit_search] fulltext-rag: judged 2011.10379: no support\n[lit_search] mechanism: model call 8 done in 6s\n[lit_search] fulltext-rag: judged 2105.02788: no support\n[lit_search] mechanism: model call 9 done in 6s\n[lit_search] fulltext-rag: judged 1704.04131: no support\n[lit_search] mechanism: model call 10 done in 7s\n[lit_search] fulltext-rag: judged 2307.11335: no support\n[lit_search] mechanism: model call 11 done in 6s\n[lit_search] fulltext-rag: judged 2409.15689: no support\n[lit_search] mechanism: model call 12 done in 7s\n[lit_search] fulltext-rag: judged 2112.00185: no support\n",
+   "cost_usd": 0.166689,
+   "gold_shown": true,
+   "argv": [
+    "--papers",
+    "1612.00603,1102.4240,2606.04871,1704.05119,1601.02733,2406.06521,2011.10379,2105.02788,1704.04131,2307.11335,2409.15689,2112.00185",
+    "--question-file",
+    "TASK.json"
+   ],
+   "gold_status": "no_support",
+   "gold_score": 1.0,
+   "gold_pdf_fetched": true,
+   "best_distractor_score": 0.0,
+   "gold_rank": 1,
+   "statuses": {
+    "scored": 0,
+    "no_support": 12,
+    "not_judged": 0
+   },
+   "failed": {}
+  },
+  {
+   "task_id": "arb-deep-007",
+   "tool": "rerank",
+   "wall_s": 12.5,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] rerank: pool of 112 candidates from 0 logged search calls\n[lit_search] scoring 112 of 112 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 9s\n[lit_search] mechanism: model call 2 done in 12s\n",
+   "cost_usd": 0.039243,
+   "gold_shown": true,
+   "argv": [],
+   "gold_rank": 1,
+   "gold_rank_full": 1,
+   "pool_size": 112,
+   "top_tie_fraction": 0.009,
+   "gold_score": 8.0,
+   "n_scored_above_0": 21,
+   "top_score": 8.0,
+   "distinct_scores": 5
+  },
+  {
+   "task_id": "arb-deep-008",
+   "tool": "cocite-ppr",
+   "wall_s": 27.6,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] scoring 364 of 364 candidates in 5 model call(s)\n[lit_search] mechanism: model call 1 done in 10s\n[lit_search] mechanism: model call 2 done in 10s\n[lit_search] mechanism: model call 3 done in 10s\n[lit_search] mechanism: model call 4 done in 11s\n[lit_search] mechanism: model call 5 done in 11s\n",
+   "cost_usd": 0.122416,
+   "gold_shown": true,
+   "argv": [
+    "--anchors",
+    "W7125932692,W4386185435,W3200664388"
+   ],
+   "seed_info": {
+    "seeds": [
+     "W7125932692",
+     "W4386185435",
+     "W3200664388"
+    ],
+    "gold_wid": "W4387042048",
+    "n_citers_seen": 30,
+    "n_refs": 77
+   },
+   "gold_rank": 13,
+   "gold_rank_full": 13,
+   "graph_candidates": 364
+  },
+  {
+   "task_id": "arb-deep-008",
+   "tool": "fulltext-rag",
+   "wall_s": 68.0,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "l 7 done in 6s\n[lit_search] fulltext-rag: judged 2209.08854: no support\n[lit_search] mechanism: model call 8 done in 10s\n[lit_search] fulltext-rag: judged 1811.07246: no support\n[lit_search] mechanism: model call 9 done in 6s\n[lit_search] fulltext-rag: judged 2008.10559: no support\n[lit_search] mechanism: model call 10 done in 6s\n[lit_search] fulltext-rag: judged 1111.0091: no support\n[lit_search] mechanism: model call 11 done in 8s\n[lit_search] fulltext-rag: judged 2103.10093: no support\n[lit_search] mechanism: model call 12 done in 5s\n[lit_search] fulltext-rag: judged 2506.06858: no support\n",
+   "cost_usd": 0.176428,
+   "gold_shown": true,
+   "argv": [
+    "--papers",
+    "2302.12951,1102.4240,2408.08811,2301.09632,2201.05989,2609.13823,1811.07246,2209.08854,2103.10093,2008.10559,1111.0091,2506.06858",
+    "--question-file",
+    "TASK.json"
+   ],
+   "gold_status": "no_support",
+   "gold_score": 1.0,
+   "gold_pdf_fetched": true,
+   "best_distractor_score": 0.0,
+   "gold_rank": 1,
+   "statuses": {
+    "scored": 0,
+    "no_support": 12,
+    "not_judged": 0
+   },
+   "failed": {}
+  },
+  {
+   "task_id": "arb-deep-008",
+   "tool": "rerank",
+   "wall_s": 9.9,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] rerank: pool of 107 candidates from 0 logged search calls\n[lit_search] scoring 107 of 107 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 8s\n[lit_search] mechanism: model call 2 done in 10s\n",
+   "cost_usd": 0.029315,
+   "gold_shown": true,
+   "argv": [],
+   "gold_rank": 1,
+   "gold_rank_full": 1,
+   "pool_size": 107,
+   "top_tie_fraction": 0.019,
+   "gold_score": 3.0,
+   "n_scored_above_0": 12,
+   "top_score": 3.0,
+   "distinct_scores": 4
+  },
+  {
+   "task_id": "arb-deep-008",
+   "tool": "snowball",
+   "wall_s": 46.3,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] snowball: hop 1 has 208 papers from 3 seeds\n[lit_search] snowball: scoring 208 candidates\n[lit_search] scoring 160 of 208 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 11s\n[lit_search] mechanism: model call 2 done in 14s\n[lit_search] snowball: hop 2 added 554 papers\n[lit_search] snowball: scoring 554 candidates\n[lit_search] scoring 240 of 554 candidates in 3 model call(s)\n[lit_search] mechanism: model call 3 done in 11s\n[lit_search] mechanism: model call 4 done in 11s\n[lit_search] mechanism: model call 5 done in 11s\n",
+   "cost_usd": 0.163047,
+   "gold_shown": false,
+   "argv": [
+    "--seeds",
+    "W7125932692,W4386185435,W3200664388"
+   ],
+   "seed_info": {
+    "seeds": [
+     "W7125932692",
+     "W4386185435",
+     "W3200664388"
+    ],
+    "gold_wid": "W4387042048",
+    "n_citers_seen": 30,
+    "n_refs": 77
+   },
+   "gold_rank": null
+  },
+  {
+   "task_id": "arb-deep-009",
+   "tool": "fulltext-rag",
+   "wall_s": 112.2,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "el call 6 done in 5s\n[lit_search] fulltext-rag: judged 1306.1091: no support\n[lit_search] mechanism: model call 7 done in 7s\n[lit_search] fulltext-rag: judged 1511.06391: no support\n[lit_search] mechanism: model call 8 done in 6s\n[lit_search] fulltext-rag: judged 2108.08839: scored\n[lit_search] mechanism: model call 9 done in 6s\n[lit_search] fulltext-rag: judged 2610.13994: no support\n[lit_search] mechanism: model call 10 done in 6s\n[lit_search] fulltext-rag: judged 1904.09770: no support\n[lit_search] mechanism: model call 11 done in 7s\n[lit_search] fulltext-rag: judged 1812.05784: no support\n",
+   "cost_usd": 0.1494,
+   "gold_shown": true,
+   "argv": [
+    "--papers",
+    "1001.5020,2212.01747,2412.05435,2312.02719,2304.11605,2007.13036,1511.06391,1306.1091,2108.08839,2610.13994,1904.09770,1812.05784",
+    "--question-file",
+    "TASK.json"
+   ],
+   "gold_status": "no_support",
+   "gold_score": 0.0,
+   "gold_pdf_fetched": true,
+   "best_distractor_score": 5.0,
+   "gold_rank": 3,
+   "statuses": {
+    "scored": 1,
+    "no_support": 10,
+    "not_judged": 1
+   },
+   "failed": {
+    "2304.11605": "PDF failed: not a PDF (or too large)"
+   }
+  },
+  {
+   "task_id": "arb-deep-009",
+   "tool": "rerank",
+   "wall_s": 9.1,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] rerank: pool of 112 candidates from 0 logged search calls\n[lit_search] scoring 112 of 112 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 9s\n[lit_search] mechanism: model call 2 done in 9s\n",
+   "cost_usd": 0.039525,
+   "gold_shown": true,
+   "argv": [],
+   "gold_rank": 16,
+   "gold_rank_full": 16,
+   "pool_size": 112,
+   "top_tie_fraction": 0.009,
+   "gold_score": 2.0,
+   "n_scored_above_0": 32,
+   "top_score": 8.0,
+   "distinct_scores": 7
+  },
+  {
+   "task_id": "arb-deep-011",
+   "tool": "cocite-ppr",
+   "wall_s": 27.8,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] scoring 340 of 340 candidates in 5 model call(s)\n[lit_search] mechanism: model call 1 done in 10s\n[lit_search] mechanism: model call 2 done in 10s\n[lit_search] mechanism: model call 3 done in 12s\n[lit_search] mechanism: model call 4 done in 17s\n[lit_search] mechanism: model call 5 done in 11s\n",
+   "cost_usd": 0.120333,
+   "gold_shown": true,
+   "argv": [
+    "--anchors",
+    "W4393160482,W4387996879,W1677182931"
+   ],
+   "seed_info": {
+    "seeds": [
+     "W4393160482",
+     "W4387996879",
+     "W1677182931"
+    ],
+    "gold_wid": "W2948227433",
+    "n_citers_seen": 30,
+    "n_refs": 37
+   },
+   "gold_rank": 14,
+   "gold_rank_full": 14,
+   "graph_candidates": 342
+  },
+  {
+   "task_id": "arb-deep-011",
+   "tool": "fulltext-rag",
+   "wall_s": 81.3,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "7 done in 5s\n[lit_search] fulltext-rag: judged 1605.09046: no support\n[lit_search] mechanism: model call 8 done in 6s\n[lit_search] fulltext-rag: judged 1505.00079: no support\n[lit_search] mechanism: model call 9 done in 6s\n[lit_search] fulltext-rag: judged 1804.09893: no support\n[lit_search] mechanism: model call 10 done in 6s\n[lit_search] fulltext-rag: judged 2203.01599: no support\n[lit_search] mechanism: model call 11 done in 12s\n[lit_search] fulltext-rag: judged 1703.00864: no support\n[lit_search] mechanism: model call 12 done in 11s\n[lit_search] fulltext-rag: judged 1609.05204: no support\n",
+   "cost_usd": 0.215375,
+   "gold_shown": true,
+   "argv": [
+    "--papers",
+    "1812.09489,1906.02341,0806.3802,2005.10242,2403.12822,1703.00864,1605.09046,2501.03086,1505.00079,1804.09893,2203.01599,1609.05204",
+    "--question-file",
+    "TASK.json"
+   ],
+   "gold_status": "scored",
+   "gold_score": 10.0,
+   "gold_pdf_fetched": true,
+   "best_distractor_score": 2.0,
+   "gold_rank": 1,
+   "statuses": {
+    "scored": 1,
+    "no_support": 11,
+    "not_judged": 0
+   },
+   "failed": {}
+  },
+  {
+   "task_id": "arb-deep-011",
+   "tool": "rerank",
+   "wall_s": 9.7,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] rerank: pool of 112 candidates from 0 logged search calls\n[lit_search] scoring 112 of 112 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 9s\n[lit_search] mechanism: model call 2 done in 9s\n",
+   "cost_usd": 0.033075,
+   "gold_shown": false,
+   "argv": [],
+   "gold_rank": null,
+   "gold_rank_full": 91,
+   "pool_size": 112,
+   "top_tie_fraction": 0.009,
+   "gold_score": 0.0,
+   "n_scored_above_0": 35,
+   "top_score": 5.0,
+   "distinct_scores": 6
+  },
+  {
+   "task_id": "arb-deep-011",
+   "tool": "snowball",
+   "wall_s": 39.1,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] snowball: hop 1 has 194 papers from 3 seeds\n[lit_search] snowball: scoring 194 candidates\n[lit_search] scoring 160 of 194 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 11s\n[lit_search] mechanism: model call 2 done in 11s\n[lit_search] snowball: hop 2 added 705 papers\n[lit_search] snowball: scoring 705 candidates\n[lit_search] scoring 240 of 703 candidates in 3 model call(s)\n[lit_search] mechanism: model call 3 done in 11s\n[lit_search] mechanism: model call 4 done in 11s\n[lit_search] mechanism: model call 5 done in 12s\n",
+   "cost_usd": 0.126858,
+   "gold_shown": false,
+   "argv": [
+    "--seeds",
+    "W4393160482,W4387996879,W1677182931"
+   ],
+   "seed_info": {
+    "seeds": [
+     "W4393160482",
+     "W4387996879",
+     "W1677182931"
+    ],
+    "gold_wid": "W2948227433",
+    "n_citers_seen": 30,
+    "n_refs": 37
+   },
+   "gold_rank": null
+  },
+  {
+   "task_id": "arb-deep-012",
+   "tool": "cocite-ppr",
+   "wall_s": 31.8,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] scoring 455 of 455 candidates in 5 model call(s)\n[lit_search] mechanism: model call 1 done in 12s\n[lit_search] mechanism: model call 2 done in 12s\n[lit_search] mechanism: model call 3 done in 12s\n[lit_search] mechanism: model call 4 done in 12s\n[lit_search] mechanism: model call 5 done in 12s\n",
+   "cost_usd": 0.1285,
+   "gold_shown": false,
+   "argv": [
+    "--anchors",
+    "W7240110296,W4280639065,W2597603852"
+   ],
+   "seed_info": {
+    "seeds": [
+     "W7240110296",
+     "W4280639065",
+     "W2597603852"
+    ],
+    "gold_wid": "W2953118441",
+    "n_citers_seen": 17,
+    "n_refs": 40
+   },
+   "gold_rank": null,
+   "gold_rank_full": null,
+   "graph_candidates": 455
+  },
+  {
+   "task_id": "arb-deep-012",
+   "tool": "fulltext-rag",
+   "wall_s": 76.7,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "ll 7 done in 6s\n[lit_search] fulltext-rag: judged 1905.00563: no support\n[lit_search] mechanism: model call 8 done in 6s\n[lit_search] fulltext-rag: judged 2407.15462: no support\n[lit_search] mechanism: model call 9 done in 6s\n[lit_search] fulltext-rag: judged 1412.1058: no support\n[lit_search] mechanism: model call 10 done in 6s\n[lit_search] fulltext-rag: judged 1301.3781: no support\n[lit_search] mechanism: model call 11 done in 9s\n[lit_search] fulltext-rag: judged 1606.08140: no support\n[lit_search] mechanism: model call 12 done in 26s\n[lit_search] fulltext-rag: judged 2512.12980: no support\n",
+   "cost_usd": 0.307896,
+   "gold_shown": true,
+   "argv": [
+    "--papers",
+    "1805.07984,2305.14321,1411.5928,2506.09898,1810.03611,2610.37656,1905.00563,2407.15462,1412.1058,1606.08140,1301.3781,2512.12980",
+    "--question-file",
+    "TASK.json"
+   ],
+   "gold_status": "no_support",
+   "gold_score": 0.0,
+   "gold_pdf_fetched": true,
+   "best_distractor_score": 0.0,
+   "gold_rank": 7,
+   "statuses": {
+    "scored": 0,
+    "no_support": 12,
+    "not_judged": 0
+   },
+   "failed": {}
+  },
+  {
+   "task_id": "arb-deep-012",
+   "tool": "rerank",
+   "wall_s": 10.5,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] rerank: pool of 112 candidates from 0 logged search calls\n[lit_search] scoring 112 of 112 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 9s\n[lit_search] mechanism: model call 2 done in 10s\n",
+   "cost_usd": 0.047926,
+   "gold_shown": true,
+   "argv": [],
+   "gold_rank": 15,
+   "gold_rank_full": 15,
+   "pool_size": 112,
+   "top_tie_fraction": 0.009,
+   "gold_score": 0.0,
+   "n_scored_above_0": 8,
+   "top_score": 10.0,
+   "distinct_scores": 6
+  },
+  {
+   "task_id": "arb-deep-012",
+   "tool": "snowball",
+   "wall_s": 44.3,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] snowball: hop 1 has 205 papers from 3 seeds\n[lit_search] snowball: scoring 205 candidates\n[lit_search] scoring 160 of 205 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 11s\n[lit_search] mechanism: model call 2 done in 12s\n[lit_search] snowball: hop 2 added 682 papers\n[lit_search] snowball: scoring 682 candidates\n[lit_search] scoring 240 of 681 candidates in 3 model call(s)\n[lit_search] mechanism: model call 3 done in 11s\n[lit_search] mechanism: model call 4 done in 11s\n[lit_search] mechanism: model call 5 done in 11s\n",
+   "cost_usd": 0.15556,
+   "gold_shown": false,
+   "argv": [
+    "--seeds",
+    "W7240110296,W4280639065,W2597603852"
+   ],
+   "seed_info": {
+    "seeds": [
+     "W7240110296",
+     "W4280639065",
+     "W2597603852"
+    ],
+    "gold_wid": "W2953118441",
+    "n_citers_seen": 17,
+    "n_refs": 40
+   },
+   "gold_rank": null
+  },
+  {
+   "task_id": "arb-deep-013",
+   "tool": "fulltext-rag",
+   "wall_s": 92.6,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "call 7 done in 8s\n[lit_search] fulltext-rag: judged 2609.01549: no support\n[lit_search] mechanism: model call 8 done in 6s\n[lit_search] fulltext-rag: judged 1807.01281: no support\n[lit_search] mechanism: model call 9 done in 6s\n[lit_search] fulltext-rag: judged 1904.00346: no support\n[lit_search] mechanism: model call 10 done in 6s\n[lit_search] fulltext-rag: judged 2206.10369: no support\n[lit_search] mechanism: model call 11 done in 6s\n[lit_search] fulltext-rag: judged 2010.01523: no support\n[lit_search] mechanism: model call 12 done in 14s\n[lit_search] fulltext-rag: judged 1906.02768: scored\n",
+   "cost_usd": 0.195455,
+   "gold_shown": true,
+   "argv": [
+    "--papers",
+    "2612.04531,2102.00554,2111.13679,2609.39473,1902.04043,2609.01549,2609.36787,1807.01281,1904.00346,1906.02768,2206.10369,2010.01523",
+    "--question-file",
+    "TASK.json"
+   ],
+   "gold_status": "scored",
+   "gold_score": 10.0,
+   "gold_pdf_fetched": true,
+   "best_distractor_score": 0.0,
+   "gold_rank": 1,
+   "statuses": {
+    "scored": 1,
+    "no_support": 11,
+    "not_judged": 0
+   },
+   "failed": {}
+  },
+  {
+   "task_id": "arb-deep-013",
+   "tool": "rerank",
+   "wall_s": 10.1,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] rerank: pool of 112 candidates from 0 logged search calls\n[lit_search] scoring 112 of 112 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 9s\n[lit_search] mechanism: model call 2 done in 10s\n",
+   "cost_usd": 0.0644,
+   "gold_shown": true,
+   "argv": [],
+   "gold_rank": 12,
+   "gold_rank_full": 12,
+   "pool_size": 112,
+   "top_tie_fraction": 0.009,
+   "gold_score": 3.0,
+   "n_scored_above_0": 26,
+   "top_score": 8.0,
+   "distinct_scores": 8
+  },
+  {
+   "task_id": "arb-deep-014",
+   "tool": "fulltext-rag",
+   "wall_s": 82.8,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "l 7 done in 7s\n[lit_search] fulltext-rag: judged 1602.07332: no support\n[lit_search] mechanism: model call 8 done in 6s\n[lit_search] fulltext-rag: judged 2411.03340: no support\n[lit_search] mechanism: model call 9 done in 6s\n[lit_search] fulltext-rag: judged 2609.04392: no support\n[lit_search] mechanism: model call 10 done in 7s\n[lit_search] fulltext-rag: judged 1311.2524: no support\n[lit_search] mechanism: model call 11 done in 9s\n[lit_search] fulltext-rag: judged 1512.04412: no support\n[lit_search] mechanism: model call 12 done in 27s\n[lit_search] fulltext-rag: judged 1504.03522: no support\n",
+   "cost_usd": 0.262717,
+   "gold_shown": true,
+   "argv": [
+    "--papers",
+    "2611.21054,1611.08481,2502.05277,2012.15015,1606.09002,2602.16430,1602.07332,1504.03522,2411.03340,2609.04392,1311.2524,1512.04412",
+    "--question-file",
+    "TASK.json"
+   ],
+   "gold_status": "no_support",
+   "gold_score": 2.0,
+   "gold_pdf_fetched": true,
+   "best_distractor_score": 7.0,
+   "gold_rank": 3,
+   "statuses": {
+    "scored": 2,
+    "no_support": 10,
+    "not_judged": 0
+   },
+   "failed": {}
+  },
+  {
+   "task_id": "arb-deep-014",
+   "tool": "rerank",
+   "wall_s": 10.1,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] rerank: pool of 112 candidates from 0 logged search calls\n[lit_search] scoring 112 of 112 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 9s\n[lit_search] mechanism: model call 2 done in 10s\n",
+   "cost_usd": 0.033247,
+   "gold_shown": false,
+   "argv": [],
+   "gold_rank": null,
+   "gold_rank_full": 54,
+   "pool_size": 112,
+   "top_tie_fraction": 0.009,
+   "gold_score": 0.0,
+   "n_scored_above_0": 13,
+   "top_score": 9.0,
+   "distinct_scores": 5
+  },
+  {
+   "task_id": "arb-deep-015",
+   "tool": "fulltext-rag",
+   "wall_s": 59.1,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": " call 7 done in 6s\n[lit_search] fulltext-rag: judged 1907.05789: scored\n[lit_search] mechanism: model call 8 done in 6s\n[lit_search] fulltext-rag: judged 1905.12752: no support\n[lit_search] mechanism: model call 9 done in 6s\n[lit_search] fulltext-rag: judged 1910.10683: no support\n[lit_search] mechanism: model call 10 done in 5s\n[lit_search] fulltext-rag: judged 2509.01606: no support\n[lit_search] mechanism: model call 11 done in 7s\n[lit_search] fulltext-rag: judged 2010.11384: no support\n[lit_search] mechanism: model call 12 done in 7s\n[lit_search] fulltext-rag: judged 2511.11041: no support\n",
+   "cost_usd": 0.131316,
+   "gold_shown": true,
+   "argv": [
+    "--papers",
+    "1810.11910,1310.4546,2610.28194,1412.7449,1409.3215,1711.05101,1907.05789,1905.12752,1910.10683,2010.11384,2509.01606,2511.11041",
+    "--question-file",
+    "TASK.json"
+   ],
+   "gold_status": "scored",
+   "gold_score": 9.0,
+   "gold_pdf_fetched": true,
+   "best_distractor_score": 1.0,
+   "gold_rank": 1,
+   "statuses": {
+    "scored": 1,
+    "no_support": 11,
+    "not_judged": 0
+   },
+   "failed": {}
+  },
+  {
+   "task_id": "arb-deep-015",
+   "tool": "rerank",
+   "wall_s": 11.0,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] rerank: pool of 112 candidates from 0 logged search calls\n[lit_search] scoring 112 of 112 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 10s\n[lit_search] mechanism: model call 2 done in 11s\n",
+   "cost_usd": 0.034713,
+   "gold_shown": true,
+   "argv": [],
+   "gold_rank": 8,
+   "gold_rank_full": 8,
+   "pool_size": 112,
+   "top_tie_fraction": 0.009,
+   "gold_score": 2.0,
+   "n_scored_above_0": 24,
+   "top_score": 8.0,
+   "distinct_scores": 7
+  },
+  {
+   "task_id": "arb-deep-016",
+   "tool": "cocite-ppr",
+   "wall_s": 30.0,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] scoring 417 of 417 candidates in 5 model call(s)\n[lit_search] mechanism: model call 1 done in 12s\n[lit_search] mechanism: model call 2 done in 12s\n[lit_search] mechanism: model call 3 done in 12s\n[lit_search] mechanism: model call 4 done in 12s\n[lit_search] mechanism: model call 5 done in 11s\n",
+   "cost_usd": 0.130812,
+   "gold_shown": false,
+   "argv": [
+    "--anchors",
+    "W4416033570,W4403006857,W2789566302"
+   ],
+   "seed_info": {
+    "seeds": [
+     "W4416033570",
+     "W4403006857",
+     "W2789566302"
+    ],
+    "gold_wid": "W3201977280",
+    "n_citers_seen": 30,
+    "n_refs": 16
+   },
+   "gold_rank": null,
+   "gold_rank_full": 137,
+   "graph_candidates": 421
+  },
+  {
+   "task_id": "arb-deep-016",
+   "tool": "fulltext-rag",
+   "wall_s": 61.8,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "l 7 done in 6s\n[lit_search] fulltext-rag: judged 1912.11675: no support\n[lit_search] mechanism: model call 8 done in 6s\n[lit_search] fulltext-rag: judged 1901.09451: no support\n[lit_search] mechanism: model call 9 done in 6s\n[lit_search] fulltext-rag: judged 2004.14754: no support\n[lit_search] mechanism: model call 10 done in 6s\n[lit_search] fulltext-rag: judged 2007.13544: no support\n[lit_search] mechanism: model call 11 done in 6s\n[lit_search] fulltext-rag: judged 2404.04798: no support\n[lit_search] mechanism: model call 12 done in 6s\n[lit_search] fulltext-rag: judged 1702.08139: no support\n",
+   "cost_usd": 0.132001,
+   "gold_shown": true,
+   "argv": [
+    "--papers",
+    "2606.26122,1811.10996,2610.30685,2009.07964,2110.01799,1511.05802,1912.11675,1901.09451,2004.14754,2007.13544,2404.04798,1702.08139",
+    "--question-file",
+    "TASK.json"
+   ],
+   "gold_status": "scored",
+   "gold_score": 10.0,
+   "gold_pdf_fetched": true,
+   "best_distractor_score": 0.0,
+   "gold_rank": 1,
+   "statuses": {
+    "scored": 1,
+    "no_support": 11,
+    "not_judged": 0
+   },
+   "failed": {}
+  },
+  {
+   "task_id": "arb-deep-016",
+   "tool": "rerank",
+   "wall_s": 9.8,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] rerank: pool of 109 candidates from 0 logged search calls\n[lit_search] scoring 109 of 109 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 9s\n[lit_search] mechanism: model call 2 done in 10s\n",
+   "cost_usd": 0.035596,
+   "gold_shown": false,
+   "argv": [],
+   "gold_rank": null,
+   "gold_rank_full": 71,
+   "pool_size": 109,
+   "top_tie_fraction": 0.009,
+   "gold_score": 0.0,
+   "n_scored_above_0": 20,
+   "top_score": 6.0,
+   "distinct_scores": 6
+  },
+  {
+   "task_id": "arb-deep-016",
+   "tool": "snowball",
+   "wall_s": 44.1,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] snowball: hop 1 has 217 papers from 3 seeds\n[lit_search] snowball: scoring 217 candidates\n[lit_search] scoring 160 of 216 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 11s\n[lit_search] mechanism: model call 2 done in 12s\n[lit_search] snowball: hop 2 added 410 papers\n[lit_search] snowball: scoring 410 candidates\n[lit_search] scoring 240 of 410 candidates in 3 model call(s)\n[lit_search] mechanism: model call 3 done in 11s\n[lit_search] mechanism: model call 4 done in 11s\n[lit_search] mechanism: model call 5 done in 11s\n",
+   "cost_usd": 0.127735,
+   "gold_shown": false,
+   "argv": [
+    "--seeds",
+    "W4416033570,W4403006857,W2789566302"
+   ],
+   "seed_info": {
+    "seeds": [
+     "W4416033570",
+     "W4403006857",
+     "W2789566302"
+    ],
+    "gold_wid": "W3201977280",
+    "n_citers_seen": 30,
+    "n_refs": 16
+   },
+   "gold_rank": null
+  },
+  {
+   "task_id": "arb-deep-017",
+   "tool": "fulltext-rag",
+   "wall_s": 72.7,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "l 7 done in 6s\n[lit_search] fulltext-rag: judged 1712.02909: no support\n[lit_search] mechanism: model call 8 done in 6s\n[lit_search] fulltext-rag: judged 2209.00588: no support\n[lit_search] mechanism: model call 9 done in 6s\n[lit_search] fulltext-rag: judged 1705.09886: no support\n[lit_search] mechanism: model call 10 done in 7s\n[lit_search] fulltext-rag: judged 2105.01601: no support\n[lit_search] mechanism: model call 11 done in 6s\n[lit_search] fulltext-rag: judged 2605.18303: no support\n[lit_search] mechanism: model call 12 done in 6s\n[lit_search] fulltext-rag: judged 2603.01092: no support\n",
+   "cost_usd": 0.159988,
+   "gold_shown": true,
+   "argv": [
+    "--papers",
+    "2408.14837,2611.32705,1509.08731,1910.04417,1611.08974,2207.08229,1712.02909,2209.00588,2105.01601,1705.09886,2605.18303,2603.01092",
+    "--question-file",
+    "TASK.json"
+   ],
+   "gold_status": "scored",
+   "gold_score": 10.0,
+   "gold_pdf_fetched": true,
+   "best_distractor_score": 0.0,
+   "gold_rank": 1,
+   "statuses": {
+    "scored": 1,
+    "no_support": 11,
+    "not_judged": 0
+   },
+   "failed": {}
+  },
+  {
+   "task_id": "arb-deep-017",
+   "tool": "rerank",
+   "wall_s": 9.9,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] rerank: pool of 112 candidates from 0 logged search calls\n[lit_search] scoring 112 of 112 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 9s\n[lit_search] mechanism: model call 2 done in 10s\n",
+   "cost_usd": 0.03342,
+   "gold_shown": true,
+   "argv": [],
+   "gold_rank": 16,
+   "gold_rank_full": 16,
+   "pool_size": 112,
+   "top_tie_fraction": 0.009,
+   "gold_score": 0.0,
+   "n_scored_above_0": 3,
+   "top_score": 7.0,
+   "distinct_scores": 4
+  },
+  {
+   "task_id": "arb-deep-018",
+   "tool": "fulltext-rag",
+   "wall_s": 74.0,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": ": model call 7 done in 6s\n[lit_search] fulltext-rag: judged 2010.03768: no support\n[lit_search] mechanism: model call 8 done in 10s\n[lit_search] fulltext-rag: judged 2512.18571: scored\n[lit_search] mechanism: model call 9 done in 6s\n[lit_search] fulltext-rag: judged 2305.16291: no support\n[lit_search] mechanism: model call 10 done in 8s\n[lit_search] fulltext-rag: judged 2103.17138: no support\n[lit_search] mechanism: model call 11 done in 8s\n[lit_search] fulltext-rag: judged 2505.10872: scored\n[lit_search] mechanism: model call 12 done in 8s\n[lit_search] fulltext-rag: judged 1912.00915: scored\n",
+   "cost_usd": 0.190709,
+   "gold_shown": true,
+   "argv": [
+    "--papers",
+    "2601.21570,1807.05101,1903.08309,2512.22342,2610.35832,2412.06435,2512.18571,2010.03768,2305.16291,2103.17138,2505.10872,1912.00915",
+    "--question-file",
+    "TASK.json"
+   ],
+   "gold_status": "scored",
+   "gold_score": 8.0,
+   "gold_pdf_fetched": true,
+   "best_distractor_score": 10.0,
+   "gold_rank": 4,
+   "statuses": {
+    "scored": 5,
+    "no_support": 7,
+    "not_judged": 0
+   },
+   "failed": {}
+  },
+  {
+   "task_id": "arb-deep-018",
+   "tool": "rerank",
+   "wall_s": 9.9,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] rerank: pool of 112 candidates from 0 logged search calls\n[lit_search] scoring 112 of 112 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 9s\n[lit_search] mechanism: model call 2 done in 10s\n",
+   "cost_usd": 0.035295,
+   "gold_shown": true,
+   "argv": [],
+   "gold_rank": 4,
+   "gold_rank_full": 4,
+   "pool_size": 112,
+   "top_tie_fraction": 0.009,
+   "gold_score": 5.0,
+   "n_scored_above_0": 60,
+   "top_score": 10.0,
+   "distinct_scores": 8
+  },
+  {
+   "task_id": "arb-deep-019",
+   "tool": "fulltext-rag",
+   "wall_s": 80.8,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "ll 7 done in 7s\n[lit_search] fulltext-rag: judged 2602.05304: no support\n[lit_search] mechanism: model call 8 done in 7s\n[lit_search] fulltext-rag: judged 2611.00334: no support\n[lit_search] mechanism: model call 9 done in 6s\n[lit_search] fulltext-rag: judged 2603.27874: no support\n[lit_search] mechanism: model call 10 done in 5s\n[lit_search] fulltext-rag: judged 1403.4699: no support\n[lit_search] mechanism: model call 11 done in 6s\n[lit_search] fulltext-rag: judged 2401.03937: no support\n[lit_search] mechanism: model call 12 done in 6s\n[lit_search] fulltext-rag: judged 2611.36050: no support\n",
+   "cost_usd": 0.173064,
+   "gold_shown": true,
+   "argv": [
+    "--papers",
+    "2610.24166,2506.01052,2611.24881,2006.03041,1704.06611,2602.05304,2605.13639,2611.00334,2603.27874,1403.4699,2401.03937,2611.36050",
+    "--question-file",
+    "TASK.json"
+   ],
+   "gold_status": "no_support",
+   "gold_score": 0.0,
+   "gold_pdf_fetched": true,
+   "best_distractor_score": 0.0,
+   "gold_rank": 4,
+   "statuses": {
+    "scored": 0,
+    "no_support": 12,
+    "not_judged": 0
+   },
+   "failed": {}
+  },
+  {
+   "task_id": "arb-deep-019",
+   "tool": "rerank",
+   "wall_s": 26.9,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] rerank: pool of 112 candidates from 0 logged search calls\n[lit_search] scoring 112 of 112 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 10s\n[lit_search] mechanism: model call 2 done in 27s\n",
+   "cost_usd": 0.123771,
+   "gold_shown": true,
+   "argv": [],
+   "gold_rank": 25,
+   "gold_rank_full": 25,
+   "pool_size": 112,
+   "top_tie_fraction": 0.089,
+   "gold_score": 1.0,
+   "n_scored_above_0": 30,
+   "top_score": 2.0,
+   "distinct_scores": 3
+  },
+  {
+   "task_id": "arb-deep-020",
+   "tool": "cocite-ppr",
+   "wall_s": 31.4,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] scoring 460 of 460 candidates in 5 model call(s)\n[lit_search] mechanism: model call 1 done in 12s\n[lit_search] mechanism: model call 2 done in 12s\n[lit_search] mechanism: model call 3 done in 12s\n[lit_search] mechanism: model call 4 done in 14s\n[lit_search] mechanism: model call 5 done in 12s\n",
+   "cost_usd": 0.130415,
+   "gold_shown": true,
+   "argv": [
+    "--anchors",
+    "W7133211874,W3175721927,W2061863621"
+   ],
+   "seed_info": {
+    "seeds": [
+     "W7133211874",
+     "W3175721927",
+     "W2061863621"
+    ],
+    "gold_wid": "W3005128411",
+    "n_citers_seen": 30,
+    "n_refs": 48
+   },
+   "gold_rank": 19,
+   "gold_rank_full": 19,
+   "graph_candidates": 463
+  },
+  {
+   "task_id": "arb-deep-020",
+   "tool": "fulltext-rag",
+   "wall_s": 80.9,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "call 7 done in 9s\n[lit_search] fulltext-rag: judged 2612.03635: no support\n[lit_search] mechanism: model call 8 done in 5s\n[lit_search] fulltext-rag: judged 1912.08504: no support\n[lit_search] mechanism: model call 9 done in 6s\n[lit_search] fulltext-rag: judged 2002.03329: scored\n[lit_search] mechanism: model call 10 done in 6s\n[lit_search] fulltext-rag: judged 2609.19529: no support\n[lit_search] mechanism: model call 11 done in 6s\n[lit_search] fulltext-rag: judged 1506.03296: no support\n[lit_search] mechanism: model call 12 done in 27s\n[lit_search] fulltext-rag: judged 2006.09556: no support\n",
+   "cost_usd": 0.263381,
+   "gold_shown": true,
+   "argv": [
+    "--papers",
+    "0806.3015,1101.1057,0902.0958,2101.04258,1309.4547,2612.03635,2006.09556,2605.31309,1912.08504,2002.03329,2609.19529,1506.03296",
+    "--question-file",
+    "TASK.json"
+   ],
+   "gold_status": "scored",
+   "gold_score": 8.0,
+   "gold_pdf_fetched": true,
+   "best_distractor_score": 1.0,
+   "gold_rank": 1,
+   "statuses": {
+    "scored": 1,
+    "no_support": 11,
+    "not_judged": 0
+   },
+   "failed": {}
+  },
+  {
+   "task_id": "arb-deep-020",
+   "tool": "rerank",
+   "wall_s": 10.6,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] rerank: pool of 103 candidates from 0 logged search calls\n[lit_search] scoring 103 of 103 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 9s\n[lit_search] mechanism: model call 2 done in 10s\n",
+   "cost_usd": 0.028028,
+   "gold_shown": false,
+   "argv": [],
+   "gold_rank": null,
+   "gold_rank_full": 55,
+   "pool_size": 103,
+   "top_tie_fraction": 0.01,
+   "gold_score": 0.0,
+   "n_scored_above_0": 10,
+   "top_score": 8.0,
+   "distinct_scores": 4
+  },
+  {
+   "task_id": "arb-deep-020",
+   "tool": "snowball",
+   "wall_s": 44.9,
+   "exit": 0,
+   "timed_out": false,
+   "over_120s": false,
+   "over_bash_timeout": false,
+   "ok": true,
+   "stderr_tail": "[lit_search] snowball: hop 1 has 266 papers from 3 seeds\n[lit_search] snowball: scoring 266 candidates\n[lit_search] scoring 160 of 266 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 11s\n[lit_search] mechanism: model call 2 done in 11s\n[lit_search] snowball: hop 2 added 705 papers\n[lit_search] snowball: scoring 705 candidates\n[lit_search] scoring 240 of 704 candidates in 3 model call(s)\n[lit_search] mechanism: model call 3 done in 11s\n[lit_search] mechanism: model call 4 done in 11s\n[lit_search] mechanism: model call 5 done in 11s\n",
+   "cost_usd": 0.128135,
+   "gold_shown": true,
+   "argv": [
+    "--seeds",
+    "W7133211874,W3175721927,W2061863621"
+   ],
+   "seed_info": {
+    "seeds": [
+     "W7133211874",
+     "W3175721927",
+     "W2061863621"
+    ],
+    "gold_wid": "W3005128411",
+    "n_citers_seen": 30,
+    "n_refs": 48
+   },
+   "gold_rank": 8
+  }
+ ]
+}

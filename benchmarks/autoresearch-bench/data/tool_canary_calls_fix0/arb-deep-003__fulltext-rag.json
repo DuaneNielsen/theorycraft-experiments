@@ -1,0 +1,30 @@
+{
+ "task_id": "arb-deep-003",
+ "tool": "fulltext-rag",
+ "wall_s": 47.0,
+ "exit": 0,
+ "timed_out": false,
+ "over_120s": false,
+ "over_bash_timeout": false,
+ "ok": true,
+ "stderr_tail": "call 7 done in 7s\n[lit_search] fulltext-rag: judged 2602.18033: no support\n[lit_search] mechanism: model call 8 done in 7s\n[lit_search] fulltext-rag: judged 2005.11613: no support\n[lit_search] mechanism: model call 9 done in 6s\n[lit_search] fulltext-rag: judged 1406.7762: no support\n[lit_search] mechanism: model call 10 done in 6s\n[lit_search] fulltext-rag: judged 1709.06158: no support\n[lit_search] mechanism: model call 11 done in 6s\n[lit_search] fulltext-rag: judged 1310.3230: no support\n[lit_search] mechanism: model call 12 done in 7s\n[lit_search] fulltext-rag: judged 1312.6114: no support\n",
+ "cost_usd": 0.122063,
+ "gold_shown": true,
+ "argv": [
+  "--papers",
+  "1101.5410,1907.11117,2001.04023,2507.18077,1007.3196,2602.18033,1903.07335,2005.11613,1709.06158,1406.7762,1312.6114,1310.3230",
+  "--question-file",
+  "TASK.json"
+ ],
+ "gold_status": "no_support",
+ "gold_score": 0.0,
+ "gold_pdf_fetched": true,
+ "best_distractor_score": 0.0,
+ "gold_rank": 8,
+ "statuses": {
+  "scored": 0,
+  "no_support": 12,
+  "not_judged": 0
+ },
+ "failed": {}
+}
