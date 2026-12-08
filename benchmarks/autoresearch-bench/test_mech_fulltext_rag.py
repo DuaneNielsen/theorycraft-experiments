@@ -238,7 +238,7 @@ def test_cli_prints_between_sentinels_and_passes_the_structural_check(
     miss = mech.structural_check(traces, workspace)
     scored = traces[0]["result"]["counts"]["rcs_scored"]
     assert (miss == []) == (scored >= 10), miss
-    assert all("parsed" not in m for m in miss)
+    assert all("parsed" not in m for m in miss), (miss, traces[0]["result"]["counts"])
 
 
 def test_missing_pdf_is_reported_not_fatal(workspace: Path, stub_llm: HTTPServer, monkeypatch: pytest.MonkeyPatch) -> None:
