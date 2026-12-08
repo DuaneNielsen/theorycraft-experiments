@@ -171,12 +171,17 @@ class LedgerClient:
         theory_id: str | None = None,
         wave: str = "",
         stage: str = "scored",
+        question: str | None = None,
         benchmark_rev: str | None = None,
         evidence_path: str | None = None,
         overwrite: bool = False,
     ) -> dict[str, Any] | None:
         if stage not in RUN_STAGES:
             raise ValueError(f"unknown run stage: {stage}")
+        q = question if question is not None else os.environ.get("EMCP_QUESTION")
+        tags: dict[str, Any] = {"stage": stage}
+        if q:
+            tags["question"] = q
         payload: dict[str, Any] = {
             "run_id": run_id,
             "benchmark_id": benchmark_id,
@@ -185,7 +190,7 @@ class LedgerClient:
             "model": model,
             "overwrite": overwrite,
             "wave": wave,
-            "tags": {"stage": stage},
+            "tags": tags,
             "status": "running",
             "outcomes": [],
         }

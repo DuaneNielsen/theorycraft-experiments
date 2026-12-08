@@ -242,6 +242,7 @@ def to_gate_row(rec: dict[str, Any]) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    os.environ.setdefault("EMCP_QUESTION", "Q3")
     ap = argparse.ArgumentParser(description="Wave 22 interleaved Claude Sonnet 5.5 runner")
     ap.add_argument("--benchmarks", nargs="+", default=list(BENCHMARKS), choices=BENCHMARKS)
     ap.add_argument("--arms", nargs="+", default=list(ARMS), choices=ARMS)
