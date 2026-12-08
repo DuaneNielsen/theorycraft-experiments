@@ -100,7 +100,7 @@ def execute_control_run(
             log_dir=log_dir,
             runner="claude",
             model=model,
-            timeout_s=w17.SCB_STAGE_TIMEOUT_S,
+            timeout_s=w17.CP_TIMEOUT_S,
             stage_prefix="stage1",
         )
         sc = w17.eval_heldout_scb(ws, problem="file_backup", pinned_total=89)
@@ -136,12 +136,18 @@ def execute_control_run(
         timed_out = bool(res.get("timed_out"))
         sc = w17.score_frontier_candidate(ws, split="all")
         outcomes = w17.build_frontier_outcomes(sc)
-        passed = sum(1 for o in outcomes if o.get("status") == "passed")
-        total = len(outcomes) or 34
+        hidden_passed = int(sc.get("hidden_passed", 0))
+        hidden_total = int(sc.get("hidden_total", 34) or 34)
+        s_test = float(sc.get("s_test", round(hidden_passed / hidden_total, 4)))
         heldout_summary = {
-            "passed": passed,
-            "total": total,
-            "pass_rate": round(passed / total, 6) if total else 0.0,
+            "visible_passed": int(sc.get("visible_passed", 0)),
+            "visible_total": int(sc.get("visible_total", 16)),
+            "hidden_passed": hidden_passed,
+            "hidden_total": hidden_total,
+            "passed": hidden_passed,
+            "total": hidden_total,
+            "s_test": s_test,
+            "pass_rate": s_test,
             "error": sc.get("error"),
         }
         if sc.get("error"):
@@ -194,9 +200,11 @@ def execute_control_run(
 def to_gate_row(rec: dict[str, Any]) -> dict[str, Any]:
     """Convert a run record into the manifest row schema consumed by plans/scripts/smoke-gate-lib.mjs."""
     held = rec.get("heldout") or {}
-    passed = held.get("passed")
-    total = held.get("total")
-    if held.get("pass_rate") is not None:
+    passed = held.get("hidden_passed") if held.get("hidden_passed") is not None else held.get("passed")
+    total = held.get("hidden_total") if held.get("hidden_total") is not None else held.get("total")
+    if held.get("s_test") is not None:
+        pass_rate = float(held["s_test"])
+    elif held.get("pass_rate") is not None:
         pass_rate = float(held["pass_rate"])
     elif passed is not None and total:
         pass_rate = round(float(passed) / float(total), 6)
