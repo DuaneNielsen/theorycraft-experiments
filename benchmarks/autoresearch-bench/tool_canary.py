@@ -491,7 +491,7 @@ def write_report(sets: dict[str, Any]) -> dict[str, Any]:
         for c in sorted(sbc, key=lambda x: x["task_id"]):
             ct = c.get("cut_tie")
             L.append(f"| {c['task_id']} | {'yes' if c.get('gold_shown') else 'no'} | {c.get('gold_rank')} | {c.get('gold_rank_full')} | "
-                     f"{c.get('top_tie_fraction')} | {(str(ct['unprinted']) + ' more at ' + format(ct['score'], 'g')) if ct else 'no'} | "
+                     f"{c.get('top_tie_fraction')} | {(str(ct['unprinted']) + ' more at ' + format(ct['score'] + 0.0, 'g')) if ct else 'no'} | "
                      f"{c.get('pool_unscored_time')} |")
     L += ["", "## Per task", "", "| task | rerank rank | rerank gold score | ft status | ft gold / best other | snowball rank | cocite rank |", "| --- | --- | --- | --- | --- | --- | --- |"]
     idx = {(c["task_id"], c["tool"]): c for c in calls}

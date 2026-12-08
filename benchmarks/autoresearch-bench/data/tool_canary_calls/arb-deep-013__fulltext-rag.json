@@ -1,14 +1,15 @@
 {
  "task_id": "arb-deep-013",
  "tool": "fulltext-rag",
- "wall_s": 238.9,
+ "code_rev": "f0ed1bf",
+ "wall_s": 119.4,
  "exit": 0,
  "timed_out": false,
- "over_120s": true,
+ "over_120s": false,
  "over_bash_timeout": false,
  "ok": true,
- "stderr_tail": " done in 61s\n[lit_search] fulltext-rag: judged 1902.04043: no support\n[lit_search] mechanism: model call 8 done in 61s\n[lit_search] fulltext-rag: judged 1904.00346: no support\n[lit_search] mechanism: model call 9 done in 122s\n[lit_search] fulltext-rag: judged 2609.01549: no support\n[lit_search] mechanism: model call 10 done in 62s\n[lit_search] fulltext-rag: judged 1906.02768: scored\n[lit_search] mechanism: model call 11 done in 65s\n[lit_search] fulltext-rag: judged 2206.10369: no support\n[lit_search] mechanism: model call 12 done in 61s\n[lit_search] fulltext-rag: judged 2010.01523: no support\n",
- "cost_usd": 0.233338,
+ "stderr_tail": "l 7 done in 5s\n[lit_search] fulltext-rag: judged 1807.01281: no support\n[lit_search] mechanism: model call 8 done in 6s\n[lit_search] fulltext-rag: judged 1904.00346: no support\n[lit_search] mechanism: model call 9 done in 28s\n[lit_search] fulltext-rag: judged 2609.01549: no support\n[lit_search] mechanism: model call 10 done in 60s\n[lit_search] fulltext-rag: judged 1906.02768: scored\n[lit_search] mechanism: model call 11 done in 57s\n[lit_search] fulltext-rag: judged 2206.10369: no support\n[lit_search] mechanism: model call 12 done in 57s\n[lit_search] fulltext-rag: judged 2010.01523: no support\n",
+ "cost_usd": 0.247496,
  "gold_shown": true,
  "argv": [
   "--papers",
@@ -17,16 +18,18 @@
   "TASK.json"
  ],
  "gold_status": "scored",
- "gold_score": 8.0,
+ "gold_score": 10.0,
  "gold_chunks_read": 6,
  "gold_chunks_total": 9,
  "gold_pdf_fetched": true,
- "best_distractor_score": 2.0,
+ "best_distractor_score": 3.0,
  "gold_rank": 1,
  "statuses": {
-  "scored": 1,
-  "no_support": 11,
+  "scored": 2,
+  "no_support": 10,
   "not_judged": 0
  },
+ "papers_time_limited": 0,
+ "gold_time_limited": false,
  "failed": {}
 }

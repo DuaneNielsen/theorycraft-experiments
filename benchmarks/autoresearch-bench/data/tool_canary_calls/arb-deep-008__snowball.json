@@ -1,14 +1,15 @@
 {
  "task_id": "arb-deep-008",
  "tool": "snowball",
- "wall_s": 184.3,
+ "code_rev": "f0ed1bf",
+ "wall_s": 84.5,
  "exit": 0,
  "timed_out": false,
- "over_120s": true,
+ "over_120s": false,
  "over_bash_timeout": false,
  "ok": true,
- "stderr_tail": "[lit_search] snowball: hop 1 has 208 papers from 3 seeds\n[lit_search] snowball: scoring 208 candidates\n[lit_search] scoring 160 of 208 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 19s\n[lit_search] mechanism: model call 2 done in 64s\n[lit_search] snowball: hop 2 added 517 papers\n[lit_search] snowball: scoring 517 candidates\n[lit_search] scoring 240 of 517 candidates in 3 model call(s)\n[lit_search] mechanism: model call 3 done in 54s\n[lit_search] mechanism: model call 4 done in 115s\n[lit_search] mechanism: model call 5 done in 116s\n",
- "cost_usd": 0.163072,
+ "stderr_tail": "[lit_search] snowball: hop 1 has 208 papers from 3 seeds\n[lit_search] snowball: scoring 208 candidates\n[lit_search] scoring 160 of 208 candidates in 2 model call(s)\n[lit_search] mechanism: model call 1 done in 15s\n[lit_search] mechanism: model call 2 done in 16s\n[lit_search] snowball: hop 2 added 528 papers\n[lit_search] snowball: scoring 528 candidates\n[lit_search] scoring 240 of 527 candidates in 3 model call(s)\n[lit_search] mechanism: model call 3 done in 47s\n[lit_search] mechanism: model call 4 done in 51s\n[lit_search] mechanism: model call 5 done in 59s\n",
+ "cost_usd": 0.192333,
  "gold_shown": false,
  "argv": [
   "--seeds",
@@ -26,8 +27,19 @@
  },
  "gold_rank": null,
  "gold_in_pool": true,
- "gold_rank_full": 115,
+ "gold_rank_full": 208,
  "gold_scored": true,
- "pool_size": 725,
- "pool_unscored": 325
+ "pool_size": 736,
+ "pool_unscored": 336,
+ "top_tie_fraction": 0.003,
+ "cut_tie": {
+  "score": 0.1,
+  "first_row": 22,
+  "unprinted": 46
+ },
+ "pool_unscored_time": 0,
+ "sim_unscored_time": null,
+ "hop2_expansions": 10,
+ "hop2_frontier_planned": 10,
+ "note": "Pool: 736 papers (hop 1: 208, hop 2: 528). The model scored 400 of them; 336 were NOT scored by the model (its budget only covers the papers sharing the most words with the question) and rank below every scored paper by word overlap alone, so a good paper can be among them. Showing the top 25 of 736. Note: rows 22-25 share score 0.1 with 46 more scored papers that are NOT printed; within a tie, papers are ordered by word overlap with the question, so the cut between printed and unprinted is not a relevance judgement."
 }

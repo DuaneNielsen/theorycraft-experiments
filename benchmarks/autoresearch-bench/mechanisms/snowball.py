@@ -299,7 +299,7 @@ def cut_tie(keys: list[float], k: int) -> dict[str, Any] | None:
     if len(keys) <= k or k < 1 or keys[k - 1] != keys[k]:
         return None
     first = next(j for j in range(k) if keys[j] == keys[k - 1]) + 1
-    return {"score": keys[k - 1], "first_row": first, "unprinted": sum(1 for x in keys[k:] if x == keys[k - 1])}
+    return {"score": keys[k - 1] + 0.0, "first_row": first, "unprinted": sum(1 for x in keys[k:] if x == keys[k - 1])}
 
 
 def pool_note(counts: dict[str, Any], shown: int) -> str:
