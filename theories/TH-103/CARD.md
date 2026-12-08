@@ -1,7 +1,7 @@
 # TH-103: Budgeted Structured ask_oracle (Upfront Ambiguity Triage, Q=3)
 
 - **Theory ID:** `TH-103`
-- **Status:** `accepted`
+- **Status:** `inconclusive`
 - **Relevant Benchmarks:** `frontier-spec-ab`
 - **Benchmarks Tested (Theorycraft):** `frontier-spec-ab`
 
@@ -16,6 +16,20 @@ _Not specified._
 - **Separate Fix Pass:** `False`
 
 **Summary:** Start from degraded Prose plus an ask_oracle tool capped at Q=3 questions, requiring upfront ranked ambiguity triage before coding.
+
+## Status 2026-12-08: inconclusive after the scorer change to jeffreys_net_bits
+
+THEORYCRAFT changed frontier-spec-ab's official scorer from raw pass rate to `jeffreys_net_bits` (Duane, TH-077 directive). delta_min was restated from 0.05 pass rate to **12.9 bits**. The runs and data are unchanged. Under README item 5 (Theorycraft theory log, 37 run ids):
+
+| Cell | Δ bits | CI90 | MW-U p | Verdict |
+|---|---|---|---|---|
+| claude, N 6 vs 7 | +15.4 | [7.6, 23.3] | 0.0012 | INCONCLUSIVE |
+| gemini, N 4 vs 6 | +11.1 | [8.3, 13.9] | 0.0095 | INCONCLUSIVE |
+| pooled (DL, Hedges g) | 3.13 | [1.14, 5.12] | — | INCONCLUSIVE |
+
+- Both cells are significant gains over CONTROL, but neither CI90 clears delta_min, so the status drops from `accepted` to `inconclusive`.
+- Both cells are flagged reused-control, legacy-ungated and unversioned (pre-cutoff, so they are flagged, not voided).
+- Re-test `Q1-RETEST-TH-103-FSAB-CLAUDE` runs with an interleaved CONTROL, pre-registered in bits.
 
 ## Q1W3 (frontier-spec-ab, Sonnet 5.5, N=6, sandboxed, `agy` oracle, cap Q=3)
 
