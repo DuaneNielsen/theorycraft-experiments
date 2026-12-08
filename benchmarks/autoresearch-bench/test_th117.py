@@ -29,19 +29,36 @@ class SubsetTests(unittest.TestCase):
     def test_saved_subset_is_the_rule_output(self) -> None:
         saved = json.loads(th117.SUBSET_PATH.read_text(encoding="utf-8"))
         self.assertEqual(saved, th117.subset_record(TASKS))
+        self.assertEqual(saved["id"], "th117-subset-v2")
 
-    def test_five_deep_five_wide_distinct_domains_no_none(self) -> None:
+    PREREG_IDS = ("arb-deep-004 arb-deep-007 arb-deep-012 arb-deep-019 arb-deep-014 arb-deep-015 arb-deep-018 "
+                  "arb-deep-001 arb-deep-006 arb-deep-002 arb-wide-007 arb-wide-005 arb-wide-017 arb-wide-001 "
+                  "arb-wide-008 arb-wide-018 arb-wide-016 arb-wide-011 arb-wide-020 arb-wide-012").split()
+
+    def test_ten_deep_ten_wide_no_none(self) -> None:
         ids = th117.load_subset()
-        self.assertEqual(len(ids), 10)
-        self.assertEqual(len(set(ids)), 10)
+        self.assertEqual(len(ids), 20)
+        self.assertEqual(len(set(ids)), 20)
         for typ in ("deep", "wide"):
-            picked = [BY_ID[i] for i in ids if BY_ID[i]["type"] == typ]
-            self.assertEqual(len(picked), 5)
-            self.assertEqual(len({t["category"] for t in picked}), 5)
+            self.assertEqual(sum(BY_ID[i]["type"] == typ for i in ids), 10)
         self.assertFalse(any(BY_ID[i].get("is_none") for i in ids))
+
+    def test_v2_is_exactly_the_preregistered_list(self) -> None:
+        self.assertEqual(th117.load_subset(), self.PREREG_IDS)
+
+    def test_v2_keeps_the_original_ten_in_order(self) -> None:
+        v1 = th117.select_subset(TASKS)
+        ids = th117.load_subset()
+        self.assertEqual(ids[:5], v1[:5])
+        self.assertEqual(ids[10:15], v1[5:])
+        self.assertEqual(len(set(v1) - set(ids)), 0)
 
     def test_rule_ignores_task_order(self) -> None:
         self.assertEqual(th117.select_subset(list(reversed(TASKS))), th117.select_subset(TASKS))
+        self.assertEqual(th117.select_subset_v2(list(reversed(TASKS))), th117.select_subset_v2(TASKS))
+
+    def test_smoke_is_first_deep_plus_first_wide(self) -> None:
+        self.assertEqual(th117.smoke_task_ids(th117.load_subset(), TASKS), ["arb-deep-004", "arb-wide-007"])
 
 
 class LeanRunnerTests(unittest.TestCase):
@@ -251,7 +268,7 @@ class EstimateTests(unittest.TestCase):
         with mock.patch.object(th117.subprocess, "run", side_effect=AssertionError("launched")), redirect_stdout(buf):
             self.assertEqual(th117.main(["--dry-run"]), 0)
         text = buf.getvalue()
-        self.assertIn("= 90 sessions", text)
+        self.assertIn("= 180 sessions", text)
         for arm in th117.ALL_ARMS:
             self.assertIn(f"| {arm} |", text)
         self.assertIn("Smoke gate", text)

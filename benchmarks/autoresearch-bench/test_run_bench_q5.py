@@ -83,10 +83,14 @@ class FidelityTests(unittest.TestCase):
         self.assertEqual(rb.mechanism_fidelity("control", self.ws, ""), {"mechanism": None, "executed": None})
 
     def test_real_stub_check_is_not_executed(self) -> None:
+        # The real rerank structural_check (no longer a stub): a trace that scored no candidates with the
+        # reranker fails it, so the session is delivered but not "executed".
         _, sha = mt.write_trace("rerank", {"result": {"ranked": [1]}}, self.ws)
         f = rb.mechanism_fidelity("th115_rerank_audit", self.ws, tool_result_event(f"MECHANISM_OUTPUT {sha}"))
         self.assertFalse(f["executed"])
-        self.assertIn("not implemented", f["structural_missing"][0])
+        self.assertFalse(f["structural_ok"])
+        self.assertEqual(f["delivered"], [sha])
+        self.assertIn("rerank scored only 0 candidates", f["structural_missing"][0])
 
 
 class PerTaskScoreTests(unittest.TestCase):

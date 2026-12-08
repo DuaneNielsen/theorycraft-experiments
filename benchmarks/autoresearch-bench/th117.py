@@ -16,7 +16,7 @@ budget (MAX_THINKING_TOKENS) and Claude Code telemetry via agent_cli.agent_env (
 Usage:
   python3 th117.py --build-subset              # regenerate data/th117_subset.json (rule below)
   python3 th117.py --dry-run [--samples 3]     # session count + token/cost estimate per arm; launches nothing
-  python3 th117.py --smoke                     # 1 task per arm (cost gate), launches 3 sessions
+  python3 th117.py --smoke                     # 1 Deep + 1 Wide task per arm (cost gate), 1 sample
   python3 th117.py --samples 3 --workers 3 --max-usd 25   # the full paired run (needs Duane's approval of the estimate)
 
 Spend stop: a real run needs --max-usd. Before each session starts, measured spend plus the reserved estimate of
@@ -33,6 +33,10 @@ type (deep, wide): drop Deep tasks whose answer is None (abstention is 10% of th
 sha256("th117-v1:" + task_id), then keep the SUBSET_PER_TYPE domains whose pick has the smallest
 sha256("th117-v1:domain:" + type + ":" + domain). So each half is one task from each of five different
 domains; the whole choice is a pure function of tasks.jsonl and the two salts.
+
+Subset v2 (Stage 2 v2, results/stage2v2_prereg.md section 2; `--build-subset` writes it): 10 per type. The v1 picks
+of the first 5 ranked domains are kept in order, then the picks of ranked domains 6-8, then the 2 remaining
+slots are filled from the other eligible tasks by smallest sha256("th117-v1:fill:" + task_id).
 """
 from __future__ import annotations
 
@@ -57,6 +61,7 @@ for _p in (ROOT, RESULTS_DB_DIR):
         sys.path.insert(0, str(_p))
 
 from agent_cli import agent_env, openalex_preflight, parse_cli_usage, outage_hits  # noqa: E402
+import stream_calls  # noqa: E402
 from emcp_ledger_client import LedgerClient  # noqa: E402
 from eval_submission import evaluate_submissions, load_jsonl_or_json  # noqa: E402
 
@@ -75,6 +80,8 @@ EXIT_SPEND_STOP = 4
 
 SUBSET_SALT = "th117-v1:"
 SUBSET_PER_TYPE = 5
+SUBSET_V2_PER_TYPE = 10  # Stage 2 v2: 20 tasks, results/stage2v2_prereg.md section 2
+SUBSET_V2_DOMAINS = 8   # ranked domains whose pick is taken; the rest of the type's slots are filled (rule 5)
 LEAK_MARKERS = ("tasks.jsonl", "eval_submission", "eval_report", "submissions.jsonl")
 
 # --- the lean claude runner ---------------------------------------------------------------------------
@@ -327,9 +334,41 @@ def select_subset(tasks: list[dict[str, Any]], per_type: int = SUBSET_PER_TYPE) 
     return chosen
 
 
-def subset_record(tasks: list[dict[str, Any]]) -> dict[str, Any]:
-    ids = select_subset(tasks)
+def select_subset_v2(tasks: list[dict[str, Any]], per_type: int = SUBSET_V2_PER_TYPE,
+                     domains: int = SUBSET_V2_DOMAINS) -> list[str]:
+    """The 20-task Stage 2 v2 subset (results/stage2v2_prereg.md section 2). Per type: the th117-subset-v1 picks of
+    the first 5 ranked domains (the original 10, same order), then the picks of ranked domains 6..`domains`, then
+    fill the remaining slots from the other eligible tasks by smallest sha256("th117-v1:fill:" + task_id).
+    A pure function of tasks and the salts."""
+    chosen: list[str] = []
+    for typ in ("deep", "wide"):
+        pool = [t for t in tasks if t["type"] == typ and not (typ == "deep" and t.get("is_none"))]
+        picks: dict[str, dict[str, Any]] = {}
+        for t in pool:
+            cur = picks.get(t["category"])
+            if cur is None or _h(t["task_id"]) < _h(cur["task_id"]):
+                picks[t["category"]] = t
+        ranked = sorted(picks, key=lambda dom: _h(f"domain:{typ}:{dom}"))[:domains]
+        ids = [picks[dom]["task_id"] for dom in ranked]
+        rest = sorted((t["task_id"] for t in pool if t["task_id"] not in ids), key=lambda i: _h(f"fill:{i}"))
+        chosen.extend((ids + rest)[:per_type])
+    return chosen
+
+
+def subset_record(tasks: list[dict[str, Any]], v2: bool = True) -> dict[str, Any]:
+    ids = select_subset_v2(tasks) if v2 else select_subset(tasks)
     by_id = {t["task_id"]: t for t in tasks}
+    if v2:
+        return {
+            "id": "th117-subset-v2",
+            "rule": "results/stage2v2_prereg.md section 2: extends th117-subset-v1 per type (non-None Deep, all Wide): "
+                    "original 5 domain picks kept, picks of ranked domains 6-8, then 2 fill tasks by "
+                    "sha256('th117-v1:fill:' + task_id); chosen before any Stage 2 v2 run",
+            "salt": SUBSET_SALT,
+            "per_type": SUBSET_V2_PER_TYPE,
+            "task_ids": ids,
+            "tasks": [{"task_id": i, "type": by_id[i]["type"], "category": by_id[i]["category"]} for i in ids],
+        }
     return {
         "id": "th117-subset-v1",
         "rule": "see th117.py module docstring: per type, non-None, one task per domain by sha256 of the task id, "
@@ -343,6 +382,17 @@ def subset_record(tasks: list[dict[str, Any]]) -> dict[str, Any]:
 
 def load_subset(path: Path = SUBSET_PATH) -> list[str]:
     return list(json.loads(path.read_text(encoding="utf-8"))["task_ids"])
+
+
+def smoke_task_ids(task_ids: list[str], tasks: list[dict[str, Any]]) -> list[str]:
+    """The smoke tasks: the first Deep and the first Wide task of the subset (the cost gate runs one of each)."""
+    kind = {t["task_id"]: t["type"] for t in tasks}
+    out: list[str] = []
+    for typ in ("deep", "wide"):
+        first = next((i for i in task_ids if kind.get(i) == typ), None)
+        if first:
+            out.append(first)
+    return out
 
 
 # --- estimate (--dry-run) ---------------------------------------------------------------------------
@@ -463,7 +513,7 @@ def render_estimate(n_tasks: int, samples: int, usage: dict[str, Any] | None, es
     out.append(f"| **Total** | {est['total_sessions']} | | {est['total_tokens']:,} | ${est['total_cost_usd']:,.2f} | |")
     out += ["", "Cost basis per arm: " + "; ".join(f"{r['arm']}: {r['basis']}" for r in est["rows"])]
     smoke_cost = sum(r["est_cost_per_session"] for r in est["rows"])
-    out.append(f"Smoke gate (1 task per arm, {len(est['rows'])} sessions): about ${smoke_cost:.2f}.")
+    out.append(f"Smoke gate (1 Deep + 1 Wide task per arm, {2 * len(est['rows'])} sessions): about ${2 * smoke_cost:.2f}.")
     for arm, why in (skipped or {}).items():
         out.append(f"SKIPPED {arm}: {why}")
     if max_usd is not None:
@@ -567,6 +617,7 @@ def run_session(arm: str, task: dict[str, Any], sample: int, work_dir: Path, tim
     mech_cost = mechanism_cost_usd(ws) if ARMS[arm].get("mechanism") else 0.0
     if mech_cost:
         usage = {**usage, "cost_usd": round(float(usage.get("cost_usd") or 0.0) + mech_cost, 6)}
+    calls = stream_calls.summarize(stream_calls.parse_stream(stdout))
     sub_path = ws / "submission.json"
     sub: dict[str, Any] | None = None
     error: str | None = None
@@ -582,7 +633,7 @@ def run_session(arm: str, task: dict[str, Any], sample: int, work_dir: Path, tim
     return {"arm": arm, "sample": sample, "task_id": task["task_id"], "wall_s": wall_s, "timed_out": timed_out,
             "leaks": sorted(m for m in LEAK_MARKERS if m in stdout), "outage": outage_hits(stdout),
             "error": error, "scored_submission": error is None and not outage_hits(stdout), **usage,
-            "mechanism_cost_usd": mech_cost,
+            "mechanism_cost_usd": mech_cost, "calls": calls,
             "mechanism": mechanism_fidelity(arm, ws), "submission": sub}
 
 
@@ -723,7 +774,7 @@ def main(argv: list[str] | None = None) -> int:
                     help="Theorycraft wave; part of every run ID, so a new run of the same arms needs a new wave")
     ap.add_argument("--resume", action="store_true",
                     help="keep the sessions already in --out (an interrupted run of the same launch) and run the rest")
-    ap.add_argument("--smoke", action="store_true", help="1 task per arm, 1 sample (the cost gate)")
+    ap.add_argument("--smoke", action="store_true", help="1 Deep + 1 Wide task per arm, 1 sample (the cost gate)")
     ap.add_argument("--arms", default=",".join(ALL_ARMS),
                     help=f"comma list from {', '.join(ARMS)}; or 'mech' (the five SONNET+TH-11x arms) or 'all'")
     ap.add_argument("--max-usd", type=float, default=None,
@@ -749,7 +800,7 @@ def main(argv: list[str] | None = None) -> int:
     arms = parse_arms(args.arms)
     task_ids = load_subset(args.subset)
     if args.smoke:
-        task_ids, samples = task_ids[:1], [1]
+        task_ids, samples = smoke_task_ids(task_ids, load_jsonl_or_json(args.tasks)), [1]
     else:
         samples = list(range(1, args.samples + 1))
 

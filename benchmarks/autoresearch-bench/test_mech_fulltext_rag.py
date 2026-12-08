@@ -225,8 +225,11 @@ def test_cli_prints_between_sentinels_and_passes_the_structural_check(
         workspace: Path, stub_llm: HTTPServer, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture) -> None:
     monkeypatch.chdir(workspace)
     rc = ls.run_mechanism(mech, _args(",".join(PAPERS)), workspace)
-    out = capsys.readouterr().out
-    assert rc == 0
+    cap = capsys.readouterr()
+    out = cap.out
+    # Flaky in the field (rc 1 with no message): a failed run must say why. run_mechanism returns 1 on any
+    # exception, so the stderr tail names the cause (no paper-qa in the interpreter, CUDA OOM under GPU contention...).
+    assert rc == 0, f"run_mechanism rc={rc}; stderr tail: {cap.err[-1500:]}"
     lines = out.strip().splitlines()
     assert lines[0] == lines[-1] and lines[0].startswith("MECHANISM_OUTPUT ")
     traces = mt.load_traces(workspace, mech.NAME)
