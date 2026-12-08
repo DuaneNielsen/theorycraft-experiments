@@ -154,20 +154,22 @@ class LedgerClient:
         status_reason: str = "",
         description: str = "",
         version: str = "v1",
+        measurement_class: str | None = None,
     ) -> dict[str, Any] | None:
-        return self._req(
-            "POST",
-            "/api/v1/benchmarks",
-            {
-                "benchmark_id": benchmark_id,
-                "type": bench_type,
-                "version": version,
-                "official_scorer": official_scorer,
-                "status": status,
-                "status_reason": status_reason,
-                "description": description,
-            },
-        )
+        """measurement_class: binary_battery | continuous | judge_rubric. The ledger refuses an official_scorer that does
+        not fit the class, and (once app.require_benchmark_class is on) a new benchmark without one."""
+        payload: dict[str, Any] = {
+            "benchmark_id": benchmark_id,
+            "type": bench_type,
+            "version": version,
+            "official_scorer": official_scorer,
+            "status": status,
+            "status_reason": status_reason,
+            "description": description,
+        }
+        if measurement_class is not None:
+            payload["measurement_class"] = measurement_class
+        return self._req("POST", "/api/v1/benchmarks", payload)
 
     def register_theory(
         self,

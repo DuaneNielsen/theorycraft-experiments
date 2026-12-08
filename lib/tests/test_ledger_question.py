@@ -25,3 +25,12 @@ def test_question_tag_explicit_and_env(monkeypatch):
     monkeypatch.delenv("EMCP_QUESTION")
     c.start_run(benchmark_id="b", arm="CONTROL", model="m")
     assert "question" not in sent["body"]["tags"]
+
+
+def test_register_benchmark_sends_measurement_class_only_when_given(monkeypatch):
+    sent = _capture(monkeypatch)
+    c = m.LedgerClient("http://x")
+    c.register_benchmark("b", bench_type="spec_fidelity", official_scorer="jeffreys_net_bits", measurement_class="binary_battery")
+    assert sent["body"]["measurement_class"] == "binary_battery"
+    c.register_benchmark("b", bench_type="spec_fidelity", official_scorer="overall_pass_rate")
+    assert "measurement_class" not in sent["body"]
