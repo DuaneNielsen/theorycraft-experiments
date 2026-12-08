@@ -50,6 +50,8 @@ TH-122-v2 spent about 2.4x CONTROL's tokens on frontier-spec-ab (964k vs 408k me
 
 ## Prep screener (go/no-go before any scored run)
 
+> **Amended:** the mvcc-ssi screener was NO-GO; the wave moved to frontier-plan-engine under [PREREG-AMEND-1.md](PREREG-AMEND-1.md) (floor rule, public-saturation check, new screener gates, author-cluster threat to validity).
+
 Screener runs are pilots: they do not count toward N and are not scored arms.
 
 1. Run **2 Sonnet CONTROL screener runs** on the degraded prose. **GO only if both score at or below 0.80 hidden.**
