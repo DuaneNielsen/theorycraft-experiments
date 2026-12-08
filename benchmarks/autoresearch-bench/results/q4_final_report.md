@@ -53,7 +53,7 @@ The ledger columns below come from a read-only `GET /api/v1/theories/{id}/rule-a
 | TH-114 full-text | testing | testing | V2 practical INCONCLUSIVE and Welch NOISE. Deep +0.0333 [−0.0667, +0.1333] and Wide −0.0272 [−0.0554, +0.0037]. |
 | TH-115 rerank | testing | testing | V2 practical REJECT and Welch NOISE. Higher Wide recall yielded nearly identical IoU and two fewer Deep solves. |
 | TH-116 best-of-two | accepted | testing | Outside Q4. The registered ID denotes the compute-matched public-selection baseline. An early Q4 note floated the same number for task routing. That proposal was never registered or run. [Registered baseline](../../../theories/TH-116.md) · [Q4 proposal](../../frontier-ai-lit-2026/Q4_FINDINGS.md) |
-| TH-117 Opus | testing | testing | The card says **confirmed** for the small paired run. The observed gain is confined to Deep, on one benchmark in one model family. [Card](../../../theories/TH-117.md) · [Live advice](http://127.0.0.1:4190/api/v1/theories/TH-117/rule-advice) |
+| TH-117 Opus | testing | testing | TH-117 was manually returned to testing when it had no scores in Theorycraft. The observed gain is confined to Deep, on one benchmark in one model family. The Opus retest is on the backlog (Q4-T46). [Card](../../../theories/TH-117.md) · [Live advice](http://127.0.0.1:4190/api/v1/theories/TH-117/rule-advice) |
 | TH-118 parallel Sonnet | inconclusive | testing | The card matches the stored status. Five Wide tasks showed a gain, while the composite interval spans loss and useful gain. [Card](../../../theories/TH-118.md) · [Live advice](http://127.0.0.1:4190/api/v1/theories/TH-118/rule-advice) |
 
 ## Cost per task

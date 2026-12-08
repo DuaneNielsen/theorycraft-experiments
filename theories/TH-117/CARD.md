@@ -1,7 +1,8 @@
 # TH-117: Model power: Opus beats Sonnet at literature discovery
 
 - **Theory ID:** `TH-117`
-- **Status:** `confirmed`
+- **Status:** `testing`
+- **Reason:** TH-117 was manually returned to testing when it had no scores in Theorycraft. The Opus retest is on the backlog (Q4-T46).
 - **Relevant Benchmarks:** `autoresearch-bench-s42`
 - **Benchmarks Tested (Theorycraft):** `autoresearch-bench-s42`
 
