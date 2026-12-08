@@ -310,9 +310,9 @@ def ensure_benchmark(ledger: LedgerClient) -> str:
     if any(b.get("benchmark_id") == BENCH_ID for b in rows):
         return "present"
     ledger.register_benchmark(
-        BENCH_ID, bench_type="spec_fidelity", official_scorer="hidden_s_test", status="active",
+        BENCH_ID, bench_type="spec_fidelity", official_scorer="jeffreys_net_bits", measurement_class="binary_battery", status="active",
         status_reason="Q1W6 second benchmark (219 tests, stratified public/hidden split in experiments/2026-12-08-q1w6-mvcc-ssi-second-benchmark/split.json).",
-        description="MVCC + Serializable Snapshot Isolation KV engine in Rust (NDJSON). Scored by hidden_s_test: pass fraction over the hidden tests of the stratified split (higher is better).",
+        description="MVCC + Serializable Snapshot Isolation KV engine in Rust (NDJSON). Scored by jeffreys_net_bits over the hidden tests of the stratified split (higher is better).",
     )
     return "registered"
 
