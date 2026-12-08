@@ -51,6 +51,15 @@ Full analysis: [`experiments/2026-12-08-q1w4-frontier-spec-ab-neon/RESULTS.md`](
 - Audit: oracle questions from transcripts equal the log in 4/4 runs, cap 12 held, all 41 answers from `agy`, no reset or log edit, no leak. agy ledger tokens exclude thinking tokens; thinking is 21.9k to 23.9k per v2 run, reported separately.
 - Status stays `testing` (one benchmark, one model, N=4, confounded and not compute-matched; no written promotion rule).
 
+## Q1W5 result (compute-matched BoN-3, frontier-spec-ab, Neon; CONTROL s5-s16, v2 s5-s8)
+
+Full analysis: [`RESULTS.md`](../experiments/2026-12-08-q1w5-frontier-spec-ab-bon3/RESULTS.md).
+
+- **v2 vs compute-matched BoN-3: +16.9 pp, CI90 [+12.6, +21.2], MW-U p 0.029, Cliff +1.00, SIGNIFICANT_GAIN** (ACCEPT per PREREG). v2 vs oracle best-of-3 (0.8235): +14.7 pp. v2's lift is not explained by compute in this cell.
+- Public `s_val` is 1.0 in every run, so BoN selection is degenerate; the informative number is the oracle bound, which stays well below 0.97.
+- v2 uses 0.78x BoN-3 ledger tokens (median) and about 36k tokens per pp over CONTROL N=12. Still dominated by TH-093 on cost (equal score).
+- Status stays `testing` (one benchmark and model, v2 N=4, README item 5 needs a second cell).
+
 ## Status
 
 `testing`: one benchmark, one model, N=6. Next: a second benchmark with an information-gap control, and a detector variant that first checks every named FR/code block (the observed blind spot) before asking.
