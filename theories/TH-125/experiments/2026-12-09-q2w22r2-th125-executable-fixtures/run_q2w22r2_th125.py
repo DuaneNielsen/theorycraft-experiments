@@ -324,13 +324,13 @@ def format_smoke_results(
 ) -> dict[str, Any]:
     """Format runner results to match plans/descriptors/smoke-results.schema.json."""
     out = []
-    cells_map: dict[tuple[str, str], list[str]] = {}
+    cells_map: dict[str, list[str]] = {}
     for r in rows:
         leak_hits = r.get("leak_hits") or []
         arm = r.get("arm", THEORY_ID)
         bid = r["benchmark_id"]
         rid = r.get("run_id", "")
-        cells_map.setdefault((bid, arm), []).append(rid)
+        cells_map.setdefault(bid, []).append(rid)
         entry: dict[str, Any] = {
             "run_id": rid,
             "arm": arm,
@@ -338,6 +338,7 @@ def format_smoke_results(
             "model": r["model"],
             "sample": r["sample"],
             "overall_pass_rate": r["overall_pass_rate"] if r.get("status") == "ok" else None,
+            "s_test": r["overall_pass_rate"] if r.get("status") == "ok" else None,
             "timed_out": bool(r.get("timed_out")),
             "round_timed_out": r.get("round_timed_out") or [],
             "leak": bool(r.get("leak") or leak_hits),
@@ -351,8 +352,8 @@ def format_smoke_results(
             entry["error"] = r["error"]
         out.append(entry)
     gate_cells = [
-        {"benchmark_id": bid, "theory_id": arm, "run_ids": rids}
-        for (bid, arm), rids in sorted(cells_map.items())
+        {"benchmark_id": bid, "theory_id": THEORY_ID, "run_ids": rids}
+        for bid, rids in sorted(cells_map.items())
     ]
     return {
         "wave": wave,
