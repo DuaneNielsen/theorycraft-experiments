@@ -49,5 +49,13 @@ Using Theorycraft's live empirical control profiles (`GET /api/v1/controls`), **
 
 ## 4. Smoke Rules & Smoke Gate
 
-- **Smoke Design:** 4 runs (`s_smoke`) exercising BOTH benchmarks and BOTH `CONTROL` + catalog theory paths (`frontier-spec-ab`: `CONTROL` + `TH-052`; `fcs-207`: `CONTROL` + `TH-098`), archived to archive-disk via `lib/archive_run.py --record`.
-- **Gate:** `0` timeouts, `0` leaks, valid non-floor/non-ceiling scores (`frontier-spec-ab` `s_test` in `(0, 1)`; `fcs-207` `score > 0`), all 4 archived. Clean smoke runs count toward the 94-run total (leaving 90 remaining runs in `BATCH`).
+- **Smoke Design:** 4 sparse runs (`--mode smoke`, `stage="smoke"`) exercising BOTH benchmarks and BOTH `CONTROL` + catalog theory paths:
+  - `frontier-spec-ab`: `CONTROL` (`s7`), `TH-052` (`s1`)
+  - `fcs-207`: `CONTROL` (`s6`), `TH-098` (`s1`)
+- **Explicit Smoke-Gate Policy (`plans/scripts/smoke-gate-lib.mjs`):**
+  - `per_benchmark`:
+    - `frontier-spec-ab`: `metric: "s_test"`, `direction: "higher"`, `floor: 0`, `ceiling: 1`
+    - `fcs-207`: `metric: "score"`, `direction: "higher"`, `floor: 0`, `ceiling: "none"` (unbounded/0..100+ algorithmic score)
+  - `cells` (explicit 4 sparse cells): `(frontier-spec-ab, CONTROL)`, `(frontier-spec-ab, TH-052)`, `(fcs-207, CONTROL)`, `(fcs-207, TH-098)` on `gemini-4-hydrogen-medium`.
+  - `allow_budget_timeout: false`.
+- **Gate Failure Conditions:** `0` timeouts, `0` leaks, valid non-floor/non-ceiling scores per benchmark, all 4 archived to archive-disk via `lib/archive_run.py --record`. Clean smoke runs count toward the 94-run total (leaving 90 remaining runs in `BATCH`, ordered most-decisive first with interleaved `CONTROL`).
