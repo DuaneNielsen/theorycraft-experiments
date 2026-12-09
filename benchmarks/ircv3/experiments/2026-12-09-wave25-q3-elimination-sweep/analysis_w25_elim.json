@@ -1,0 +1,1114 @@
+{
+  "wave": "wave25-q3-elim",
+  "smoke_wave": "wave25-smoke",
+  "counts": {
+    "total": 60,
+    "ok": 59,
+    "timeout": 1,
+    "excluded": 0,
+    "total_tokens": 15525047,
+    "batch_tokens": 12779401
+  },
+  "pass_rate_summary": {
+    "frontier-spec-ab": {
+      "CONTROL": {
+        "n_ok": 6,
+        "mean_pass_rate": 0.7549,
+        "sd_pass_rate": 0.035605,
+        "median_pass_rate": 0.7353,
+        "mean_tokens": 96475.5
+      },
+      "TH-057": {
+        "n_ok": 6,
+        "mean_pass_rate": 0.7647,
+        "sd_pass_rate": 0.06167,
+        "median_pass_rate": 0.7794,
+        "mean_tokens": 202707.8
+      },
+      "TH-107": {
+        "n_ok": 6,
+        "mean_pass_rate": 0.7108,
+        "sd_pass_rate": 0.022132,
+        "median_pass_rate": 0.7059,
+        "mean_tokens": 233997.2
+      },
+      "TH-108": {
+        "n_ok": 6,
+        "mean_pass_rate": 0.7549,
+        "sd_pass_rate": 0.044263,
+        "median_pass_rate": 0.7647,
+        "mean_tokens": 206778.8
+      },
+      "TH-110": {
+        "n_ok": 6,
+        "mean_pass_rate": 0.7353,
+        "sd_pass_rate": 0.072015,
+        "median_pass_rate": 0.7353,
+        "mean_tokens": 188186.3
+      }
+    },
+    "ircv3": {
+      "CONTROL": {
+        "n_ok": 6,
+        "mean_pass_rate": 0.956989,
+        "sd_pass_rate": 0.011278,
+        "median_pass_rate": 0.959677,
+        "mean_tokens": 158154.8
+      },
+      "TH-057": {
+        "n_ok": 5,
+        "mean_pass_rate": 0.963441,
+        "sd_pass_rate": 0.004498,
+        "median_pass_rate": 0.962366,
+        "mean_tokens": 423183.4
+      },
+      "TH-107": {
+        "n_ok": 6,
+        "mean_pass_rate": 0.964158,
+        "sd_pass_rate": 0.007345,
+        "median_pass_rate": 0.965054,
+        "mean_tokens": 383906.7
+      },
+      "TH-108": {
+        "n_ok": 6,
+        "mean_pass_rate": 0.963262,
+        "sd_pass_rate": 0.00926,
+        "median_pass_rate": 0.965054,
+        "mean_tokens": 383918
+      },
+      "TH-110": {
+        "n_ok": 6,
+        "mean_pass_rate": 0.963262,
+        "sd_pass_rate": 0.007146,
+        "median_pass_rate": 0.962366,
+        "mean_tokens": 324002
+      }
+    }
+  },
+  "theorycraft_rule_advice": {
+    "TH-057": {
+      "current_status": "inconclusive",
+      "implied_status": "rejected",
+      "pooled": {
+        "excess_ci90": [
+          -1.2746,
+          -0.088
+        ],
+        "excess_over_delta_min": -0.6813,
+        "g": 0.1096,
+        "g_ci90": [
+          -0.3385,
+          0.5577
+        ],
+        "k": 3,
+        "scale": "Hedges g (DerSimonian-Laird random effects, CI90)",
+        "studies": 3,
+        "tau2": 0.1599,
+        "verdict": "REJECT"
+      },
+      "reasons": [
+        "spends >= 1.5x control tokens but does not ACCEPT against TH-116 BoN-2 in any cell",
+        "REJECT in 1 powered cells, significant harm in 0 powered cells, pooled REJECT with 2 powered contributors"
+      ],
+      "cells": [
+        {
+          "attainable_ceiling": 40.83780000000001,
+          "benchmark_id": "frontier-spec-ab",
+          "benchmark_rev": "v1",
+          "ci90": [
+            -5.6003,
+            5.4462
+          ],
+          "ci_sd_floor_applied": false,
+          "cliffs_delta": 0.3611,
+          "delta_min": 8.4,
+          "delta_min_mode": "absolute",
+          "delta_min_set": true,
+          "delta_min_spec": 8.4,
+          "delta_signed": -0.077,
+          "excluded_from_pool_zero_spread": false,
+          "excluded_invalid": {
+            "by_cause": {
+              "unspecified": 2
+            },
+            "control": 2,
+            "reasons": [
+              {
+                "cause": "unspecified",
+                "failure_category": "harness",
+                "failure_reason": "Launched by mistake on 2026-12-08: the Q1W5 smoke used --samples 9, which run_ab.py reads as a count (samples 1-9), not sample 9; this overwrote the excluded Q1W4 420 s pilot record for s1 and started s2. Stopped by the coordinator; neither run belongs to any pre-registered design.",
+                "n": 2
+              }
+            ],
+            "treatment": 0
+          },
+          "headroom": 39.09015000000001,
+          "hedges_g": -0.0141,
+          "inference_engine": "welch_t",
+          "inference_method": "welch_t",
+          "instrument": "unversioned",
+          "interleaved": true,
+          "mann_whitney_method": "exact_ties",
+          "mann_whitney_p": 0.3225,
+          "model_family": "gemini",
+          "models": [
+            "gemini-4-hydrogen-medium"
+          ],
+          "n_control": 6,
+          "n_treatment": 6,
+          "p_value": null,
+          "powered": true,
+          "progress": {
+            "ceiling": 40.8378,
+            "control": 0.7782,
+            "delta_min": 0.0477,
+            "floor": -135.4289,
+            "gain": -0.0004,
+            "gain_ci90": [
+              -0.0318,
+              0.0309
+            ],
+            "treatment": 0.7778
+          },
+          "question_tags": {
+            "Q1": 0,
+            "Q2": 14,
+            "Q3": 12,
+            "Q4": 0,
+            "untagged": 20
+          },
+          "run_ids": [
+            "fs-control_prose-s1",
+            "fs-control_prose-s2",
+            "fs-control_prose-s3",
+            "fs-control_prose-s4",
+            "fs-control_prose-s5",
+            "fs-control_prose-s6",
+            "fs-control_prose-s3-gemini-4-neon-medium",
+            "fs-control_prose-s4-gemini-4-neon-medium",
+            "fs-control_prose-s5-gemini-4-neon-medium",
+            "fs-control_prose-s6-gemini-4-neon-medium",
+            "fs-control_prose-s7-gemini-4-neon-medium",
+            "fs-control_prose-s8-gemini-4-neon-medium",
+            "fs-control_prose-s9-gemini-4-neon-medium",
+            "fs-control_prose-s10-gemini-4-neon-medium",
+            "fs-control_prose-s13-gemini-4-neon-medium",
+            "fs-control_prose-s14-gemini-4-neon-medium",
+            "fs-control_prose-s11-gemini-4-neon-medium",
+            "fs-control_prose-s15-gemini-4-neon-medium",
+            "fs-control_prose-s16-gemini-4-neon-medium",
+            "fs-control_prose-s12-gemini-4-neon-medium",
+            "q2w24-frontier-spec-ab-control-s7",
+            "q2w24-frontier-spec-ab-control-s8",
+            "q2w24-frontier-spec-ab-control-s9",
+            "q2w24-frontier-spec-ab-control-s10",
+            "q2w24-frontier-spec-ab-control-s11",
+            "q2w24-frontier-spec-ab-control-s12",
+            "q2w24-frontier-spec-ab-control-s13",
+            "q2w24-frontier-spec-ab-control-s14",
+            "q2w24-frontier-spec-ab-control-s15",
+            "q2w24-frontier-spec-ab-control-s16",
+            "q2w24-frontier-spec-ab-control-s17",
+            "q2w24-frontier-spec-ab-control-s18",
+            "q2w24-frontier-spec-ab-control-s19",
+            "q2w24-frontier-spec-ab-control-s20",
+            "run-001209-frontier-spec-ab-control",
+            "run-001210-frontier-spec-ab-th-057",
+            "run-001219-frontier-spec-ab-control",
+            "run-001220-frontier-spec-ab-th-057",
+            "run-001224-frontier-spec-ab-control",
+            "run-001225-frontier-spec-ab-th-057",
+            "run-001229-frontier-spec-ab-control",
+            "run-001230-frontier-spec-ab-th-057",
+            "run-001234-frontier-spec-ab-control",
+            "run-001235-frontier-spec-ab-th-057",
+            "run-001239-frontier-spec-ab-control",
+            "run-001240-frontier-spec-ab-th-057"
+          ],
+          "saturated": false,
+          "sd_floor_applied": false,
+          "sd_used": 5.0494,
+          "significant_harm": false,
+          "task_subset": "all",
+          "token_ratio": 2.1011,
+          "verdict": "REJECT",
+          "vs_bon2_th116": {
+            "ci90": [
+              -6.2912,
+              9.1744
+            ],
+            "delta_signed": 1.4416,
+            "n_baseline": 4,
+            "verdict": "INCONCLUSIVE"
+          }
+        },
+        {
+          "attainable_ceiling": 21.669499999999992,
+          "benchmark_id": "ircv3",
+          "benchmark_rev": "v1",
+          "ci90": [
+            -2.354,
+            3.5944
+          ],
+          "ci_sd_floor_applied": false,
+          "cliffs_delta": 0.0813,
+          "delta_min": 2.9,
+          "delta_min_mode": "absolute",
+          "delta_min_set": true,
+          "delta_min_spec": 2.9,
+          "delta_signed": 0.6202,
+          "excluded_from_pool_zero_spread": false,
+          "headroom": 14.814187499999992,
+          "hedges_g": 0.1344,
+          "inference_engine": "welch_t",
+          "inference_method": "welch_t",
+          "instrument": "unversioned",
+          "interleaved": "legacy-reused",
+          "mann_whitney_method": "normal",
+          "mann_whitney_p": 0.746,
+          "model_family": "gemini",
+          "models": [
+            "gemini-4-hydrogen-medium"
+          ],
+          "n_control": 16,
+          "n_treatment": 10,
+          "p_value": null,
+          "powered": true,
+          "progress": {
+            "ceiling": 42.1919,
+            "control": 0.9624,
+            "delta_min": 0.0031,
+            "floor": -897.0302,
+            "gain": 0.0007,
+            "gain_ci90": [
+              -0.0025,
+              0.0038
+            ],
+            "treatment": 0.963
+          },
+          "question_tags": {
+            "Q1": 0,
+            "Q2": 0,
+            "Q3": 12,
+            "Q4": 0,
+            "untagged": 14
+          },
+          "run_ids": [
+            "ctrl-ircv3-hydrogen-var-1",
+            "ctrl-ircv3-hydrogen-var-10",
+            "ctrl-ircv3-hydrogen-var-2",
+            "ctrl-ircv3-hydrogen-var-3",
+            "ctrl-ircv3-hydrogen-var-4",
+            "ctrl-ircv3-hydrogen-var-5",
+            "ctrl-ircv3-hydrogen-var-6",
+            "ctrl-ircv3-hydrogen-var-7",
+            "ctrl-ircv3-hydrogen-var-8",
+            "ctrl-ircv3-hydrogen-var-9",
+            "ircv3-w16b-th-057-h2m-s1",
+            "ircv3-w16b-th-057-h2m-s2",
+            "ircv3-w16b-th-057-h2m-s3",
+            "ircv3-w16b-th-057-h2m-s4",
+            "run-001214-ircv3-control",
+            "run-001215-ircv3-th-057",
+            "run-001244-ircv3-control",
+            "run-001247-ircv3-th-057",
+            "run-001249-ircv3-control",
+            "run-001250-ircv3-th-057",
+            "run-001254-ircv3-control",
+            "run-001255-ircv3-th-057",
+            "run-001259-ircv3-control",
+            "run-001260-ircv3-th-057",
+            "run-001264-ircv3-control",
+            "run-001265-ircv3-th-057"
+          ],
+          "saturated": false,
+          "sd_floor_applied": false,
+          "sd_used": 4.4683,
+          "significant_harm": false,
+          "task_subset": "all",
+          "timed_out": {
+            "control": 0,
+            "treatment": 1
+          },
+          "token_ratio": 2.3895,
+          "validity": "legacy-ungated",
+          "verdict": "INCONCLUSIVE",
+          "vs_bon2_th116": {
+            "ci90": [
+              -12.7933,
+              3.1582
+            ],
+            "delta_signed": -4.8176,
+            "n_baseline": 4,
+            "verdict": "INCONCLUSIVE"
+          }
+        }
+      ]
+    },
+    "TH-107": {
+      "current_status": "inconclusive",
+      "implied_status": "testing",
+      "pooled": {
+        "excess_ci90": [
+          -6.0617,
+          0.9592
+        ],
+        "excess_over_delta_min": -2.5512,
+        "g": -0.6504,
+        "g_ci90": [
+          -2.0145,
+          0.7138
+        ],
+        "k": 2,
+        "scale": "Hedges g (DerSimonian-Laird random effects, CI90)",
+        "studies": 2,
+        "tau2": 8.8123,
+        "verdict": "INCONCLUSIVE"
+      },
+      "reasons": [
+        "spends >= 1.5x control tokens but does not ACCEPT against TH-116 BoN-2 in any cell",
+        "short of the rule: 0 powered ACCEPT cell(s); rejection needs 2 powered cells on one route: REJECT in 1 powered cells, significant harm in 0 powered cells, pooled INCONCLUSIVE with 2 powered contributors"
+      ],
+      "cells": [
+        {
+          "attainable_ceiling": 40.83780000000001,
+          "benchmark_id": "frontier-spec-ab",
+          "benchmark_rev": "v1",
+          "ci90": [
+            -6.8129,
+            -1.5311
+          ],
+          "ci_sd_floor_applied": false,
+          "cliffs_delta": -0.8611,
+          "delta_min": 8.4,
+          "delta_min_mode": "absolute",
+          "delta_min_set": true,
+          "delta_min_spec": 8.4,
+          "delta_signed": -4.172,
+          "excluded_from_pool_zero_spread": false,
+          "excluded_invalid": {
+            "by_cause": {
+              "unspecified": 2
+            },
+            "control": 2,
+            "reasons": [
+              {
+                "cause": "unspecified",
+                "failure_category": "harness",
+                "failure_reason": "Launched by mistake on 2026-12-08: the Q1W5 smoke used --samples 9, which run_ab.py reads as a count (samples 1-9), not sample 9; this overwrote the excluded Q1W4 420 s pilot record for s1 and started s2. Stopped by the coordinator; neither run belongs to any pre-registered design.",
+                "n": 2
+              }
+            ],
+            "treatment": 0
+          },
+          "headroom": 39.09015000000001,
+          "hedges_g": -1.5655,
+          "inference_engine": "welch_t",
+          "inference_method": "welch_t",
+          "instrument": "unversioned",
+          "interleaved": true,
+          "mann_whitney_method": "exact_ties",
+          "mann_whitney_p": 0.0108,
+          "model_family": "gemini",
+          "models": [
+            "gemini-4-hydrogen-medium"
+          ],
+          "n_control": 6,
+          "n_treatment": 6,
+          "p_value": null,
+          "powered": true,
+          "progress": {
+            "ceiling": 40.8378,
+            "control": 0.7782,
+            "delta_min": 0.0477,
+            "floor": -135.4289,
+            "gain": -0.0237,
+            "gain_ci90": [
+              -0.0387,
+              -0.0087
+            ],
+            "treatment": 0.7546
+          },
+          "question_tags": {
+            "Q1": 0,
+            "Q2": 14,
+            "Q3": 12,
+            "Q4": 0,
+            "untagged": 20
+          },
+          "run_ids": [
+            "fs-control_prose-s1",
+            "fs-control_prose-s2",
+            "fs-control_prose-s3",
+            "fs-control_prose-s4",
+            "fs-control_prose-s5",
+            "fs-control_prose-s6",
+            "fs-control_prose-s3-gemini-4-neon-medium",
+            "fs-control_prose-s4-gemini-4-neon-medium",
+            "fs-control_prose-s5-gemini-4-neon-medium",
+            "fs-control_prose-s6-gemini-4-neon-medium",
+            "fs-control_prose-s7-gemini-4-neon-medium",
+            "fs-control_prose-s8-gemini-4-neon-medium",
+            "fs-control_prose-s9-gemini-4-neon-medium",
+            "fs-control_prose-s10-gemini-4-neon-medium",
+            "fs-control_prose-s13-gemini-4-neon-medium",
+            "fs-control_prose-s14-gemini-4-neon-medium",
+            "fs-control_prose-s11-gemini-4-neon-medium",
+            "fs-control_prose-s15-gemini-4-neon-medium",
+            "fs-control_prose-s16-gemini-4-neon-medium",
+            "fs-control_prose-s12-gemini-4-neon-medium",
+            "q2w24-frontier-spec-ab-control-s7",
+            "q2w24-frontier-spec-ab-control-s8",
+            "q2w24-frontier-spec-ab-control-s9",
+            "q2w24-frontier-spec-ab-control-s10",
+            "q2w24-frontier-spec-ab-control-s11",
+            "q2w24-frontier-spec-ab-control-s12",
+            "q2w24-frontier-spec-ab-control-s13",
+            "q2w24-frontier-spec-ab-control-s14",
+            "q2w24-frontier-spec-ab-control-s15",
+            "q2w24-frontier-spec-ab-control-s16",
+            "q2w24-frontier-spec-ab-control-s17",
+            "q2w24-frontier-spec-ab-control-s18",
+            "q2w24-frontier-spec-ab-control-s19",
+            "q2w24-frontier-spec-ab-control-s20",
+            "run-001209-frontier-spec-ab-control",
+            "run-001211-frontier-spec-ab-th-107",
+            "run-001219-frontier-spec-ab-control",
+            "run-001221-frontier-spec-ab-th-107",
+            "run-001224-frontier-spec-ab-control",
+            "run-001226-frontier-spec-ab-th-107",
+            "run-001229-frontier-spec-ab-control",
+            "run-001231-frontier-spec-ab-th-107",
+            "run-001234-frontier-spec-ab-control",
+            "run-001236-frontier-spec-ab-th-107",
+            "run-001239-frontier-spec-ab-control",
+            "run-001241-frontier-spec-ab-th-107"
+          ],
+          "saturated": false,
+          "sd_floor_applied": false,
+          "sd_used": 2.4599,
+          "significant_harm": false,
+          "task_subset": "all",
+          "token_ratio": 2.4255,
+          "verdict": "REJECT",
+          "vs_bon2_th116": {
+            "ci90": [
+              -10.161,
+              4.8543
+            ],
+            "delta_signed": -2.6534,
+            "n_baseline": 4,
+            "verdict": "REJECT"
+          }
+        },
+        {
+          "attainable_ceiling": 21.669499999999992,
+          "benchmark_id": "ircv3",
+          "benchmark_rev": "v1",
+          "ci90": [
+            -3.2055,
+            4.2726
+          ],
+          "ci_sd_floor_applied": false,
+          "cliffs_delta": 0.0688,
+          "delta_min": 2.9,
+          "delta_min_mode": "absolute",
+          "delta_min_set": true,
+          "delta_min_spec": 2.9,
+          "delta_signed": 0.5335,
+          "excluded_from_pool_zero_spread": false,
+          "headroom": 14.814187499999992,
+          "hedges_g": 0.1012,
+          "inference_engine": "welch_t",
+          "inference_method": "welch_t",
+          "instrument": "unversioned",
+          "interleaved": "legacy-reused",
+          "mann_whitney_method": "normal",
+          "mann_whitney_p": 0.7883,
+          "model_family": "gemini",
+          "models": [
+            "gemini-4-hydrogen-medium"
+          ],
+          "n_control": 16,
+          "n_treatment": 10,
+          "p_value": null,
+          "powered": true,
+          "progress": {
+            "ceiling": 42.1919,
+            "control": 0.9624,
+            "delta_min": 0.0031,
+            "floor": -897.0302,
+            "gain": 0.0006,
+            "gain_ci90": [
+              -0.0034,
+              0.0045
+            ],
+            "treatment": 0.9629
+          },
+          "question_tags": {
+            "Q1": 0,
+            "Q2": 0,
+            "Q3": 12,
+            "Q4": 0,
+            "untagged": 14
+          },
+          "run_ids": [
+            "ctrl-ircv3-hydrogen-var-1",
+            "ctrl-ircv3-hydrogen-var-10",
+            "ctrl-ircv3-hydrogen-var-2",
+            "ctrl-ircv3-hydrogen-var-3",
+            "ctrl-ircv3-hydrogen-var-4",
+            "ctrl-ircv3-hydrogen-var-5",
+            "ctrl-ircv3-hydrogen-var-6",
+            "ctrl-ircv3-hydrogen-var-7",
+            "ctrl-ircv3-hydrogen-var-8",
+            "ctrl-ircv3-hydrogen-var-9",
+            "ircv3-w13-th-107-h2m-s1",
+            "ircv3-w13-th-107-h2m-s2",
+            "ircv3-w13-th-107-h2m-s3",
+            "ircv3-w13-th-107-h2m-s4",
+            "run-001214-ircv3-control",
+            "run-001216-ircv3-th-107",
+            "run-001244-ircv3-control",
+            "run-001246-ircv3-th-107",
+            "run-001249-ircv3-control",
+            "run-001251-ircv3-th-107",
+            "run-001254-ircv3-control",
+            "run-001256-ircv3-th-107",
+            "run-001259-ircv3-control",
+            "run-001261-ircv3-th-107",
+            "run-001264-ircv3-control",
+            "run-001266-ircv3-th-107"
+          ],
+          "saturated": false,
+          "sd_floor_applied": false,
+          "sd_used": 5.1065,
+          "significant_harm": false,
+          "task_subset": "all",
+          "token_ratio": 2.2957,
+          "validity": "legacy-ungated",
+          "verdict": "INCONCLUSIVE",
+          "vs_bon2_th116": {
+            "ci90": [
+              -12.8697,
+              3.0613
+            ],
+            "delta_signed": -4.9042,
+            "n_baseline": 4,
+            "verdict": "INCONCLUSIVE"
+          }
+        }
+      ]
+    },
+    "TH-108": {
+      "current_status": "inconclusive",
+      "implied_status": "testing",
+      "pooled": {
+        "excess_ci90": [
+          -2.3295,
+          0.4167
+        ],
+        "excess_over_delta_min": -0.9564,
+        "g": 0.2697,
+        "g_ci90": [
+          -0.2784,
+          0.8178
+        ],
+        "k": 2,
+        "scale": "Hedges g (DerSimonian-Laird random effects, CI90)",
+        "studies": 2,
+        "tau2": 1.1486,
+        "verdict": "INCONCLUSIVE"
+      },
+      "reasons": [
+        "spends >= 1.5x control tokens but does not ACCEPT against TH-116 BoN-2 in any cell",
+        "short of the rule: 0 powered ACCEPT cell(s); rejection needs 2 powered cells on one route: REJECT in 1 powered cells, significant harm in 0 powered cells, pooled INCONCLUSIVE with 2 powered contributors"
+      ],
+      "cells": [
+        {
+          "attainable_ceiling": 40.83780000000001,
+          "benchmark_id": "frontier-spec-ab",
+          "benchmark_rev": "v1",
+          "ci90": [
+            -5.2018,
+            4.312
+          ],
+          "ci_sd_floor_applied": false,
+          "cliffs_delta": 0.1389,
+          "delta_min": 8.4,
+          "delta_min_mode": "absolute",
+          "delta_min_set": true,
+          "delta_min_spec": 8.4,
+          "delta_signed": -0.4449,
+          "excluded_from_pool_zero_spread": false,
+          "excluded_invalid": {
+            "by_cause": {
+              "unspecified": 2
+            },
+            "control": 2,
+            "reasons": [
+              {
+                "cause": "unspecified",
+                "failure_category": "harness",
+                "failure_reason": "Launched by mistake on 2026-12-08: the Q1W5 smoke used --samples 9, which run_ab.py reads as a count (samples 1-9), not sample 9; this overwrote the excluded Q1W4 420 s pilot record for s1 and started s2. Stopped by the coordinator; neither run belongs to any pre-registered design.",
+                "n": 2
+              }
+            ],
+            "treatment": 0
+          },
+          "headroom": 39.09015000000001,
+          "hedges_g": -0.0927,
+          "inference_engine": "welch_t",
+          "inference_method": "welch_t",
+          "instrument": "unversioned",
+          "interleaved": true,
+          "mann_whitney_method": "exact_ties",
+          "mann_whitney_p": 0.7294,
+          "model_family": "gemini",
+          "models": [
+            "gemini-4-hydrogen-medium"
+          ],
+          "n_control": 6,
+          "n_treatment": 6,
+          "p_value": null,
+          "powered": true,
+          "progress": {
+            "ceiling": 40.8378,
+            "control": 0.7782,
+            "delta_min": 0.0477,
+            "floor": -135.4289,
+            "gain": -0.0025,
+            "gain_ci90": [
+              -0.0295,
+              0.0245
+            ],
+            "treatment": 0.7757
+          },
+          "question_tags": {
+            "Q1": 0,
+            "Q2": 14,
+            "Q3": 12,
+            "Q4": 0,
+            "untagged": 20
+          },
+          "run_ids": [
+            "fs-control_prose-s1",
+            "fs-control_prose-s2",
+            "fs-control_prose-s3",
+            "fs-control_prose-s4",
+            "fs-control_prose-s5",
+            "fs-control_prose-s6",
+            "fs-control_prose-s3-gemini-4-neon-medium",
+            "fs-control_prose-s4-gemini-4-neon-medium",
+            "fs-control_prose-s5-gemini-4-neon-medium",
+            "fs-control_prose-s6-gemini-4-neon-medium",
+            "fs-control_prose-s7-gemini-4-neon-medium",
+            "fs-control_prose-s8-gemini-4-neon-medium",
+            "fs-control_prose-s9-gemini-4-neon-medium",
+            "fs-control_prose-s10-gemini-4-neon-medium",
+            "fs-control_prose-s13-gemini-4-neon-medium",
+            "fs-control_prose-s14-gemini-4-neon-medium",
+            "fs-control_prose-s11-gemini-4-neon-medium",
+            "fs-control_prose-s15-gemini-4-neon-medium",
+            "fs-control_prose-s16-gemini-4-neon-medium",
+            "fs-control_prose-s12-gemini-4-neon-medium",
+            "q2w24-frontier-spec-ab-control-s7",
+            "q2w24-frontier-spec-ab-control-s8",
+            "q2w24-frontier-spec-ab-control-s9",
+            "q2w24-frontier-spec-ab-control-s10",
+            "q2w24-frontier-spec-ab-control-s11",
+            "q2w24-frontier-spec-ab-control-s12",
+            "q2w24-frontier-spec-ab-control-s13",
+            "q2w24-frontier-spec-ab-control-s14",
+            "q2w24-frontier-spec-ab-control-s15",
+            "q2w24-frontier-spec-ab-control-s16",
+            "q2w24-frontier-spec-ab-control-s17",
+            "q2w24-frontier-spec-ab-control-s18",
+            "q2w24-frontier-spec-ab-control-s19",
+            "q2w24-frontier-spec-ab-control-s20",
+            "run-001209-frontier-spec-ab-control",
+            "run-001212-frontier-spec-ab-th-108",
+            "run-001219-frontier-spec-ab-control",
+            "run-001222-frontier-spec-ab-th-108",
+            "run-001224-frontier-spec-ab-control",
+            "run-001227-frontier-spec-ab-th-108",
+            "run-001229-frontier-spec-ab-control",
+            "run-001232-frontier-spec-ab-th-108",
+            "run-001234-frontier-spec-ab-control",
+            "run-001237-frontier-spec-ab-th-108",
+            "run-001239-frontier-spec-ab-control",
+            "run-001242-frontier-spec-ab-th-108"
+          ],
+          "saturated": false,
+          "sd_floor_applied": false,
+          "sd_used": 4.4309,
+          "significant_harm": false,
+          "task_subset": "all",
+          "token_ratio": 2.1433,
+          "verdict": "REJECT",
+          "vs_bon2_th116": {
+            "ci90": [
+              -6.3776,
+              8.5251
+            ],
+            "delta_signed": 1.0737,
+            "n_baseline": 4,
+            "verdict": "INCONCLUSIVE"
+          }
+        },
+        {
+          "attainable_ceiling": 21.669499999999992,
+          "benchmark_id": "ircv3",
+          "benchmark_rev": "v1",
+          "ci90": [
+            -0.9848,
+            5.1947
+          ],
+          "ci_sd_floor_applied": false,
+          "cliffs_delta": 0.25,
+          "delta_min": 2.9,
+          "delta_min_mode": "absolute",
+          "delta_min_set": true,
+          "delta_min_spec": 2.9,
+          "delta_signed": 2.1049,
+          "excluded_from_pool_zero_spread": false,
+          "headroom": 14.814187499999992,
+          "hedges_g": 0.4504,
+          "inference_engine": "welch_t",
+          "inference_method": "welch_t",
+          "instrument": "unversioned",
+          "interleaved": "legacy-reused",
+          "mann_whitney_method": "normal",
+          "mann_whitney_p": 0.2921,
+          "model_family": "gemini",
+          "models": [
+            "gemini-4-hydrogen-medium"
+          ],
+          "n_control": 16,
+          "n_treatment": 10,
+          "p_value": null,
+          "powered": true,
+          "progress": {
+            "ceiling": 42.1919,
+            "control": 0.9624,
+            "delta_min": 0.0031,
+            "floor": -897.0302,
+            "gain": 0.0022,
+            "gain_ci90": [
+              -0.001,
+              0.0055
+            ],
+            "treatment": 0.9646
+          },
+          "question_tags": {
+            "Q1": 0,
+            "Q2": 0,
+            "Q3": 12,
+            "Q4": 0,
+            "untagged": 14
+          },
+          "run_ids": [
+            "ctrl-ircv3-hydrogen-var-1",
+            "ctrl-ircv3-hydrogen-var-10",
+            "ctrl-ircv3-hydrogen-var-2",
+            "ctrl-ircv3-hydrogen-var-3",
+            "ctrl-ircv3-hydrogen-var-4",
+            "ctrl-ircv3-hydrogen-var-5",
+            "ctrl-ircv3-hydrogen-var-6",
+            "ctrl-ircv3-hydrogen-var-7",
+            "ctrl-ircv3-hydrogen-var-8",
+            "ctrl-ircv3-hydrogen-var-9",
+            "ircv3-w13-th-108-h2m-s1",
+            "ircv3-w13-th-108-h2m-s2",
+            "ircv3-w13-th-108-h2m-s3",
+            "ircv3-w13-th-108-h2m-s4",
+            "run-001214-ircv3-control",
+            "run-001217-ircv3-th-108",
+            "run-001244-ircv3-control",
+            "run-001245-ircv3-th-108",
+            "run-001249-ircv3-control",
+            "run-001252-ircv3-th-108",
+            "run-001254-ircv3-control",
+            "run-001257-ircv3-th-108",
+            "run-001259-ircv3-control",
+            "run-001262-ircv3-th-108",
+            "run-001264-ircv3-control",
+            "run-001267-ircv3-th-108"
+          ],
+          "saturated": false,
+          "sd_floor_applied": false,
+          "sd_used": 4.5262,
+          "significant_harm": false,
+          "task_subset": "all",
+          "token_ratio": 2.2848,
+          "validity": "legacy-ungated",
+          "verdict": "INCONCLUSIVE",
+          "vs_bon2_th116": {
+            "ci90": [
+              -11.348,
+              4.6824
+            ],
+            "delta_signed": -3.3328,
+            "n_baseline": 4,
+            "verdict": "INCONCLUSIVE"
+          }
+        }
+      ]
+    },
+    "TH-110": {
+      "current_status": "inconclusive",
+      "implied_status": "testing",
+      "pooled": {
+        "excess_ci90": [
+          -0.9731,
+          0.2571
+        ],
+        "excess_over_delta_min": -0.358,
+        "g": 0.1696,
+        "g_ci90": [
+          -0.2599,
+          0.5992
+        ],
+        "k": 4,
+        "scale": "Hedges g (DerSimonian-Laird random effects, CI90)",
+        "studies": 4,
+        "tau2": 0.293,
+        "verdict": "INCONCLUSIVE"
+      },
+      "reasons": [
+        "spends >= 1.5x control tokens but does not ACCEPT against TH-116 BoN-2 in any cell",
+        "short of the rule: 0 powered ACCEPT cell(s); rejection needs 2 powered cells on one route: REJECT in 1 powered cells, significant harm in 0 powered cells, pooled INCONCLUSIVE with 2 powered contributors"
+      ],
+      "cells": [
+        {
+          "attainable_ceiling": 40.83780000000001,
+          "benchmark_id": "frontier-spec-ab",
+          "benchmark_rev": "v1",
+          "ci90": [
+            -12.0239,
+            4.5376
+          ],
+          "ci_sd_floor_applied": false,
+          "cliffs_delta": -0.1389,
+          "delta_min": 8.4,
+          "delta_min_mode": "absolute",
+          "delta_min_set": true,
+          "delta_min_spec": 8.4,
+          "delta_signed": -3.7432,
+          "excluded_from_pool_zero_spread": false,
+          "excluded_invalid": {
+            "by_cause": {
+              "unspecified": 2
+            },
+            "control": 2,
+            "reasons": [
+              {
+                "cause": "unspecified",
+                "failure_category": "harness",
+                "failure_reason": "Launched by mistake on 2026-12-08: the Q1W5 smoke used --samples 9, which run_ab.py reads as a count (samples 1-9), not sample 9; this overwrote the excluded Q1W4 420 s pilot record for s1 and started s2. Stopped by the coordinator; neither run belongs to any pre-registered design.",
+                "n": 2
+              }
+            ],
+            "treatment": 0
+          },
+          "headroom": 39.09015000000001,
+          "hedges_g": -0.4681,
+          "inference_engine": "welch_t",
+          "inference_method": "welch_t",
+          "instrument": "unversioned",
+          "interleaved": true,
+          "mann_whitney_method": "exact_ties",
+          "mann_whitney_p": 0.7424,
+          "model_family": "gemini",
+          "models": [
+            "gemini-4-hydrogen-medium"
+          ],
+          "n_control": 6,
+          "n_treatment": 6,
+          "p_value": null,
+          "powered": true,
+          "progress": {
+            "ceiling": 40.8378,
+            "control": 0.7782,
+            "delta_min": 0.0477,
+            "floor": -135.4289,
+            "gain": -0.0212,
+            "gain_ci90": [
+              -0.0682,
+              0.0257
+            ],
+            "treatment": 0.757
+          },
+          "question_tags": {
+            "Q1": 0,
+            "Q2": 14,
+            "Q3": 12,
+            "Q4": 0,
+            "untagged": 20
+          },
+          "run_ids": [
+            "fs-control_prose-s1",
+            "fs-control_prose-s2",
+            "fs-control_prose-s3",
+            "fs-control_prose-s4",
+            "fs-control_prose-s5",
+            "fs-control_prose-s6",
+            "fs-control_prose-s3-gemini-4-neon-medium",
+            "fs-control_prose-s4-gemini-4-neon-medium",
+            "fs-control_prose-s5-gemini-4-neon-medium",
+            "fs-control_prose-s6-gemini-4-neon-medium",
+            "fs-control_prose-s7-gemini-4-neon-medium",
+            "fs-control_prose-s8-gemini-4-neon-medium",
+            "fs-control_prose-s9-gemini-4-neon-medium",
+            "fs-control_prose-s10-gemini-4-neon-medium",
+            "fs-control_prose-s13-gemini-4-neon-medium",
+            "fs-control_prose-s14-gemini-4-neon-medium",
+            "fs-control_prose-s11-gemini-4-neon-medium",
+            "fs-control_prose-s15-gemini-4-neon-medium",
+            "fs-control_prose-s16-gemini-4-neon-medium",
+            "fs-control_prose-s12-gemini-4-neon-medium",
+            "q2w24-frontier-spec-ab-control-s7",
+            "q2w24-frontier-spec-ab-control-s8",
+            "q2w24-frontier-spec-ab-control-s9",
+            "q2w24-frontier-spec-ab-control-s10",
+            "q2w24-frontier-spec-ab-control-s11",
+            "q2w24-frontier-spec-ab-control-s12",
+            "q2w24-frontier-spec-ab-control-s13",
+            "q2w24-frontier-spec-ab-control-s14",
+            "q2w24-frontier-spec-ab-control-s15",
+            "q2w24-frontier-spec-ab-control-s16",
+            "q2w24-frontier-spec-ab-control-s17",
+            "q2w24-frontier-spec-ab-control-s18",
+            "q2w24-frontier-spec-ab-control-s19",
+            "q2w24-frontier-spec-ab-control-s20",
+            "run-001209-frontier-spec-ab-control",
+            "run-001213-frontier-spec-ab-th-110",
+            "run-001219-frontier-spec-ab-control",
+            "run-001223-frontier-spec-ab-th-110",
+            "run-001224-frontier-spec-ab-control",
+            "run-001228-frontier-spec-ab-th-110",
+            "run-001229-frontier-spec-ab-control",
+            "run-001233-frontier-spec-ab-th-110",
+            "run-001234-frontier-spec-ab-control",
+            "run-001238-frontier-spec-ab-th-110",
+            "run-001239-frontier-spec-ab-control",
+            "run-001243-frontier-spec-ab-th-110"
+          ],
+          "saturated": false,
+          "sd_floor_applied": false,
+          "sd_used": 7.381,
+          "significant_harm": false,
+          "task_subset": "all",
+          "token_ratio": 1.9506,
+          "verdict": "REJECT",
+          "vs_bon2_th116": {
+            "ci90": [
+              -11.7642,
+              7.3152
+            ],
+            "delta_signed": -2.2245,
+            "n_baseline": 4,
+            "verdict": "REJECT"
+          }
+        },
+        {
+          "attainable_ceiling": 21.669499999999992,
+          "benchmark_id": "ircv3",
+          "benchmark_rev": "v1",
+          "ci90": [
+            -0.1634,
+            8.4777
+          ],
+          "ci_sd_floor_applied": false,
+          "cliffs_delta": 0.2875,
+          "delta_min": 2.9,
+          "delta_min_mode": "absolute",
+          "delta_min_set": true,
+          "delta_min_spec": 2.9,
+          "delta_signed": 4.1572,
+          "excluded_from_pool_zero_spread": false,
+          "headroom": 14.814187499999992,
+          "hedges_g": 0.7204,
+          "inference_engine": "welch_t",
+          "inference_method": "welch_t",
+          "instrument": "unversioned",
+          "interleaved": "legacy-reused",
+          "mann_whitney_method": "normal",
+          "mann_whitney_p": 0.2282,
+          "model_family": "gemini",
+          "models": [
+            "gemini-4-hydrogen-medium"
+          ],
+          "n_control": 16,
+          "n_treatment": 10,
+          "p_value": null,
+          "powered": true,
+          "progress": {
+            "ceiling": 42.1919,
+            "control": 0.9624,
+            "delta_min": 0.0031,
+            "floor": -897.0302,
+            "gain": 0.0044,
+            "gain_ci90": [
+              -0.0002,
+              0.009
+            ],
+            "treatment": 0.9668
+          },
+          "question_tags": {
+            "Q1": 0,
+            "Q2": 0,
+            "Q3": 12,
+            "Q4": 0,
+            "untagged": 14
+          },
+          "run_ids": [
+            "ctrl-ircv3-hydrogen-var-1",
+            "ctrl-ircv3-hydrogen-var-10",
+            "ctrl-ircv3-hydrogen-var-2",
+            "ctrl-ircv3-hydrogen-var-3",
+            "ctrl-ircv3-hydrogen-var-4",
+            "ctrl-ircv3-hydrogen-var-5",
+            "ctrl-ircv3-hydrogen-var-6",
+            "ctrl-ircv3-hydrogen-var-7",
+            "ctrl-ircv3-hydrogen-var-8",
+            "ctrl-ircv3-hydrogen-var-9",
+            "ircv3-w13-th-110-h2m-s1",
+            "ircv3-w13-th-110-h2m-s2",
+            "ircv3-w13-th-110-h2m-s3",
+            "ircv3-w13-th-110-h2m-s4",
+            "run-001214-ircv3-control",
+            "run-001218-ircv3-th-110",
+            "run-001244-ircv3-control",
+            "run-001248-ircv3-th-110",
+            "run-001249-ircv3-control",
+            "run-001253-ircv3-th-110",
+            "run-001254-ircv3-control",
+            "run-001258-ircv3-th-110",
+            "run-001259-ircv3-control",
+            "run-001263-ircv3-th-110",
+            "run-001264-ircv3-control",
+            "run-001268-ircv3-th-110"
+          ],
+          "saturated": false,
+          "sd_floor_applied": false,
+          "sd_used": 5.5882,
+          "significant_harm": false,
+          "task_subset": "all",
+          "token_ratio": 1.8867,
+          "validity": "legacy-ungated",
+          "verdict": "INCONCLUSIVE",
+          "vs_bon2_th116": {
+            "ci90": [
+              -9.5888,
+              7.0277
+            ],
+            "delta_signed": -1.2806,
+            "n_baseline": 4,
+            "verdict": "INCONCLUSIVE"
+          }
+        }
+      ]
+    }
+  }
+}
