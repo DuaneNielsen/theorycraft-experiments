@@ -87,6 +87,30 @@ def node_root() -> Path | None:
     return Path(n).resolve().parent.parent if n else None
 
 
+def prepare_codex_home(sbx_home: Path, account: Path) -> Path:
+    """Seed only file-based login in the disposable home. Never mount the account directory."""
+    target = sbx_home / ".codex-vixkings"
+    target.mkdir(mode=0o700, parents=True, exist_ok=False)
+    auth = json.loads((account / "auth.json").read_text())
+    # Prevent a disposable login from rotating the real account's refresh token.
+    auth.pop("OPENAI_API_KEY", None)
+    auth["tokens"]["refresh_token"] = ""
+    with open(target / "auth.json", "x", opener=lambda p, flags: os.open(p, flags, 0o600)) as f:
+        json.dump(auth, f)
+    return sbx_home
+
+
+def codex_binary() -> Path:
+    # Devhost installs the Codex npm package beside node. Avoid the host shell wrapper in bwrap.
+    root = node_root()
+    if root is None:
+        raise RuntimeError("Codex requires the node installation on devhost")
+    binary = root / "bin/codex"
+    if not binary.is_file():
+        raise RuntimeError(f"missing Codex CLI: {binary}")
+    return binary
+
+
 def prepare_home(sbx_home: Path) -> Path:
     """Throwaway HOME holding only claude auth. The refresh token is NOT copied: a refresh inside
     the sandbox would rotate it and could log out the real session; the run must finish on the
@@ -214,9 +238,9 @@ def bwrap_prefix(
     ws: rw workspace (also the cwd). sock_dir: rw dir holding the proxy socket and any oracle socket.
     sbx_home: throwaway HOME from prepare_home(). extra_ro / extra_rw: further paths bound at the same
     location read-only / read-write (must exist). extra_env: added to the cleared environment.
-    runner: "claude" (default; binds the claude install) or "agy" (binds only the agy binary, read-only).
+    runner: claude binds its install, agy binds its binary, codex uses the CLI in the bound node installation.
     """
-    if runner not in ("claude", "agy"):
+    if runner not in ("claude", "agy", "codex"):
         raise ValueError(f"unknown runner {runner!r}")
     ws, sock_dir, sbx_home = (Path(p).resolve() for p in (ws, sock_dir, sbx_home))
     real_claude_dir = claude_binary().parent.parent  # .../share/claude
@@ -233,7 +257,7 @@ def bwrap_prefix(
     ]
     if runner == "claude":
         args += ["--ro-bind", str(claude_binary().parent.parent), str(real_claude_dir)]
-    else:
+    elif runner == "agy":
         args += ["--ro-bind", str(agy_binary()), str(agy_binary())]
     nr = node_root()
     if nr and str(nr).startswith(str(REAL_HOME)):
@@ -291,6 +315,8 @@ AGY_ALLOWED_HOSTS: dict[str, str] = {
 
 
 def allowed_hosts_for(runner: str) -> dict[str, str]:
+    if runner == "codex":
+        return {"chatgpt.com": "Codex ChatGPT model endpoint"}
     return AGY_ALLOWED_HOSTS if runner == "agy" else ALLOWED_HOSTS
 
 
