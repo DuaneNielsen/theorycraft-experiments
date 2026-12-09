@@ -182,6 +182,21 @@ def to_gate_row(rec: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+class _StageForwardingLedger:
+    """Thin proxy ensuring both CONTROL and TH-123 pass the exact same stage tag."""
+
+    def __init__(self, inner: LedgerClient, stage: str) -> None:
+        self._inner = inner
+        self._stage = stage
+
+    def start_run(self, *args: Any, **kwargs: Any) -> dict[str, Any] | None:
+        kwargs.setdefault("stage", self._stage)
+        return self._inner.start_run(*args, **kwargs)
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._inner, name)
+
+
 def main(argv: list[str] | None = None) -> int:
     os.environ.setdefault("EMCP_QUESTION", "Q3")
     ap = argparse.ArgumentParser(description="Wave 24 interleaved TH-123 runner on scb-file_backup")
@@ -201,7 +216,8 @@ def main(argv: list[str] | None = None) -> int:
     samples = w17.parse_samples(args.samples)
     schedule = build_interleaved_schedule(args.arms, samples)
     args.work_dir.mkdir(parents=True, exist_ok=True)
-    ledger = None if args.no_ledger else LedgerClient(base_url=args.ledger_url, fail_open=False)
+    raw_ledger = None if args.no_ledger else LedgerClient(base_url=args.ledger_url, fail_open=False)
+    ledger: Any = None if raw_ledger is None else _StageForwardingLedger(raw_ledger, args.stage)
     if ledger is not None:
         w17.log(f"Ledger {args.ledger_url} health: {ledger.health()}")
 

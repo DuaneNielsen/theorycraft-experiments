@@ -30,6 +30,26 @@ def test_benchmark_constants_match_scb_file_backup() -> None:
     assert w24.PINNED_TOTAL == 89
 
 
+def test_stage_forwarding_ledger_applies_uniform_stage() -> None:
+    captured: list[dict[str, object]] = []
+
+    class _DummyLedger:
+        def start_run(self, **kwargs: object) -> dict[str, object]:
+            captured.append(kwargs)
+            return {"run_id": "run-dummy"}
+
+    proxy = w24._StageForwardingLedger(_DummyLedger(), stage="scored")  # type: ignore[arg-type]
+    proxy.start_run(benchmark_id="scb-file_backup", arm="TH-123", model="gemini-4-hydrogen-medium")
+    assert captured == [
+        {
+            "benchmark_id": "scb-file_backup",
+            "arm": "TH-123",
+            "model": "gemini-4-hydrogen-medium",
+            "stage": "scored",
+        }
+    ]
+
+
 def test_to_gate_row_passes_smoke_gate_lib() -> None:
     recs = [
         {
