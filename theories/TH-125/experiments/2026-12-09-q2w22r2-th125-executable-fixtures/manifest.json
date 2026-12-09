@@ -1,0 +1,1452 @@
+{
+  "wave": "Q2W22R2",
+  "question": "Q2",
+  "slug": "2026-12-09-q2w22r2-th125-executable-fixtures",
+  "stage1_model": "gemini-4-hydrogen-medium",
+  "stage2_model": "claude-sonnet-5-5",
+  "total_runs": 24,
+  "smoke_runs": 4,
+  "batch_runs": 20,
+  "runs": [
+    {
+      "run_id": "run-001145-scb-file-backup-control",
+      "benchmark_id": "scb-file_backup",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": null,
+      "stage2_model": null,
+      "sample": 1,
+      "passed": 66,
+      "pinned_total": 89,
+      "overall_pass_rate": 0.741573,
+      "pass_counts": {
+        "Core": 1,
+        "Functionality": 18,
+        "Regression": 47,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 1,
+        "Functionality": 20,
+        "Regression": 68,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [],
+      "created_fixtures": [],
+      "fixture_regression": {},
+      "gate_decision": "control_single_stage",
+      "gate_winner_stage": 1,
+      "gate_reason": "control",
+      "total_tokens": 260244,
+      "total_wall_s": 283.2,
+      "stage": "smoke",
+      "archive_path": "/data/archive/research-evidence/scb-file_backup/run-001145-scb-file-backup-control"
+    },
+    {
+      "run_id": "run-001144-scb-file-backup-th-125",
+      "benchmark_id": "scb-file_backup",
+      "arm": "TH-125",
+      "theory_id": "TH-125",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": "claude",
+      "stage2_model": "claude-sonnet-5-5",
+      "sample": 1,
+      "passed": 64,
+      "pinned_total": 89,
+      "overall_pass_rate": 0.719101,
+      "pass_counts": {
+        "Core": 1,
+        "Functionality": 18,
+        "Regression": 45,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 1,
+        "Functionality": 20,
+        "Regression": 68,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [
+        "SPEC_cp1.toml",
+        "SPEC_cp2.toml",
+        "SPEC_cp3.toml",
+        "SPEC_cp4.toml"
+      ],
+      "created_fixtures": [
+        "legacy_fixtures_cp1.py",
+        "legacy_fixtures_cp2.py",
+        "legacy_fixtures_cp3.py",
+        "legacy_fixtures_cp4.py"
+      ],
+      "fixture_regression": {
+        "ran": true,
+        "fixtures": [
+          "legacy_fixtures_cp1.py",
+          "legacy_fixtures_cp2.py",
+          "legacy_fixtures_cp3.py",
+          "legacy_fixtures_cp4.py"
+        ],
+        "s1_passed_count": 11,
+        "s2_passed_count": 11,
+        "regressed": [],
+        "s1_error": null,
+        "s2_error": null,
+        "has_regression": false
+      },
+      "gate_decision": "accepted_stage2",
+      "gate_winner_stage": 2,
+      "gate_reason": "no_code_changes",
+      "total_tokens": 736699,
+      "total_wall_s": 501.4,
+      "stage": "smoke",
+      "archive_path": "/data/archive/research-evidence/scb-file_backup/run-001144-scb-file-backup-th-125"
+    },
+    {
+      "run_id": "run-001150-scb-dag-execution-control",
+      "benchmark_id": "scb-dag_execution",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": null,
+      "stage2_model": null,
+      "sample": 1,
+      "passed": 47,
+      "pinned_total": 51,
+      "overall_pass_rate": 0.921569,
+      "pass_counts": {
+        "Core": 2,
+        "Functionality": 7,
+        "Regression": 38,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 3,
+        "Functionality": 7,
+        "Regression": 41,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [],
+      "created_fixtures": [],
+      "fixture_regression": {},
+      "gate_decision": "control_single_stage",
+      "gate_winner_stage": 1,
+      "gate_reason": "control",
+      "total_tokens": 449246,
+      "total_wall_s": 654.8,
+      "stage": "smoke",
+      "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-001150-scb-dag-execution-control"
+    },
+    {
+      "run_id": "run-001154-scb-dag-execution-th-125",
+      "benchmark_id": "scb-dag_execution",
+      "arm": "TH-125",
+      "theory_id": "TH-125",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": "claude",
+      "stage2_model": "claude-sonnet-5-5",
+      "sample": 1,
+      "passed": 48,
+      "pinned_total": 51,
+      "overall_pass_rate": 0.941176,
+      "pass_counts": {
+        "Core": 2,
+        "Functionality": 7,
+        "Regression": 39,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 3,
+        "Functionality": 7,
+        "Regression": 41,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [
+        "SPEC_cp1.toml",
+        "SPEC_cp2.toml",
+        "SPEC_cp3.toml"
+      ],
+      "created_fixtures": [
+        "legacy_fixtures_cp1.py",
+        "legacy_fixtures_cp2.py",
+        "legacy_fixtures_cp3.py"
+      ],
+      "fixture_regression": {
+        "ran": true,
+        "fixtures": [
+          "legacy_fixtures_cp1.py",
+          "legacy_fixtures_cp2.py",
+          "legacy_fixtures_cp3.py"
+        ],
+        "s1_passed_count": 7,
+        "s2_passed_count": 7,
+        "regressed": [],
+        "s1_error": null,
+        "s2_error": null,
+        "has_regression": false
+      },
+      "gate_decision": "accepted_stage2",
+      "gate_winner_stage": 2,
+      "gate_reason": "no_code_changes",
+      "total_tokens": 1294604,
+      "total_wall_s": 800.4,
+      "stage": "smoke",
+      "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-001154-scb-dag-execution-th-125"
+    },
+    {
+      "run_id": "run-001179-scb-file-backup-control",
+      "benchmark_id": "scb-file_backup",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": null,
+      "stage2_model": null,
+      "sample": 2,
+      "passed": 59,
+      "pinned_total": 89,
+      "overall_pass_rate": 0.662921,
+      "pass_counts": {
+        "Core": 1,
+        "Functionality": 16,
+        "Regression": 42,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 1,
+        "Functionality": 20,
+        "Regression": 68,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [],
+      "created_fixtures": [],
+      "fixture_regression": {},
+      "gate_decision": "control_single_stage",
+      "gate_winner_stage": 1,
+      "gate_reason": "control",
+      "total_tokens": 288004,
+      "total_wall_s": 327.9,
+      "stage": "scored",
+      "archive_path": "/data/archive/research-evidence/scb-file_backup/run-001179-scb-file-backup-control"
+    },
+    {
+      "run_id": "run-001180-scb-file-backup-th-125",
+      "benchmark_id": "scb-file_backup",
+      "arm": "TH-125",
+      "theory_id": "TH-125",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": "claude",
+      "stage2_model": "claude-sonnet-5-5",
+      "sample": 2,
+      "passed": 56,
+      "pinned_total": 89,
+      "overall_pass_rate": 0.629213,
+      "pass_counts": {
+        "Core": 1,
+        "Functionality": 13,
+        "Regression": 42,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 1,
+        "Functionality": 20,
+        "Regression": 68,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [
+        "SPEC_cp1.toml",
+        "SPEC_cp2.toml",
+        "SPEC_cp3.toml",
+        "SPEC_cp4.toml"
+      ],
+      "created_fixtures": [
+        "legacy_fixtures_cp1.py",
+        "legacy_fixtures_cp2.py",
+        "legacy_fixtures_cp3.py",
+        "legacy_fixtures_cp4.py"
+      ],
+      "fixture_regression": {
+        "ran": true,
+        "fixtures": [
+          "legacy_fixtures_cp1.py",
+          "legacy_fixtures_cp2.py",
+          "legacy_fixtures_cp3.py",
+          "legacy_fixtures_cp4.py"
+        ],
+        "s1_passed_count": 11,
+        "s2_passed_count": 11,
+        "regressed": [],
+        "s1_error": null,
+        "s2_error": null,
+        "has_regression": false
+      },
+      "gate_decision": "accepted_stage2",
+      "gate_winner_stage": 2,
+      "gate_reason": "tie_zero_regressions",
+      "total_tokens": 703551,
+      "total_wall_s": 506.4,
+      "stage": "scored",
+      "archive_path": "/data/archive/research-evidence/scb-file_backup/run-001180-scb-file-backup-th-125"
+    },
+    {
+      "run_id": "run-001181-scb-dag-execution-control",
+      "benchmark_id": "scb-dag_execution",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": null,
+      "stage2_model": null,
+      "sample": 2,
+      "passed": 41,
+      "pinned_total": 51,
+      "overall_pass_rate": 0.803922,
+      "pass_counts": {
+        "Core": 2,
+        "Functionality": 7,
+        "Regression": 32,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 3,
+        "Functionality": 7,
+        "Regression": 41,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [],
+      "created_fixtures": [],
+      "fixture_regression": {},
+      "gate_decision": "control_single_stage",
+      "gate_winner_stage": 1,
+      "gate_reason": "control",
+      "total_tokens": 455614,
+      "total_wall_s": 631.4,
+      "stage": "scored",
+      "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-001181-scb-dag-execution-control"
+    },
+    {
+      "run_id": "run-001183-scb-file-backup-control",
+      "benchmark_id": "scb-file_backup",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": null,
+      "stage2_model": null,
+      "sample": 3,
+      "passed": 65,
+      "pinned_total": 89,
+      "overall_pass_rate": 0.730337,
+      "pass_counts": {
+        "Core": 1,
+        "Functionality": 18,
+        "Regression": 46,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 1,
+        "Functionality": 20,
+        "Regression": 68,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [],
+      "created_fixtures": [],
+      "fixture_regression": {},
+      "gate_decision": "control_single_stage",
+      "gate_winner_stage": 1,
+      "gate_reason": "control",
+      "total_tokens": 236378,
+      "total_wall_s": 302.4,
+      "stage": "scored",
+      "archive_path": "/data/archive/research-evidence/scb-file_backup/run-001183-scb-file-backup-control"
+    },
+    {
+      "run_id": "run-001182-scb-dag-execution-th-125",
+      "benchmark_id": "scb-dag_execution",
+      "arm": "TH-125",
+      "theory_id": "TH-125",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": "claude",
+      "stage2_model": "claude-sonnet-5-5",
+      "sample": 2,
+      "passed": 43,
+      "pinned_total": 51,
+      "overall_pass_rate": 0.843137,
+      "pass_counts": {
+        "Core": 2,
+        "Functionality": 7,
+        "Regression": 34,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 3,
+        "Functionality": 7,
+        "Regression": 41,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [
+        "SPEC_cp1.toml",
+        "SPEC_cp2.toml",
+        "SPEC_cp3.toml"
+      ],
+      "created_fixtures": [
+        "legacy_fixtures_cp1.py",
+        "legacy_fixtures_cp2.py",
+        "legacy_fixtures_cp3.py"
+      ],
+      "fixture_regression": {
+        "ran": true,
+        "fixtures": [
+          "legacy_fixtures_cp1.py",
+          "legacy_fixtures_cp2.py",
+          "legacy_fixtures_cp3.py"
+        ],
+        "s1_passed_count": 7,
+        "s2_passed_count": 7,
+        "regressed": [],
+        "s1_error": null,
+        "s2_error": null,
+        "has_regression": false
+      },
+      "gate_decision": "accepted_stage2",
+      "gate_winner_stage": 2,
+      "gate_reason": "no_code_changes",
+      "total_tokens": 1096750,
+      "total_wall_s": 754.0,
+      "stage": "scored",
+      "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-001182-scb-dag-execution-th-125"
+    },
+    {
+      "run_id": "run-001189-scb-file-backup-control",
+      "benchmark_id": "scb-file_backup",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": null,
+      "stage2_model": null,
+      "sample": 4,
+      "passed": 37,
+      "pinned_total": 89,
+      "overall_pass_rate": 0.41573,
+      "pass_counts": {
+        "Core": 1,
+        "Functionality": 16,
+        "Regression": 20,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 1,
+        "Functionality": 20,
+        "Regression": 68,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [],
+      "created_fixtures": [],
+      "fixture_regression": {},
+      "gate_decision": "control_single_stage",
+      "gate_winner_stage": 1,
+      "gate_reason": "control",
+      "total_tokens": 280329,
+      "total_wall_s": 317.9,
+      "stage": "scored",
+      "archive_path": "/data/archive/research-evidence/scb-file_backup/run-001189-scb-file-backup-control"
+    },
+    {
+      "run_id": "run-001186-scb-file-backup-th-125",
+      "benchmark_id": "scb-file_backup",
+      "arm": "TH-125",
+      "theory_id": "TH-125",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": "claude",
+      "stage2_model": "claude-sonnet-5-5",
+      "sample": 3,
+      "passed": 59,
+      "pinned_total": 89,
+      "overall_pass_rate": 0.662921,
+      "pass_counts": {
+        "Core": 1,
+        "Functionality": 16,
+        "Regression": 42,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 1,
+        "Functionality": 20,
+        "Regression": 68,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [
+        "SPEC_cp1.toml",
+        "SPEC_cp2.toml",
+        "SPEC_cp3.toml",
+        "SPEC_cp4.toml"
+      ],
+      "created_fixtures": [
+        "legacy_fixtures_cp1.py",
+        "legacy_fixtures_cp2.py",
+        "legacy_fixtures_cp3.py",
+        "legacy_fixtures_cp4.py"
+      ],
+      "fixture_regression": {
+        "ran": true,
+        "fixtures": [
+          "legacy_fixtures_cp1.py",
+          "legacy_fixtures_cp2.py",
+          "legacy_fixtures_cp3.py",
+          "legacy_fixtures_cp4.py"
+        ],
+        "s1_passed_count": 12,
+        "s2_passed_count": 12,
+        "regressed": [],
+        "s1_error": null,
+        "s2_error": null,
+        "has_regression": false
+      },
+      "gate_decision": "accepted_stage2",
+      "gate_winner_stage": 2,
+      "gate_reason": "tie_zero_regressions",
+      "total_tokens": 927112,
+      "total_wall_s": 609.5,
+      "stage": "scored",
+      "archive_path": "/data/archive/research-evidence/scb-file_backup/run-001186-scb-file-backup-th-125"
+    },
+    {
+      "run_id": "run-001187-scb-dag-execution-control",
+      "benchmark_id": "scb-dag_execution",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": null,
+      "stage2_model": null,
+      "sample": 3,
+      "passed": 48,
+      "pinned_total": 51,
+      "overall_pass_rate": 0.941176,
+      "pass_counts": {
+        "Core": 2,
+        "Functionality": 7,
+        "Regression": 39,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 3,
+        "Functionality": 7,
+        "Regression": 41,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [],
+      "created_fixtures": [],
+      "fixture_regression": {},
+      "gate_decision": "control_single_stage",
+      "gate_winner_stage": 1,
+      "gate_reason": "control",
+      "total_tokens": 443894,
+      "total_wall_s": 587.7,
+      "stage": "scored",
+      "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-001187-scb-dag-execution-control"
+    },
+    {
+      "run_id": "run-001188-scb-dag-execution-th-125",
+      "benchmark_id": "scb-dag_execution",
+      "arm": "TH-125",
+      "theory_id": "TH-125",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": "claude",
+      "stage2_model": "claude-sonnet-5-5",
+      "sample": 3,
+      "passed": 45,
+      "pinned_total": 51,
+      "overall_pass_rate": 0.882353,
+      "pass_counts": {
+        "Core": 3,
+        "Functionality": 7,
+        "Regression": 35,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 3,
+        "Functionality": 7,
+        "Regression": 41,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [
+        "SPEC_cp1.toml",
+        "SPEC_cp2.toml",
+        "SPEC_cp3.toml"
+      ],
+      "created_fixtures": [
+        "legacy_fixtures_cp1.py",
+        "legacy_fixtures_cp2.py",
+        "legacy_fixtures_cp3.py"
+      ],
+      "fixture_regression": {
+        "ran": true,
+        "fixtures": [
+          "legacy_fixtures_cp1.py",
+          "legacy_fixtures_cp2.py",
+          "legacy_fixtures_cp3.py"
+        ],
+        "s1_passed_count": 6,
+        "s2_passed_count": 6,
+        "regressed": [],
+        "s1_error": null,
+        "s2_error": null,
+        "has_regression": false
+      },
+      "gate_decision": "accepted_stage2",
+      "gate_winner_stage": 2,
+      "gate_reason": "no_code_changes",
+      "total_tokens": 1069338,
+      "total_wall_s": 921.1,
+      "stage": "scored",
+      "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-001188-scb-dag-execution-th-125"
+    },
+    {
+      "run_id": "run-001192-scb-file-backup-th-125",
+      "benchmark_id": "scb-file_backup",
+      "arm": "TH-125",
+      "theory_id": "TH-125",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": "claude",
+      "stage2_model": "claude-sonnet-5-5",
+      "sample": 4,
+      "passed": 58,
+      "pinned_total": 89,
+      "overall_pass_rate": 0.651685,
+      "pass_counts": {
+        "Core": 1,
+        "Functionality": 15,
+        "Regression": 42,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 1,
+        "Functionality": 20,
+        "Regression": 68,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [
+        "SPEC_cp1.toml",
+        "SPEC_cp2.toml",
+        "SPEC_cp3.toml",
+        "SPEC_cp4.toml"
+      ],
+      "created_fixtures": [
+        "legacy_fixtures_cp1.py",
+        "legacy_fixtures_cp2.py",
+        "legacy_fixtures_cp3.py",
+        "legacy_fixtures_cp4.py"
+      ],
+      "fixture_regression": {
+        "ran": true,
+        "fixtures": [
+          "legacy_fixtures_cp1.py",
+          "legacy_fixtures_cp2.py",
+          "legacy_fixtures_cp3.py",
+          "legacy_fixtures_cp4.py"
+        ],
+        "s1_passed_count": 13,
+        "s2_passed_count": 13,
+        "regressed": [],
+        "s1_error": null,
+        "s2_error": null,
+        "has_regression": false
+      },
+      "gate_decision": "accepted_stage2",
+      "gate_winner_stage": 2,
+      "gate_reason": "tie_zero_regressions",
+      "total_tokens": 786404,
+      "total_wall_s": 608.2,
+      "stage": "scored",
+      "archive_path": "/data/archive/research-evidence/scb-file_backup/run-001192-scb-file-backup-th-125"
+    },
+    {
+      "run_id": "run-001193-scb-dag-execution-control",
+      "benchmark_id": "scb-dag_execution",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": null,
+      "stage2_model": null,
+      "sample": 4,
+      "passed": 48,
+      "pinned_total": 51,
+      "overall_pass_rate": 0.941176,
+      "pass_counts": {
+        "Core": 2,
+        "Functionality": 7,
+        "Regression": 39,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 3,
+        "Functionality": 7,
+        "Regression": 41,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [],
+      "created_fixtures": [],
+      "fixture_regression": {},
+      "gate_decision": "control_single_stage",
+      "gate_winner_stage": 1,
+      "gate_reason": "control",
+      "total_tokens": 475798,
+      "total_wall_s": 646.8,
+      "stage": "scored",
+      "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-001193-scb-dag-execution-control"
+    },
+    {
+      "run_id": "run-001199-scb-file-backup-control",
+      "benchmark_id": "scb-file_backup",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": null,
+      "stage2_model": null,
+      "sample": 5,
+      "passed": 66,
+      "pinned_total": 89,
+      "overall_pass_rate": 0.741573,
+      "pass_counts": {
+        "Core": 1,
+        "Functionality": 18,
+        "Regression": 47,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 1,
+        "Functionality": 20,
+        "Regression": 68,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [],
+      "created_fixtures": [],
+      "fixture_regression": {},
+      "gate_decision": "control_single_stage",
+      "gate_winner_stage": 1,
+      "gate_reason": "control",
+      "total_tokens": 265126,
+      "total_wall_s": 317.8,
+      "stage": "scored",
+      "archive_path": "/data/archive/research-evidence/scb-file_backup/run-001199-scb-file-backup-control"
+    },
+    {
+      "run_id": "run-001196-scb-dag-execution-th-125",
+      "benchmark_id": "scb-dag_execution",
+      "arm": "TH-125",
+      "theory_id": "TH-125",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": "claude",
+      "stage2_model": "claude-sonnet-5-5",
+      "sample": 4,
+      "passed": 46,
+      "pinned_total": 51,
+      "overall_pass_rate": 0.901961,
+      "pass_counts": {
+        "Core": 2,
+        "Functionality": 7,
+        "Regression": 37,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 3,
+        "Functionality": 7,
+        "Regression": 41,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [
+        "SPEC_cp1.toml",
+        "SPEC_cp2.toml",
+        "SPEC_cp3.toml"
+      ],
+      "created_fixtures": [
+        "legacy_fixtures_cp1.py",
+        "legacy_fixtures_cp2.py",
+        "legacy_fixtures_cp3.py"
+      ],
+      "fixture_regression": {
+        "ran": true,
+        "fixtures": [
+          "legacy_fixtures_cp1.py",
+          "legacy_fixtures_cp2.py",
+          "legacy_fixtures_cp3.py"
+        ],
+        "s1_passed_count": 9,
+        "s2_passed_count": 9,
+        "regressed": [],
+        "s1_error": null,
+        "s2_error": null,
+        "has_regression": false
+      },
+      "gate_decision": "accepted_stage2",
+      "gate_winner_stage": 2,
+      "gate_reason": "no_code_changes",
+      "total_tokens": 930593,
+      "total_wall_s": 849.4,
+      "stage": "scored",
+      "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-001196-scb-dag-execution-th-125"
+    },
+    {
+      "run_id": "run-001200-scb-file-backup-th-125",
+      "benchmark_id": "scb-file_backup",
+      "arm": "TH-125",
+      "theory_id": "TH-125",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": "claude",
+      "stage2_model": "claude-sonnet-5-5",
+      "sample": 5,
+      "passed": 63,
+      "pinned_total": 89,
+      "overall_pass_rate": 0.707865,
+      "pass_counts": {
+        "Core": 1,
+        "Functionality": 17,
+        "Regression": 45,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 1,
+        "Functionality": 20,
+        "Regression": 68,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [
+        "SPEC_cp1.toml",
+        "SPEC_cp2.toml",
+        "SPEC_cp3.toml",
+        "SPEC_cp4.toml"
+      ],
+      "created_fixtures": [
+        "legacy_fixtures_cp1.py",
+        "legacy_fixtures_cp2.py",
+        "legacy_fixtures_cp3.py",
+        "legacy_fixtures_cp4.py"
+      ],
+      "fixture_regression": {
+        "ran": true,
+        "fixtures": [
+          "legacy_fixtures_cp1.py",
+          "legacy_fixtures_cp2.py",
+          "legacy_fixtures_cp3.py",
+          "legacy_fixtures_cp4.py"
+        ],
+        "s1_passed_count": 12,
+        "s2_passed_count": 12,
+        "regressed": [],
+        "s1_error": null,
+        "s2_error": null,
+        "has_regression": false
+      },
+      "gate_decision": "accepted_stage2",
+      "gate_winner_stage": 2,
+      "gate_reason": "tie_zero_regressions",
+      "total_tokens": 1020419,
+      "total_wall_s": 607.1,
+      "stage": "scored",
+      "archive_path": "/data/archive/research-evidence/scb-file_backup/run-001200-scb-file-backup-th-125"
+    },
+    {
+      "run_id": "run-001202-scb-dag-execution-control",
+      "benchmark_id": "scb-dag_execution",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": null,
+      "stage2_model": null,
+      "sample": 5,
+      "passed": 47,
+      "pinned_total": 51,
+      "overall_pass_rate": 0.921569,
+      "pass_counts": {
+        "Core": 2,
+        "Functionality": 7,
+        "Regression": 38,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 3,
+        "Functionality": 7,
+        "Regression": 41,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [],
+      "created_fixtures": [],
+      "fixture_regression": {},
+      "gate_decision": "control_single_stage",
+      "gate_winner_stage": 1,
+      "gate_reason": "control",
+      "total_tokens": 415817,
+      "total_wall_s": 575.5,
+      "stage": "scored",
+      "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-001202-scb-dag-execution-control"
+    },
+    {
+      "run_id": "run-001205-scb-file-backup-control",
+      "benchmark_id": "scb-file_backup",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": null,
+      "stage2_model": null,
+      "sample": 6,
+      "passed": 63,
+      "pinned_total": 89,
+      "overall_pass_rate": 0.707865,
+      "pass_counts": {
+        "Core": 1,
+        "Functionality": 18,
+        "Regression": 44,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 1,
+        "Functionality": 20,
+        "Regression": 68,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [],
+      "created_fixtures": [],
+      "fixture_regression": {},
+      "gate_decision": "control_single_stage",
+      "gate_winner_stage": 1,
+      "gate_reason": "control",
+      "total_tokens": 266740,
+      "total_wall_s": 301.4,
+      "stage": "scored",
+      "archive_path": "/data/archive/research-evidence/scb-file_backup/run-001205-scb-file-backup-control"
+    },
+    {
+      "run_id": "run-001204-scb-dag-execution-th-125",
+      "benchmark_id": "scb-dag_execution",
+      "arm": "TH-125",
+      "theory_id": "TH-125",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": "claude",
+      "stage2_model": "claude-sonnet-5-5",
+      "sample": 5,
+      "passed": 44,
+      "pinned_total": 51,
+      "overall_pass_rate": 0.862745,
+      "pass_counts": {
+        "Core": 2,
+        "Functionality": 6,
+        "Regression": 36,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 3,
+        "Functionality": 7,
+        "Regression": 41,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [
+        "SPEC_cp1.toml",
+        "SPEC_cp2.toml",
+        "SPEC_cp3.toml"
+      ],
+      "created_fixtures": [
+        "legacy_fixtures_cp1.py",
+        "legacy_fixtures_cp2.py",
+        "legacy_fixtures_cp3.py"
+      ],
+      "fixture_regression": {
+        "ran": true,
+        "fixtures": [
+          "legacy_fixtures_cp1.py",
+          "legacy_fixtures_cp2.py",
+          "legacy_fixtures_cp3.py"
+        ],
+        "s1_passed_count": 9,
+        "s2_passed_count": 9,
+        "regressed": [],
+        "s1_error": null,
+        "s2_error": null,
+        "has_regression": false
+      },
+      "gate_decision": "accepted_stage2",
+      "gate_winner_stage": 2,
+      "gate_reason": "no_code_changes",
+      "total_tokens": 939598,
+      "total_wall_s": 749.5,
+      "stage": "scored",
+      "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-001204-scb-dag-execution-th-125"
+    },
+    {
+      "run_id": "run-001207-scb-dag-execution-control",
+      "benchmark_id": "scb-dag_execution",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": null,
+      "stage2_model": null,
+      "sample": 6,
+      "passed": 47,
+      "pinned_total": 51,
+      "overall_pass_rate": 0.921569,
+      "pass_counts": {
+        "Core": 2,
+        "Functionality": 7,
+        "Regression": 38,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 3,
+        "Functionality": 7,
+        "Regression": 41,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [],
+      "created_fixtures": [],
+      "fixture_regression": {},
+      "gate_decision": "control_single_stage",
+      "gate_winner_stage": 1,
+      "gate_reason": "control",
+      "total_tokens": 438885,
+      "total_wall_s": 624.4,
+      "stage": "scored",
+      "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-001207-scb-dag-execution-control"
+    },
+    {
+      "run_id": "run-001206-scb-file-backup-th-125",
+      "benchmark_id": "scb-file_backup",
+      "arm": "TH-125",
+      "theory_id": "TH-125",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": "claude",
+      "stage2_model": "claude-sonnet-5-5",
+      "sample": 6,
+      "passed": 58,
+      "pinned_total": 89,
+      "overall_pass_rate": 0.651685,
+      "pass_counts": {
+        "Core": 1,
+        "Functionality": 15,
+        "Regression": 42,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 1,
+        "Functionality": 20,
+        "Regression": 68,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [
+        "SPEC_cp1.toml",
+        "SPEC_cp2.toml",
+        "SPEC_cp3.toml",
+        "SPEC_cp4.toml"
+      ],
+      "created_fixtures": [
+        "legacy_fixtures_cp1.py",
+        "legacy_fixtures_cp2.py",
+        "legacy_fixtures_cp3.py",
+        "legacy_fixtures_cp4.py"
+      ],
+      "fixture_regression": {
+        "ran": true,
+        "fixtures": [
+          "legacy_fixtures_cp1.py",
+          "legacy_fixtures_cp2.py",
+          "legacy_fixtures_cp3.py",
+          "legacy_fixtures_cp4.py"
+        ],
+        "s1_passed_count": 11,
+        "s2_passed_count": 11,
+        "regressed": [],
+        "s1_error": null,
+        "s2_error": null,
+        "has_regression": false
+      },
+      "gate_decision": "reverted_to_stage1",
+      "gate_winner_stage": 1,
+      "gate_reason": "stage1 self-test regression on 1 item(s): test_backup_scheduler.py::test_invalid_schedules_exit_nonzero[bad_yaml4]",
+      "total_tokens": 1165566,
+      "total_wall_s": 673.9,
+      "stage": "scored",
+      "archive_path": "/data/archive/research-evidence/scb-file_backup/run-001206-scb-file-backup-th-125"
+    },
+    {
+      "run_id": "run-001208-scb-dag-execution-th-125",
+      "benchmark_id": "scb-dag_execution",
+      "arm": "TH-125",
+      "theory_id": "TH-125",
+      "wave": "wave22r2-th125-executable-fixtures",
+      "model": "gemini-4-hydrogen-medium",
+      "stage2_runner": "claude",
+      "stage2_model": "claude-sonnet-5-5",
+      "sample": 6,
+      "passed": 48,
+      "pinned_total": 51,
+      "overall_pass_rate": 0.941176,
+      "pass_counts": {
+        "Core": 3,
+        "Functionality": 7,
+        "Regression": 38,
+        "Error": 0
+      },
+      "total_counts": {
+        "Core": 3,
+        "Functionality": 7,
+        "Regression": 41,
+        "Error": 0
+      },
+      "status": "ok",
+      "error": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "created_specs": [
+        "SPEC_cp1.toml",
+        "SPEC_cp2.toml",
+        "SPEC_cp3.toml"
+      ],
+      "created_fixtures": [
+        "legacy_fixtures_cp1.py",
+        "legacy_fixtures_cp2.py",
+        "legacy_fixtures_cp3.py"
+      ],
+      "fixture_regression": {
+        "ran": true,
+        "fixtures": [
+          "legacy_fixtures_cp1.py",
+          "legacy_fixtures_cp2.py",
+          "legacy_fixtures_cp3.py"
+        ],
+        "s1_passed_count": 8,
+        "s2_passed_count": 8,
+        "regressed": [],
+        "s1_error": null,
+        "s2_error": null,
+        "has_regression": false
+      },
+      "gate_decision": "accepted_stage2",
+      "gate_winner_stage": 2,
+      "gate_reason": "no_code_changes",
+      "total_tokens": 940901,
+      "total_wall_s": 784.5,
+      "stage": "scored",
+      "archive_path": "/data/archive/research-evidence/scb-dag_execution/run-001208-scb-dag-execution-th-125"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # TH-125: Monotonic Compiled Spec + Executable Prior-Checkpoint Prose Fixtures + Cross-Family RepoAudit (`TH-124 v2`)
 
 - **Theory ID:** `TH-125`
-- **Status:** `testing`
+- **Status:** `inconclusive` (exact HL `REJECT` on both benchmarks; `SIGNIFICANT HARM` vs `TH-123`)
 - **Owner:** `Q2`
 - **Reference Citation:** Revises `TH-124` (Monotonic Compiled Spec + Cross-Family RepoAudit) based on Q2W22 forensic smoke diagnosis (`experiments/2026-12-08-q2w22-th124-monotonic-spec-xfamily/SMOKE_DIAGNOSIS.md`, `b23aad3`)
 - **Relevant Benchmarks:** `scb-file_backup`, `scb-dag_execution`
@@ -24,3 +24,15 @@ In Q2W22 v1 smoke testing, `TH-124` (frozen `SPEC_cp{1..k}.toml` + Stage-2 Claud
    - Claude Sonnet 5.5 audits against prose + frozen `SPEC_cp*.toml` + frozen `legacy_fixtures_cp*.py`, replaying all prior-checkpoint executable fixtures as part of its verification and gate (`SPEC_cp*.toml` and `legacy_fixtures_cp*.py` excluded from `find_modified_code_files()`).
 3. **Attribution (in `jeffreys_net_bits`):**
    - Compare `TH-125` against interleaved `CONTROL` (`scb-file_backup` `delta_min = 11.4 bits`; `scb-dag_execution` `delta_min = 4.6 bits`), plus reused `TH-116` (`BoN-2`) and `TH-123` (cross-family auditor without monotonic specs/fixtures).
+
+## Empirical Results (`Q2W22R2`, `N = 6` per arm, `24/24` archived)
+
+Full report: [`experiments/2026-12-09-q2w22r2-th125-executable-fixtures/RESULTS.md`](../experiments/2026-12-09-q2w22r2-th125-executable-fixtures/RESULTS.md)
+
+- **`scb-file_backup` (`delta_min = 11.4 bits`):** `TH-125` med `-1.35 bits` (`56–64/89`, `0` catastrophic regressions vs `TH-124`'s `36/89`, `857k` tok).
+  - vs `CONTROL` (`n=6v33`, med `+10.47`): exact HL `-5.04 [-13.09, +2.01]` (**`REJECT`**), `p=0.171`, `δ=-0.36`, `3.29×` tok.
+  - vs `TH-123` (`n=6v12`, med `+10.47`): exact HL **`-10.55 [-15.25, -2.00]`** (**`SIGNIFICANT HARM`**), `p=0.067`, `δ=-0.56`, `1.49×` tok.
+- **`scb-dag_execution` (`delta_min = 4.6 bits`):** `TH-125` med `-0.17 bits` (`43–48/51`, `1.005M` tok).
+  - vs `CONTROL` (`n=6v23`, med `+3.07`): exact HL `-1.06 [-6.37, +2.02]` (**`REJECT`**), `p=0.546`, `δ=-0.17`, `2.16×` tok.
+  - vs `TH-123` (`n=6v12`, med `+5.09`): exact HL **`-6.37 [-9.40, -2.13]`** (**`SIGNIFICANT HARM`**), `p=0.032`, `δ=-0.64`, `1.03×` tok.
+- **Verdict:** Executable prior-checkpoint fixtures eliminated `TH-124`'s regression cliff, but per-checkpoint `SPEC.toml` compilation still degrades multi-checkpoint system performance relative to both `CONTROL` and plain cross-family RepoAudit (`TH-123`). Status updated `testing → inconclusive` (matching Theorycraft `rule-advice`); do not invest further in compiled specs for evolving systems.
