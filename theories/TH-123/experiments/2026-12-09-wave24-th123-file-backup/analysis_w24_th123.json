@@ -1,0 +1,367 @@
+{
+  "wave": "wave24-th123-interleaved",
+  "smoke_wave": "wave24-smoke",
+  "benchmark": "scb-file_backup",
+  "model": "gemini-4-hydrogen-medium",
+  "stage2_model": "claude-sonnet-5-5",
+  "n_control": 6,
+  "n_th123": 6,
+  "pass_rate": {
+    "control": {
+      "mean": 0.601123,
+      "sd": 0.136275,
+      "median": 0.674157,
+      "min": 0.41573,
+      "max": 0.719101,
+      "passed": [
+        37,
+        61,
+        64,
+        39,
+        61,
+        59
+      ]
+    },
+    "th123": {
+      "mean": 0.685383,
+      "sd": 0.073169,
+      "median": 0.7191,
+      "min": 0.5393,
+      "max": 0.7303,
+      "passed": [
+        64,
+        65,
+        61,
+        64,
+        48,
+        64
+      ]
+    },
+    "delta_min": 0.03,
+    "vs_control": {
+      "diff": 0.08426,
+      "se": 0.063146,
+      "df": 7.662,
+      "t_crit_90": 1.8679,
+      "ci90": [
+        -0.033692,
+        0.202212
+      ],
+      "mw_p_exact": null,
+      "cliffs_delta": 0.5556,
+      "hedges_g": 0.7111,
+      "verdict": "INCONCLUSIVE"
+    }
+  },
+  "jeffreys_net_bits_official": {
+    "scb_file_backup": {
+      "attainable_ceiling": 15.750000000000014,
+      "benchmark_id": "scb-file_backup",
+      "benchmark_rev": "v1",
+      "ci90": [
+        -8.4922,
+        45.6376
+      ],
+      "ci_sd_floor_applied": false,
+      "cliffs_delta": 0.5833,
+      "delta_min": 11.4,
+      "delta_min_mode": "absolute",
+      "delta_min_set": true,
+      "delta_min_spec": 11.4,
+      "delta_signed": 18.5727,
+      "excluded_from_pool_zero_spread": false,
+      "headroom": 30.661750000000012,
+      "hedges_g": 0.6929,
+      "inference_engine": "welch_t",
+      "inference_method": "welch_t",
+      "instrument": "unversioned",
+      "interleaved": true,
+      "mann_whitney_method": "exact_ties",
+      "mann_whitney_p": 0.0996,
+      "model_family": "gemini",
+      "models": [
+        "gemini-4-hydrogen-medium"
+      ],
+      "n_control": 6,
+      "n_treatment": 6,
+      "p_value": null,
+      "powered": true,
+      "progress": {
+        "ceiling": 155.2772,
+        "control": 0.5964,
+        "delta_min": 0.027,
+        "floor": -266.4137,
+        "gain": 0.044,
+        "gain_ci90": [
+          -0.0201,
+          0.1082
+        ],
+        "treatment": 0.6405
+      },
+      "question_tags": {
+        "Q1": 0,
+        "Q2": 5,
+        "Q3": 12,
+        "Q4": 0,
+        "untagged": 27
+      },
+      "run_ids": [
+        "ctrl-scb-file_backup-hydrogen-var-1",
+        "ctrl-scb-file_backup-hydrogen-var-10",
+        "ctrl-scb-file_backup-hydrogen-var-11",
+        "ctrl-scb-file_backup-hydrogen-var-12",
+        "ctrl-scb-file_backup-hydrogen-var-13",
+        "ctrl-scb-file_backup-hydrogen-var-14",
+        "ctrl-scb-file_backup-hydrogen-var-15",
+        "ctrl-scb-file_backup-hydrogen-var-16",
+        "ctrl-scb-file_backup-hydrogen-var-17",
+        "ctrl-scb-file_backup-hydrogen-var-18",
+        "ctrl-scb-file_backup-hydrogen-var-19",
+        "ctrl-scb-file_backup-hydrogen-var-2",
+        "ctrl-scb-file_backup-hydrogen-var-20",
+        "ctrl-scb-file_backup-hydrogen-var-3",
+        "ctrl-scb-file_backup-hydrogen-var-4",
+        "ctrl-scb-file_backup-hydrogen-var-5",
+        "ctrl-scb-file_backup-hydrogen-var-6",
+        "ctrl-scb-file_backup-hydrogen-var-7",
+        "ctrl-scb-file_backup-hydrogen-var-8",
+        "ctrl-scb-file_backup-hydrogen-var-9",
+        "run-001040-scb-file-backup-th-123",
+        "run-001049-scb-file-backup-th-123",
+        "run-001050-scb-file-backup-th-123",
+        "run-001051-scb-file-backup-th-123",
+        "run-001052-scb-file-backup-th-123",
+        "run-001053-scb-file-backup-th-123",
+        "run-001104-scb-file-backup-control",
+        "run-001145-scb-file-backup-control",
+        "run-001177-scb-file-backup-control",
+        "run-001178-scb-file-backup-th-123",
+        "run-001179-scb-file-backup-control",
+        "run-001183-scb-file-backup-control",
+        "run-001184-scb-file-backup-control",
+        "run-001185-scb-file-backup-th-123",
+        "run-001189-scb-file-backup-control",
+        "run-001190-scb-file-backup-control",
+        "run-001191-scb-file-backup-th-123",
+        "run-001194-scb-file-backup-control",
+        "run-001195-scb-file-backup-th-123",
+        "run-001197-scb-file-backup-control",
+        "run-001198-scb-file-backup-th-123",
+        "run-001199-scb-file-backup-control",
+        "run-001201-scb-file-backup-control",
+        "run-001203-scb-file-backup-th-123"
+      ],
+      "saturated": false,
+      "sd_floor_applied": false,
+      "sd_used": 24.7428,
+      "significant_harm": false,
+      "task_subset": "all",
+      "token_ratio": 2.3144,
+      "verdict": "INCONCLUSIVE",
+      "vs_bon2_th116": {
+        "ci90": [
+          -46.7278,
+          95.3519
+        ],
+        "delta_signed": 24.3121,
+        "n_baseline": 4,
+        "verdict": "INCONCLUSIVE"
+      }
+    },
+    "scb_dag_execution": {
+      "attainable_ceiling": 14.8121,
+      "benchmark_id": "scb-dag_execution",
+      "benchmark_rev": "v1",
+      "ci90": [
+        -3.9826,
+        29.4738
+      ],
+      "ci_sd_floor_applied": false,
+      "cliffs_delta": 0.6667,
+      "delta_min": 4.6,
+      "delta_min_mode": "absolute",
+      "delta_min_set": true,
+      "delta_min_spec": 4.6,
+      "delta_signed": 12.7456,
+      "excluded_from_pool_zero_spread": false,
+      "headroom": 23.34225,
+      "hedges_g": 0.8182,
+      "inference_engine": "welch_t",
+      "inference_method": "welch_t",
+      "instrument": "unversioned",
+      "interleaved": true,
+      "mann_whitney_method": "exact_ties",
+      "mann_whitney_p": 0.0649,
+      "model_family": "gemini",
+      "models": [
+        "gemini-4-hydrogen-medium"
+      ],
+      "n_control": 6,
+      "n_treatment": 6,
+      "p_value": null,
+      "powered": true,
+      "progress": {
+        "ceiling": 20.3674,
+        "control": 0.8831,
+        "delta_min": 0.0186,
+        "floor": -226.8757,
+        "gain": 0.0516,
+        "gain_ci90": [
+          -0.0161,
+          0.1192
+        ],
+        "treatment": 0.9347
+      },
+      "question_tags": {
+        "Q1": 0,
+        "Q2": 5,
+        "Q3": 12,
+        "Q4": 0,
+        "untagged": 17
+      },
+      "run_ids": [
+        "ctrl-scb-dag_execution-hydrogen-var-1",
+        "ctrl-scb-dag_execution-hydrogen-var-10",
+        "ctrl-scb-dag_execution-hydrogen-var-2",
+        "ctrl-scb-dag_execution-hydrogen-var-3",
+        "ctrl-scb-dag_execution-hydrogen-var-4",
+        "ctrl-scb-dag_execution-hydrogen-var-5",
+        "ctrl-scb-dag_execution-hydrogen-var-6",
+        "ctrl-scb-dag_execution-hydrogen-var-7",
+        "ctrl-scb-dag_execution-hydrogen-var-8",
+        "ctrl-scb-dag_execution-hydrogen-var-9",
+        "run-001039-scb-dag-execution-th-123",
+        "run-001047-scb-dag-execution-th-123",
+        "run-001048-scb-dag-execution-th-123",
+        "run-001054-scb-dag-execution-th-123",
+        "run-001055-scb-dag-execution-th-123",
+        "run-001057-scb-dag-execution-th-123",
+        "run-001108-scb-dag-execution-control",
+        "run-001150-scb-dag-execution-control",
+        "run-001165-scb-dag-execution-th-123",
+        "run-001166-scb-dag-execution-control",
+        "run-001167-scb-dag-execution-control",
+        "run-001168-scb-dag-execution-th-123",
+        "run-001169-scb-dag-execution-control",
+        "run-001170-scb-dag-execution-th-123",
+        "run-001171-scb-dag-execution-control",
+        "run-001172-scb-dag-execution-th-123",
+        "run-001173-scb-dag-execution-control",
+        "run-001174-scb-dag-execution-th-123",
+        "run-001175-scb-dag-execution-control",
+        "run-001176-scb-dag-execution-th-123",
+        "run-001181-scb-dag-execution-control",
+        "run-001187-scb-dag-execution-control",
+        "run-001193-scb-dag-execution-control",
+        "run-001202-scb-dag-execution-control"
+      ],
+      "saturated": false,
+      "sd_floor_applied": false,
+      "sd_used": 14.3792,
+      "significant_harm": false,
+      "task_subset": "all",
+      "token_ratio": 1.9735,
+      "verdict": "INCONCLUSIVE",
+      "vs_bon2_th116": {
+        "ci90": [
+          -0.7751,
+          1.7806
+        ],
+        "delta_signed": 0.5027,
+        "n_baseline": 4,
+        "verdict": "REJECT"
+      }
+    },
+    "pooled_2cell_dl": {
+      "excess_ci90": [
+        -0.3014,
+        1.089
+      ],
+      "excess_over_delta_min": 0.3938,
+      "g": 0.7549,
+      "g_ci90": [
+        0.0597,
+        1.45
+      ],
+      "k": 2,
+      "scale": "Hedges g (DerSimonian-Laird random effects, CI90)",
+      "studies": 2,
+      "tau2": 0.0,
+      "verdict": "INCONCLUSIVE"
+    },
+    "implied_status": "inconclusive",
+    "current_status": "testing",
+    "reasons": [
+      "spends >= 1.5x control tokens but does not ACCEPT against TH-116 BoN-2 in any cell",
+      "INCONCLUSIVE in 2 powered cells and pooled"
+    ]
+  },
+  "tokens_and_gates": {
+    "control_agy_total": 1601051,
+    "control_agy_mean": 266841.8,
+    "th123_s1_agy_total": 1648995,
+    "th123_s1_agy_mean": 274832.5,
+    "th123_s2_claude_total": 2056525,
+    "th123_s2_claude_mean": 342754.2,
+    "all_12_agy_total": 3250046,
+    "all_12_claude_total": 2056525,
+    "batch_10_agy_total": 2730678,
+    "batch_10_claude_total": 1682579,
+    "gate_decisions": [
+      {
+        "run_id": "run-001178-scb-file-backup-th-123",
+        "sample": 1,
+        "passed": 64,
+        "s1_agy_tokens": 253040,
+        "s2_claude_tokens": 373946,
+        "gate_decision": "{'decision': 'accepted_stage2', 'winner_stage': 2, 'reason': 'no_code_changes', 'regressed_items': [], 'improved_items': [], 'score_delta': 0.0, 'self_test_regressed': [], 'code_modified': False, 'valid_reproducer': False}",
+        "gate_reason": ""
+      },
+      {
+        "run_id": "run-001185-scb-file-backup-th-123",
+        "sample": 2,
+        "passed": 65,
+        "s1_agy_tokens": 259543,
+        "s2_claude_tokens": 425034,
+        "gate_decision": "{'decision': 'accepted_stage2', 'winner_stage': 2, 'reason': 'no_code_changes', 'regressed_items': [], 'improved_items': [], 'score_delta': 0.0, 'self_test_regressed': [], 'code_modified': False, 'valid_reproducer': False}",
+        "gate_reason": ""
+      },
+      {
+        "run_id": "run-001191-scb-file-backup-th-123",
+        "sample": 3,
+        "passed": 61,
+        "s1_agy_tokens": 252490,
+        "s2_claude_tokens": 261179,
+        "gate_decision": "{'decision': 'accepted_stage2', 'winner_stage': 2, 'reason': 'no_code_changes', 'regressed_items': [], 'improved_items': [], 'score_delta': 0.0, 'self_test_regressed': [], 'code_modified': False, 'valid_reproducer': False}",
+        "gate_reason": ""
+      },
+      {
+        "run_id": "run-001195-scb-file-backup-th-123",
+        "sample": 4,
+        "passed": 64,
+        "s1_agy_tokens": 268851,
+        "s2_claude_tokens": 321191,
+        "gate_decision": "{'decision': 'accepted_stage2', 'winner_stage': 2, 'reason': 'tie_zero_regressions', 'regressed_items': [], 'improved_items': [], 'score_delta': 0.0, 'self_test_regressed': [], 'code_modified': True, 'valid_reproducer': False}",
+        "gate_reason": ""
+      },
+      {
+        "run_id": "run-001198-scb-file-backup-th-123",
+        "sample": 5,
+        "passed": 48,
+        "s1_agy_tokens": 260057,
+        "s2_claude_tokens": 307103,
+        "gate_decision": "{'decision': 'accepted_stage2', 'winner_stage': 2, 'reason': 'no_code_changes', 'regressed_items': [], 'improved_items': [], 'score_delta': 0.0, 'self_test_regressed': [], 'code_modified': False, 'valid_reproducer': False}",
+        "gate_reason": ""
+      },
+      {
+        "run_id": "run-001203-scb-file-backup-th-123",
+        "sample": 6,
+        "passed": 64,
+        "s1_agy_tokens": 355014,
+        "s2_claude_tokens": 368072,
+        "gate_decision": "{'decision': 'accepted_stage2', 'winner_stage': 2, 'reason': 'tie_zero_regressions', 'regressed_items': [], 'improved_items': [], 'score_delta': 0.0, 'self_test_regressed': [], 'code_modified': True, 'valid_reproducer': False}",
+        "gate_reason": ""
+      }
+    ]
+  }
+}
