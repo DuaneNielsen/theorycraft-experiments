@@ -1,0 +1,195 @@
+{
+  "wave": "wave23-th123-interleaved",
+  "smoke_wave": "wave23-smoke",
+  "benchmark": "scb-dag_execution",
+  "model": "gemini-4-hydrogen-medium",
+  "stage2_model": "claude-sonnet-5-5",
+  "n_control": 6,
+  "n_th123": 6,
+  "pass_rate": {
+    "control": {
+      "mean": 0.846405,
+      "sd": 0.113262,
+      "median": 0.872549,
+      "min": 0.627451,
+      "max": 0.941176,
+      "passed": [
+        45,
+        44,
+        47,
+        43,
+        32,
+        48
+      ]
+    },
+    "th123": {
+      "mean": 0.9314,
+      "sd": 0.010735,
+      "median": 0.9314,
+      "min": 0.9216,
+      "max": 0.9412,
+      "passed": [
+        48,
+        47,
+        48,
+        47,
+        47,
+        48
+      ]
+    },
+    "delta_min": 0.03,
+    "vs_control": {
+      "diff": 0.084995,
+      "se": 0.046446,
+      "df": 5.09,
+      "t_crit_90": 1.999,
+      "ci90": [
+        -0.007854,
+        0.177844
+      ],
+      "mw_p_exact": null,
+      "cliffs_delta": 0.8333,
+      "hedges_g": 0.9753,
+      "verdict": "INCONCLUSIVE"
+    },
+    "vs_control_excluding_32_of_51_outlier": {
+      "diff": 0.041204,
+      "se": 0.018704,
+      "df": 4.466,
+      "t_crit_90": 2.0572,
+      "ci90": [
+        0.002725,
+        0.079683
+      ],
+      "mw_p_exact": null,
+      "cliffs_delta": 0.8,
+      "hedges_g": 1.3329,
+      "verdict": "ACCEPT"
+    }
+  },
+  "jeffreys_net_bits_official": {
+    "delta_min": 4.6,
+    "delta_signed": 12.4685,
+    "ci90": [
+      -3.7815,
+      28.7185
+    ],
+    "hedges_g": 0.824,
+    "cliffs_delta": 0.6667,
+    "mann_whitney_p": 0.0649,
+    "powered": true,
+    "interleaved": true,
+    "saturated": false,
+    "headroom_bits": 22.54453333333333,
+    "progress": {
+      "ceiling": 19.9711,
+      "control": 0.8823,
+      "delta_min": 0.0195,
+      "floor": -216.3946,
+      "gain": 0.0528,
+      "gain_ci90": [
+        -0.016,
+        0.1215
+      ],
+      "treatment": 0.935
+    },
+    "token_ratio": 1.9735,
+    "verdict": "INCONCLUSIVE",
+    "vs_bon2_th116": {
+      "ci90": [
+        -0.7771,
+        1.7852
+      ],
+      "delta_signed": 0.504,
+      "n_baseline": 4,
+      "verdict": "REJECT"
+    },
+    "pooled": {
+      "excess_ci90": [
+        -0.4692,
+        1.5091
+      ],
+      "excess_over_delta_min": 0.52,
+      "g": 0.824,
+      "g_ci90": [
+        -0.1652,
+        1.8131
+      ],
+      "k": 1,
+      "scale": "Hedges g (DerSimonian-Laird random effects, CI90)",
+      "studies": 1,
+      "tau2": 0.0,
+      "verdict": "INCONCLUSIVE"
+    },
+    "implied_status": "testing",
+    "current_status": "testing"
+  },
+  "tokens_and_gates": {
+    "control_agy_total": 2893875,
+    "control_agy_mean": 482312.5,
+    "th123_s1_agy_total": 2712914,
+    "th123_s1_agy_mean": 452152.3,
+    "th123_s2_claude_total": 2998262,
+    "th123_s2_claude_mean": 499710.3,
+    "all_12_agy_total": 5606789,
+    "all_12_claude_total": 2998262,
+    "batch_10_agy_total": 4713877,
+    "batch_10_claude_total": 2612731,
+    "gate_decisions": [
+      {
+        "run_id": "run-001165-scb-dag-execution-th-123",
+        "sample": 1,
+        "passed": 48,
+        "s1_agy_tokens": 430212,
+        "s2_claude_tokens": 385531,
+        "gate_decision": "{'decision': 'accepted_stage2', 'winner_stage': 2, 'reason': 'no_code_changes', 'regressed_items': [], 'improved_items': [], 'score_delta': 0.0, 'self_test_regressed': [], 'code_modified': False, 'valid_reproducer': False}",
+        "gate_reason": ""
+      },
+      {
+        "run_id": "run-001168-scb-dag-execution-th-123",
+        "sample": 2,
+        "passed": 47,
+        "s1_agy_tokens": 425042,
+        "s2_claude_tokens": 486750,
+        "gate_decision": "{'decision': 'accepted_stage2', 'winner_stage': 2, 'reason': 'no_code_changes', 'regressed_items': [], 'improved_items': [], 'score_delta': 0.0, 'self_test_regressed': [], 'code_modified': False, 'valid_reproducer': False}",
+        "gate_reason": ""
+      },
+      {
+        "run_id": "run-001170-scb-dag-execution-th-123",
+        "sample": 3,
+        "passed": 48,
+        "s1_agy_tokens": 427576,
+        "s2_claude_tokens": 727402,
+        "gate_decision": "{'decision': 'accepted_stage2', 'winner_stage': 2, 'reason': 'tie_zero_regressions', 'regressed_items': [], 'improved_items': [], 'score_delta': 0.0, 'self_test_regressed': [], 'code_modified': True, 'valid_reproducer': False}",
+        "gate_reason": ""
+      },
+      {
+        "run_id": "run-001172-scb-dag-execution-th-123",
+        "sample": 4,
+        "passed": 47,
+        "s1_agy_tokens": 428385,
+        "s2_claude_tokens": 416565,
+        "gate_decision": "{'decision': 'accepted_stage2', 'winner_stage': 2, 'reason': 'tie_zero_regressions', 'regressed_items': [], 'improved_items': [], 'score_delta': 0.0, 'self_test_regressed': [], 'code_modified': True, 'valid_reproducer': False}",
+        "gate_reason": ""
+      },
+      {
+        "run_id": "run-001174-scb-dag-execution-th-123",
+        "sample": 5,
+        "passed": 47,
+        "s1_agy_tokens": 445677,
+        "s2_claude_tokens": 515533,
+        "gate_decision": "{'decision': 'accepted_stage2', 'winner_stage': 2, 'reason': 'tie_zero_regressions', 'regressed_items': [], 'improved_items': [], 'score_delta': 0.0, 'self_test_regressed': [], 'code_modified': True, 'valid_reproducer': False}",
+        "gate_reason": ""
+      },
+      {
+        "run_id": "run-001176-scb-dag-execution-th-123",
+        "sample": 6,
+        "passed": 48,
+        "s1_agy_tokens": 556022,
+        "s2_claude_tokens": 466481,
+        "gate_decision": "{'decision': 'accepted_stage2', 'winner_stage': 2, 'reason': 'tie_zero_regressions', 'regressed_items': [], 'improved_items': [], 'score_delta': 0.0, 'self_test_regressed': [], 'code_modified': True, 'valid_reproducer': False}",
+        "gate_reason": ""
+      }
+    ]
+  }
+}
