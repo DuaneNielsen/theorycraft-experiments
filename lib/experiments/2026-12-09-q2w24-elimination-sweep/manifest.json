@@ -1,0 +1,3529 @@
+{
+  "wave": "Q2W24",
+  "question": "Q2",
+  "slug": "2026-12-09-q2w24-elimination-sweep",
+  "model": "gemini-4-hydrogen-medium",
+  "total_runs": 94,
+  "smoke_runs": 4,
+  "batch_runs": 90,
+  "runs": [
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-052-s1",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-052",
+      "theory_id": "TH-052",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "smoke",
+      "sample": 1,
+      "score": 0.7353,
+      "s_test": 0.7353,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 99890,
+      "total_wall_s": 135.3,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 99890,
+          "wall_s": 135.3,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-052-s1"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-control-s7",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "smoke",
+      "sample": 7,
+      "score": 0.7353,
+      "s_test": 0.7353,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 99426,
+      "total_wall_s": 155.4,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 99426,
+          "wall_s": 155.4,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-control-s7"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-098-s1",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-098",
+      "theory_id": "TH-098",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "smoke",
+      "sample": 1,
+      "score": 40.719,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 168254,
+      "total_wall_s": 328.0,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 168254,
+          "wall_s": 328.0,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-098-s1"
+    },
+    {
+      "run_id": "q2w24-fcs-207-control-s6",
+      "benchmark_id": "fcs-207",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "smoke",
+      "sample": 6,
+      "score": 41.96,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 254558,
+      "total_wall_s": 502.3,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 254558,
+          "wall_s": 502.3,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-control-s6"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-052-s3",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-052",
+      "theory_id": "TH-052",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 0.6765,
+      "s_test": 0.6765,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 73659,
+      "total_wall_s": 103.9,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 73659,
+          "wall_s": 103.9,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-052-s3"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-052-s2",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-052",
+      "theory_id": "TH-052",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 0.7647,
+      "s_test": 0.7647,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 99979,
+      "total_wall_s": 130.3,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 99979,
+          "wall_s": 130.3,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-052-s2"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-control-s8",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 8,
+      "score": 0.7059,
+      "s_test": 0.7059,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 100268,
+      "total_wall_s": 132.5,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 100268,
+          "wall_s": 132.5,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-control-s8"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-098-s1",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-098",
+      "theory_id": "TH-098",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 1,
+      "score": 0.7059,
+      "s_test": 0.7059,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 149737,
+      "total_wall_s": 202.0,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 149737,
+          "wall_s": 202.0,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-098-s1"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-098-s2",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-098",
+      "theory_id": "TH-098",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 0.7353,
+      "s_test": 0.7353,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 155576,
+      "total_wall_s": 203.1,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 155576,
+          "wall_s": 203.1,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-098-s2"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-098-s3",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-098",
+      "theory_id": "TH-098",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 0.7353,
+      "s_test": 0.7353,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 136176,
+      "total_wall_s": 208.8,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 136176,
+          "wall_s": 208.8,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-098-s3"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-072-s1",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-072",
+      "theory_id": "TH-072",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 1,
+      "score": 0.7353,
+      "s_test": 0.7353,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 201555,
+      "total_wall_s": 270.7,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 100622,
+          "wall_s": 145.0,
+          "timed_out": false
+        },
+        {
+          "pass_name": "verify",
+          "rc": 0,
+          "tokens": 75070,
+          "wall_s": 107.6,
+          "timed_out": false
+        },
+        {
+          "pass_name": "fix",
+          "rc": 0,
+          "tokens": 25863,
+          "wall_s": 18.1,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-072-s1"
+    },
+    {
+      "run_id": "q2w24-fcs-207-control-s7",
+      "benchmark_id": "fcs-207",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 7,
+      "score": 40.248,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 181248,
+      "total_wall_s": 348.4,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 181248,
+          "wall_s": 348.4,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-control-s7"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-control-s9",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 9,
+      "score": 0.7059,
+      "s_test": 0.7059,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 97818,
+      "total_wall_s": 150.0,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 97818,
+          "wall_s": 150.0,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-control-s9"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-072-s2",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-072",
+      "theory_id": "TH-072",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 0.7059,
+      "s_test": 0.7059,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 252599,
+      "total_wall_s": 323.9,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 106154,
+          "wall_s": 150.5,
+          "timed_out": false
+        },
+        {
+          "pass_name": "verify",
+          "rc": 0,
+          "tokens": 66934,
+          "wall_s": 87.1,
+          "timed_out": false
+        },
+        {
+          "pass_name": "fix",
+          "rc": 0,
+          "tokens": 79511,
+          "wall_s": 86.3,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-072-s2"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-072-s3",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-072",
+      "theory_id": "TH-072",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 0.7353,
+      "s_test": 0.7353,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 194616,
+      "total_wall_s": 243.5,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 95293,
+          "wall_s": 133.3,
+          "timed_out": false
+        },
+        {
+          "pass_name": "verify",
+          "rc": 0,
+          "tokens": 77327,
+          "wall_s": 98.4,
+          "timed_out": false
+        },
+        {
+          "pass_name": "fix",
+          "rc": 0,
+          "tokens": 21996,
+          "wall_s": 11.8,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-072-s3"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-098-s2",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-098",
+      "theory_id": "TH-098",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 40.706,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 138116,
+      "total_wall_s": 267.4,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 138116,
+          "wall_s": 267.4,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-098-s2"
+    },
+    {
+      "run_id": "q2w24-fcs-207-control-s8",
+      "benchmark_id": "fcs-207",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 8,
+      "score": 40.698,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 160340,
+      "total_wall_s": 295.8,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 160340,
+          "wall_s": 295.8,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-control-s8"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-control-s10",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 10,
+      "score": 0.7941,
+      "s_test": 0.7941,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 126473,
+      "total_wall_s": 116.5,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 126473,
+          "wall_s": 116.5,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-control-s10"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-098-s3",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-098",
+      "theory_id": "TH-098",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 41.042,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 258409,
+      "total_wall_s": 465.9,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 258409,
+          "wall_s": 465.9,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-098-s3"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-119-s2",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-119",
+      "theory_id": "TH-119",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 40.727,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 201923,
+      "total_wall_s": 356.2,
+      "passes": [
+        {
+          "pass_name": "stage1_mapcoder_build",
+          "rc": 0,
+          "tokens": 117666,
+          "wall_s": 219.8,
+          "timed_out": false
+        },
+        {
+          "pass_name": "stage2_repoaudit",
+          "rc": 0,
+          "tokens": 84257,
+          "wall_s": 136.4,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-119-s2"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-119-s1",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-119",
+      "theory_id": "TH-119",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 1,
+      "score": 40.703,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 265792,
+      "total_wall_s": 531.5,
+      "passes": [
+        {
+          "pass_name": "stage1_mapcoder_build",
+          "rc": 0,
+          "tokens": 154510,
+          "wall_s": 333.2,
+          "timed_out": false
+        },
+        {
+          "pass_name": "stage2_repoaudit",
+          "rc": 0,
+          "tokens": 111282,
+          "wall_s": 198.3,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-119-s1"
+    },
+    {
+      "run_id": "q2w24-fcs-207-control-s9",
+      "benchmark_id": "fcs-207",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 9,
+      "score": 0.0,
+      "s_test": null,
+      "status": "timeout",
+      "error": "NO solution.cpp",
+      "case_note": "",
+      "timed_out": true,
+      "round_timed_out": [
+        true
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 96839,
+      "total_wall_s": 602.0,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 3,
+          "tokens": 96839,
+          "wall_s": 602.0,
+          "timed_out": true
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-control-s9"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-control-s11",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 11,
+      "score": 0.7059,
+      "s_test": 0.7059,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 131782,
+      "total_wall_s": 158.7,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 131782,
+          "wall_s": 158.7,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-control-s11"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-048-s1",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-048",
+      "theory_id": "TH-048",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 1,
+      "score": 0.7353,
+      "s_test": 0.7353,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 111040,
+      "total_wall_s": 151.8,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 111040,
+          "wall_s": 151.8,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-048-s1"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-119-s3",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-119",
+      "theory_id": "TH-119",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 40.279,
+      "s_test": null,
+      "status": "timeout",
+      "error": "",
+      "case_note": "",
+      "timed_out": true,
+      "round_timed_out": [
+        false,
+        true
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 257281,
+      "total_wall_s": 504.4,
+      "passes": [
+        {
+          "pass_name": "stage1_mapcoder_build",
+          "rc": 0,
+          "tokens": 106092,
+          "wall_s": 203.1,
+          "timed_out": false
+        },
+        {
+          "pass_name": "stage2_repoaudit",
+          "rc": 3,
+          "tokens": 151189,
+          "wall_s": 301.3,
+          "timed_out": true
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-119-s3"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-048-s2",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-048",
+      "theory_id": "TH-048",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 0.7059,
+      "s_test": 0.7059,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 110461,
+      "total_wall_s": 163.1,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 110461,
+          "wall_s": 163.1,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-048-s2"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-072-s2",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-072",
+      "theory_id": "TH-072",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 0.0,
+      "s_test": null,
+      "status": "timeout",
+      "error": "TLE on 1.in",
+      "case_note": "TLE on 1.in",
+      "timed_out": true,
+      "round_timed_out": [
+        true
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 104217,
+      "total_wall_s": 601.8,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 3,
+          "tokens": 104217,
+          "wall_s": 601.8,
+          "timed_out": true
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-072-s2"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-048-s3",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-048",
+      "theory_id": "TH-048",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 0.7941,
+      "s_test": 0.7941,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 114428,
+      "total_wall_s": 150.1,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 114428,
+          "wall_s": 150.1,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-048-s3"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-control-s12",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 12,
+      "score": 0.7353,
+      "s_test": 0.7353,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 107881,
+      "total_wall_s": 146.5,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 107881,
+          "wall_s": 146.5,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-control-s12"
+    },
+    {
+      "run_id": "q2w24-fcs-207-control-s10",
+      "benchmark_id": "fcs-207",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 10,
+      "score": 40.721,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 215019,
+      "total_wall_s": 412.1,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 215019,
+          "wall_s": 412.1,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-control-s10"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-072-s3",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-072",
+      "theory_id": "TH-072",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 40.714,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 409174,
+      "total_wall_s": 593.2,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 327169,
+          "wall_s": 514.6,
+          "timed_out": false
+        },
+        {
+          "pass_name": "verify",
+          "rc": 0,
+          "tokens": 47560,
+          "wall_s": 60.9,
+          "timed_out": false
+        },
+        {
+          "pass_name": "fix",
+          "rc": 0,
+          "tokens": 34445,
+          "wall_s": 17.7,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-072-s3"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-053-s1",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-053",
+      "theory_id": "TH-053",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 1,
+      "score": 0.7647,
+      "s_test": 0.7647,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 134549,
+      "total_wall_s": 162.1,
+      "passes": [
+        {
+          "pass_name": "slice1_build",
+          "rc": 0,
+          "tokens": 66486,
+          "wall_s": 84.9,
+          "timed_out": false
+        },
+        {
+          "pass_name": "slice2_fresh_reset",
+          "rc": 0,
+          "tokens": 68063,
+          "wall_s": 77.2,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-053-s1"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-053-s2",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-053",
+      "theory_id": "TH-053",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 0.7647,
+      "s_test": 0.7647,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 180067,
+      "total_wall_s": 219.5,
+      "passes": [
+        {
+          "pass_name": "slice1_build",
+          "rc": 0,
+          "tokens": 82751,
+          "wall_s": 115.0,
+          "timed_out": false
+        },
+        {
+          "pass_name": "slice2_fresh_reset",
+          "rc": 0,
+          "tokens": 97316,
+          "wall_s": 104.5,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-053-s2"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-053-s3",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-053",
+      "theory_id": "TH-053",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 0.7353,
+      "s_test": 0.7353,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 157316,
+      "total_wall_s": 181.2,
+      "passes": [
+        {
+          "pass_name": "slice1_build",
+          "rc": 0,
+          "tokens": 82248,
+          "wall_s": 98.8,
+          "timed_out": false
+        },
+        {
+          "pass_name": "slice2_fresh_reset",
+          "rc": 0,
+          "tokens": 75068,
+          "wall_s": 82.4,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-053-s3"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-055-s1",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-055",
+      "theory_id": "TH-055",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 1,
+      "score": 0.7941,
+      "s_test": 0.7941,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 144783,
+      "total_wall_s": 203.0,
+      "passes": [
+        {
+          "pass_name": "pre_gen",
+          "rc": 0,
+          "tokens": 39802,
+          "wall_s": 46.7,
+          "timed_out": false
+        },
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 104981,
+          "wall_s": 156.3,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-055-s1"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-control-s13",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 13,
+      "score": 0.7353,
+      "s_test": 0.7353,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 98036,
+      "total_wall_s": 145.0,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 98036,
+          "wall_s": 145.0,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-control-s13"
+    },
+    {
+      "run_id": "q2w24-fcs-207-control-s11",
+      "benchmark_id": "fcs-207",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 11,
+      "score": 41.783,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 179349,
+      "total_wall_s": 322.1,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 179349,
+          "wall_s": 322.1,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-control-s11"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-055-s2",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-055",
+      "theory_id": "TH-055",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 0.5882,
+      "s_test": 0.5882,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 141456,
+      "total_wall_s": 215.2,
+      "passes": [
+        {
+          "pass_name": "pre_gen",
+          "rc": 0,
+          "tokens": 35315,
+          "wall_s": 45.9,
+          "timed_out": false
+        },
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 106141,
+          "wall_s": 169.3,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-055-s2"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-055-s3",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-055",
+      "theory_id": "TH-055",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 0.7941,
+      "s_test": 0.7941,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 188390,
+      "total_wall_s": 186.9,
+      "passes": [
+        {
+          "pass_name": "pre_gen",
+          "rc": 0,
+          "tokens": 39007,
+          "wall_s": 48.2,
+          "timed_out": false
+        },
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 149383,
+          "wall_s": 138.7,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-055-s3"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-060-s1",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-060",
+      "theory_id": "TH-060",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 1,
+      "score": 0.7647,
+      "s_test": 0.7647,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 182550,
+      "total_wall_s": 247.1,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 93146,
+          "wall_s": 134.2,
+          "timed_out": false
+        },
+        {
+          "pass_name": "verify",
+          "rc": 0,
+          "tokens": 89404,
+          "wall_s": 112.9,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-060-s1"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-control-s14",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 14,
+      "score": 0.7059,
+      "s_test": 0.7059,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 111021,
+      "total_wall_s": 142.1,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 111021,
+          "wall_s": 142.1,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-control-s14"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-060-s2",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-060",
+      "theory_id": "TH-060",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 0.7647,
+      "s_test": 0.7647,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 190160,
+      "total_wall_s": 258.6,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 98274,
+          "wall_s": 158.4,
+          "timed_out": false
+        },
+        {
+          "pass_name": "verify",
+          "rc": 0,
+          "tokens": 91886,
+          "wall_s": 100.2,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-060-s2"
+    },
+    {
+      "run_id": "q2w24-fcs-207-control-s12",
+      "benchmark_id": "fcs-207",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 12,
+      "score": 40.758,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 293529,
+      "total_wall_s": 458.7,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 293529,
+          "wall_s": 458.7,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-control-s12"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-061-s1",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-061",
+      "theory_id": "TH-061",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 1,
+      "score": 0.7353,
+      "s_test": 0.7353,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 126345,
+      "total_wall_s": 197.7,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 126345,
+          "wall_s": 197.7,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-061-s1"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-060-s3",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-060",
+      "theory_id": "TH-060",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 0.7647,
+      "s_test": 0.7647,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 175223,
+      "total_wall_s": 232.0,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 96564,
+          "wall_s": 145.2,
+          "timed_out": false
+        },
+        {
+          "pass_name": "verify",
+          "rc": 0,
+          "tokens": 78659,
+          "wall_s": 86.8,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-060-s3"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-061-s2",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-061",
+      "theory_id": "TH-061",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 0.7059,
+      "s_test": 0.7059,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 107202,
+      "total_wall_s": 152.9,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 107202,
+          "wall_s": 152.9,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-061-s2"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-061-s3",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-061",
+      "theory_id": "TH-061",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 0.7647,
+      "s_test": 0.7647,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 102238,
+      "total_wall_s": 156.2,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 102238,
+          "wall_s": 156.2,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-061-s3"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-control-s15",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 15,
+      "score": 0.7647,
+      "s_test": 0.7647,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 111903,
+      "total_wall_s": 155.8,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 111903,
+          "wall_s": 155.8,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-control-s15"
+    },
+    {
+      "run_id": "q2w24-fcs-207-control-s13",
+      "benchmark_id": "fcs-207",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 13,
+      "score": 40.737,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 176496,
+      "total_wall_s": 321.6,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 176496,
+          "wall_s": 321.6,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-control-s13"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-066-s2",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-066",
+      "theory_id": "TH-066",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 0.7647,
+      "s_test": 0.7647,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 227898,
+      "total_wall_s": 270.5,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 105822,
+          "wall_s": 157.4,
+          "timed_out": false
+        },
+        {
+          "pass_name": "verify",
+          "rc": 0,
+          "tokens": 79169,
+          "wall_s": 84.1,
+          "timed_out": false
+        },
+        {
+          "pass_name": "fix",
+          "rc": 0,
+          "tokens": 42907,
+          "wall_s": 29.0,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-066-s2"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-066-s3",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-066",
+      "theory_id": "TH-066",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 0.7353,
+      "s_test": 0.7353,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 209610,
+      "total_wall_s": 264.7,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 87324,
+          "wall_s": 140.0,
+          "timed_out": false
+        },
+        {
+          "pass_name": "verify",
+          "rc": 0,
+          "tokens": 99466,
+          "wall_s": 111.0,
+          "timed_out": false
+        },
+        {
+          "pass_name": "fix",
+          "rc": 0,
+          "tokens": 22820,
+          "wall_s": 13.7,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-066-s3"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-066-s1",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-066",
+      "theory_id": "TH-066",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 1,
+      "score": 0.7647,
+      "s_test": 0.7647,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 293929,
+      "total_wall_s": 371.5,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 120645,
+          "wall_s": 178.0,
+          "timed_out": false
+        },
+        {
+          "pass_name": "verify",
+          "rc": 0,
+          "tokens": 121406,
+          "wall_s": 150.1,
+          "timed_out": false
+        },
+        {
+          "pass_name": "fix",
+          "rc": 0,
+          "tokens": 51878,
+          "wall_s": 43.4,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-066-s1"
+    },
+    {
+      "run_id": "q2w24-fcs-207-control-s14",
+      "benchmark_id": "fcs-207",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 14,
+      "score": 40.768,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 147256,
+      "total_wall_s": 317.5,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 147256,
+          "wall_s": 317.5,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-control-s14"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-067-s1",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-067",
+      "theory_id": "TH-067",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 1,
+      "score": 0.7941,
+      "s_test": 0.7941,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 84041,
+      "total_wall_s": 122.7,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 84041,
+          "wall_s": 122.7,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-067-s1"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-067-s2",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-067",
+      "theory_id": "TH-067",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 0.7647,
+      "s_test": 0.7647,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 100043,
+      "total_wall_s": 137.4,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 100043,
+          "wall_s": 137.4,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-067-s2"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-control-s16",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 16,
+      "score": 0.7647,
+      "s_test": 0.7647,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 109808,
+      "total_wall_s": 158.3,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 109808,
+          "wall_s": 158.3,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-control-s16"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-067-s3",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-067",
+      "theory_id": "TH-067",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 0.7353,
+      "s_test": 0.7353,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 87882,
+      "total_wall_s": 130.2,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 87882,
+          "wall_s": 130.2,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-067-s3"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-control-s17",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 17,
+      "score": 0.7059,
+      "s_test": 0.7059,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 95528,
+      "total_wall_s": 148.7,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 95528,
+          "wall_s": 148.7,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-control-s17"
+    },
+    {
+      "run_id": "q2w24-fcs-207-control-s15",
+      "benchmark_id": "fcs-207",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 15,
+      "score": 40.715,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 143239,
+      "total_wall_s": 320.3,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 143239,
+          "wall_s": 320.3,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-control-s15"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-081-s1",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-081",
+      "theory_id": "TH-081",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 1,
+      "score": 0.7941,
+      "s_test": 0.7941,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 271583,
+      "total_wall_s": 341.1,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 104434,
+          "wall_s": 150.0,
+          "timed_out": false
+        },
+        {
+          "pass_name": "round1",
+          "rc": 0,
+          "tokens": 87150,
+          "wall_s": 107.6,
+          "timed_out": false
+        },
+        {
+          "pass_name": "round2",
+          "rc": 0,
+          "tokens": 79999,
+          "wall_s": 83.5,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-081-s1"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-081-s2",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-081",
+      "theory_id": "TH-081",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 0.7941,
+      "s_test": 0.7941,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 260364,
+      "total_wall_s": 334.2,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 96470,
+          "wall_s": 142.9,
+          "timed_out": false
+        },
+        {
+          "pass_name": "round1",
+          "rc": 0,
+          "tokens": 83183,
+          "wall_s": 91.3,
+          "timed_out": false
+        },
+        {
+          "pass_name": "round2",
+          "rc": 0,
+          "tokens": 80711,
+          "wall_s": 100.0,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-081-s2"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-048-s1",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-048",
+      "theory_id": "TH-048",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 1,
+      "score": 41.839,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 118758,
+      "total_wall_s": 226.5,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 118758,
+          "wall_s": 226.5,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-048-s1"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-048-s2",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-048",
+      "theory_id": "TH-048",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 40.721,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 99368,
+      "total_wall_s": 175.1,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 99368,
+          "wall_s": 175.1,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-048-s2"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-th-081-s3",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "TH-081",
+      "theory_id": "TH-081",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 0.7059,
+      "s_test": 0.7059,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 273969,
+      "total_wall_s": 370.4,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 98854,
+          "wall_s": 139.0,
+          "timed_out": false
+        },
+        {
+          "pass_name": "round1",
+          "rc": 0,
+          "tokens": 80532,
+          "wall_s": 100.1,
+          "timed_out": false
+        },
+        {
+          "pass_name": "round2",
+          "rc": 0,
+          "tokens": 94583,
+          "wall_s": 131.3,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-th-081-s3"
+    },
+    {
+      "run_id": "q2w24-fcs-207-control-s16",
+      "benchmark_id": "fcs-207",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 16,
+      "score": 41.669,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 142867,
+      "total_wall_s": 261.4,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 142867,
+          "wall_s": 261.4,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-control-s16"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-048-s3",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-048",
+      "theory_id": "TH-048",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 40.685,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 91698,
+      "total_wall_s": 152.6,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 91698,
+          "wall_s": 152.6,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-048-s3"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-control-s18",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 18,
+      "score": 0.7353,
+      "s_test": 0.7353,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 86860,
+      "total_wall_s": 133.0,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 86860,
+          "wall_s": 133.0,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-control-s18"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-053-s1",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-053",
+      "theory_id": "TH-053",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 1,
+      "score": 40.818,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 180196,
+      "total_wall_s": 290.2,
+      "passes": [
+        {
+          "pass_name": "slice1_build",
+          "rc": 0,
+          "tokens": 58566,
+          "wall_s": 76.8,
+          "timed_out": false
+        },
+        {
+          "pass_name": "slice2_fresh_reset",
+          "rc": 0,
+          "tokens": 121630,
+          "wall_s": 213.4,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-053-s1"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-053-s2",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-053",
+      "theory_id": "TH-053",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 40.429,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 195515,
+      "total_wall_s": 319.2,
+      "passes": [
+        {
+          "pass_name": "slice1_build",
+          "rc": 0,
+          "tokens": 59789,
+          "wall_s": 82.4,
+          "timed_out": false
+        },
+        {
+          "pass_name": "slice2_fresh_reset",
+          "rc": 0,
+          "tokens": 135726,
+          "wall_s": 236.8,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-053-s2"
+    },
+    {
+      "run_id": "q2w24-fcs-207-control-s17",
+      "benchmark_id": "fcs-207",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 17,
+      "score": 40.249,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 151975,
+      "total_wall_s": 308.0,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 151975,
+          "wall_s": 308.0,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-control-s17"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-053-s3",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-053",
+      "theory_id": "TH-053",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 40.249,
+      "s_test": null,
+      "status": "timeout",
+      "error": "",
+      "case_note": "",
+      "timed_out": true,
+      "round_timed_out": [
+        false,
+        true
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 210968,
+      "total_wall_s": 383.8,
+      "passes": [
+        {
+          "pass_name": "slice1_build",
+          "rc": 0,
+          "tokens": 56442,
+          "wall_s": 81.9,
+          "timed_out": false
+        },
+        {
+          "pass_name": "slice2_fresh_reset",
+          "rc": 3,
+          "tokens": 154526,
+          "wall_s": 301.9,
+          "timed_out": true
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-053-s3"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-control-s19",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 19,
+      "score": 0.7941,
+      "s_test": 0.7941,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 87468,
+      "total_wall_s": 127.5,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 87468,
+          "wall_s": 127.5,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-control-s19"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-055-s1",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-055",
+      "theory_id": "TH-055",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 1,
+      "score": 40.69,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 164899,
+      "total_wall_s": 276.2,
+      "passes": [
+        {
+          "pass_name": "pre_gen",
+          "rc": 0,
+          "tokens": 44570,
+          "wall_s": 64.8,
+          "timed_out": false
+        },
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 120329,
+          "wall_s": 211.4,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-055-s1"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-055-s2",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-055",
+      "theory_id": "TH-055",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 40.75,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 180020,
+      "total_wall_s": 293.0,
+      "passes": [
+        {
+          "pass_name": "pre_gen",
+          "rc": 0,
+          "tokens": 48035,
+          "wall_s": 73.0,
+          "timed_out": false
+        },
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 131985,
+          "wall_s": 220.0,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-055-s2"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-055-s3",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-055",
+      "theory_id": "TH-055",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 40.71,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 155337,
+      "total_wall_s": 246.6,
+      "passes": [
+        {
+          "pass_name": "pre_gen",
+          "rc": 0,
+          "tokens": 45705,
+          "wall_s": 70.4,
+          "timed_out": false
+        },
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 109632,
+          "wall_s": 176.2,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-055-s3"
+    },
+    {
+      "run_id": "q2w24-frontier-spec-ab-control-s20",
+      "benchmark_id": "frontier-spec-ab",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 20,
+      "score": 0.7647,
+      "s_test": 0.7647,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 101646,
+      "total_wall_s": 143.7,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 101646,
+          "wall_s": 143.7,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/frontier-spec-ab/q2w24-frontier-spec-ab-control-s20"
+    },
+    {
+      "run_id": "q2w24-fcs-207-control-s18",
+      "benchmark_id": "fcs-207",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 18,
+      "score": 41.125,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 208446,
+      "total_wall_s": 442.7,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 208446,
+          "wall_s": 442.7,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-control-s18"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-060-s1",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-060",
+      "theory_id": "TH-060",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 1,
+      "score": 42.16,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 249647,
+      "total_wall_s": 443.1,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 185928,
+          "wall_s": 368.3,
+          "timed_out": false
+        },
+        {
+          "pass_name": "verify",
+          "rc": 0,
+          "tokens": 63719,
+          "wall_s": 74.8,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-060-s1"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-061-s1",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-061",
+      "theory_id": "TH-061",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 1,
+      "score": 41.408,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 146095,
+      "total_wall_s": 264.2,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 146095,
+          "wall_s": 264.2,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-061-s1"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-060-s2",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-060",
+      "theory_id": "TH-060",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 40.736,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 306238,
+      "total_wall_s": 541.0,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 236525,
+          "wall_s": 453.2,
+          "timed_out": false
+        },
+        {
+          "pass_name": "verify",
+          "rc": 0,
+          "tokens": 69713,
+          "wall_s": 87.8,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-060-s2"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-061-s2",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-061",
+      "theory_id": "TH-061",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 40.698,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 135290,
+      "total_wall_s": 241.8,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 135290,
+          "wall_s": 241.8,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-061-s2"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-060-s3",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-060",
+      "theory_id": "TH-060",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 0.0,
+      "s_test": null,
+      "status": "timeout",
+      "error": "NO solution.cpp",
+      "case_note": "",
+      "timed_out": true,
+      "round_timed_out": [
+        true
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 74607,
+      "total_wall_s": 601.6,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 3,
+          "tokens": 74607,
+          "wall_s": 601.6,
+          "timed_out": true
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-060-s3"
+    },
+    {
+      "run_id": "q2w24-fcs-207-control-s19",
+      "benchmark_id": "fcs-207",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 19,
+      "score": 41.115,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 261063,
+      "total_wall_s": 484.0,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 261063,
+          "wall_s": 484.0,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-control-s19"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-061-s3",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-061",
+      "theory_id": "TH-061",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 40.756,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 243043,
+      "total_wall_s": 288.7,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 243043,
+          "wall_s": 288.7,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-061-s3"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-066-s2",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-066",
+      "theory_id": "TH-066",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 40.72,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 198768,
+      "total_wall_s": 298.8,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 115071,
+          "wall_s": 220.2,
+          "timed_out": false
+        },
+        {
+          "pass_name": "verify",
+          "rc": 0,
+          "tokens": 55380,
+          "wall_s": 63.0,
+          "timed_out": false
+        },
+        {
+          "pass_name": "fix",
+          "rc": 0,
+          "tokens": 28317,
+          "wall_s": 15.6,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-066-s2"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-066-s1",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-066",
+      "theory_id": "TH-066",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 1,
+      "score": 40.758,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 202820,
+      "total_wall_s": 317.1,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 118631,
+          "wall_s": 237.4,
+          "timed_out": false
+        },
+        {
+          "pass_name": "verify",
+          "rc": 0,
+          "tokens": 58080,
+          "wall_s": 67.7,
+          "timed_out": false
+        },
+        {
+          "pass_name": "fix",
+          "rc": 0,
+          "tokens": 26109,
+          "wall_s": 12.0,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-066-s1"
+    },
+    {
+      "run_id": "q2w24-fcs-207-control-s20",
+      "benchmark_id": "fcs-207",
+      "arm": "CONTROL",
+      "theory_id": "CONTROL",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 20,
+      "score": 40.728,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 184564,
+      "total_wall_s": 353.3,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 184564,
+          "wall_s": 353.3,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-control-s20"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-066-s3",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-066",
+      "theory_id": "TH-066",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 40.718,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 355715,
+      "total_wall_s": 493.8,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 236797,
+          "wall_s": 296.9,
+          "timed_out": false
+        },
+        {
+          "pass_name": "verify",
+          "rc": 0,
+          "tokens": 58735,
+          "wall_s": 79.8,
+          "timed_out": false
+        },
+        {
+          "pass_name": "fix",
+          "rc": 0,
+          "tokens": 60183,
+          "wall_s": 117.1,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-066-s3"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-067-s1",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-067",
+      "theory_id": "TH-067",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 1,
+      "score": 40.249,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 157003,
+      "total_wall_s": 297.7,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 157003,
+          "wall_s": 297.7,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-067-s1"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-067-s2",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-067",
+      "theory_id": "TH-067",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 42.107,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 183863,
+      "total_wall_s": 343.2,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 183863,
+          "wall_s": 343.2,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-067-s2"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-067-s3",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-067",
+      "theory_id": "TH-067",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 40.74,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 241792,
+      "total_wall_s": 557.5,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 241792,
+          "wall_s": 557.5,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-067-s3"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-081-s1",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-081",
+      "theory_id": "TH-081",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 1,
+      "score": 43.202,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 464254,
+      "total_wall_s": 678.3,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 259394,
+          "wall_s": 347.6,
+          "timed_out": false
+        },
+        {
+          "pass_name": "round1",
+          "rc": 0,
+          "tokens": 118598,
+          "wall_s": 213.1,
+          "timed_out": false
+        },
+        {
+          "pass_name": "round2",
+          "rc": 0,
+          "tokens": 86262,
+          "wall_s": 117.6,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-081-s1"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-081-s2",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-081",
+      "theory_id": "TH-081",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 2,
+      "score": 42.129,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 409356,
+      "total_wall_s": 674.5,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 198304,
+          "wall_s": 342.6,
+          "timed_out": false
+        },
+        {
+          "pass_name": "round1",
+          "rc": 0,
+          "tokens": 113318,
+          "wall_s": 186.5,
+          "timed_out": false
+        },
+        {
+          "pass_name": "round2",
+          "rc": 0,
+          "tokens": 97734,
+          "wall_s": 145.4,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-081-s2"
+    },
+    {
+      "run_id": "q2w24-fcs-207-th-081-s3",
+      "benchmark_id": "fcs-207",
+      "arm": "TH-081",
+      "theory_id": "TH-081",
+      "model": "gemini-4-hydrogen-medium",
+      "wave": "q2w24-elimination-sweep",
+      "stage": "scored",
+      "sample": 3,
+      "score": 40.248,
+      "s_test": null,
+      "status": "ok",
+      "error": "",
+      "case_note": "",
+      "timed_out": false,
+      "round_timed_out": [
+        false,
+        false,
+        false
+      ],
+      "leak": false,
+      "leak_hits": [],
+      "total_tokens": 376571,
+      "total_wall_s": 617.8,
+      "passes": [
+        {
+          "pass_name": "build",
+          "rc": 0,
+          "tokens": 222992,
+          "wall_s": 381.8,
+          "timed_out": false
+        },
+        {
+          "pass_name": "round1",
+          "rc": 0,
+          "tokens": 88529,
+          "wall_s": 131.1,
+          "timed_out": false
+        },
+        {
+          "pass_name": "round2",
+          "rc": 0,
+          "tokens": 65050,
+          "wall_s": 104.9,
+          "timed_out": false
+        }
+      ],
+      "archive_path": "/data/archive/research-evidence/fcs-207/q2w24-fcs-207-th-081-s3"
+    }
+  ]
+}
