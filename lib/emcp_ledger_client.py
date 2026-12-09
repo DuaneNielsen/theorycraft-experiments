@@ -252,11 +252,14 @@ class LedgerClient:
         benchmark_rev: str | None = None,
         evidence_path: str | None = None,
         overwrite: bool = False,
+        instrument: str | None = None,
     ) -> dict[str, Any] | None:
         if stage not in RUN_STAGES:
             raise ValueError(f"unknown run stage: {stage}")
         q = question if question is not None else os.environ.get("EMCP_QUESTION")
         tags: dict[str, Any] = {"stage": stage}
+        if instrument:
+            tags["instrument"] = instrument
         if q:
             tags["question"] = q
         payload: dict[str, Any] = {

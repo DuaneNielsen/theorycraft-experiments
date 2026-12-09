@@ -23,17 +23,18 @@ def _mock_urlopen(monkeypatch, payload: bytes):
 
 @pytest.mark.parametrize("options", [{}, {"stage": "screener"}, {"stage": "pilot"}, {"stage": "smoke"}])
 def test_start_run_stage(monkeypatch, options):
+    monkeypatch.delenv("EMCP_QUESTION", raising=False)
     requests = _mock_urlopen(monkeypatch, b'{"ok":true,"run_id":"r1"}')
     client = LedgerClient("http://fake")
     client.start_run(benchmark_id="b", arm="t", model="m", **options)
     assert requests[0][2]["tags"] == {"stage": options.get("stage", "scored")}
 
 
-def test_start_run_question_tag(monkeypatch):
+def test_start_run_question_and_instrument_tags(monkeypatch):
     requests = _mock_urlopen(monkeypatch, b'{"ok":true,"run_id":"r1"}')
     client = LedgerClient("http://fake")
-    client.start_run(benchmark_id="b", arm="t", model="m", question="Q3")
-    assert requests[0][2]["tags"] == {"stage": "scored", "question": "Q3"}
+    client.start_run(benchmark_id="b", arm="t", model="m", question="Q3", instrument="q1w9-sandboxed-all")
+    assert requests[0][2]["tags"] == {"stage": "scored", "question": "Q3", "instrument": "q1w9-sandboxed-all"}
 
 
 @pytest.mark.parametrize("scope", [{}, {"theory_id": "TH-1", "instrument": "i1"}])
