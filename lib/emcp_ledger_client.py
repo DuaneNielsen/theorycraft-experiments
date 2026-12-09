@@ -305,6 +305,7 @@ class LedgerClient:
         agent_time_s: float = 0.0,
         failure_reason: str | None = None,
         evidence_path: str | None = None,
+        cause: str | None = None,
     ) -> dict[str, Any] | None:
         enc_id = urllib.parse.quote(run_id, safe="")
         body: dict[str, Any] = {
@@ -313,6 +314,8 @@ class LedgerClient:
             "agent_time_s": float(agent_time_s),
             "failure_reason": failure_reason,
         }
+        if cause:
+            body["cause"] = cause
         if evidence_path:
             body["evidence_path"] = evidence_path
         return self._req("PATCH", f"/api/v1/runs/{enc_id}/complete", body, retry=True)

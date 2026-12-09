@@ -97,6 +97,10 @@ def prepare_codex_home(sbx_home: Path, account: Path) -> Path:
     auth["tokens"]["refresh_token"] = ""
     with open(target / "auth.json", "x", opener=lambda p, flags: os.open(p, flags, 0o600)) as f:
         json.dump(auth, f)
+    bin_dir = sbx_home / ".local/bin"
+    bin_dir.mkdir(parents=True)
+    shutil.copy2(REAL_HOME / ".local/bin/codex-vix", bin_dir / "codex-vix")
+    (bin_dir / "codex").symlink_to(codex_binary())
     return sbx_home
 
 
@@ -232,6 +236,7 @@ def bwrap_prefix(
     extra_ro: Iterable[Path | str] = (),
     extra_rw: Iterable[Path | str] = (),
     runner: str = "claude",
+    private_root: bool = False,
 ) -> list[str]:
     """Prefix command; append the program + args. EgressProxy must be listening on proxy_sock_path(sock_dir).
 
@@ -244,23 +249,34 @@ def bwrap_prefix(
         raise ValueError(f"unknown runner {runner!r}")
     ws, sock_dir, sbx_home = (Path(p).resolve() for p in (ws, sock_dir, sbx_home))
     real_claude_dir = claude_binary().parent.parent  # .../share/claude
-    args = [
-        BWRAP, "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
-        "--unshare-pid", "--unshare-ipc", "--unshare-uts", "--unshare-net", "--die-with-parent", "--new-session",
-        "--tmpfs", "/home", "--tmpfs", "/mnt", "--tmpfs", "/root", "--tmpfs", "/srv", "--tmpfs", "/opt",
-        "--tmpfs", "/var/tmp", "--tmpfs", "/tmp",
-        # D1: host control sockets (docker, podman, containerd, systemd, dbus, ...) live under /run
-        # (/var/run -> /run) and in a few /var service dirs; mask them all, bind back only resolv.conf.
-        "--tmpfs", "/run", "--tmpfs", "/var/opt", "--tmpfs", "/var/snap", "--tmpfs", "/var/lib/docker",
-        "--tmpfs", "/var/lib/containerd",
-        "--bind", str(sbx_home), str(REAL_HOME),
-    ]
+    args = [BWRAP, "--unshare-pid", "--unshare-ipc", "--unshare-uts", "--unshare-net",
+            "--die-with-parent", "--new-session"]
+    if private_root:
+        # Start with bwrap's empty root. A custom work-dir may live outside the usual /tmp or /home.
+        for path in ("/usr/bin", "/usr/lib", "/usr/lib64", "/usr/share/ca-certificates",
+                     "/etc/ssl/certs", "/etc/passwd", "/etc/group", "/etc/nsswitch.conf"):
+            args += ["--ro-bind", path, path]
+        for name in ("bin", "lib", "lib64"):
+            args += ["--symlink", f"usr/{name}", f"/{name}"]
+    else:
+        args += ["--ro-bind", "/", "/"]
+        for path in ("/home", "/mnt", "/root", "/srv", "/opt", "/var/tmp", "/run",
+                     "/var/opt", "/var/snap", "/var/lib/docker", "/var/lib/containerd"):
+            args += ["--tmpfs", path]
+    args += ["--dev", "/dev", "--proc", "/proc", "--tmpfs", "/tmp",
+             "--bind", str(sbx_home), str(REAL_HOME)]
     if runner == "claude":
         args += ["--ro-bind", str(claude_binary().parent.parent), str(real_claude_dir)]
     elif runner == "agy":
         args += ["--ro-bind", str(agy_binary()), str(agy_binary())]
     nr = node_root()
-    if nr and str(nr).startswith(str(REAL_HOME)):
+    if private_root and nr:
+        args += ["--ro-bind", str(nr / "bin/node"), str(nr / "bin/node")]
+        if runner == "codex":
+            package = nr / "lib/node_modules/@openai/codex"
+            args += ["--ro-bind", str(package), str(package),
+                     "--symlink", str(codex_binary().resolve()), str(codex_binary())]
+    elif nr and str(nr).startswith(str(REAL_HOME)):
         args += ["--ro-bind", str(nr), str(nr)]
         # The node root's global node_modules hold @monorepo/frontier-viewer, which bundles the real Frontier
         # engine (found by the frontier-plan-engine prep, cee4c5b): an honest leak path for any Frontier-derived
@@ -268,7 +284,8 @@ def bwrap_prefix(
         for m in NODE_MASKS:
             if (nr / m).exists():
                 args += ["--tmpfs", str(nr / m)]
-    args += ["--bind", str(ws), str(ws), "--bind", str(sock_dir), str(sock_dir)]
+    socket_mount = "--ro-bind" if private_root else "--bind"
+    args += ["--bind", str(ws), str(ws), socket_mount, str(sock_dir), str(sock_dir)]
     for p in extra_ro:
         args += ["--ro-bind", str(Path(p).resolve()), str(Path(p).resolve())]
     for p in extra_rw:
