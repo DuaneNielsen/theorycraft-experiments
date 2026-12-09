@@ -29,7 +29,6 @@ import json
 import os
 import shutil
 import stat
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -158,37 +157,48 @@ def copy_frozen_artifacts(src_dir: Path, dst_dir: Path) -> tuple[list[str], list
     return copied_specs, copied_fixtures
 
 
-def run_frozen_legacy_fixtures(ws: Path, fixture_names: list[str]) -> dict[str, Any]:
-    """Run frozen legacy_fixtures_cp*.py via pytest inside ws; returns pass/fail summary."""
-    present = [name for name in fixture_names if (ws / name).is_file()]
+def check_legacy_fixtures_regression(
+    w17: Any,
+    s1_dir: Path,
+    s2_dir: Path,
+    fixture_names: list[str],
+) -> dict[str, Any]:
+    """Run unmodified Stage-1 legacy_fixtures_cp*.py overlaid onto Stage 1 and Stage 2 using w17._run_pytest_on_tree.
+
+    Tracks exact per-test pytest node-ID regressions (s1_passed - s2_passed) so a single failing
+    Stage-1 fixture cannot disable regression protection for passing fixtures, and Stage 2 cannot
+    weaken or overwrite legacy_fixtures_cp*.py.
+    """
+    present = [name for name in fixture_names if (s1_dir / name).is_file()]
     if not present:
-        return {"ran": False, "fixtures": [], "returncode": 0, "passed": True, "summary": "no fixtures"}
-    cmd = [sys.executable, "-m", "pytest", "-q", *present]
-    try:
-        proc = subprocess.run(
-            cmd,
-            cwd=str(ws),
-            capture_output=True,
-            text=True,
-            timeout=FIXTURE_REPLAY_TIMEOUT_S,
-        )
-        ok = proc.returncode == 0
-        tail = (proc.stdout + "\n" + proc.stderr).strip().splitlines()[-3:]
         return {
-            "ran": True,
-            "fixtures": present,
-            "returncode": proc.returncode,
-            "passed": ok,
-            "summary": " | ".join(tail),
+            "ran": False,
+            "fixtures": [],
+            "s1_passed_count": 0,
+            "s2_passed_count": 0,
+            "regressed": [],
+            "s1_error": None,
+            "s2_error": None,
+            "has_regression": False,
         }
-    except subprocess.TimeoutExpired:
-        return {
-            "ran": True,
-            "fixtures": present,
-            "returncode": -1,
-            "passed": False,
-            "summary": f"pytest timed out after {FIXTURE_REPLAY_TIMEOUT_S}s",
-        }
+    s1_passed, s1_err = w17._run_pytest_on_tree(
+        s1_dir, present, overlay_src=s1_dir, timeout_s=FIXTURE_REPLAY_TIMEOUT_S
+    )
+    s2_passed, s2_err = w17._run_pytest_on_tree(
+        s2_dir, present, overlay_src=s1_dir, timeout_s=FIXTURE_REPLAY_TIMEOUT_S
+    )
+    regressed = sorted(s1_passed - s2_passed)
+    has_regression = bool(regressed) or (bool(s1_passed) and s2_err is not None)
+    return {
+        "ran": True,
+        "fixtures": present,
+        "s1_passed_count": len(s1_passed),
+        "s2_passed_count": len(s2_passed),
+        "regressed": regressed,
+        "s1_error": s1_err,
+        "s2_error": s2_err,
+        "has_regression": has_regression,
+    }
 
 
 def monotonic_spec_compile_prompt(
@@ -306,15 +316,25 @@ def scan_log_dir_for_leaks(log_dir: Path) -> list[str]:
     return hits
 
 
-def format_smoke_results(rows: list[dict[str, Any]]) -> dict[str, Any]:
+def format_smoke_results(
+    rows: list[dict[str, Any]],
+    *,
+    wave: str = WAVE,
+    evidence_path: str = "/data/archive/research-evidence",
+) -> dict[str, Any]:
     """Format runner results to match plans/descriptors/smoke-results.schema.json."""
     out = []
+    cells_map: dict[tuple[str, str], list[str]] = {}
     for r in rows:
         leak_hits = r.get("leak_hits") or []
+        arm = r.get("arm", THEORY_ID)
+        bid = r["benchmark_id"]
+        rid = r.get("run_id", "")
+        cells_map.setdefault((bid, arm), []).append(rid)
         entry: dict[str, Any] = {
-            "run_id": r.get("run_id", ""),
-            "arm": r.get("arm", THEORY_ID),
-            "benchmark": r["benchmark_id"],
+            "run_id": rid,
+            "arm": arm,
+            "benchmark": bid,
             "model": r["model"],
             "sample": r["sample"],
             "overall_pass_rate": r["overall_pass_rate"] if r.get("status") == "ok" else None,
@@ -330,7 +350,16 @@ def format_smoke_results(rows: list[dict[str, Any]]) -> dict[str, Any]:
         if r.get("error"):
             entry["error"] = r["error"]
         out.append(entry)
-    return {"runs": out}
+    gate_cells = [
+        {"benchmark_id": bid, "theory_id": arm, "run_ids": rids}
+        for (bid, arm), rids in sorted(cells_map.items())
+    ]
+    return {
+        "wave": wave,
+        "evidence_path": evidence_path,
+        "gate_cells": gate_cells,
+        "runs": out,
+    }
 
 
 def run_monotonic_stage1(
@@ -437,11 +466,11 @@ def execute_one_run(
 
     created_specs: list[str] = []
     created_fixtures: list[str] = []
-    fixture_replay_s1: dict[str, Any] = {}
-    fixture_replay_s2: dict[str, Any] = {}
+    fixture_regression: dict[str, Any] = {}
     gate_decision = "control_single_stage"
     gate_winner_stage = 1
     gate_reason = "control"
+    s2_dir: Path | None = None
 
     if arm == "CONTROL":
         all_passes, s1_to = w17.run_scb_build_stages(
@@ -476,66 +505,78 @@ def execute_one_run(
             model=stage1_model,
         )
         all_passes = list(s1_passes)
-        stage1_pub = eval_public_fn(s1_dir)
-        fixture_replay_s1 = run_frozen_legacy_fixtures(s1_dir, created_fixtures)
 
-        s2_dir = run_root / "stage2"
-        unfreeze_frozen_artifacts(s1_dir)
-        w17.copy_clean_tree(s1_dir, s2_dir)
-        copy_frozen_artifacts(s1_dir, s2_dir)
-        freeze_spec_files(s1_dir, meta["checkpoints"])
-        freeze_fixture_files(s1_dir, meta["checkpoints"])
-        freeze_spec_files(s2_dir, meta["checkpoints"])
-        freeze_fixture_files(s2_dir, meta["checkpoints"])
-        (s2_dir / "SPEC.md").write_text(full_spec, encoding="utf-8")
-
-        s2_prompt = (
-            repoaudit_prompt_fn(proof_gated=False)
-            + "\n"
-            + w17.MONOTONIC_PUBLIC_ADDENDUM
-            + stage2_spec_addendum(created_specs, created_fixtures)
-        )
-        s2_pass = w17.run_agent_pass(
-            ws=s2_dir,
-            prompt_text=s2_prompt,
-            prompt_filename="PROMPT.md",
-            log_dir=log_dir / "stage2",
-            pass_name="stage2_xfamily_repoaudit",
-            runner=stage2_runner,
-            model=stage2_model,
-            timeout_s=w17.REVIEW_TIMEOUT_S,
-            remove_prompt_after=True,
-        )
-        all_passes.append(s2_pass)
-        s2_to = bool(s2_pass["timed_out"] or s2_pass.get("wall_s", 0.0) >= w17.REVIEW_TIMEOUT_S - 5)
-        round_tos.append(s2_to)
-        try:
-            (s2_dir / "SPEC.md").unlink()
-        except OSError:
-            pass
-
-        stage2_pub = eval_public_fn(s2_dir)
-        self_test_res = w17.run_stage1_self_tests(s1_dir, s2_dir, benchmark_id)
-        repro_res = w17.verify_reproducer_and_diff(s1_dir, s2_dir, benchmark_id)
-        fixture_replay_s2 = run_frozen_legacy_fixtures(s2_dir, created_fixtures)
-        gate_res = w17.evaluate_regression_gate(
-            stage1_pub,
-            stage2_pub,
-            self_tests=self_test_res,
-            reproducer=repro_res,
-            require_reproducer=False,
-        )
-        # Additional TH-125 monotonic fixture guard: reject Stage 2 if frozen legacy fixtures regressed
-        if gate_res.winner_stage == 2 and fixture_replay_s1.get("passed") and not fixture_replay_s2.get("passed"):
-            gate_decision = "rejected_stage2_legacy_fixture_regression"
+        # D3 fix: skip Stage 2 if Stage 1 already timed out (avoid burning Stage-2 tokens on a failed run)
+        if any(round_tos):
+            gate_decision = "skipped_stage2_stage1_timeout"
             gate_winner_stage = 1
-            gate_reason = f"legacy_fixtures regressed in stage2: {fixture_replay_s2.get('summary', '')}"
+            gate_reason = "stage1 timed out"
+            eval_target = s1_dir
+            unfreeze_frozen_artifacts(s1_dir)
         else:
-            gate_decision = gate_res.decision
-            gate_winner_stage = gate_res.winner_stage
-            gate_reason = gate_res.reason
-        eval_target = s2_dir if gate_winner_stage == 2 else s1_dir
-        unfreeze_frozen_artifacts(eval_target)
+            stage1_pub = eval_public_fn(s1_dir)
+            s2_dir = run_root / "stage2"
+            unfreeze_frozen_artifacts(s1_dir)
+            w17.copy_clean_tree(s1_dir, s2_dir)
+            copy_frozen_artifacts(s1_dir, s2_dir)
+            freeze_spec_files(s1_dir, meta["checkpoints"])
+            freeze_fixture_files(s1_dir, meta["checkpoints"])
+            freeze_spec_files(s2_dir, meta["checkpoints"])
+            freeze_fixture_files(s2_dir, meta["checkpoints"])
+            (s2_dir / "SPEC.md").write_text(full_spec, encoding="utf-8")
+
+            s2_prompt = (
+                repoaudit_prompt_fn(proof_gated=False)
+                + "\n"
+                + w17.MONOTONIC_PUBLIC_ADDENDUM
+                + stage2_spec_addendum(created_specs, created_fixtures)
+            )
+            s2_pass = w17.run_agent_pass(
+                ws=s2_dir,
+                prompt_text=s2_prompt,
+                prompt_filename="PROMPT.md",
+                log_dir=log_dir / "stage2",
+                pass_name="stage2_xfamily_repoaudit",
+                runner=stage2_runner,
+                model=stage2_model,
+                timeout_s=w17.REVIEW_TIMEOUT_S,
+                remove_prompt_after=True,
+            )
+            all_passes.append(s2_pass)
+            s2_to = bool(s2_pass["timed_out"] or s2_pass.get("wall_s", 0.0) >= w17.REVIEW_TIMEOUT_S - 5)
+            round_tos.append(s2_to)
+            try:
+                (s2_dir / "SPEC.md").unlink()
+            except OSError:
+                pass
+
+            stage2_pub = eval_public_fn(s2_dir)
+            self_test_res = w17.run_stage1_self_tests(s1_dir, s2_dir, benchmark_id)
+            repro_res = w17.verify_reproducer_and_diff(s1_dir, s2_dir, benchmark_id)
+            fixture_regression = check_legacy_fixtures_regression(w17, s1_dir, s2_dir, created_fixtures)
+            gate_res = w17.evaluate_regression_gate(
+                stage1_pub,
+                stage2_pub,
+                self_tests=self_test_res,
+                reproducer=repro_res,
+                require_reproducer=False,
+            )
+            # D2 fix: reject Stage 2 on any per-test node-ID regression in overlaid Stage-1 legacy fixtures
+            if gate_res.winner_stage == 2 and fixture_regression.get("has_regression"):
+                gate_decision = "rejected_stage2_legacy_fixture_regression"
+                gate_winner_stage = 1
+                gate_reason = (
+                    f"legacy_fixtures regressed in stage2: regressed={fixture_regression.get('regressed')}, "
+                    f"s2_error={fixture_regression.get('s2_error')}"
+                )
+            else:
+                gate_decision = gate_res.decision
+                gate_winner_stage = gate_res.winner_stage
+                gate_reason = gate_res.reason
+            eval_target = s2_dir if gate_winner_stage == 2 else s1_dir
+            # D3 fix: unfreeze BOTH s1_dir and s2_dir so rsync/archiving never hits 0444 permission friction
+            unfreeze_frozen_artifacts(s1_dir)
+            unfreeze_frozen_artifacts(s2_dir)
 
     heldout = w17.eval_heldout_scb(
         ws=eval_target,
@@ -598,8 +639,7 @@ def execute_one_run(
         "leak_hits": leak_hits,
         "created_specs": created_specs,
         "created_fixtures": created_fixtures,
-        "fixture_replay_s1": fixture_replay_s1,
-        "fixture_replay_s2": fixture_replay_s2,
+        "fixture_regression": fixture_regression,
         "gate_decision": gate_decision,
         "gate_winner_stage": gate_winner_stage,
         "gate_reason": gate_reason,

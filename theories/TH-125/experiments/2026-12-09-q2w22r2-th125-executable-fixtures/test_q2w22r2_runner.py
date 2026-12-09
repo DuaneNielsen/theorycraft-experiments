@@ -41,18 +41,34 @@ def test_freeze_copy_and_unfreeze_specs_and_fixtures(tmp_path: Path) -> None:
     assert (s2 / "legacy_fixtures_cp2.py").is_file()
 
 
-def test_run_frozen_legacy_fixtures_pass_and_fail(tmp_path: Path) -> None:
-    (tmp_path / "legacy_fixtures_cp1.py").write_text("def test_ok(): assert 1 + 1 == 2\n", encoding="utf-8")
-    res_ok = r2.run_frozen_legacy_fixtures(tmp_path, ["legacy_fixtures_cp1.py"])
-    assert res_ok["ran"] is True
-    assert res_ok["passed"] is True
-    assert res_ok["returncode"] == 0
+def test_check_legacy_fixtures_regression_overlays_stage1_and_tracks_node_ids(tmp_path: Path) -> None:
+    w17 = r2.load_w17_module()
+    s1 = tmp_path / "s1"
+    s2 = tmp_path / "s2"
+    s1.mkdir()
+    s2.mkdir()
+    # Stage 1 has 1 passing fixture and 1 failing fixture; Stage 2 breaks the passing one
+    # AND tries to cheat by replacing legacy_fixtures_cp1.py with assert True.
+    (s1 / "app.py").write_text("VAL_A = 1\nVAL_B = 0\n", encoding="utf-8")
+    (s1 / "legacy_fixtures_cp1.py").write_text(
+        "import app\ndef test_a(): assert app.VAL_A == 1\ndef test_b(): assert app.VAL_B == 1\n",
+        encoding="utf-8",
+    )
+    (s2 / "app.py").write_text("VAL_A = 0\nVAL_B = 0\n", encoding="utf-8")
+    (s2 / "legacy_fixtures_cp1.py").write_text("def test_a(): assert True\n", encoding="utf-8")
 
-    (tmp_path / "legacy_fixtures_cp2.py").write_text("def test_fail(): assert False\n", encoding="utf-8")
-    res_fail = r2.run_frozen_legacy_fixtures(tmp_path, ["legacy_fixtures_cp1.py", "legacy_fixtures_cp2.py"])
-    assert res_fail["ran"] is True
-    assert res_fail["passed"] is False
-    assert res_fail["returncode"] != 0
+    res = r2.check_legacy_fixtures_regression(w17, s1, s2, ["legacy_fixtures_cp1.py"])
+    assert res["ran"] is True
+    assert res["s1_passed_count"] == 1
+    assert res["s2_passed_count"] == 0
+    assert res["has_regression"] is True
+    assert any("test_a" in node_id for node_id in res["regressed"])
+
+    # Fixing app.py in s2 eliminates the regression
+    (s2 / "app.py").write_text("VAL_A = 1\nVAL_B = 1\n", encoding="utf-8")
+    res_ok = r2.check_legacy_fixtures_regression(w17, s1, s2, ["legacy_fixtures_cp1.py"])
+    assert res_ok["has_regression"] is False
+    assert res_ok["s2_passed_count"] == 2
 
 
 def test_prompts_require_compatibility_and_fixture_replay() -> None:
@@ -109,6 +125,11 @@ def test_format_smoke_results_schema() -> None:
             }
         ]
     )
+    assert formatted["wave"] == r2.WAVE
+    assert formatted["evidence_path"] == "/data/archive/research-evidence"
+    assert formatted["gate_cells"] == [
+        {"benchmark_id": "scb-file_backup", "theory_id": "TH-125", "run_ids": ["run-test-1"]}
+    ]
     assert len(formatted["runs"]) == 1
     assert formatted["runs"][0]["arm"] == "TH-125"
     assert formatted["runs"][0]["tokens"] == 500000
