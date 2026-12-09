@@ -256,7 +256,7 @@ def execute_fsab_run(
     run_status = "ok"
     failure_reason: str | None = None
     if sc.get("error"):
-        run_status = "error"
+        run_status = "invalid"
         failure_reason = str(sc["error"])
     elif timed_out:
         run_status = "timeout"
@@ -385,7 +385,7 @@ def execute_ircv3_run(
     err_str: str | None = None
 
     if not (bin_path.is_file() and bin_path.stat().st_size > 0):
-        run_status = "timeout" if timed_out else "error"
+        run_status = "timeout" if timed_out else "invalid"
         failure_reason = f"NO {IRCV3_BIN_REL}" + (" (timeout)" if timed_out else "")
         err_str = failure_reason
     else:
@@ -405,18 +405,18 @@ def execute_ircv3_run(
         if score_json.is_file():
             sd = json.loads(score_json.read_text(encoding="utf-8"))
             passed = int(sd.get("passed", 0))
-            total = int(sd.get("pinned_total", 206) or 206)
+            total = int(sd.get("pinned_total", 186) or 186)
             harness_errors = int(sd.get("harness_errors", 0))
             outcomes = w13.score_report_to_outcomes(sd)
             if harness_errors > 0:
-                run_status = "error"
+                run_status = "invalid"
                 failure_reason = str(sd.get("harness_error_detail") or f"harness_errors={harness_errors}")
                 err_str = failure_reason
             elif timed_out:
                 run_status = "timeout"
                 failure_reason = "stage_timeout"
         else:
-            run_status = "error"
+            run_status = "invalid"
             failure_reason = (sr.stderr or sr.stdout or "scorer failed")[-300:]
             err_str = failure_reason
 
