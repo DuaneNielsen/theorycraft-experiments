@@ -1,7 +1,7 @@
 # TH-123: Cross-Family RepoAudit (Claude Sonnet 5.5 Auditing Hydrogen Stage 1)
 
 - **Theory ID:** `TH-123`
-- **Status:** `testing`
+- **Status:** `inconclusive` (updated from `testing` via `log-dd6c75b54d224cd291e4c26d6c228ebb`, matching Theorycraft `rule-advice`)
 - **Reference Citation:** Cross-family extension of Guo et al. (Purdue), "RepoAudit: An Autonomous LLM-Agent for Repository-Level Code Auditing" (arXiv:2501.18160)
 - **Reference URL:** https://arxiv.org/abs/2501.18160
 - **Relevant Benchmarks:** `scb-dag_execution`, `scb-file_backup`
@@ -32,4 +32,10 @@ Implemented in `experiments/2026-12-07-wave17-gated-repoaudit/run_w17_gated.py` 
 - **Official `jeffreys_net_bits` (`delta_min = 4.6 bits`):** **`+12.47 bits`** (`2.71× delta_min`), Welch 90% CI `[-3.78, +28.72]`, Hedges' `g = +0.824`, Cliff's `δ = +0.667`, exact MW-U `p = 0.0649`, progress `88.2% → 93.5%`, verdict **`INCONCLUSIVE`** (one `32/51` control crash `run-001173` inflated control SD to `13.97 bits` and pulled `df` to `5.09`).
 - **Pass Rate & Variance Reduction:** `TH-123` hit **`47–48/51` on 6/6 runs (`93.14% ± 1.07%`)** vs `CONTROL` **`84.64% ± 11.33%`** (`32–48/51`, median `87.25%`) — **91% SD reduction**, `+8.50pp` mean / `+5.88pp` median lift; excluding the `32/51` control outlier yields `+4.12pp` (`CI90 [+0.27pp, +7.97pp]`, `g = +1.333`, **`ACCEPT`**).
 - **vs Reused `TH-116` (`BoN-2`, `N=4`):** `+0.50 bits` (`CI90 [-0.78, +1.79]`, parity near ceiling at `1.97×` control tokens).
-- **Status:** Remains **`testing`** (`implied_status: testing`, `matches_current: true`; `1` powered interleaved cell).
+
+## Wave 24 Interleaved-Control Re-Test (`12/12` `ok`, `scb-file_backup`, `N=6` per arm) & 2-Cell Meta-Analysis
+
+- **Design:** Same-launch interleaved Hydrogen `CONTROL` (`N=6`) + `TH-123` (`N=6`, Claude Sonnet 5.5 Stage-2 auditor) on `scb-file_backup` (`wave24-smoke` + `wave24-th123-interleaved`, smoke gates posted, all 12 runs archived to archive-disk; status-change log `log-dd6c75b54d224cd291e4c26d6c228ebb`).
+- **Official `jeffreys_net_bits` (`delta_min = 11.4 bits`):** **`+18.57 bits`** (`1.63× delta_min`), Welch 90% CI `[-8.49, +45.64]`, Hedges' `g = +0.693`, Cliff's `δ = +0.583`, verdict **`INCONCLUSIVE`**.
+- **Pass Rate & Crash-Tail Reduction:** `TH-123` **`68.54% ± 7.31%`** (median `71.91%`, `4/6` at `64–65/89`, zero low-40s crashes) vs `CONTROL` **`60.11% ± 13.66%`** (median `67.42%`, `2/6` crashed to `37/89` and `39/89`) — **`+8.43pp` mean / `+4.49pp` median**, **46% SD reduction**. vs reused `TH-116` `BoN-2` (`N=4`): **`+24.31 bits`** (`CI90 [-46.73, +95.35]`, `INCONCLUSIVE`).
+- **2-Cell Pooled DerSimonian-Laird Meta (`k=2`, Wave 23 + Wave 24, `24` interleaved runs):** **Pooled Hedges' `g = +0.755` (`CI90 [+0.060, +1.450]`, `τ² = 0.000`, zero harm)** — strictly positive 90% CI with zero cross-benchmark heterogeneity. Status updated to **`inconclusive`** (`log-dd6c75b54d224cd291e4c26d6c228ebb`) per Theorycraft `rule-advice` (`2` powered `INCONCLUSIVE` cells; no `ACCEPT` vs `TH-116` `BoN-2` yet).
