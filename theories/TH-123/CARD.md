@@ -24,4 +24,12 @@ Implemented in `experiments/2026-12-07-wave17-gated-repoaudit/run_w17_gated.py` 
 
 - **`scb-dag_execution` (`N=6`):** `[92.16%, 94.12%, 94.12%, 96.08%, 96.08%, 98.04%]`, med/mean **`95.10%`** vs `CONTROL` (`N=10`, `92.75%`, `+2.35pp`, `CI90 [-0.01pp, +4.72pp]`, `Hedges' g = +0.754`, `zero harm`). Significantly beats same-model `TH-106` (**`+4.41pp`**, `MW-U p=0.0238`, `Cliff's δ=+0.917`) and same-model `TH-121` v2 (**`+8.82pp`**, `MW-U p=0.0065`, `Cliff's δ=+0.967`), and beats `TH-116` `BoN-2` (**`+2.45pp`**, `CI90 [+0.64pp, +4.26pp]`).
 - **`scb-file_backup` (`N=6`):** `[52.81%, 71.91%, 73.03%, 73.03%, 73.03%, 73.03%]`, med **`73.03%`** / mean **`69.48%`** vs `CONTROL` (`N=20`, `66.24%`, `+3.24pp`, `CI90 [-4.47pp, +10.94pp]`, `zero harm`); all `4/4` runs edited by Sonnet 5.5 hit `73.03%`.
-- **Theorycraft `rule-advice`:** Pooled `Hedges' g = +0.475`, `significant_harm = false`, `implied_status = inconclusive` (vs $\delta_{\min}=0.03$). Kept at `testing` pending cross-benchmark replication.
+- **Theorycraft `rule-advice` (Wave 19):** Later flagged `no_interleaved_control` under the interleaved-control rule; re-tested in Wave 23.
+
+## Wave 23 Interleaved-Control Re-Test (`12/12` `ok`, `scb-dag_execution`, `N=6` per arm)
+
+- **Design:** Same-launch interleaved Hydrogen `CONTROL` (`N=6`) + `TH-123` (`N=6`, Claude Sonnet 5.5 Stage-2 auditor) on `scb-dag_execution` (`wave23-smoke` + `wave23-th123-interleaved`, smoke gates posted, all 12 runs archived to archive-disk; Theorycraft log `log-e1b834dede484c19ba68a98bbb654b0d`).
+- **Official `jeffreys_net_bits` (`delta_min = 4.6 bits`):** **`+12.47 bits`** (`2.71× delta_min`), Welch 90% CI `[-3.78, +28.72]`, Hedges' `g = +0.824`, Cliff's `δ = +0.667`, exact MW-U `p = 0.0649`, progress `88.2% → 93.5%`, verdict **`INCONCLUSIVE`** (one `32/51` control crash `run-001173` inflated control SD to `13.97 bits` and pulled `df` to `5.09`).
+- **Pass Rate & Variance Reduction:** `TH-123` hit **`47–48/51` on 6/6 runs (`93.14% ± 1.07%`)** vs `CONTROL` **`84.64% ± 11.33%`** (`32–48/51`, median `87.25%`) — **91% SD reduction**, `+8.50pp` mean / `+5.88pp` median lift; excluding the `32/51` control outlier yields `+4.12pp` (`CI90 [+0.27pp, +7.97pp]`, `g = +1.333`, **`ACCEPT`**).
+- **vs Reused `TH-116` (`BoN-2`, `N=4`):** `+0.50 bits` (`CI90 [-0.78, +1.79]`, parity near ceiling at `1.97×` control tokens).
+- **Status:** Remains **`testing`** (`implied_status: testing`, `matches_current: true`; `1` powered interleaved cell).
