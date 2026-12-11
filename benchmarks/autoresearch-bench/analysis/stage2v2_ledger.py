@@ -4,6 +4,7 @@ Usage: python3 analysis/stage2v2_ledger.py PATH/TO/projects/theorycraft > result
 The temporary SQLite database contains just the live T24 records and is removed on exit.
 """
 import hashlib
+import os
 import json
 from pathlib import Path
 import socket
@@ -26,7 +27,8 @@ BODY = {"model": MODEL, "version": "v1", "scorer_id": "lit_discovery_eval"}
 
 def score_snapshot(project):
     wave = json.loads((BENCH / "results/th11x_stage2v2_run.json").read_text())
-    live = LedgerClient("http://127.0.0.1:4190")
+    # The live ledger moved to ledger-host; devhost :4190 is retired (MGR, 2026-12-11).
+    live = LedgerClient(os.environ.get("EMCP_LEDGER_URL", "https://theorycraft.gigamind.io"))
     # Every page with every field (Theorycraft #11307); the default listing omits paired_control_run_id and benchmark_rev.
     records = live.list_runs(wave="stage2-v2", benchmark_id=BENCH_ID)
     by_id = {r["ledger_run_id"]: key for key, r in wave["ledger"].items()}
