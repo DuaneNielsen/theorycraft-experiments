@@ -19,7 +19,10 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-LEDGER_URL = "http://127.0.0.1:4190"
+import os
+
+# The live ledger moved to ledger-host; devhost :4190 is retired (MGR, 2026-12-11). Reads need no token.
+LEDGER_URL = os.environ.get("EMCP_LEDGER_URL", "https://theorycraft.gigamind.io").rstrip("/")
 import sys
 from pathlib import Path
 
