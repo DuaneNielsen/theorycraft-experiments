@@ -12,6 +12,12 @@ from pathlib import Path
 from typing import Any
 
 LEDGER_URL = "http://127.0.0.1:4190"
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "lib"))
+from emcp_ledger_client import LedgerClient, run_field  # noqa: E402
+
 DELTA_MIN = 0.01
 
 T90_CRIT = {
@@ -122,16 +128,16 @@ def compare(name: str, treat: list[float], ctrl: list[float]) -> dict[str, Any]:
 
 
 def main() -> int:
-    data = fetch_json("/api/v1/runs?benchmark_id=promql&limit=100")
-    runs = data.get("runs", data) if isinstance(data, dict) else data
+    # Every page with every field (Theorycraft #11307); a field the ledger leaves out fails loudly.
+    runs = LedgerClient(LEDGER_URL).list_runs(benchmark_id="promql")
     rows = []
     fail_counts: Counter[tuple[str, str]] = Counter()
     w21_run_count = 0
 
-    for run in sorted(runs, key=lambda x: (x.get("arm", ""), x.get("run_id", ""))):
-        if run.get("benchmark_rev") != "v2":
+    for run in sorted(runs, key=lambda x: (run_field(x, "arm") or "", x["run_id"])):
+        if run_field(run, "benchmark_rev") != "v2":
             continue
-        arm = run.get("arm")
+        arm = run_field(run, "arm")
         if arm not in ("CONTROL", "TH-106", "TH-077", "TH-116"):
             continue
         rid = run["run_id"]
@@ -140,24 +146,24 @@ def main() -> int:
         total = len(outs)
         passed = sum(1 for o in outs if o.get("status") == "passed")
         rate = (passed / total) if total > 0 else 0.0
-        is_w21 = str(run.get("wave") or "").startswith("wave21")
+        is_w21 = str(run_field(run, "wave") or "").startswith("wave21")
         if is_w21:
             w21_run_count += 1
             for o in outs:
                 if o.get("status") != "passed":
                     fail_counts[(o.get("category") or "Other", o.get("item_id") or "")] += 1
-        ev = run.get("evidence_path")
+        ev = run_field(run, "evidence_path")
         rows.append({
             "run_id": rid,
             "arm": arm,
-            "status": run.get("status"),
-            "wave": run.get("wave"),
+            "status": run_field(run, "status"),
+            "wave": run_field(run, "wave"),
             "is_w21": is_w21,
             "passed": passed,
             "total": total,
             "rate": rate,
-            "tokens": run.get("tokens") or 0,
-            "wall_s": run.get("agent_time_s") or 0.0,
+            "tokens": run_field(run, "tokens") or 0,
+            "wall_s": run_field(run, "agent_time_s") or 0.0,
             "evidence_path": ev,
             "evidence_exists": bool(ev and Path(ev).exists()),
         })

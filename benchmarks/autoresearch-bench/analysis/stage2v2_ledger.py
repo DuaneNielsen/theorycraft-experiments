@@ -15,7 +15,7 @@ from urllib.error import URLError
 
 BENCH = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BENCH.parents[1] / "lib"))
-from emcp_ledger_client import LedgerClient
+from emcp_ledger_client import LedgerClient, run_field
 
 BENCH_ID = "autoresearch-bench-s42"
 MODEL = "claude-sonnet-5-5"
@@ -27,13 +27,14 @@ BODY = {"model": MODEL, "version": "v1", "scorer_id": "lit_discovery_eval"}
 def score_snapshot(project):
     wave = json.loads((BENCH / "results/th11x_stage2v2_run.json").read_text())
     live = LedgerClient("http://127.0.0.1:4190")
-    records = live._req("GET", f"/api/v1/runs?wave=stage2-v2&benchmark_id={BENCH_ID}")["runs"]
+    # Every page with every field (Theorycraft #11307); the default listing omits paired_control_run_id and benchmark_rev.
+    records = live.list_runs(wave="stage2-v2", benchmark_id=BENCH_ID)
     by_id = {r["ledger_run_id"]: key for key, r in wave["ledger"].items()}
     assert len(records) == 12 and {r["run_id"] for r in records} == set(by_id)
     for rec in records:
         rid = rec["run_id"]
-        assert rec["model"] == MODEL and rec["status"] == "ok" and not rec["paired_control_run_id"]
-        assert rec["wave"] == "stage2-v2" and rec["benchmark_rev"] == "v1"
+        assert run_field(rec, "model") == MODEL and run_field(rec, "status") == "ok" and not run_field(rec, "paired_control_run_id")
+        assert run_field(rec, "wave") == "stage2-v2" and run_field(rec, "benchmark_rev") == "v1"
         outcomes = live._req("GET", f"/api/v1/runs/{rid}/outcomes")["outcomes"]
         assert len(outcomes) == 20
         assert {o["item_id"]: o["numeric_value"] for o in outcomes} == wave["scores"][by_id[rid]]["per_task_score"]

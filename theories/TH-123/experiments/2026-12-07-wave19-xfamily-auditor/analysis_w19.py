@@ -9,6 +9,12 @@ import statistics
 import urllib.request
 
 LEDGER = "http://127.0.0.1:4190"
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "lib"))
+from emcp_ledger_client import LedgerClient, run_field  # noqa: E402
+
 T95 = {
     1: 6.314, 2: 2.920, 3: 2.353, 4: 2.132, 5: 2.015, 6: 1.943, 7: 1.895, 8: 1.860,
     9: 1.833, 10: 1.812, 11: 1.796, 12: 1.782, 13: 1.771, 14: 1.761, 15: 1.753,
@@ -72,24 +78,23 @@ def welch_ci90(x: list[float], y: list[float]) -> tuple[float, tuple[float, floa
 
 
 def get_runs(bm: str, arm: str, wave_prefix: str | None = None) -> list[dict]:
-    url = f"{LEDGER}/api/v1/runs?benchmark_id={bm}&limit=200"
-    data = json.loads(urllib.request.urlopen(url).read())
-    runs = data.get("runs", data) if isinstance(data, dict) else data
+    # Every page with every field (Theorycraft #11307 pages GET /api/v1/runs and drops tokens and evidence_path by default).
+    runs = LedgerClient(LEDGER).list_runs(benchmark_id=bm)
     out = []
     for r in runs:
-        if r.get("status") != "ok":
+        if run_field(r, "status") != "ok":
             continue
-        if r.get("model") != "gemini-4-hydrogen-medium":
+        if run_field(r, "model") != "gemini-4-hydrogen-medium":
             continue
-        if r.get("arm") != arm:
+        if run_field(r, "arm") != arm:
             continue
-        if wave_prefix and not str(r.get("wave") or "").startswith(wave_prefix):
+        if wave_prefix and not str(run_field(r, "wave") or "").startswith(wave_prefix):
             continue
         rid = r["run_id"]
         od = json.loads(urllib.request.urlopen(f"{LEDGER}/api/v1/runs/{rid}/outcomes").read())
         outs = od.get("outcomes", od) if isinstance(od, dict) else od
         val = sum(1 for o in outs if o["status"] == "passed") / len(outs)
-        out.append({"run_id": rid, "score": val, "tokens": int(r.get("tokens") or 0), "evidence_path": r.get("evidence_path")})
+        out.append({"run_id": rid, "score": val, "tokens": int(run_field(r, "tokens") or 0), "evidence_path": run_field(r, "evidence_path")})
     return out
 
 

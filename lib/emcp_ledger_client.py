@@ -239,6 +239,13 @@ RETRY_DELAYS = (0.2, 0.5, 1.0)
 RETRY_DEADLINE_S = 5.0
 
 
+def run_field(run: dict[str, Any], name: str) -> Any:
+    """A run's field, failing loudly when the ledger left it out (a compact or partial listing) instead of defaulting."""
+    if name not in run:
+        raise KeyError(f"run {run.get('run_id')!r} has no field {name!r}: list runs with fields=all (LedgerClient.iter_runs)")
+    return run[name]
+
+
 class LedgerClient:
     def __init__(
         self,
@@ -380,6 +387,33 @@ class LedgerClient:
             if self.fail_open:
                 return None
             raise err from None
+
+    def iter_runs(self, *, fields: str = "all", page_size: int = 500, **filters: Any):
+        """Every run matching `filters` (benchmark_id, benchmark_rev, model, arm, theory_id, status, wave), following `next`.
+
+        GET /api/v1/runs pages by default and returns a compact field set (Theorycraft #11307), so a single unpaged call
+        silently misses runs and fields. fields="all" asks for every field. A server from before #11307 answers
+        everything in one response without `next`, which is read as one page."""
+        offset = 0
+        while True:
+            query = {**{k: v for k, v in filters.items() if v is not None},
+                     "fields": fields, "limit": page_size, "offset": offset}
+            path = "/api/v1/runs?" + urllib.parse.urlencode(query)
+            body = self._req("GET", path, retry=True)
+            if body is None:
+                raise RuntimeError(f"GET {path}: no answer from the ledger")
+            runs = body.get("runs") if isinstance(body, dict) else body
+            if not isinstance(runs, list):
+                raise RuntimeError(f"GET {path}: unexpected answer {str(body)[:200]}")
+            yield from runs
+            nxt = body.get("next") if isinstance(body, dict) else None
+            if nxt is None:
+                return
+            offset = nxt
+
+    def list_runs(self, **kwargs: Any) -> list[dict[str, Any]]:
+        """All of iter_runs as a list."""
+        return list(self.iter_runs(**kwargs))
 
     def health(self) -> dict[str, Any] | None:
         return self._req("GET", "/api/v1/health", retry=True)
