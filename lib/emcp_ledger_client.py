@@ -20,9 +20,13 @@ Sign-in (multi-user ledger). A ledger with sign-in on needs a bearer token on ev
 The client sends `Authorization: Bearer <token>` when it has one, from the first source that is configured:
 
 1. `EMCP_LEDGER_TOKEN` (or `token=`): a ready access token, sent as is;
-2. `EMCP_LEDGER_CLIENT_ID` + `EMCP_LEDGER_CLIENT_SECRET` (or `token_provider=`): a runner's machine credentials;
-3. the keyring, through the `secret` helper: `secret get example.runner-client-id` and
-   `secret get example.runner-client-secret` (set EMCP_LEDGER_KEYRING=0 to skip this lookup).
+2. the keyring, through the `secret` helper: `secret get example.runner-token`, a long-lived API token
+   (`emcp_pat_<id>_<secret>`), sent as is;
+3. `EMCP_LEDGER_CLIENT_ID` + `EMCP_LEDGER_CLIENT_SECRET` (or `token_provider=`): a runner's machine credentials,
+   then the keyring entries `example.runner-client-id` and `example.runner-client-secret`;
+4. nothing.
+
+Every keyring lookup is skipped with EMCP_LEDGER_KEYRING=0. A ready token (1 or 2) is never refetched: a 401 raises.
 
 With machine credentials the client fetches a token with the OAuth client-credentials grant (`ClientCredentials`)
 from `EMCP_LEDGER_TOKEN_URL` (default: the TheoryCraft WorkOS AuthKit token endpoint), caches it until shortly
@@ -76,6 +80,7 @@ class LedgerRefusal(RuntimeError):
 DEFAULT_TOKEN_URL = "https://example-sandbox.authkit.app/oauth2/token"
 KEYRING_CLIENT_ID = "example.runner-client-id"
 KEYRING_CLIENT_SECRET = "example.runner-client-secret"
+KEYRING_RUNNER_TOKEN = "example.runner-token"
 KEYRING_TIMEOUT_S = 10.0
 
 
@@ -149,6 +154,16 @@ def _keyring_get(name: str) -> str | None:
     return proc.stdout.strip() or None
 
 
+def _keyring_enabled() -> bool:
+    return (os.environ.get("EMCP_LEDGER_KEYRING") or "").strip().lower() not in ("0", "false", "no", "off")
+
+
+def keyring_runner_token() -> str | None:
+    """The long-lived runner token in the keyring (KEYRING_RUNNER_TOKEN), or None. Skipped when
+    EMCP_LEDGER_KEYRING is 0/false/no/off."""
+    return _keyring_get(KEYRING_RUNNER_TOKEN) if _keyring_enabled() else None
+
+
 class ClientCredentials:
     """A runner's machine credentials: a callable that returns a current access token, fetched with
     `fetch_client_credentials_token` and cached until 60 s before it expires. `invalidate()` drops the cache
@@ -201,7 +216,7 @@ class ClientCredentials:
     def from_keyring(cls) -> "ClientCredentials | None":
         """The keyring entries KEYRING_CLIENT_ID and KEYRING_CLIENT_SECRET (both, or None). Skipped when
         EMCP_LEDGER_KEYRING is 0/false/no/off. Token URL, scope and resource come from the same env vars as from_env."""
-        if (os.environ.get("EMCP_LEDGER_KEYRING") or "").strip().lower() in ("0", "false", "no", "off"):
+        if not _keyring_enabled():
             return None
         cid = _keyring_get(KEYRING_CLIENT_ID)
         if not cid:
@@ -249,8 +264,8 @@ class LedgerClient:
         token: str | None = None,
         token_provider: Callable[[], str] | None = None,
     ) -> None:
-        """`token` (default EMCP_LEDGER_TOKEN) or `token_provider` (default: machine credentials from the env, else
-        the keyring, resolved on the first request) supplies the bearer token a ledger with sign-in on needs; with
+        """`token` (default EMCP_LEDGER_TOKEN, else the keyring's runner token, looked up on the first request) or
+        `token_provider` (default: machine credentials from the env, else the keyring, resolved on the first request) supplies the bearer token a ledger with sign-in on needs; with
         none, requests carry no Authorization header."""
         self.base_url = (
             base_url
@@ -268,18 +283,23 @@ class LedgerClient:
 
     @property
     def token_provider(self) -> Callable[[], str] | None:
-        """The machine-credential source, looked up once (env, then keyring) on first use."""
+        """The machine-credential source, looked up once on first use: None when a ready token (env, then keyring)
+        exists, else machine credentials from the env, then the keyring."""
         if not self._provider_resolved:
             with self._provider_lock:
                 if not self._provider_resolved:
-                    self._token_provider = ClientCredentials.from_env() or ClientCredentials.from_keyring()
+                    self.token = keyring_runner_token()
+                    if not self.token:
+                        self._token_provider = ClientCredentials.from_env() or ClientCredentials.from_keyring()
                     self._provider_resolved = True
         return self._token_provider
 
     def _bearer(self) -> str | None:
         if self.token:
             return self.token
-        provider = self.token_provider
+        provider = self.token_provider  # may find a ready token in the keyring
+        if self.token:
+            return self.token
         if provider is None:
             return None
         try:
@@ -336,8 +356,9 @@ class LedgerClient:
                 out = self._open(method, url, data)
             except urllib.error.HTTPError as exc:
                 # A cached machine token the ledger no longer accepts: fetch a fresh one and send once more.
-                invalidate = getattr(self.token_provider, "invalidate", None)
-                if exc.code != 401 or self.token or invalidate is None:
+                # A ready token (env or keyring) is sent as is: a 401 is final.
+                invalidate = getattr(self.token_provider, "invalidate", None) if exc.code == 401 and not self.token else None
+                if invalidate is None:
                     raise
                 exc.close()
                 invalidate()
@@ -361,6 +382,8 @@ class LedgerClient:
             if isinstance(exc, urllib.error.HTTPError):
                 msg = exc.read().decode("utf-8", errors="replace")
                 err = RuntimeError(f"{method} {path} -> HTTP {exc.code}: {msg}")
+                if exc.code == 401 and self.token:
+                    err = RuntimeError(f"{err} (the ledger rejected the ready bearer token; it is not refetched, replace it)")
                 if exc.code >= 500:
                     raise _Retryable(err) from None
             else:
