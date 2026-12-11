@@ -18,15 +18,56 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "lib"))
 from emcp_ledger_client import LedgerClient, run_field  # noqa: E402
 
-T95 = {
-    1: 6.314, 2: 2.920, 3: 2.353, 4: 2.132, 5: 2.015, 6: 1.943, 7: 1.895, 8: 1.860,
-    9: 1.833, 10: 1.812, 11: 1.796, 12: 1.782, 13: 1.771, 14: 1.761, 15: 1.753,
-    16: 1.746, 17: 1.740, 18: 1.734, 19: 1.729, 20: 1.725, 25: 1.708,
+# Each arm's runs as of the write-up (RESULTS.md, 2026-12-07). The script is pinned to this cohort so later waves that run
+# the same arms (CONTROL and TH-123 again in waves 22-24) cannot change its numbers (MGR, 2026-12-11).
+COHORT = {
+    "CONTROL": lambda wave: wave == "wave8",
+    "TH-123": lambda wave: wave.startswith("wave19"),
+    "TH-106": lambda wave: wave in ("wave15", "wave16"),
+    "TH-121": lambda wave: wave.startswith("wave18-"),
 }
 
 
+def _betacf(a: float, b: float, x: float) -> float:
+    c, d = 1.0, 1.0 - (a + b) * x / (a + 1)
+    d = 1.0 / d
+    h = d
+    for m in range(1, 300):
+        aa = m * (b - m) * x / ((a - 1 + 2 * m) * (a + 2 * m))
+        d = 1.0 / (1.0 + aa * d)
+        c = 1.0 + aa / c
+        h *= d * c
+        aa = -(a + m) * (a + b + m) * x / ((a + 2 * m) * (a + 1 + 2 * m))
+        d = 1.0 / (1.0 + aa * d)
+        c = 1.0 + aa / c
+        h *= d * c
+        if abs(d * c - 1.0) < 1e-15:
+            break
+    return h
+
+
+def _ibeta(a: float, b: float, x: float) -> float:
+    if x <= 0.0:
+        return 0.0
+    if x >= 1.0:
+        return 1.0
+    front = math.exp(math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * math.log(x) + b * math.log(1.0 - x))
+    if x < (a + 1) / (a + b + 2):
+        return front * _betacf(a, b, x) / a
+    return 1.0 - front * _betacf(b, a, 1.0 - x) / b
+
+
 def t_crit(df: float) -> float:
-    return T95.get(max(1, min(25, round(df))), 1.725)
+    """The exact one-sided 95% Student t quantile at a fractional Welch df (two-sided CI90), by bisection on the CDF.
+    It replaces a table rounded to whole df that had no entries for df 21-24 and stopped at 25."""
+    lo, hi = 0.0, 100.0
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if 1.0 - 0.5 * _ibeta(df / 2, 0.5, df / (df + mid * mid)) < 0.95:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
 
 
 def cliffs_delta(x: list[float], y: list[float]) -> float:
@@ -80,7 +121,7 @@ def welch_ci90(x: list[float], y: list[float]) -> tuple[float, tuple[float, floa
     return diff, (diff - tc * se, diff + tc * se)
 
 
-def get_runs(bm: str, arm: str, wave_prefix: str | None = None) -> list[dict]:
+def get_runs(bm: str, arm: str) -> list[dict]:
     # Every page with every field (Theorycraft #11307 pages GET /api/v1/runs and drops tokens and evidence_path by default).
     runs = LedgerClient(LEDGER).list_runs(benchmark_id=bm)
     out = []
@@ -91,7 +132,7 @@ def get_runs(bm: str, arm: str, wave_prefix: str | None = None) -> list[dict]:
             continue
         if run_field(r, "arm") != arm:
             continue
-        if wave_prefix and not str(run_field(r, "wave") or "").startswith(wave_prefix):
+        if not COHORT[arm](str(run_field(r, "wave") or "")):
             continue
         rid = r["run_id"]
         od = json.loads(urllib.request.urlopen(f"{LEDGER}/api/v1/runs/{rid}/outcomes").read())
@@ -106,7 +147,7 @@ def main() -> None:
         ctrl = get_runs(bm, "CONTROL")
         th123 = get_runs(bm, "TH-123")
         th106 = get_runs(bm, "TH-106")
-        th121_v2 = get_runs(bm, "TH-121", wave_prefix="wave18-")
+        th121_v2 = get_runs(bm, "TH-121")
         xc = [r["score"] for r in ctrl]
         xt = [r["score"] for r in th123]
         diff, (lo, hi) = welch_ci90(xt, xc)

@@ -41,7 +41,7 @@ def test_run_field_fails_loudly_on_a_compact_row():
 
 ROOT = Path(__file__).resolve().parents[2]
 COMPACT = {"run_id": "r1", "benchmark_id": "b", "theory_id": None, "model": "gemini-4-hydrogen-medium", "arm": "CONTROL",
-           "status": "ok", "score": None, "wave": "w", "created_at": "t", "completed_at": "t", "submitted_by_name": "n"}
+           "status": "ok", "score": None, "wave": "wave8", "created_at": "t", "completed_at": "t", "submitted_by_name": "n"}
 
 
 def _load(rel):
@@ -68,3 +68,15 @@ def test_analysis_scripts_refuse_compact_rows(monkeypatch, rel, call):
                         lambda url: io.BytesIO(_json.dumps({"outcomes": [{"status": "passed"}]}).encode()))
     with pytest.raises(KeyError, match="fields=all"):
         call(mod)
+
+
+def test_w19_is_pinned_to_its_original_cohort(monkeypatch):
+    import io, json as _json
+    mod = _load("experiments/2026-12-07-wave19-xfamily-auditor/analysis_w19.py")
+    full = dict(COMPACT, tokens=1, evidence_path="/e", benchmark_rev="v1")
+    rows = [dict(full, run_id="old", wave="wave8"), dict(full, run_id="later", wave="wave23-th123-interleaved")]
+    monkeypatch.setattr(m.LedgerClient, "list_runs", lambda self, **kw: rows)
+    monkeypatch.setattr(mod.urllib.request, "urlopen",
+                        lambda url: io.BytesIO(_json.dumps({"outcomes": [{"status": "passed"}]}).encode()))
+    assert [r["run_id"] for r in mod.get_runs("b", "CONTROL")] == ["old"]
+    assert [round(mod.t_crit(df), 3) for df in (10, 13.5, 22)] == [1.812, 1.766, 1.717]
