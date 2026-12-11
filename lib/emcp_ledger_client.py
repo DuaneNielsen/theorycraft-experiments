@@ -20,13 +20,14 @@ Sign-in (multi-user ledger). A ledger with sign-in on needs a bearer token on ev
 The client sends `Authorization: Bearer <token>` when it has one, from the first source that is configured:
 
 1. `EMCP_LEDGER_TOKEN` (or `token=`): a ready access token, sent as is;
-2. the keyring, through the `secret` helper: `secret get example.runner-token`, a long-lived API token
-   (`emcp_pat_<id>_<secret>`), sent as is;
-3. `EMCP_LEDGER_CLIENT_ID` + `EMCP_LEDGER_CLIENT_SECRET` (or `token_provider=`): a runner's machine credentials,
-   then the keyring entries `example.runner-client-id` and `example.runner-client-secret`;
-4. nothing.
+2. `EMCP_LEDGER_TOKEN_FILE`: path of a file holding a ready token (a long-lived API token, `emcp_pat_<id>_<secret>`);
+3. the default token file: `$XDG_CONFIG_HOME/theorycraft/token`, else `~/.config/theorycraft/token` on Linux and macOS,
+   `%APPDATA%\\theorycraft\\token` on Windows. Surrounding whitespace is stripped; a missing file means no token, no error.
+   On POSIX a token file readable by group or others is still used, with one warning on stderr (never the token);
+4. `EMCP_LEDGER_CLIENT_ID` + `EMCP_LEDGER_CLIENT_SECRET` (or `token_provider=`): a runner's machine credentials;
+5. nothing.
 
-Every keyring lookup is skipped with EMCP_LEDGER_KEYRING=0. A ready token (1 or 2) is never refetched: a 401 raises.
+A ready token (1-3) is never refetched: a 401 raises once.
 
 With machine credentials the client fetches a token with the OAuth client-credentials grant (`ClientCredentials`)
 from `EMCP_LEDGER_TOKEN_URL` (default: the TheoryCraft WorkOS AuthKit token endpoint), caches it until shortly
@@ -42,8 +43,7 @@ import base64
 import http.client
 import json
 import os
-import shutil
-import subprocess
+import stat
 import sys
 import threading
 import time
@@ -75,13 +75,8 @@ class LedgerRefusal(RuntimeError):
         super().__init__(f"{method} {path} refused: [{self.code}] {self.reason}")
 
 
-# Sign-in defaults: the TheoryCraft WorkOS environment's token endpoint, and the keyring names the runner's
-# machine credentials are stored under (with the `secret` helper, ~/.local/bin/secret).
+# Sign-in default: the TheoryCraft WorkOS environment's token endpoint.
 DEFAULT_TOKEN_URL = "https://example-sandbox.authkit.app/oauth2/token"
-KEYRING_CLIENT_ID = "example.runner-client-id"
-KEYRING_CLIENT_SECRET = "example.runner-client-secret"
-KEYRING_RUNNER_TOKEN = "example.runner-token"
-KEYRING_TIMEOUT_S = 10.0
 
 
 class _SignInFailed(RuntimeError):
@@ -135,33 +130,38 @@ def fetch_client_credentials_token(
     return out
 
 
-def _keyring_get(name: str) -> str | None:
-    """`secret get <name>` (the zero-dependency keyring helper), or None when the helper is missing, fails or the
-    entry is empty. The value is never logged."""
-    helper = shutil.which("secret") or os.path.expanduser("~/.local/bin/secret")
+_warned_files: set[str] = set()
+
+
+def default_token_file() -> str:
+    """Where a runner's token lives when EMCP_LEDGER_TOKEN_FILE is not set: $XDG_CONFIG_HOME/theorycraft/token,
+    else ~/.config/theorycraft/token (Linux, macOS), %APPDATA%\\theorycraft\\token (Windows)."""
+    if os.name == "nt":
+        base = os.environ.get("APPDATA") or os.path.join(os.path.expanduser("~"), "AppData", "Roaming")
+    else:
+        base = os.environ.get("XDG_CONFIG_HOME") or os.path.join(os.path.expanduser("~"), ".config")
+    return os.path.join(base, "theorycraft", "token")
+
+
+def read_token_file(path: str) -> str | None:
+    """The stripped token in `path`, or None when the file is missing, unreadable or empty. A token file readable by
+    group or others (POSIX) is used, with one warning per path; the token is never printed."""
     try:
-        proc = subprocess.run(
-            [helper, "get", name],
-            stdin=subprocess.DEVNULL,
-            capture_output=True,
-            text=True,
-            timeout=KEYRING_TIMEOUT_S,
-        )
-    except (OSError, subprocess.SubprocessError):
+        with open(path, "r", encoding="utf-8") as fh:
+            text = fh.read()
+        mode = os.stat(path).st_mode
+    except (OSError, UnicodeDecodeError):
         return None
-    if proc.returncode != 0:
-        return None
-    return proc.stdout.strip() or None
+    if os.name != "nt" and mode & (stat.S_IRWXG | stat.S_IRWXO) and path not in _warned_files:
+        _warned_files.add(path)
+        print(f"emcp-ledger: token file {path} is accessible to other users (mode {stat.S_IMODE(mode):o}); chmod 600 it",
+              file=sys.stderr)
+    return text.strip() or None
 
 
-def _keyring_enabled() -> bool:
-    return (os.environ.get("EMCP_LEDGER_KEYRING") or "").strip().lower() not in ("0", "false", "no", "off")
-
-
-def keyring_runner_token() -> str | None:
-    """The long-lived runner token in the keyring (KEYRING_RUNNER_TOKEN), or None. Skipped when
-    EMCP_LEDGER_KEYRING is 0/false/no/off."""
-    return _keyring_get(KEYRING_RUNNER_TOKEN) if _keyring_enabled() else None
+def token_from_file() -> str | None:
+    """EMCP_LEDGER_TOKEN_FILE, else the default token file."""
+    return read_token_file(os.environ.get("EMCP_LEDGER_TOKEN_FILE") or default_token_file())
 
 
 class ClientCredentials:
@@ -212,20 +212,6 @@ class ClientCredentials:
             return None
         return cls._with_env_options(cid, secret)
 
-    @classmethod
-    def from_keyring(cls) -> "ClientCredentials | None":
-        """The keyring entries KEYRING_CLIENT_ID and KEYRING_CLIENT_SECRET (both, or None). Skipped when
-        EMCP_LEDGER_KEYRING is 0/false/no/off. Token URL, scope and resource come from the same env vars as from_env."""
-        if not _keyring_enabled():
-            return None
-        cid = _keyring_get(KEYRING_CLIENT_ID)
-        if not cid:
-            return None
-        secret = _keyring_get(KEYRING_CLIENT_SECRET)
-        if not secret:
-            return None
-        return cls._with_env_options(cid, secret)
-
     def invalidate(self) -> None:
         with self._lock:
             self._token = None
@@ -264,8 +250,8 @@ class LedgerClient:
         token: str | None = None,
         token_provider: Callable[[], str] | None = None,
     ) -> None:
-        """`token` (default EMCP_LEDGER_TOKEN, else the keyring's runner token, looked up on the first request) or
-        `token_provider` (default: machine credentials from the env, else the keyring, resolved on the first request) supplies the bearer token a ledger with sign-in on needs; with
+        """`token` (default EMCP_LEDGER_TOKEN, else the token file, read on the first request) or
+        `token_provider` (default: machine credentials from the env) supplies the bearer token a ledger with sign-in on needs; with
         none, requests carry no Authorization header."""
         self.base_url = (
             base_url
@@ -283,21 +269,21 @@ class LedgerClient:
 
     @property
     def token_provider(self) -> Callable[[], str] | None:
-        """The machine-credential source, looked up once on first use: None when a ready token (env, then keyring)
-        exists, else machine credentials from the env, then the keyring."""
+        """The machine-credential source, looked up once on first use: None when a ready token (env, then token file)
+        exists, else machine credentials from the env."""
         if not self._provider_resolved:
             with self._provider_lock:
                 if not self._provider_resolved:
-                    self.token = keyring_runner_token()
+                    self.token = token_from_file()
                     if not self.token:
-                        self._token_provider = ClientCredentials.from_env() or ClientCredentials.from_keyring()
+                        self._token_provider = ClientCredentials.from_env()
                     self._provider_resolved = True
         return self._token_provider
 
     def _bearer(self) -> str | None:
         if self.token:
             return self.token
-        provider = self.token_provider  # may find a ready token in the keyring
+        provider = self.token_provider  # may find a ready token in the token file
         if self.token:
             return self.token
         if provider is None:
@@ -356,7 +342,7 @@ class LedgerClient:
                 out = self._open(method, url, data)
             except urllib.error.HTTPError as exc:
                 # A cached machine token the ledger no longer accepts: fetch a fresh one and send once more.
-                # A ready token (env or keyring) is sent as is: a 401 is final.
+                # A ready token (env or token file) is sent as is: a 401 is final.
                 invalidate = getattr(self.token_provider, "invalidate", None) if exc.code == 401 and not self.token else None
                 if invalidate is None:
                     raise

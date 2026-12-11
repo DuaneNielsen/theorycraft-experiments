@@ -1,12 +1,11 @@
-"""Sign-in of LedgerClient: a client-credentials bearer token from the env or the keyring.
+"""Sign-in of LedgerClient: a ready bearer token (env, token file) or a client-credentials token from the env.
 
-A local fake token endpoint and a fake ledger (http.server) stand in for WorkOS AuthKit and Theorycraft. The keyring
-helper is stubbed by monkeypatching the subprocess call. lib/conftest.py clears the sign-in env and disables the real
-keyring lookup for every test.
+A local fake token endpoint and a fake ledger (http.server) stand in for WorkOS AuthKit and Theorycraft. lib/conftest.py
+clears the sign-in env and points the config dirs at a temp dir for every test.
 """
 import base64
 import json
-import subprocess
+import os
 import sys
 import threading
 import urllib.parse
@@ -102,26 +101,6 @@ def env_creds(monkeypatch, token_server):
     monkeypatch.setenv("EMCP_LEDGER_TOKEN_URL", token_server.url + "/oauth2/token")
 
 
-def _keyring_stub(monkeypatch, values, calls=None):
-    """Stub the `secret get <name>` subprocess: values maps name -> secret (missing name = exit 1);
-    an Exception value is raised instead."""
-    if isinstance(values, Exception):
-        def run(cmd, **kw):
-            if calls is not None:
-                calls.append(cmd)
-            raise values
-    else:
-        def run(cmd, **kw):
-            if calls is not None:
-                calls.append(cmd)
-            name = cmd[-1]
-            if name in values:
-                return subprocess.CompletedProcess(cmd, 0, stdout=values[name] + "\n", stderr="")
-            return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="")
-    monkeypatch.setattr(elc.subprocess, "run", run)
-    monkeypatch.setenv("EMCP_LEDGER_KEYRING", "1")
-
-
 def _run(client):
     return client.start_run(run_id="r1", benchmark_id="b", arm="a", model="m")
 
@@ -187,145 +166,141 @@ def test_token_endpoint_refusal_fail_open_returns_none(env_creds, token_server, 
     assert _run(LedgerClient(ledger.url, fail_open=True)) is None
 
 
-def test_keyring_fallback_supplies_the_machine_credentials(monkeypatch, token_server, ledger):
-    calls = []
-    _keyring_stub(monkeypatch, {elc.KEYRING_CLIENT_ID: CLIENT_ID, elc.KEYRING_CLIENT_SECRET: CLIENT_SECRET}, calls)
-    monkeypatch.setenv("EMCP_LEDGER_TOKEN_URL", token_server.url + "/oauth2/token")
-    client = LedgerClient(ledger.url)
-    assert calls == [], "keyring is read on first use, not at construction"
-    assert _run(client) == {"ok": True}
-    _run(client)
-
-    assert [c[-2:] for c in calls] == [
-        ["get", elc.KEYRING_RUNNER_TOKEN], ["get", elc.KEYRING_CLIENT_ID], ["get", elc.KEYRING_CLIENT_SECRET]]
-    assert token_server.requests[0]["auth"] == "Basic " + base64.b64encode(f"{CLIENT_ID}:{CLIENT_SECRET}".encode()).decode()
-    assert [r["auth"] for r in ledger.requests] == ["Bearer tok1", "Bearer tok1"]
-
-
-def test_keyring_defaults_to_the_workos_token_url(monkeypatch):
-    _keyring_stub(monkeypatch, {elc.KEYRING_CLIENT_ID: CLIENT_ID, elc.KEYRING_CLIENT_SECRET: CLIENT_SECRET})
-    creds = ClientCredentials.from_keyring()
-    assert creds.token_url == "https://example-sandbox.authkit.app/oauth2/token"
-    assert creds.resource is None and creds.scope is None
-    assert CLIENT_SECRET not in repr(creds)
-
-
-def test_env_creds_win_over_the_keyring(env_creds, monkeypatch, token_server, ledger):
-    calls = []
-    _keyring_stub(monkeypatch, {elc.KEYRING_CLIENT_ID: "other", elc.KEYRING_CLIENT_SECRET: "other"}, calls)
-    _run(LedgerClient(ledger.url))
-    assert [c[-1] for c in calls] == [elc.KEYRING_RUNNER_TOKEN], "only the runner token is looked up, not the client id/secret"
-    assert token_server.requests[0]["form"]["client_id"] == [CLIENT_ID]
-
-
-@pytest.mark.parametrize(
-    "keyring",
-    [
-        {},
-        {elc.KEYRING_CLIENT_ID: CLIENT_ID},
-        {elc.KEYRING_CLIENT_SECRET: CLIENT_SECRET},
-        FileNotFoundError("secret"),
-        subprocess.TimeoutExpired("secret", 10),
-    ],
-    ids=["empty", "id-only", "secret-only", "helper-missing", "helper-timeout"],
-)
-def test_no_header_when_the_keyring_has_no_credentials(monkeypatch, token_server, ledger, keyring):
-    _keyring_stub(monkeypatch, keyring)
-    assert _run(LedgerClient(ledger.url)) == {"ok": True}
-    assert [r["auth"] for r in ledger.requests] == [None]
-    assert token_server.requests == []
-
-
-def test_no_header_when_nothing_is_configured(monkeypatch, ledger):
-    calls = []
-    _keyring_stub(monkeypatch, {}, calls)
-    monkeypatch.setenv("EMCP_LEDGER_KEYRING", "0")
-    assert _run(LedgerClient(ledger.url)) == {"ok": True}
-    assert LedgerClient(ledger.url).health() == {"ok": True}
-    assert [r["auth"] for r in ledger.requests] == [None, None]
-    assert calls == [], "EMCP_LEDGER_KEYRING=0 skips the keyring"
-
-
 def test_default_ledger_url_is_unchanged(monkeypatch):
     monkeypatch.delenv("EMCP_LEDGER_URL", raising=False)
     assert LedgerClient().base_url == "http://127.0.0.1:4190"
 
 
-RUNNER_TOKEN = "emcp_pat_abc123_notarealsecret"
+TOKEN = "emcp_pat_abc123_notarealsecret"
 
 
-def test_keyring_runner_token_is_sent_as_is(monkeypatch, token_server, ledger):
-    calls = []
-    _keyring_stub(monkeypatch, {elc.KEYRING_RUNNER_TOKEN: RUNNER_TOKEN}, calls)
-    monkeypatch.setenv("EMCP_LEDGER_TOKEN_URL", token_server.url + "/oauth2/token")
-    client = LedgerClient(ledger.url)
-    assert calls == [], "keyring is read on first use, not at construction"
-    assert _run(client) == {"ok": True}
-    _run(client)
-    assert [c[-2:] for c in calls] == [["get", elc.KEYRING_RUNNER_TOKEN]], "one lookup, no client id/secret"
-    assert [r["auth"] for r in ledger.requests] == [f"Bearer {RUNNER_TOKEN}"] * 2
-    assert token_server.requests == []
+def _write_token(path, text=TOKEN + "\n", mode=0o600):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+    path.chmod(mode)
+    return path
 
 
-def test_env_token_wins_over_the_keyring_token(monkeypatch, ledger):
-    calls = []
-    _keyring_stub(monkeypatch, {elc.KEYRING_RUNNER_TOKEN: RUNNER_TOKEN}, calls)
-    monkeypatch.setenv("EMCP_LEDGER_TOKEN", "env-tok")
+def _default_file(monkeypatch):
+    import pathlib
+    return pathlib.Path(os.environ["XDG_CONFIG_HOME"]) / "theorycraft" / "token"
+
+
+def test_env_token_is_sent_as_is(monkeypatch, ledger):
+    monkeypatch.setenv("EMCP_LEDGER_TOKEN", TOKEN)
     _run(LedgerClient(ledger.url))
-    assert calls == []
+    assert [r["auth"] for r in ledger.requests] == [f"Bearer {TOKEN}"]
+
+
+def test_token_file_env_is_read(monkeypatch, tmp_path, ledger):
+    f = _write_token(tmp_path / "elsewhere" / "tok")
+    monkeypatch.setenv("EMCP_LEDGER_TOKEN_FILE", str(f))
+    _run(LedgerClient(ledger.url))
+    assert [r["auth"] for r in ledger.requests] == [f"Bearer {TOKEN}"]
+
+
+def test_default_xdg_token_file_is_read(monkeypatch, ledger):
+    _write_token(_default_file(monkeypatch))
+    client = LedgerClient(ledger.url)
+    _run(client)
+    _run(client)
+    assert [r["auth"] for r in ledger.requests] == [f"Bearer {TOKEN}"] * 2
+
+
+def test_default_path_falls_back_to_home_config(monkeypatch, tmp_path):
+    monkeypatch.delenv("XDG_CONFIG_HOME")
+    assert elc.default_token_file() == os.path.join(str(tmp_path), ".config", "theorycraft", "token")
+
+
+def test_default_path_xdg(monkeypatch, tmp_path):
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "xdg"))
+    assert elc.default_token_file() == os.path.join(str(tmp_path / "xdg"), "theorycraft", "token")
+
+
+def test_default_path_on_windows_uses_appdata(monkeypatch):
+    monkeypatch.setenv("APPDATA", "C:/Users/me/AppData/Roaming")
+    monkeypatch.setattr(elc.os, "name", "nt")
+    assert elc.default_token_file() == os.path.join("C:/Users/me/AppData/Roaming", "theorycraft", "token")
+
+
+def test_env_token_wins_over_token_file(monkeypatch, tmp_path, ledger):
+    monkeypatch.setenv("EMCP_LEDGER_TOKEN", "env-tok")
+    _write_token(_default_file(monkeypatch))
+    _run(LedgerClient(ledger.url))
     assert [r["auth"] for r in ledger.requests] == ["Bearer env-tok"]
 
 
-def test_keyring_runner_token_wins_over_env_client_credentials(env_creds, monkeypatch, token_server, ledger):
-    _keyring_stub(monkeypatch, {elc.KEYRING_RUNNER_TOKEN: RUNNER_TOKEN})
+def test_token_file_env_wins_over_default_file(monkeypatch, tmp_path, ledger):
+    _write_token(_default_file(monkeypatch), "default-tok\n")
+    monkeypatch.setenv("EMCP_LEDGER_TOKEN_FILE", str(_write_token(tmp_path / "explicit")))
     _run(LedgerClient(ledger.url))
-    assert [r["auth"] for r in ledger.requests] == [f"Bearer {RUNNER_TOKEN}"]
+    assert [r["auth"] for r in ledger.requests] == [f"Bearer {TOKEN}"]
+
+
+def test_token_file_wins_over_env_client_credentials(env_creds, monkeypatch, token_server, ledger):
+    _write_token(_default_file(monkeypatch))
+    _run(LedgerClient(ledger.url))
+    assert [r["auth"] for r in ledger.requests] == [f"Bearer {TOKEN}"]
     assert token_server.requests == []
 
 
-def test_keyring_runner_token_wins_over_keyring_client_credentials(monkeypatch, token_server, ledger):
-    calls = []
-    _keyring_stub(monkeypatch, {elc.KEYRING_RUNNER_TOKEN: RUNNER_TOKEN, elc.KEYRING_CLIENT_ID: CLIENT_ID,
-                                elc.KEYRING_CLIENT_SECRET: CLIENT_SECRET}, calls)
+def test_whitespace_around_the_token_is_stripped(monkeypatch, ledger):
+    _write_token(_default_file(monkeypatch), f"\n  {TOKEN} \r\n\n")
     _run(LedgerClient(ledger.url))
-    assert [c[-1] for c in calls] == [elc.KEYRING_RUNNER_TOKEN]
-    assert [r["auth"] for r in ledger.requests] == [f"Bearer {RUNNER_TOKEN}"]
+    assert [r["auth"] for r in ledger.requests] == [f"Bearer {TOKEN}"]
 
 
-def test_client_credentials_still_used_when_the_keyring_has_no_runner_token(monkeypatch, token_server, ledger):
-    calls = []
-    _keyring_stub(monkeypatch, {elc.KEYRING_CLIENT_ID: CLIENT_ID, elc.KEYRING_CLIENT_SECRET: CLIENT_SECRET}, calls)
-    monkeypatch.setenv("EMCP_LEDGER_TOKEN_URL", token_server.url + "/oauth2/token")
+@pytest.mark.skipif(os.name == "nt", reason="POSIX file modes")
+def test_group_readable_token_file_is_used_with_one_warning(monkeypatch, ledger, capsys):
+    f = _write_token(_default_file(monkeypatch), mode=0o640)
+    elc._warned_files.discard(str(f))
+    client = LedgerClient(ledger.url)
+    _run(client)
+    elc.read_token_file(str(f))
+    err = capsys.readouterr().err
+    assert [r["auth"] for r in ledger.requests] == [f"Bearer {TOKEN}"]
+    assert err.count("accessible to other users") == 1
+    assert TOKEN not in err
+
+
+@pytest.mark.skipif(os.name == "nt", reason="POSIX file modes")
+def test_private_token_file_does_not_warn(monkeypatch, ledger, capsys):
+    _write_token(_default_file(monkeypatch), mode=0o600)
     _run(LedgerClient(ledger.url))
-    assert [c[-1] for c in calls] == [elc.KEYRING_RUNNER_TOKEN, elc.KEYRING_CLIENT_ID, elc.KEYRING_CLIENT_SECRET]
-    assert [r["auth"] for r in ledger.requests] == ["Bearer tok1"]
+    assert capsys.readouterr().err == ""
 
 
-def test_keyring_runner_token_401_raises_once_without_the_token(monkeypatch, token_server, ledger, capsys):
-    _keyring_stub(monkeypatch, {elc.KEYRING_RUNNER_TOKEN: RUNNER_TOKEN})
+@pytest.mark.parametrize("content", [None, "", "  \n"], ids=["missing", "empty", "blank"])
+def test_no_header_without_a_usable_token_file(monkeypatch, ledger, content):
+    if content is not None:
+        _write_token(_default_file(monkeypatch), content)
+    assert _run(LedgerClient(ledger.url)) == {"ok": True}
+    assert [r["auth"] for r in ledger.requests] == [None]
+
+
+def test_token_file_env_pointing_nowhere_is_no_token(monkeypatch, tmp_path, ledger):
+    monkeypatch.setenv("EMCP_LEDGER_TOKEN_FILE", str(tmp_path / "nope"))
+    assert _run(LedgerClient(ledger.url)) == {"ok": True}
+    assert [r["auth"] for r in ledger.requests] == [None]
+
+
+def test_file_token_401_raises_once_without_the_token(monkeypatch, token_server, ledger, capsys):
+    _write_token(_default_file(monkeypatch))
     monkeypatch.setenv("EMCP_LEDGER_TOKEN_URL", token_server.url + "/oauth2/token")
-    ledger.rejected.add(RUNNER_TOKEN)
+    ledger.rejected.add(TOKEN)
     with pytest.raises(RuntimeError, match="HTTP 401") as info:
         _run(LedgerClient(ledger.url))
     assert "rejected the ready bearer token" in str(info.value)
-    assert RUNNER_TOKEN not in str(info.value)
-    assert RUNNER_TOKEN not in capsys.readouterr().err
+    assert TOKEN not in str(info.value)
+    assert TOKEN not in capsys.readouterr().err
     assert len(ledger.requests) == 1, "no retry loop"
     assert token_server.requests == []
 
 
-def test_keyring_runner_token_is_skipped_with_the_keyring_switch_off(monkeypatch, ledger):
-    calls = []
-    _keyring_stub(monkeypatch, {elc.KEYRING_RUNNER_TOKEN: RUNNER_TOKEN}, calls)
-    monkeypatch.setenv("EMCP_LEDGER_KEYRING", "0")
-    _run(LedgerClient(ledger.url))
-    assert calls == []
-    assert [r["auth"] for r in ledger.requests] == [None]
-
-
-@pytest.mark.parametrize("keyring", [FileNotFoundError("secret"), subprocess.TimeoutExpired("secret", 10), {}],
-                         ids=["helper-missing", "helper-timeout", "empty"])
-def test_no_header_when_the_keyring_runner_token_is_unavailable(monkeypatch, ledger, keyring):
-    _keyring_stub(monkeypatch, keyring)
-    assert _run(LedgerClient(ledger.url)) == {"ok": True}
-    assert [r["auth"] for r in ledger.requests] == [None]
+def test_env_token_401_raises_once_without_the_token(monkeypatch, ledger):
+    monkeypatch.setenv("EMCP_LEDGER_TOKEN", TOKEN)
+    ledger.rejected.add(TOKEN)
+    with pytest.raises(RuntimeError, match="HTTP 401") as info:
+        _run(LedgerClient(ledger.url))
+    assert TOKEN not in str(info.value)
+    assert len(ledger.requests) == 1
