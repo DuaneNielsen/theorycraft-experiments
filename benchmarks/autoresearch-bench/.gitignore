@@ -3,3 +3,12 @@
 .venv/
 data/mechbench_cache*/
 data/bakeoff/emb_cache/
+
+# Fetched by fetch_data.sh; never commit (upstream ships the set obfuscated)
+data/AutoResearchBench.jsonl
+data/AutoResearchBench.jsonl.obf.json
+data/upstream/
+# Rebuilt by fetch_data.sh / rebuild_slice.py from the decrypted set
+tasks.jsonl
+# Rebuilt by build_bakeoff_data.py chunks (third-party paper full text)
+data/bakeoff/judge_chunks.json

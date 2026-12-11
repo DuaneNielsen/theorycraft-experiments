@@ -1,0 +1,168 @@
+{
+ "benchmark": "autoresearch-bench-s42",
+ "source": "Lk123/AutoResearchBench (decrypted AutoResearchBench.jsonl, line index)",
+ "built_by": "build_slice.py --seed 42",
+ "tasks_jsonl_sha256": "4ae358fc5b6b195133bc3ccbc20f9e8ac81d7b652114a7ce191f6410a97f2e3b",
+ "tasks": [
+  {
+   "task_id": "arb-deep-001",
+   "source_index": 83
+  },
+  {
+   "task_id": "arb-deep-002",
+   "source_index": 336
+  },
+  {
+   "task_id": "arb-deep-003",
+   "source_index": 358
+  },
+  {
+   "task_id": "arb-deep-004",
+   "source_index": 300
+  },
+  {
+   "task_id": "arb-deep-005",
+   "source_index": 247
+  },
+  {
+   "task_id": "arb-deep-006",
+   "source_index": 440
+  },
+  {
+   "task_id": "arb-deep-007",
+   "source_index": 175
+  },
+  {
+   "task_id": "arb-deep-008",
+   "source_index": 391
+  },
+  {
+   "task_id": "arb-deep-009",
+   "source_index": 50
+  },
+  {
+   "task_id": "arb-deep-010",
+   "source_index": 162
+  },
+  {
+   "task_id": "arb-deep-011",
+   "source_index": 592
+  },
+  {
+   "task_id": "arb-deep-012",
+   "source_index": 546
+  },
+  {
+   "task_id": "arb-deep-013",
+   "source_index": 172
+  },
+  {
+   "task_id": "arb-deep-014",
+   "source_index": 438
+  },
+  {
+   "task_id": "arb-deep-015",
+   "source_index": 461
+  },
+  {
+   "task_id": "arb-deep-016",
+   "source_index": 547
+  },
+  {
+   "task_id": "arb-deep-017",
+   "source_index": 85
+  },
+  {
+   "task_id": "arb-deep-018",
+   "source_index": 228
+  },
+  {
+   "task_id": "arb-deep-019",
+   "source_index": 129
+  },
+  {
+   "task_id": "arb-deep-020",
+   "source_index": 406
+  },
+  {
+   "task_id": "arb-wide-001",
+   "source_index": 829
+  },
+  {
+   "task_id": "arb-wide-002",
+   "source_index": 997
+  },
+  {
+   "task_id": "arb-wide-003",
+   "source_index": 765
+  },
+  {
+   "task_id": "arb-wide-004",
+   "source_index": 820
+  },
+  {
+   "task_id": "arb-wide-005",
+   "source_index": 828
+  },
+  {
+   "task_id": "arb-wide-006",
+   "source_index": 691
+  },
+  {
+   "task_id": "arb-wide-007",
+   "source_index": 733
+  },
+  {
+   "task_id": "arb-wide-008",
+   "source_index": 910
+  },
+  {
+   "task_id": "arb-wide-009",
+   "source_index": 952
+  },
+  {
+   "task_id": "arb-wide-010",
+   "source_index": 745
+  },
+  {
+   "task_id": "arb-wide-011",
+   "source_index": 646
+  },
+  {
+   "task_id": "arb-wide-012",
+   "source_index": 647
+  },
+  {
+   "task_id": "arb-wide-013",
+   "source_index": 610
+  },
+  {
+   "task_id": "arb-wide-014",
+   "source_index": 739
+  },
+  {
+   "task_id": "arb-wide-015",
+   "source_index": 655
+  },
+  {
+   "task_id": "arb-wide-016",
+   "source_index": 837
+  },
+  {
+   "task_id": "arb-wide-017",
+   "source_index": 853
+  },
+  {
+   "task_id": "arb-wide-018",
+   "source_index": 781
+  },
+  {
+   "task_id": "arb-wide-019",
+   "source_index": 868
+  },
+  {
+   "task_id": "arb-wide-020",
+   "source_index": 895
+  }
+ ]
+}
