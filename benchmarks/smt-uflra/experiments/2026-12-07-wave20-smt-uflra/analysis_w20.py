@@ -20,6 +20,12 @@ from pathlib import Path
 from typing import Any
 
 LEDGER_URL = "http://127.0.0.1:4190"
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "lib"))
+from emcp_ledger_client import LedgerClient, run_field  # noqa: E402
+
 DELTA_MIN = 0.02
 
 # Two-sided t_{0.95, df} critical values (90% CI)
@@ -123,10 +129,10 @@ def welch_ci90_and_g(treat: list[float], ctrl: list[float]) -> dict[str, Any]:
 
 
 def load_runs() -> list[dict[str, Any]]:
-    data = fetch_json("/api/v1/runs?benchmark_id=smt-uflra&limit=100")
-    runs = data.get("runs", data) if isinstance(data, dict) else data
+    # Every page with every field (Theorycraft #11307); a field the ledger leaves out fails loudly.
+    runs = LedgerClient(LEDGER_URL).list_runs(benchmark_id="smt-uflra")
     rows = []
-    for run in sorted(runs, key=lambda x: (x.get("arm", ""), x.get("run_id", ""))):
+    for run in sorted(runs, key=lambda x: (run_field(x, "arm") or "", x["run_id"])):
         rid = run["run_id"]
         od = fetch_json(f"/api/v1/runs/{rid}/outcomes")
         outs = od.get("outcomes", od) if isinstance(od, dict) else od
@@ -135,7 +141,7 @@ def load_runs() -> list[dict[str, Any]]:
         rate = (passed / total) if total > 0 else 0.0
 
         unsound = None
-        ev = run.get("evidence_path")
+        ev = run_field(run, "evidence_path")
         if ev:
             for fname in ("run_summary.json", "official_score.json"):
                 sp = Path(ev) / fname
@@ -152,16 +158,16 @@ def load_runs() -> list[dict[str, Any]]:
                         pass
         rows.append({
             "run_id": rid,
-            "arm": run.get("arm"),
-            "status": run.get("status"),
-            "wave": run.get("wave"),
-            "model": run.get("model"),
+            "arm": run_field(run, "arm"),
+            "status": run_field(run, "status"),
+            "wave": run_field(run, "wave"),
+            "model": run_field(run, "model"),
             "passed": passed,
             "total": total,
             "rate": rate,
             "unsound": unsound,
-            "tokens": run.get("tokens") or 0,
-            "wall_s": run.get("agent_time_s") or 0.0,
+            "tokens": run_field(run, "tokens") or 0,
+            "wall_s": run_field(run, "agent_time_s") or 0.0,
             "evidence_path": ev,
             "evidence_exists": bool(ev and Path(ev).exists()),
         })
